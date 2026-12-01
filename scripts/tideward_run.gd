@@ -3,6 +3,7 @@ extends Node2D
 const Data = preload("res://scripts/tideward_data.gd")
 const View = preload("res://scripts/tideward_view.gd")
 const Gamepad = preload("res://scripts/gamepad.gd")
+const TouchControls = preload("res://scripts/tideward_touch_controls.gd")
 const Audio = preload("res://scripts/audio.gd")
 const Save = preload("res://scripts/tideward_save.gd")
 const OpeningScene = preload("res://scripts/tideward_opening.gd")
@@ -173,8 +174,11 @@ var battle_members: Array[String] = []
 var game_window: Window
 var previous_scale_aspect: Window.ContentScaleAspect
 var previous_window_title := ""
+var standalone := false
+var touch_controls: TouchControls
 
 func _ready() -> void:
+	standalone = ProjectSettings.get_setting("application/run/main_scene") == scene_file_path
 	get_tree().auto_accept_quit = false
 	game_window = get_window()
 	previous_scale_aspect = game_window.content_scale_aspect
@@ -193,8 +197,14 @@ func _ready() -> void:
 	add_child(view)
 	dialogue.game = self
 	add_child(dialogue)
+	if standalone and (OS.has_feature("web_ios") or OS.has_feature("web_android") or DisplayServer.is_touchscreen_available()):
+		touch_controls = TouchControls.new()
+		touch_controls.game = self
+		add_child(touch_controls)
 	if save_path.is_empty():
 		show_save_slots()
+		if standalone and "--check-startup" in OS.get_cmdline_user_args() and view.is_visible_in_tree():
+			print("STARTUP CHECK: title initialized")
 	else:
 		var entry := Save.inspect_slot(save_path)
 		if not entry.progress.is_empty():
@@ -416,7 +426,7 @@ func leave_for_save_slots() -> void:
 		get_tree().change_scene_to_file("res://scenes/tideward.tscn")
 
 func leave_for_title() -> void:
-	if checkpoint():
+	if not standalone and checkpoint():
 		get_tree().change_scene_to_file("res://scenes/main.tscn")
 
 func move_input() -> Vector2:
@@ -425,8 +435,12 @@ func move_input() -> Vector2:
 	var y := float(Input.is_physical_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN) or Input.is_key_pressed(KEY_KP_2)) \
 		- float(Input.is_physical_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP) or Input.is_key_pressed(KEY_KP_8))
 	var keyboard := Vector2(x, y).limit_length()
-	if not keyboard.is_zero_approx() or pad.device < 0:
+	if not keyboard.is_zero_approx():
 		return keyboard
+	if touch_controls != null and not touch_controls.direction.is_zero_approx():
+		return touch_controls.direction
+	if pad.device < 0:
+		return Vector2.ZERO
 	var p: int = pad.device
 	var dpad := Vector2(
 		float(Input.is_joy_button_pressed(p, JOY_BUTTON_DPAD_RIGHT)) - float(Input.is_joy_button_pressed(p, JOY_BUTTON_DPAD_LEFT)),
@@ -2444,6 +2458,17 @@ func activate(action: String, index: int = 0) -> void:
 				begin_opening()
 
 func _unhandled_input(event: InputEvent) -> void:
+	if touch_controls != null:
+		if touch_controls.take_input(event):
+			get_viewport().set_input_as_handled()
+			return
+		if event is InputEventScreenTouch:
+			# Pass taps through the same hit targets and dialogue handling as clicks.
+			var tap := InputEventMouseButton.new()
+			tap.button_index = MOUSE_BUTTON_LEFT
+			tap.position = event.position
+			tap.pressed = event.pressed and not event.canceled
+			event = tap
 	pad.observe(event)
 	if dialogue.take_input(event):
 		get_viewport().set_input_as_handled()

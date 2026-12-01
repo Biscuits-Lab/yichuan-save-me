@@ -3,7 +3,7 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<meta name="description" content="毅川救我，七层地牢与像素旷野双模式。">
+	<meta name="description" content="$GODOT_PROJECT_NAME网页游戏">
 	<title>$GODOT_PROJECT_NAME</title>
 	$GODOT_HEAD_INCLUDE
 	<style>
@@ -34,7 +34,22 @@
 		.game-icon { width: 4rem; height: 4rem; }
 		h1 { margin: 0.75rem 0 0.3rem; font-size: clamp(2.1rem, 8vw, 3.5rem); }
 		p { margin: 0.6rem 0; }
-		.modes { color: #a9cec5; }
+		.modes, .tideward-link { color: #a9cec5; }
+		.tideward-link { display: block; margin-top: 1rem; }
+		.mobile-hint, #rotate-device { display: none; }
+		body[data-game="未刊之路"] .combined { display: none; }
+		@media (any-pointer: coarse) {
+			body[data-game="未刊之路"] .mobile-hint { display: block; }
+		}
+		@media (any-pointer: coarse) and (orientation: portrait) {
+			body[data-game="未刊之路"].playing #rotate-device {
+				position: fixed;
+				inset: 0;
+				display: grid;
+				place-items: center;
+				background: #101922;
+			}
+		}
 		#start {
 			margin-top: 1.5rem;
 			min-height: 3rem;
@@ -54,19 +69,22 @@
 		#status { line-height: 1.5; }
 	</style>
 </head>
-<body>
-	<canvas id="canvas" tabindex="0" aria-label="毅川救我游戏画面">此浏览器无法显示游戏画面。</canvas>
+<body data-game="$GODOT_PROJECT_NAME">
+	<canvas id="canvas" tabindex="0" aria-label="$GODOT_PROJECT_NAME游戏画面">此浏览器无法显示游戏画面。</canvas>
 	<main id="launcher">
 		<div class="launch-card">
 			<img class="game-icon" src="index.icon.png" alt="" width="64" height="64">
-			<h1>毅川救我</h1>
-			<p class="modes">地牢冒险 · 像素旷野</p>
+			<h1>$GODOT_PROJECT_NAME</h1>
+			<p class="modes combined">地牢冒险 · 像素旷野 · 未刊之路</p>
+			<p class="modes mobile-hint">横屏游玩，左手摇杆移动，右手点按交互。</p>
 			<button id="start" type="button">开始游戏</button>
+			<a class="tideward-link combined" href="./tideward/">手机玩《未刊之路》</a>
 			<progress id="progress" aria-label="下载进度" hidden></progress>
 			<p id="status" role="status"></p>
 			<noscript>请启用 JavaScript 后重新打开页面。</noscript>
 		</div>
 	</main>
+	<div id="rotate-device" role="status">请横屏继续游玩</div>
 	<script src="$GODOT_URL"></script>
 	<script>
 		const launcher = document.querySelector("#launcher");
@@ -99,6 +117,7 @@
 					},
 				});
 				launcher.hidden = true;
+				document.body.classList.add("playing");
 				canvas.focus();
 			} catch (error) {
 				console.error(error);

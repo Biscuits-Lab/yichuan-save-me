@@ -100,7 +100,8 @@ func save_slots() -> void:
 	ui.paper_sheet(sheet)
 	ui.write("本地存档", sheet.position + Vector2(24, 18), 29, UI.TEXT, true)
 	ui.write("选一份进度继续，或从空白存档出发。", sheet.position + Vector2(25, 62), 15, UI.MUTED)
-	ui.close_button(Rect2(sheet.end.x - 128, sheet.position.y + 22, 104, 36), "主菜单")
+	if not game.standalone:
+		ui.close_button(Rect2(sheet.end.x - 128, sheet.position.y + 22, 104, 36), "主菜单")
 	for index in game.save_slots.size():
 		var row := Rect2(sheet.position + Vector2(24, 100 + index * 96), Vector2(sheet.size.x - 48, 82))
 		save_slot_row(row, game.save_slots[index], index)
@@ -530,7 +531,9 @@ func pause(confirm_restart: bool) -> void:
 		]
 		if game.save_slot >= 0:
 			actions.append(["保存并选择存档", "save_slots", ""])
-		actions.append_array([["保存并回到主菜单", "title", ""], ["重新开始此档", "restart", ""]])
+		if not game.standalone:
+			actions.append(["保存并回到主菜单", "title", ""])
+		actions.append(["重新开始此档", "restart", ""])
 		for i in actions.size():
 			var row := Rect2(rect.position + Vector2(26, 112 + 51 * i), Vector2(398, 43))
 			ui.button(row, actions[i][0], actions[i][1], 0, i == 0, actions[i][2])

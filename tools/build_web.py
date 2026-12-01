@@ -1,15 +1,16 @@
-"""Export the single-threaded browser build with the matching Godot template."""
+"""Export the browser game and its standalone mobile Tideward entry."""
 
 import argparse
 import io
 from pathlib import Path
+import re
 import shutil
 import tempfile
 import urllib.request
 import zipfile
 
 from build_windows import RemoteZip, URL
-from check_startup import ENGINE, ROOT, run_godot
+from check_startup import ENGINE, ROOT, check_title, run_godot
 
 
 def fetch_template() -> None:
@@ -32,19 +33,58 @@ def fetch_template() -> None:
         staged.replace(target)
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--godot", type=Path, default=ENGINE)
-    engine = parser.parse_args().godot.resolve()
-    if not engine.is_file():
-        parser.error(f"Godot executable not found: {engine}")
-    fetch_template()
-    output = ROOT / "build/web"
+def stage_tideward(project: Path) -> None:
+    # Keep the Tideward resource tree, including maps and assets loaded by path at runtime.
+    for name in ("assets/generated/tideward", "assets/audio", "assets/fonts", "scenes/tideward", "web"):
+        shutil.copytree(ROOT / name, project / name)
+    shared = (
+        "assets/icon.svg",
+        "assets/generated/dungeon/cast.png",
+        "assets/generated/dungeon/hero.png",
+        "assets/generated/dungeon/jiahao.png",
+        "scenes/tideward.tscn",
+        "scripts/audio.gd",
+        "scripts/gamepad.gd",
+        "scripts/sprite_atlas.gd",
+        "export_presets.cfg",
+        ".tools/export_templates/web_nothreads_release.zip",
+    )
+    tideward_scripts = (
+        path.relative_to(ROOT).as_posix()
+        for path in (ROOT / "scripts").glob("tideward_*")
+        if path.suffix in (".gd", ".gdshader")
+    )
+    for name in (*shared, *tideward_scripts):
+        target = project / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(ROOT / name, target)
+        for suffix in (".import", ".uid"):
+            sidecar = ROOT / (name + suffix)
+            if sidecar.is_file():
+                shutil.copy2(sidecar, target.with_name(target.name + suffix))
+
+    config = (ROOT / "project.godot").read_text(encoding="utf-8")
+    for key, value in {
+        "config/name": '"未刊之路"',
+        "config/description": '"未刊之路 · 伙伴收集 RPG"',
+        "run/main_scene": '"res://scenes/tideward.tscn"',
+    }.items():
+        config, count = re.subn(rf"^{re.escape(key)}=.*$", f"{key}={value}", config, flags=re.MULTILINE)
+        if count != 1:
+            raise RuntimeError(f"Expected one project setting for {key}")
+    config = config.replace("[display]\n", "[display]\nwindow/dpi/allow_hidpi=false\n", 1)
+    config += "\n[input_devices]\npointing/emulate_mouse_from_touch=false\n"
+    (project / "project.godot").write_text(config, encoding="utf-8")
+
+
+def export_web(engine: Path, project: Path, output: Path, log_name: str) -> None:
     output.mkdir(parents=True, exist_ok=True)
-    run_godot(engine, ROOT / ".tools/web-import.log", "--path", str(ROOT), "--import")
+    run_godot(engine, ROOT / f".tools/{log_name}-import.log", "--path", str(project), "--import")
+    if project != ROOT:
+        check_title(engine, ROOT / f".tools/{log_name}-startup.log", "--path", str(project))
     run_godot(
-        engine, ROOT / ".tools/web-export.log",
-        "--path", str(ROOT), "--export-release", "Web", str(output / "index.html"),
+        engine, ROOT / f".tools/{log_name}-export.log",
+        "--path", str(project), "--export-release", "Web", str(output / "index.html"),
     )
     for suffix in ("html", "js", "wasm", "pck"):
         exported = output / ("index." + suffix)
@@ -56,6 +96,24 @@ def main() -> None:
     for font_license in (ROOT / "assets/fonts").glob("*-OFL.txt"):
         shutil.copyfile(font_license, licenses / font_license.name)
     print(f"Built: {output}", flush=True)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--godot", type=Path, default=ENGINE)
+    parser.add_argument("--tideward-only", action="store_true", help="Build the standalone Tideward page only.")
+    args = parser.parse_args()
+    engine = args.godot.resolve()
+    if not engine.is_file():
+        parser.error(f"Godot executable not found: {engine}")
+    fetch_template()
+    output = ROOT / "build/web"
+    if not args.tideward_only:
+        export_web(engine, ROOT, output, "web")
+    with tempfile.TemporaryDirectory(dir=ROOT / ".tools", prefix="tideward-web-") as staging:
+        project = Path(staging)
+        stage_tideward(project)
+        export_web(engine, project, output / "tideward", "tideward-web")
 
 
 if __name__ == "__main__":
