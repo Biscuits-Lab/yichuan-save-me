@@ -1,0 +1,1348 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/painted/ground/mine.png" id="ground"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/lighting_repaint/joins/to_press.png" id="join_to_press"]
+
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/lighting_repaint/joins/to_coast_west.png" id="join_to_coast_west"]
+
+[ext_resource type="Script" path="res://scripts/tideward_map_element.gd" id="element"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/props/relay_hut.png" id="art_relay_hut"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/props/servers.png" id="art_servers"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/props/hoist.png" id="art_hoist"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/props/crystal_rock.png" id="art_crystal_rock"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/props/crates.png" id="art_crates"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/props/mine_arch.png" id="art_mine_arch"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/props/moss_cliff.png" id="art_moss_cliff"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/waypoint.png" id="art_waypoint"]
+
+[node name="Mine" type="Node2D"]
+texture_filter = 1
+
+[node name="Ground" type="Sprite2D" parent="."]
+z_index = -4
+texture = ExtResource("ground")
+centered = false
+
+[node name="Roads" type="Node2D" parent="."]
+z_index = -4
+
+[node name="Road1" type="Sprite2D" parent="Roads"]
+position = Vector2(-176, 0)
+texture = ExtResource("join_to_coast_west")
+centered = false
+
+[node name="Road2" type="Sprite2D" parent="Roads"]
+position = Vector2(768, 0)
+texture = ExtResource("join_to_press")
+centered = false
+
+[node name="Walkable" type="Node2D" parent="."]
+visible = false
+z_index = 4
+
+[node name="Floor1" type="Polygon2D" parent="Walkable"]
+color = Color(0.25, 0.89, 0.44, 0.36)
+polygon = PackedVector2Array(21, 275, 68, 267, 177, 258, 335, 264, 424, 246, 481, 221, 522, 204, 536, 180, 644, 180, 657, 210, 692, 221, 704, 280, 744, 288, 737, 307, 688, 330, 665, 374, 602, 397, 530, 404, 476, 379, 441, 367, 418, 399, 397, 444, 367, 455, 364, 422, 388, 377, 396, 351, 402, 331, 341, 327, 253, 331, 172, 332, 100, 325, 54, 306, 21, 299)
+
+[node name="Floor2" type="Polygon2D" parent="Walkable"]
+color = Color(0.25, 0.89, 0.44, 0.36)
+polygon = PackedVector2Array(0, 275, 42, 269, 42, 306, 0, 297)
+
+[node name="Floor3" type="Polygon2D" parent="Walkable"]
+color = Color(0.25, 0.89, 0.44, 0.36)
+polygon = PackedVector2Array(710, 282, 768, 280, 768, 309, 710, 316)
+
+[node name="Floor4" type="Polygon2D" parent="Walkable"]
+color = Color(0.25, 0.89, 0.44, 0.36)
+polygon = PackedVector2Array(346, 512, 347, 469, 355, 447, 367, 408, 388, 381, 404, 377, 398, 414, 399, 449, 395, 482, 394, 512)
+
+[node name="Elements" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="MineWatch" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(96, 251)
+scale = Vector2(0.53125, 0.44056)
+texture = ExtResource("art_relay_hut")
+centered = false
+offset = Vector2(-80, -143)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-69.64706, -54.47619, 62.11765, -54.47619, 62.11765, 0, -69.64706, 0)])
+site_id = "mine_watch"
+site_offset = Vector2(-9.41176, 0)
+
+[node name="MineBuilder" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(581, 188)
+scale = Vector2(0.64375, 0.5283)
+texture = ExtResource("art_servers")
+centered = false
+offset = Vector2(-80, -159)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-62.13592, -28.39286, 60.58252, -28.39286, 60.58252, 0, -62.13592, 0)])
+site_id = "build"
+site_offset = Vector2(0, 5.67857)
+
+[node name="HangingHoist" type="Sprite2D" parent="Elements"]
+z_index = 2
+position = Vector2(535, 208)
+scale = Vector2(0.48855, 0.45625)
+texture = ExtResource("art_hoist")
+centered = false
+offset = Vector2(-65.5, -160)
+script = ExtResource("element")
+passage = 0
+draw_order = 2
+
+[node name="SingingOre" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(469, 419)
+scale = Vector2(0.3875, 0.31333)
+texture = ExtResource("art_crystal_rock")
+centered = false
+offset = Vector2(-80, -150)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-43.87097, -108.51064, 46.45161, -108.51064, 46.45161, -6.38298, -43.87097, -6.38298)])
+
+[node name="OreCrates" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(591, 416)
+scale = Vector2(0.275, 0.30769)
+texture = ExtResource("art_crates")
+centered = false
+offset = Vector2(-80, -130)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-61.81818, -71.5, 80, -71.5, 80, 0, -61.81818, 0)])
+
+[node name="MineSupport1" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(46, 273)
+scale = Vector2(0.4, 0.4058)
+texture = ExtResource("art_mine_arch")
+centered = false
+offset = Vector2(-80, -138)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-80, -24.64286, -51.2, -24.64286, -51.2, 4.92857, -80, 4.92857), PackedVector2Array(51.2, -24.64286, 80, -24.64286, 80, 4.92857, 51.2, 4.92857)])
+
+[node name="MineSupport2" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(205, 258)
+scale = Vector2(0.59375, 0.4058)
+texture = ExtResource("art_mine_arch")
+centered = false
+offset = Vector2(-80, -138)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-80, -24.64286, -51.2, -24.64286, -51.2, 4.92857, -80, 4.92857), PackedVector2Array(51.2, -24.64286, 80, -24.64286, 80, 4.92857, 51.2, 4.92857)])
+
+[node name="MineSupport3" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(344, 262)
+scale = Vector2(0.45, 0.4058)
+texture = ExtResource("art_mine_arch")
+centered = false
+offset = Vector2(-80, -138)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-80, -24.64286, -51.2, -24.64286, -51.2, 4.92857, -80, 4.92857), PackedVector2Array(51.2, -24.64286, 80, -24.64286, 80, 4.92857, 51.2, 4.92857)])
+
+[node name="MineSupport4" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(484, 231)
+scale = Vector2(0.45625, 0.4058)
+texture = ExtResource("art_mine_arch")
+centered = false
+offset = Vector2(-80, -138)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-80, -24.64286, -51.2, -24.64286, -51.2, 4.92857, -80, 4.92857), PackedVector2Array(51.2, -24.64286, 80, -24.64286, 80, 4.92857, 51.2, 4.92857)])
+
+[node name="MineSupport5" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(688, 224)
+scale = Vector2(0.45, 0.4058)
+texture = ExtResource("art_mine_arch")
+centered = false
+offset = Vector2(-80, -138)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-80, -24.64286, -51.2, -24.64286, -51.2, 4.92857, -80, 4.92857), PackedVector2Array(51.2, -24.64286, 80, -24.64286, 80, 4.92857, 51.2, 4.92857)])
+
+[node name="MineSupport6" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(376, 478)
+scale = Vector2(0.3375, 0.4058)
+texture = ExtResource("art_mine_arch")
+centered = false
+offset = Vector2(-80, -138)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-80, -24.64286, -51.2, -24.64286, -51.2, 4.92857, -80, 4.92857), PackedVector2Array(51.2, -24.64286, 80, -24.64286, 80, 4.92857, 51.2, 4.92857)])
+
+[node name="BorderScenery01" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(8, 48)
+scale = Vector2(0.64375, 0.64375)
+texture = ExtResource("art_crystal_rock")
+centered = false
+offset = Vector2(-80, -150)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -20.19417, 68.8, -20.19417, 68.8, 4.66019, -68.8, 4.66019)])
+
+[node name="BorderScenery02" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(89, 27)
+scale = Vector2(0.4875, 0.4875)
+texture = ExtResource("art_crystal_rock")
+centered = false
+offset = Vector2(-80, -150)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -25.5, 68.8, -25.5, 68.8, 4.5, -68.8, 4.5)])
+
+[node name="BorderScenery03" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(148, 31)
+scale = Vector2(0.46875, 0.46875)
+texture = ExtResource("art_crystal_rock")
+centered = false
+offset = Vector2(-80, -150)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -25.5, 68.8, -25.5, 68.8, 4.5, -68.8, 4.5)])
+
+[node name="BorderScenery04" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(202, 31)
+scale = Vector2(0.3875, 0.3875)
+texture = ExtResource("art_crystal_rock")
+centered = false
+offset = Vector2(-80, -150)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -25.5, 68.8, -25.5, 68.8, 4.5, -68.8, 4.5)])
+
+[node name="BorderScenery05" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(274, 32)
+scale = Vector2(0.38125, 0.38125)
+texture = ExtResource("art_crystal_rock")
+centered = false
+offset = Vector2(-80, -150)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -25.5, 68.8, -25.5, 68.8, 4.5, -68.8, 4.5)])
+
+[node name="BorderScenery06" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(327, 50)
+scale = Vector2(0.63125, 0.63125)
+texture = ExtResource("art_moss_cliff")
+centered = false
+offset = Vector2(-80, -107)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -18.19, 68.8, -18.19, 68.8, 3.21, -68.8, 3.21)])
+
+[node name="BorderScenery07" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(414, 40)
+scale = Vector2(0.56875, 0.56875)
+texture = ExtResource("art_crystal_rock")
+centered = false
+offset = Vector2(-80, -150)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -22.85714, 68.8, -22.85714, 68.8, 5.27473, -68.8, 5.27473)])
+
+[node name="BorderScenery08" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(472, 51)
+scale = Vector2(0.425, 0.425)
+texture = ExtResource("art_crystal_rock")
+centered = false
+offset = Vector2(-80, -150)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -25.5, 68.8, -25.5, 68.8, 4.5, -68.8, 4.5)])
+
+[node name="BorderScenery09" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(529, 32)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("art_moss_cliff")
+centered = false
+offset = Vector2(-80, -107)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -18.19, 68.8, -18.19, 68.8, 3.21, -68.8, 3.21)])
+
+[node name="BorderScenery10" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(593, 40)
+scale = Vector2(0.59375, 0.59375)
+texture = ExtResource("art_moss_cliff")
+centered = false
+offset = Vector2(-80, -107)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -18.19, 68.8, -18.19, 68.8, 3.21, -68.8, 3.21)])
+
+[node name="BorderScenery11" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(688, 45)
+scale = Vector2(0.66875, 0.66875)
+texture = ExtResource("art_crystal_rock")
+centered = false
+offset = Vector2(-80, -150)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -19.43925, 68.8, -19.43925, 68.8, 4.48598, -68.8, 4.48598)])
+
+[node name="BorderScenery12" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(744, 47)
+scale = Vector2(0.51875, 0.51875)
+texture = ExtResource("art_moss_cliff")
+centered = false
+offset = Vector2(-80, -107)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -18.19, 68.8, -18.19, 68.8, 3.21, -68.8, 3.21)])
+
+[node name="BorderScenery13" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(41, 99)
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("art_moss_cliff")
+centered = false
+offset = Vector2(-80, -107)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -18.19, 68.8, -18.19, 68.8, 3.21, -68.8, 3.21)])
+
+[node name="BorderScenery14" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(76, 103)
+scale = Vector2(0.49375, 0.49375)
+texture = ExtResource("art_crystal_rock")
+centered = false
+offset = Vector2(-80, -150)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -25.5, 68.8, -25.5, 68.8, 4.5, -68.8, 4.5)])
+
+[node name="BorderScenery15" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(169, 106)
+scale = Vector2(0.38125, 0.38125)
+texture = ExtResource("art_crystal_rock")
+centered = false
+offset = Vector2(-80, -150)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -25.5, 68.8, -25.5, 68.8, 4.5, -68.8, 4.5)])
+
+[node name="BorderScenery16" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(198, 97)
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("art_crystal_rock")
+centered = false
+offset = Vector2(-80, -150)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -23.11111, 68.8, -23.11111, 68.8, 5.33333, -68.8, 5.33333)])
+
+[node name="BorderScenery17" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(263, 110)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("art_crystal_rock")
+centered = false
+offset = Vector2(-80, -150)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -25.5, 68.8, -25.5, 68.8, 4.5, -68.8, 4.5)])
+
+[node name="BorderScenery18" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(327, 102)
+scale = Vector2(0.56875, 0.56875)
+texture = ExtResource("art_crystal_rock")
+centered = false
+offset = Vector2(-80, -150)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -22.85714, 68.8, -22.85714, 68.8, 5.27473, -68.8, 5.27473)])
+
+[node name="BorderScenery19" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(398, 107)
+scale = Vector2(0.3875, 0.3875)
+texture = ExtResource("art_crystal_rock")
+centered = false
+offset = Vector2(-80, -150)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -25.5, 68.8, -25.5, 68.8, 4.5, -68.8, 4.5)])
+
+[node name="BorderScenery20" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(496, 91)
+scale = Vector2(0.66875, 0.66875)
+texture = ExtResource("art_moss_cliff")
+centered = false
+offset = Vector2(-80, -107)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -18.19, 68.8, -18.19, 68.8, 3.21, -68.8, 3.21)])
+
+[node name="BorderScenery21" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(538, 94)
+scale = Vector2(0.68125, 0.68125)
+texture = ExtResource("art_crystal_rock")
+centered = false
+offset = Vector2(-80, -150)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -19.08257, 68.8, -19.08257, 68.8, 4.40367, -68.8, 4.40367)])
+
+[node name="BorderScenery22" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(587, 103)
+scale = Vector2(0.45625, 0.45625)
+texture = ExtResource("art_moss_cliff")
+centered = false
+offset = Vector2(-80, -107)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -18.19, 68.8, -18.19, 68.8, 3.21, -68.8, 3.21)])
+
+[node name="BorderScenery23" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(673, 105)
+scale = Vector2(0.4375, 0.4375)
+texture = ExtResource("art_crystal_rock")
+centered = false
+offset = Vector2(-80, -150)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -25.5, 68.8, -25.5, 68.8, 4.5, -68.8, 4.5)])
+
+[node name="BorderScenery24" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(751, 99)
+scale = Vector2(0.58125, 0.58125)
+texture = ExtResource("art_crystal_rock")
+centered = false
+offset = Vector2(-80, -150)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -22.36559, 68.8, -22.36559, 68.8, 5.16129, -68.8, 5.16129)])
+
+[node name="BorderScenery25" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(31, 163)
+scale = Vector2(0.68125, 0.68125)
+texture = ExtResource("art_crystal_rock")
+centered = false
+offset = Vector2(-80, -150)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -19.08257, 68.8, -19.08257, 68.8, 4.40367, -68.8, 4.40367)])
+
+[node name="BorderScenery26" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(104, 180)
+scale = Vector2(0.66875, 0.66875)
+texture = ExtResource("art_crystal_rock")
+centered = false
+offset = Vector2(-80, -150)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -19.43925, 68.8, -19.43925, 68.8, 4.48598, -68.8, 4.48598)])
+
+[node name="BorderScenery27" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(149, 160)
+scale = Vector2(0.6625, 0.6625)
+texture = ExtResource("art_crystal_rock")
+centered = false
+offset = Vector2(-80, -150)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -19.62264, 68.8, -19.62264, 68.8, 4.5283, -68.8, 4.5283)])
+
+[node name="BorderScenery28" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(232, 155)
+scale = Vector2(0.60625, 0.60625)
+texture = ExtResource("art_crystal_rock")
+centered = false
+offset = Vector2(-80, -150)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -21.4433, 68.8, -21.4433, 68.8, 4.94845, -68.8, 4.94845)])
+
+[node name="BorderScenery29" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(279, 154)
+scale = Vector2(0.6625, 0.6625)
+texture = ExtResource("art_crystal_rock")
+centered = false
+offset = Vector2(-80, -150)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -19.62264, 68.8, -19.62264, 68.8, 4.5283, -68.8, 4.5283)])
+
+[node name="BorderScenery30" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(328, 179)
+scale = Vector2(0.6375, 0.6375)
+texture = ExtResource("art_crystal_rock")
+centered = false
+offset = Vector2(-80, -150)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -20.39216, 68.8, -20.39216, 68.8, 4.70588, -68.8, 4.70588)])
+
+[node name="BorderScenery31" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(425, 168)
+scale = Vector2(0.38125, 0.38125)
+texture = ExtResource("art_crystal_rock")
+centered = false
+offset = Vector2(-80, -150)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -25.5, 68.8, -25.5, 68.8, 4.5, -68.8, 4.5)])
+
+[node name="BorderScenery32" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(465, 161)
+scale = Vector2(0.59375, 0.59375)
+texture = ExtResource("art_crystal_rock")
+centered = false
+offset = Vector2(-80, -150)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -21.89474, 68.8, -21.89474, 68.8, 5.05263, -68.8, 5.05263)])
+
+[node name="BorderScenery33" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(536, 157)
+scale = Vector2(0.63125, 0.63125)
+texture = ExtResource("art_crystal_rock")
+centered = false
+offset = Vector2(-80, -150)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -20.59406, 68.8, -20.59406, 68.8, 4.75248, -68.8, 4.75248)])
+
+[node name="BorderScenery34" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(670, 166)
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("art_crystal_rock")
+centered = false
+offset = Vector2(-80, -150)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -23.11111, 68.8, -23.11111, 68.8, 5.33333, -68.8, 5.33333)])
+
+[node name="BorderScenery35" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(747, 172)
+scale = Vector2(0.5375, 0.5375)
+texture = ExtResource("art_moss_cliff")
+centered = false
+offset = Vector2(-80, -107)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -18.19, 68.8, -18.19, 68.8, 3.21, -68.8, 3.21)])
+
+[node name="BorderScenery36" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(6, 225)
+scale = Vector2(0.4875, 0.4875)
+texture = ExtResource("art_crystal_rock")
+centered = false
+offset = Vector2(-80, -150)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -25.5, 68.8, -25.5, 68.8, 4.5, -68.8, 4.5)])
+
+[node name="BorderScenery37" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(71, 227)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("art_moss_cliff")
+centered = false
+offset = Vector2(-80, -107)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -18.19, 68.8, -18.19, 68.8, 3.21, -68.8, 3.21)])
+
+[node name="BorderScenery38" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(167, 232)
+scale = Vector2(0.68125, 0.68125)
+texture = ExtResource("art_crystal_rock")
+centered = false
+offset = Vector2(-80, -150)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -19.08257, 68.8, -19.08257, 68.8, 4.40367, -68.8, 4.40367)])
+
+[node name="BorderScenery39" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(261, 225)
+scale = Vector2(0.4875, 0.4875)
+texture = ExtResource("art_crystal_rock")
+centered = false
+offset = Vector2(-80, -150)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -25.5, 68.8, -25.5, 68.8, 4.5, -68.8, 4.5)])
+
+[node name="BorderScenery40" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(339, 225)
+scale = Vector2(0.4875, 0.4875)
+texture = ExtResource("art_crystal_rock")
+centered = false
+offset = Vector2(-80, -150)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -25.5, 68.8, -25.5, 68.8, 4.5, -68.8, 4.5)])
+
+[node name="BorderScenery41" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(405, 221)
+scale = Vector2(0.69375, 0.69375)
+texture = ExtResource("art_moss_cliff")
+centered = false
+offset = Vector2(-80, -107)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -18.19, 68.8, -18.19, 68.8, 3.21, -68.8, 3.21)])
+
+[node name="BorderScenery42" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(743, 227)
+scale = Vector2(0.6625, 0.6625)
+texture = ExtResource("art_crystal_rock")
+centered = false
+offset = Vector2(-80, -150)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -19.62264, 68.8, -19.62264, 68.8, 4.5283, -68.8, 4.5283)])
+
+[node name="BorderScenery43" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(29, 366)
+scale = Vector2(0.6125, 0.6125)
+texture = ExtResource("art_moss_cliff")
+centered = false
+offset = Vector2(-80, -107)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -18.19, 68.8, -18.19, 68.8, 3.21, -68.8, 3.21)])
+
+[node name="BorderScenery44" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(81, 349)
+scale = Vector2(0.49375, 0.49375)
+texture = ExtResource("art_moss_cliff")
+centered = false
+offset = Vector2(-80, -107)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -18.19, 68.8, -18.19, 68.8, 3.21, -68.8, 3.21)])
+
+[node name="BorderScenery45" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(169, 356)
+scale = Vector2(0.49375, 0.49375)
+texture = ExtResource("art_crystal_rock")
+centered = false
+offset = Vector2(-80, -150)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -25.5, 68.8, -25.5, 68.8, 4.5, -68.8, 4.5)])
+
+[node name="BorderScenery46" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(235, 360)
+scale = Vector2(0.59375, 0.59375)
+texture = ExtResource("art_crystal_rock")
+centered = false
+offset = Vector2(-80, -150)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -21.89474, 68.8, -21.89474, 68.8, 5.05263, -68.8, 5.05263)])
+
+[node name="BorderScenery47" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(291, 353)
+scale = Vector2(0.675, 0.675)
+texture = ExtResource("art_moss_cliff")
+centered = false
+offset = Vector2(-80, -107)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -18.19, 68.8, -18.19, 68.8, 3.21, -68.8, 3.21)])
+
+[node name="BorderScenery48" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(325, 375)
+scale = Vector2(0.55625, 0.55625)
+texture = ExtResource("art_crystal_rock")
+centered = false
+offset = Vector2(-80, -150)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -23.37079, 68.8, -23.37079, 68.8, 5.39326, -68.8, 5.39326)])
+
+[node name="BorderScenery49" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(738, 368)
+scale = Vector2(0.5875, 0.5875)
+texture = ExtResource("art_crystal_rock")
+centered = false
+offset = Vector2(-80, -150)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -22.12766, 68.8, -22.12766, 68.8, 5.10638, -68.8, 5.10638)])
+
+[node name="BorderScenery50" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(11, 423)
+scale = Vector2(0.46875, 0.46875)
+texture = ExtResource("art_crystal_rock")
+centered = false
+offset = Vector2(-80, -150)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -25.5, 68.8, -25.5, 68.8, 4.5, -68.8, 4.5)])
+
+[node name="BorderScenery51" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(89, 416)
+scale = Vector2(0.44375, 0.44375)
+texture = ExtResource("art_moss_cliff")
+centered = false
+offset = Vector2(-80, -107)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -18.19, 68.8, -18.19, 68.8, 3.21, -68.8, 3.21)])
+
+[node name="BorderScenery52" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(149, 416)
+scale = Vector2(0.66875, 0.66875)
+texture = ExtResource("art_moss_cliff")
+centered = false
+offset = Vector2(-80, -107)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -18.19, 68.8, -18.19, 68.8, 3.21, -68.8, 3.21)])
+
+[node name="BorderScenery53" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(228, 416)
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("art_crystal_rock")
+centered = false
+offset = Vector2(-80, -150)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -20.8, 68.8, -20.8, 68.8, 4.8, -68.8, 4.8)])
+
+[node name="BorderScenery54" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(285, 438)
+scale = Vector2(0.475, 0.475)
+texture = ExtResource("art_moss_cliff")
+centered = false
+offset = Vector2(-80, -107)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -18.19, 68.8, -18.19, 68.8, 3.21, -68.8, 3.21)])
+
+[node name="BorderScenery55" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(427, 439)
+scale = Vector2(0.5875, 0.5875)
+texture = ExtResource("art_moss_cliff")
+centered = false
+offset = Vector2(-80, -107)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -18.19, 68.8, -18.19, 68.8, 3.21, -68.8, 3.21)])
+
+[node name="BorderScenery56" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(541, 439)
+scale = Vector2(0.51875, 0.51875)
+texture = ExtResource("art_moss_cliff")
+centered = false
+offset = Vector2(-80, -107)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -18.19, 68.8, -18.19, 68.8, 3.21, -68.8, 3.21)])
+
+[node name="BorderScenery57" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(616, 419)
+scale = Vector2(0.43125, 0.43125)
+texture = ExtResource("art_crystal_rock")
+centered = false
+offset = Vector2(-80, -150)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -25.5, 68.8, -25.5, 68.8, 4.5, -68.8, 4.5)])
+
+[node name="BorderScenery58" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(665, 427)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("art_moss_cliff")
+centered = false
+offset = Vector2(-80, -107)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -18.19, 68.8, -18.19, 68.8, 3.21, -68.8, 3.21)])
+
+[node name="BorderScenery59" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(736, 420)
+scale = Vector2(0.58125, 0.58125)
+texture = ExtResource("art_crystal_rock")
+centered = false
+offset = Vector2(-80, -150)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -22.36559, 68.8, -22.36559, 68.8, 5.16129, -68.8, 5.16129)])
+
+[node name="BorderScenery60" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(3, 479)
+scale = Vector2(0.59375, 0.59375)
+texture = ExtResource("art_moss_cliff")
+centered = false
+offset = Vector2(-80, -107)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -18.19, 68.8, -18.19, 68.8, 3.21, -68.8, 3.21)])
+
+[node name="BorderScenery61" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(72, 503)
+scale = Vector2(0.65625, 0.65625)
+texture = ExtResource("art_moss_cliff")
+centered = false
+offset = Vector2(-80, -107)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -18.19, 68.8, -18.19, 68.8, 3.21, -68.8, 3.21)])
+
+[node name="BorderScenery62" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(158, 501)
+scale = Vector2(0.5375, 0.5375)
+texture = ExtResource("art_crystal_rock")
+centered = false
+offset = Vector2(-80, -150)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -24.18605, 68.8, -24.18605, 68.8, 5.5814, -68.8, 5.5814)])
+
+[node name="BorderScenery63" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(217, 480)
+scale = Vector2(0.50625, 0.50625)
+texture = ExtResource("art_crystal_rock")
+centered = false
+offset = Vector2(-80, -150)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -25.5, 68.8, -25.5, 68.8, 4.5, -68.8, 4.5)])
+
+[node name="BorderScenery64" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(293, 492)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("art_crystal_rock")
+centered = false
+offset = Vector2(-80, -150)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -25.5, 68.8, -25.5, 68.8, 4.5, -68.8, 4.5)])
+
+[node name="BorderScenery65" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(427, 506)
+scale = Vector2(0.4375, 0.4375)
+texture = ExtResource("art_moss_cliff")
+centered = false
+offset = Vector2(-80, -107)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -18.19, 68.8, -18.19, 68.8, 3.21, -68.8, 3.21)])
+
+[node name="BorderScenery66" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(474, 483)
+scale = Vector2(0.5125, 0.5125)
+texture = ExtResource("art_moss_cliff")
+centered = false
+offset = Vector2(-80, -107)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -18.19, 68.8, -18.19, 68.8, 3.21, -68.8, 3.21)])
+
+[node name="BorderScenery67" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(549, 483)
+scale = Vector2(0.6875, 0.6875)
+texture = ExtResource("art_moss_cliff")
+centered = false
+offset = Vector2(-80, -107)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -18.19, 68.8, -18.19, 68.8, 3.21, -68.8, 3.21)])
+
+[node name="BorderScenery68" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(594, 489)
+scale = Vector2(0.475, 0.475)
+texture = ExtResource("art_crystal_rock")
+centered = false
+offset = Vector2(-80, -150)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -25.5, 68.8, -25.5, 68.8, 4.5, -68.8, 4.5)])
+
+[node name="BorderScenery69" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(686, 480)
+scale = Vector2(0.60625, 0.60625)
+texture = ExtResource("art_crystal_rock")
+centered = false
+offset = Vector2(-80, -150)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -21.4433, 68.8, -21.4433, 68.8, 4.94845, -68.8, 4.94845)])
+
+[node name="BorderScenery70" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(742, 486)
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("art_crystal_rock")
+centered = false
+offset = Vector2(-80, -150)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -23.11111, 68.8, -23.11111, 68.8, 5.33333, -68.8, 5.33333)])
+
+[node name="Waypoint" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(260, 279)
+scale = Vector2(0.875, 0.875)
+texture = ExtResource("art_waypoint")
+centered = false
+offset = Vector2(-25, -64)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-14.85714, -10.28571, 14.85714, -10.28571, 14.85714, 2.28571, -14.85714, 2.28571)])
+site_id = "waypoint"
+site_offset = Vector2(0, 0)
+
+[node name="RoadsideToCoastWest" type="Node2D" parent="Elements"]
+position = Vector2(0.00000, 286.00000)
+y_sort_enabled = true
+
+[node name="Scenery01" type="Sprite2D" parent="Elements/RoadsideToCoastWest"]
+z_index = 1
+position = Vector2(-29.00000, -67.00000)
+scale = Vector2(0.33750, 0.33750)
+texture = ExtResource("art_crystal_rock")
+centered = false
+offset = Vector2(-80.00000, -150.00000)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-67.2000, -37.5000, 67.2000, -37.5000, 67.2000, 0, -67.2000, 0)])
+
+[node name="Scenery02" type="Sprite2D" parent="Elements/RoadsideToCoastWest"]
+z_index = 1
+position = Vector2(-76.00000, -96.00000)
+scale = Vector2(0.34375, 0.34375)
+texture = ExtResource("art_mine_arch")
+centered = false
+offset = Vector2(-80.00000, -138.00000)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-67.2000, -34.5000, 67.2000, -34.5000, 67.2000, 0, -67.2000, 0)])
+
+[node name="Scenery03" type="Sprite2D" parent="Elements/RoadsideToCoastWest"]
+z_index = 1
+position = Vector2(-122.00000, -63.00000)
+scale = Vector2(0.29375, 0.29375)
+texture = ExtResource("art_crystal_rock")
+centered = false
+offset = Vector2(-80.00000, -150.00000)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-67.2000, -37.5000, 67.2000, -37.5000, 67.2000, 0, -67.2000, 0)])
+
+[node name="Scenery04" type="Sprite2D" parent="Elements/RoadsideToCoastWest"]
+z_index = 1
+position = Vector2(-150.00000, -130.00000)
+scale = Vector2(0.54375, 0.54375)
+texture = ExtResource("art_moss_cliff")
+centered = false
+offset = Vector2(-80.00000, -107.00000)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-45.9770, -23.9080, 45.9770, -23.9080, 45.9770, 0, -45.9770, 0)])
+
+[node name="Scenery05" type="Sprite2D" parent="Elements/RoadsideToCoastWest"]
+z_index = 1
+position = Vector2(-27.00000, 63.00000)
+scale = Vector2(0.35000, 0.35000)
+texture = ExtResource("art_crystal_rock")
+centered = false
+offset = Vector2(-80.00000, -150.00000)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-67.2000, -37.1429, 67.2000, -37.1429, 67.2000, 0, -67.2000, 0)])
+
+[node name="Scenery06" type="Sprite2D" parent="Elements/RoadsideToCoastWest"]
+z_index = 1
+position = Vector2(-67.00000, 112.00000)
+scale = Vector2(0.23750, 0.23750)
+texture = ExtResource("art_crystal_rock")
+centered = false
+offset = Vector2(-80.00000, -150.00000)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-67.2000, -37.5000, 67.2000, -37.5000, 67.2000, 0, -67.2000, 0)])
+
+[node name="Scenery07" type="Sprite2D" parent="Elements/RoadsideToCoastWest"]
+z_index = 1
+position = Vector2(-114.00000, 68.00000)
+scale = Vector2(0.27500, 0.27500)
+texture = ExtResource("art_mine_arch")
+centered = false
+offset = Vector2(-80.00000, -138.00000)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-67.2000, -34.5000, 67.2000, -34.5000, 67.2000, 0, -67.2000, 0)])
+
+[node name="Scenery08" type="Sprite2D" parent="Elements/RoadsideToCoastWest"]
+z_index = 1
+position = Vector2(-157.00000, 122.00000)
+scale = Vector2(0.35625, 0.35625)
+texture = ExtResource("art_crystal_rock")
+centered = false
+offset = Vector2(-80.00000, -150.00000)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-67.2000, -36.4912, 67.2000, -36.4912, 67.2000, 0, -67.2000, 0)])
+
+[node name="Scenery09" type="Sprite2D" parent="Elements/RoadsideToCoastWest"]
+z_index = 1
+position = Vector2(-115.00000, -187.00000)
+scale = Vector2(0.53125, 0.53125)
+texture = ExtResource("art_moss_cliff")
+centered = false
+offset = Vector2(-80.00000, -107.00000)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-47.0588, -24.4706, 47.0588, -24.4706, 47.0588, 0, -47.0588, 0)])
+
+[node name="Scenery10" type="Sprite2D" parent="Elements/RoadsideToCoastWest"]
+z_index = 1
+position = Vector2(-61.00000, 184.00000)
+scale = Vector2(0.28125, 0.28125)
+texture = ExtResource("art_mine_arch")
+centered = false
+offset = Vector2(-80.00000, -138.00000)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-67.2000, -34.5000, 67.2000, -34.5000, 67.2000, 0, -67.2000, 0)])
+
+[node name="RoadsideToPress" type="Node2D" parent="Elements"]
+position = Vector2(768.00000, 294.00000)
+y_sort_enabled = true
+
+[node name="Scenery01" type="Sprite2D" parent="Elements/RoadsideToPress"]
+z_index = 1
+position = Vector2(29.00000, 67.00000)
+scale = Vector2(0.38125, 0.38125)
+texture = ExtResource("art_mine_arch")
+centered = false
+offset = Vector2(-80.00000, -138.00000)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-65.5738, -34.0984, 65.5738, -34.0984, 65.5738, 0, -65.5738, 0)])
+
+[node name="Scenery02" type="Sprite2D" parent="Elements/RoadsideToPress"]
+z_index = 1
+position = Vector2(76.00000, 96.00000)
+scale = Vector2(0.27500, 0.27500)
+texture = ExtResource("art_crystal_rock")
+centered = false
+offset = Vector2(-80.00000, -150.00000)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-67.2000, -37.5000, 67.2000, -37.5000, 67.2000, 0, -67.2000, 0)])
+
+[node name="Scenery03" type="Sprite2D" parent="Elements/RoadsideToPress"]
+z_index = 1
+position = Vector2(122.00000, 63.00000)
+scale = Vector2(0.28125, 0.28125)
+texture = ExtResource("art_crystal_rock")
+centered = false
+offset = Vector2(-80.00000, -150.00000)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-67.2000, -37.5000, 67.2000, -37.5000, 67.2000, 0, -67.2000, 0)])
+
+[node name="Scenery04" type="Sprite2D" parent="Elements/RoadsideToPress"]
+z_index = 1
+position = Vector2(150.00000, 130.00000)
+scale = Vector2(0.47500, 0.47500)
+texture = ExtResource("art_moss_cliff")
+centered = false
+offset = Vector2(-80.00000, -107.00000)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-52.6316, -26.7500, 52.6316, -26.7500, 52.6316, 0, -52.6316, 0)])
+
+[node name="Scenery05" type="Sprite2D" parent="Elements/RoadsideToPress"]
+z_index = 1
+position = Vector2(27.00000, -63.00000)
+scale = Vector2(0.22500, 0.22500)
+texture = ExtResource("art_crystal_rock")
+centered = false
+offset = Vector2(-80.00000, -150.00000)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-67.2000, -37.5000, 67.2000, -37.5000, 67.2000, 0, -67.2000, 0)])
+
+[node name="Scenery06" type="Sprite2D" parent="Elements/RoadsideToPress"]
+z_index = 1
+position = Vector2(67.00000, -112.00000)
+scale = Vector2(0.27500, 0.27500)
+texture = ExtResource("art_crystal_rock")
+centered = false
+offset = Vector2(-80.00000, -150.00000)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-67.2000, -37.5000, 67.2000, -37.5000, 67.2000, 0, -67.2000, 0)])
+
+[node name="Scenery07" type="Sprite2D" parent="Elements/RoadsideToPress"]
+z_index = 1
+position = Vector2(114.00000, -68.00000)
+scale = Vector2(0.36250, 0.36250)
+texture = ExtResource("art_crystal_rock")
+centered = false
+offset = Vector2(-80.00000, -150.00000)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-67.2000, -35.8621, 67.2000, -35.8621, 67.2000, 0, -67.2000, 0)])
+
+[node name="Scenery08" type="Sprite2D" parent="Elements/RoadsideToPress"]
+z_index = 1
+position = Vector2(157.00000, -122.00000)
+scale = Vector2(0.34375, 0.34375)
+texture = ExtResource("art_crystal_rock")
+centered = false
+offset = Vector2(-80.00000, -150.00000)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-67.2000, -37.5000, 67.2000, -37.5000, 67.2000, 0, -67.2000, 0)])
+
+[node name="Scenery09" type="Sprite2D" parent="Elements/RoadsideToPress"]
+z_index = 1
+position = Vector2(115.00000, 187.00000)
+scale = Vector2(0.41875, 0.41875)
+texture = ExtResource("art_crystal_rock")
+centered = false
+offset = Vector2(-80.00000, -150.00000)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-59.7015, -31.0448, 59.7015, -31.0448, 59.7015, 0, -59.7015, 0)])
+
+[node name="Scenery10" type="Sprite2D" parent="Elements/RoadsideToPress"]
+z_index = 1
+position = Vector2(61.00000, -184.00000)
+scale = Vector2(0.46250, 0.46250)
+texture = ExtResource("art_moss_cliff")
+centered = false
+offset = Vector2(-80.00000, -107.00000)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-54.0541, -26.7500, 54.0541, -26.7500, 54.0541, 0, -54.0541, 0)])

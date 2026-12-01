@@ -1,0 +1,314 @@
+{
+  "maple": {
+    "east-breeze": {
+      "distinct_visible_frames": 16,
+      "maximum_edge_alpha": 0,
+      "extra_pale_pixels": 0,
+      "wrap_to_peak_step": 0.015
+    },
+    "east-gust": {
+      "distinct_visible_frames": 16,
+      "maximum_edge_alpha": 0,
+      "extra_pale_pixels": 0,
+      "wrap_to_peak_step": 0.365
+    },
+    "west-breeze": {
+      "distinct_visible_frames": 16,
+      "maximum_edge_alpha": 0,
+      "extra_pale_pixels": 1,
+      "wrap_to_peak_step": 0.016
+    },
+    "west-gust": {
+      "distinct_visible_frames": 16,
+      "maximum_edge_alpha": 0,
+      "extra_pale_pixels": 0,
+      "wrap_to_peak_step": 0.333
+    }
+  },
+  "orange_tree": {
+    "east-breeze": {
+      "distinct_visible_frames": 16,
+      "maximum_edge_alpha": 0,
+      "extra_pale_pixels": 1,
+      "wrap_to_peak_step": 0.019
+    },
+    "east-gust": {
+      "distinct_visible_frames": 16,
+      "maximum_edge_alpha": 0,
+      "extra_pale_pixels": 0,
+      "wrap_to_peak_step": 0.463
+    },
+    "west-breeze": {
+      "distinct_visible_frames": 16,
+      "maximum_edge_alpha": 0,
+      "extra_pale_pixels": 1,
+      "wrap_to_peak_step": 0.029
+    },
+    "west-gust": {
+      "distinct_visible_frames": 16,
+      "maximum_edge_alpha": 0,
+      "extra_pale_pixels": 0,
+      "wrap_to_peak_step": 0.459
+    }
+  },
+  "cypress": {
+    "east-breeze": {
+      "distinct_visible_frames": 16,
+      "maximum_edge_alpha": 0,
+      "extra_pale_pixels": 0,
+      "wrap_to_peak_step": 0.015
+    },
+    "east-gust": {
+      "distinct_visible_frames": 16,
+      "maximum_edge_alpha": 0,
+      "extra_pale_pixels": 0,
+      "wrap_to_peak_step": 0.037
+    },
+    "west-breeze": {
+      "distinct_visible_frames": 16,
+      "maximum_edge_alpha": 0,
+      "extra_pale_pixels": 0,
+      "wrap_to_peak_step": 0.007
+    },
+    "west-gust": {
+      "distinct_visible_frames": 16,
+      "maximum_edge_alpha": 0,
+      "extra_pale_pixels": 0,
+      "wrap_to_peak_step": 0.017
+    }
+  },
+  "palm": {
+    "east-breeze": {
+      "distinct_visible_frames": 16,
+      "maximum_edge_alpha": 0,
+      "extra_pale_pixels": 0,
+      "wrap_to_peak_step": 0.012
+    },
+    "east-gust": {
+      "distinct_visible_frames": 16,
+      "maximum_edge_alpha": 0,
+      "extra_pale_pixels": 0,
+      "wrap_to_peak_step": 0.308
+    },
+    "west-breeze": {
+      "distinct_visible_frames": 16,
+      "maximum_edge_alpha": 0,
+      "extra_pale_pixels": 0,
+      "wrap_to_peak_step": 0.23
+    },
+    "west-gust": {
+      "distinct_visible_frames": 16,
+      "maximum_edge_alpha": 0,
+      "extra_pale_pixels": 0,
+      "wrap_to_peak_step": 0.491
+    }
+  },
+  "desert-east-palm": {
+    "east-breeze": {
+      "distinct_visible_frames": 16,
+      "maximum_edge_alpha": 0,
+      "extra_pale_pixels": 0,
+      "wrap_to_peak_step": 0.013
+    },
+    "east-gust": {
+      "distinct_visible_frames": 16,
+      "maximum_edge_alpha": 0,
+      "extra_pale_pixels": 0,
+      "wrap_to_peak_step": 0.179
+    },
+    "west-breeze": {
+      "distinct_visible_frames": 16,
+      "maximum_edge_alpha": 0,
+      "extra_pale_pixels": 0,
+      "wrap_to_peak_step": 0.013
+    },
+    "west-gust": {
+      "distinct_visible_frames": 16,
+      "maximum_edge_alpha": 0,
+      "extra_pale_pixels": 0,
+      "wrap_to_peak_step": 0.12
+    }
+  },
+  "needle": {
+    "east-breeze": {
+      "distinct_visible_frames": 16,
+      "maximum_edge_alpha": 0,
+      "extra_pale_pixels": 0,
+      "wrap_to_peak_step": 0.008
+    },
+    "east-gust": {
+      "distinct_visible_frames": 16,
+      "maximum_edge_alpha": 0,
+      "extra_pale_pixels": 0,
+      "wrap_to_peak_step": 0.027
+    },
+    "west-breeze": {
+      "distinct_visible_frames": 16,
+      "maximum_edge_alpha": 0,
+      "extra_pale_pixels": 0,
+      "wrap_to_peak_step": 0.007
+    },
+    "west-gust": {
+      "distinct_visible_frames": 16,
+      "maximum_edge_alpha": 0,
+      "extra_pale_pixels": 0,
+      "wrap_to_peak_step": 0.056
+    }
+  },
+  "needle-mirror": {
+    "east-breeze": {
+      "distinct_visible_frames": 16,
+      "maximum_edge_alpha": 0,
+      "extra_pale_pixels": 2,
+      "wrap_to_peak_step": 0.034
+    },
+    "east-gust": {
+      "distinct_visible_frames": 16,
+      "maximum_edge_alpha": 0,
+      "extra_pale_pixels": 5,
+      "wrap_to_peak_step": 0.19
+    },
+    "west-breeze": {
+      "distinct_visible_frames": 16,
+      "maximum_edge_alpha": 0,
+      "extra_pale_pixels": 0,
+      "wrap_to_peak_step": 0.019
+    },
+    "west-gust": {
+      "distinct_visible_frames": 16,
+      "maximum_edge_alpha": 0,
+      "extra_pale_pixels": 2,
+      "wrap_to_peak_step": 0.262
+    }
+  },
+  "maple-ink": {
+    "east-breeze": {
+      "distinct_visible_frames": 16,
+      "maximum_edge_alpha": 0,
+      "extra_pale_pixels": 0,
+      "wrap_to_peak_step": 0.029
+    },
+    "east-gust": {
+      "distinct_visible_frames": 16,
+      "maximum_edge_alpha": 0,
+      "extra_pale_pixels": 0,
+      "wrap_to_peak_step": 0.416
+    },
+    "west-breeze": {
+      "distinct_visible_frames": 16,
+      "maximum_edge_alpha": 0,
+      "extra_pale_pixels": 0,
+      "wrap_to_peak_step": 0.031
+    },
+    "west-gust": {
+      "distinct_visible_frames": 16,
+      "maximum_edge_alpha": 0,
+      "extra_pale_pixels": 0,
+      "wrap_to_peak_step": 0.478
+    }
+  },
+  "maple-ink-mirror": {
+    "east-breeze": {
+      "distinct_visible_frames": 16,
+      "maximum_edge_alpha": 0,
+      "extra_pale_pixels": 0,
+      "wrap_to_peak_step": 0.019
+    },
+    "east-gust": {
+      "distinct_visible_frames": 16,
+      "maximum_edge_alpha": 0,
+      "extra_pale_pixels": 0,
+      "wrap_to_peak_step": 0.462
+    },
+    "west-breeze": {
+      "distinct_visible_frames": 16,
+      "maximum_edge_alpha": 0,
+      "extra_pale_pixels": 0,
+      "wrap_to_peak_step": 0.018
+    },
+    "west-gust": {
+      "distinct_visible_frames": 16,
+      "maximum_edge_alpha": 0,
+      "extra_pale_pixels": 0,
+      "wrap_to_peak_step": 0.434
+    }
+  },
+  "ferns": {
+    "east-breeze": {
+      "distinct_visible_frames": 16,
+      "maximum_edge_alpha": 0,
+      "extra_pale_pixels": 0,
+      "wrap_to_peak_step": 0.015
+    },
+    "east-gust": {
+      "distinct_visible_frames": 16,
+      "maximum_edge_alpha": 0,
+      "extra_pale_pixels": 0,
+      "wrap_to_peak_step": 0.14
+    },
+    "west-breeze": {
+      "distinct_visible_frames": 16,
+      "maximum_edge_alpha": 0,
+      "extra_pale_pixels": 0,
+      "wrap_to_peak_step": 0.023
+    },
+    "west-gust": {
+      "distinct_visible_frames": 16,
+      "maximum_edge_alpha": 0,
+      "extra_pale_pixels": 0,
+      "wrap_to_peak_step": 0.168
+    }
+  },
+  "flowers": {
+    "east-breeze": {
+      "distinct_visible_frames": 16,
+      "maximum_edge_alpha": 0,
+      "extra_pale_pixels": 0,
+      "wrap_to_peak_step": 0.211
+    },
+    "east-gust": {
+      "distinct_visible_frames": 16,
+      "maximum_edge_alpha": 0,
+      "extra_pale_pixels": 0,
+      "wrap_to_peak_step": 0.331
+    },
+    "west-breeze": {
+      "distinct_visible_frames": 16,
+      "maximum_edge_alpha": 0,
+      "extra_pale_pixels": 0,
+      "wrap_to_peak_step": 0.109
+    },
+    "west-gust": {
+      "distinct_visible_frames": 16,
+      "maximum_edge_alpha": 0,
+      "extra_pale_pixels": 0,
+      "wrap_to_peak_step": 0.246
+    }
+  },
+  "wet-low-fern-med": {
+    "east-breeze": {
+      "distinct_visible_frames": 16,
+      "maximum_edge_alpha": 0,
+      "extra_pale_pixels": 0,
+      "wrap_to_peak_step": 0.017
+    },
+    "east-gust": {
+      "distinct_visible_frames": 16,
+      "maximum_edge_alpha": 0,
+      "extra_pale_pixels": 0,
+      "wrap_to_peak_step": 0.022
+    },
+    "west-breeze": {
+      "distinct_visible_frames": 16,
+      "maximum_edge_alpha": 0,
+      "extra_pale_pixels": 0,
+      "wrap_to_peak_step": 0.019
+    },
+    "west-gust": {
+      "distinct_visible_frames": 16,
+      "maximum_edge_alpha": 0,
+      "extra_pale_pixels": 0,
+      "wrap_to_peak_step": 0.034
+    }
+  }
+}

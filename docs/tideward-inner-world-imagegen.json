@@ -1,0 +1,56 @@
+[
+  {
+    "asset": "assets/generated/tideward/inner/inner_archive.png",
+    "generator": "imagegen builtin",
+    "source_image": "exec-cc05e9c1-20cc-4b7b-8098-559c796f40b2.png",
+    "references": [
+      "assets/generated/tideward/expansion/archive-map.png"
+    ],
+    "prompt": "Use case: stylized-concept. Asset type: production runtime backdrop for the original Godot Zelda-like pixel RPG 《下班前一版》. The reference image supplies project style and environmental context only. Draw a new visually distinct related location. Version archive's reversed counterpart, a distinct playable RPG map. Indigo dusk in an old atlas archive built on cut slate, with rows of lit high windows and painted dark glazed tile roofs, isolated silver vegetation, fog lavender light. One large free grey stone plaza centered and mostly south, clear walkable floor in x=22%-84%, y=41%-77%. An obvious big ledger on a stone reading stand at x≈39%,y≈44%. A glass folio gate within an old standing brass arch toward x≈71%, y≈65%, on the upper lip of a split low stone stair, subtle blue lights without characters. An easement to the EAST, horizontal, slate ground and low trees reaching the RIGHT edge centered exactly y=50%. NO road to left/right other than outlined exit. Old reworked map archive, not a modern city or giant hallway. Its lighting is deep periwinkle and warm amber; details are readable, environmental contrast moderate.\nSingle 3:2 landscape full-bleed map at 1536×1024, later sampled as 768×512. Doorways, railings and ordinary human furnishings sized for a character 42 pixels tall at 768×512, not miniature people in oversized buildings. Hand-placed retro pixel clusters, hard pixel edges and legible floor borders, rich similar to the project's art. Fixed orthographic three-quarter view, sufficiently top-down for 2D exploration. Do not generate any game sprites, creatures, people, text, logos, arrows, floor debug markings, floating icons, border, dithering noise, interface, fades to black, split panels or drawn minimaps. Art touches every edge.",
+    "layout": "Resize the generated scene to 768 × 512 and trace walkable floor boundaries and interactions against the artwork."
+  },
+  {
+    "asset": "assets/generated/tideward/inner/inner_relay.png",
+    "generator": "imagegen builtin",
+    "source_image": "exec-d2040d31-f1f7-4ca4-b4c3-3b1951dc1d78.png",
+    "references": [
+      "assets/generated/tideward/expansion/relay-map.png"
+    ],
+    "prompt": "Use case: stylized-concept. Asset type: production runtime backdrop for the original Godot Zelda-like pixel RPG 《下班前一版》. The reference image supplies project style and environmental context only. Draw a new visually distinct related location. Moonlit counterpart of the woodland telegraph relay junction. Dense spruce in muted indigo and petrol green, fog and broken reflective pools at the far bottom, an old copper repeater tower on upper right and dark cistern valve on upper left. The wide clear horizontal dirt/slate clearing from y≈39% to 72% is playable. The dirt and stone trail leads straight from the LEFT edge to the RIGHT edge, centered exactly Y=50% on both edges. A small free-standing brass folio arch with blue-green glass baffle against the bottom of the clearing at x≈55%,y≈71% (keep rest of bottom clear). Art depicts distinct cooling pipe access at X≈27%,Y≈40%, and repeater at X≈78%,Y≈44%. No clutter in the trail. Rich dark desaturated blue leaf canopy and subtle rust accents, not opaque black.\nSingle 3:2 landscape full-bleed map at 1536×1024, later sampled as 768×512. Doorways, railings and ordinary human furnishings sized for a character 42 pixels tall at 768×512, not miniature people in oversized buildings. Hand-placed retro pixel clusters, hard pixel edges and legible floor borders, rich similar to the project's art. Fixed orthographic three-quarter view, sufficiently top-down for 2D exploration. Do not generate any game sprites, creatures, people, text, logos, arrows, floor debug markings, floating icons, border, dithering noise, interface, fades to black, split panels or drawn minimaps. Art touches every edge.",
+    "layout": "Resize the generated scene to 768 × 512 and trace walkable floor boundaries and interactions against the artwork."
+  },
+  {
+    "asset": "assets/generated/tideward/inner/inner_press.png",
+    "generator": "imagegen builtin",
+    "source_image": "exec-c7546848-8eab-444b-8b39-5585750c569f.png",
+    "references": [
+      "assets/generated/tideward/expansion/press-map.png"
+    ],
+    "prompt": "Use case: stylized-concept. Asset type: production runtime backdrop for the original Godot Zelda-like pixel RPG 《下班前一版》. The reference image supplies project style and environmental context only. Draw a new visually distinct related location. A buried frost-blue plate foundry, mirrored counterpart to the amber original under the coast mine. Sweeping indigo slate and wet purple rock. Main huge old press in the upper center contains ram gears and a flat copper map plate reflecting pale blue lamps. Free clear walkable floor below and around the press, x≈17–85% y≈41–79%, water and stone shoulders strictly outside it. A low slot for a walkable LEFT entrance to the same cave corridor, exactly Y=54%; no right exit. A small brass folio arch at upper right at x≈77%, y≈43% near the records booth. Physically readable posts, floor, rugged back walls, understated highlights. View the area nearly from above like a top-down game. Keep plenty of floor available for battle staging.\nSingle 3:2 landscape full-bleed map at 1536×1024, later sampled as 768×512. Doorways, railings and ordinary human furnishings sized for a character 42 pixels tall at 768×512, not miniature people in oversized buildings. Hand-placed retro pixel clusters, hard pixel edges and legible floor borders, rich similar to the project's art. Fixed orthographic three-quarter view, sufficiently top-down for 2D exploration. Do not generate any game sprites, creatures, people, text, logos, arrows, floor debug markings, floating icons, border, dithering noise, interface, fades to black, split panels or drawn minimaps. Art touches every edge.",
+    "layout": "Resize the generated scene to 768 × 512 and trace walkable floor boundaries and interactions against the artwork."
+  },
+  {
+    "asset": "assets/generated/tideward/inner/archive-relay.png",
+    "generator": "imagegen builtin",
+    "source_image": "exec-ae1066a9-ed52-4f39-bdae-6337ca824037.png",
+    "references": [],
+    "prompt": "Use case: stylized-concept. Asset type: production runtime backdrop for the original Godot Zelda-like pixel RPG 《下班前一版》. Horizontal LEFT TO RIGHT road with its center line exactly y=50%, on a portrait approximately 3:5 asset. One uninterrupted compact 9% high trail of pale lilac gray broken slate and packed soil, rock edges winding very slightly, flat enough for live gameplay. The LEFT end feels like an indigo version archive in a quiet old courtyard with slate and tiny warm lamps. Gradually becomes weathered purple-spruce forest on the right with teal shadowed pines and sparse ferns. Both edges are flush continuing terrain, same continuous footpath throughout, NO division at center and no doors or structures crossing the trail.\nOne continuous road texture, tall portrait around 3:5, later placed and clipped into adjoining game maps. At least the central 9% of the image height is uninterrupted travel floor. Hand-placed retro pixel clusters, hard pixel edges and legible floor borders, rich similar to the project's art. Fixed orthographic three-quarter view, sufficiently top-down for 2D exploration. Do not generate any game sprites, creatures, people, text, logos, arrows, floor debug markings, floating icons, border, dithering noise, interface, fades to black, split panels or drawn minimaps. Art touches every edge.",
+    "layout": "Lay out the imported continuous road at 352 × 640, match the boundary pixels of the two adjoining map tiles, then clip the same texture on both sides of the seam."
+  },
+  {
+    "asset": "assets/generated/tideward/inner/relay-press.png",
+    "generator": "imagegen builtin",
+    "source_image": "exec-5f88946f-6ed3-43ae-9c54-cd131a1215da.png",
+    "references": [],
+    "prompt": "Use case: stylized-concept. Asset type: production runtime backdrop for the original Godot Zelda-like pixel RPG 《下班前一版》. Horizontal LEFT TO RIGHT road with center line exactly y=50%, on a portrait approximately 3:5 asset. One uninterrupted compact 9% high trail, gray dirt on the LEFT evolving into the same continuous flagstone path with gentle blue-violet shadows. Muted moonlit pine woodland gives way to a rocky cave threshold, bulky amethyst rocks and lanterns on either side of the path, without abrupt material seam. Copper conduits along the stone at the right, avoid visible water across path. No portal or obstruction at the center, the flat continuous route meets both edges in the same position and thickness.\nOne continuous road texture, tall portrait around 3:5, later placed and clipped into adjoining game maps. At least the central 9% of the image height is uninterrupted travel floor. Hand-placed retro pixel clusters, hard pixel edges and legible floor borders, rich similar to the project's art. Fixed orthographic three-quarter view, sufficiently top-down for 2D exploration. Do not generate any game sprites, creatures, people, text, logos, arrows, floor debug markings, floating icons, border, dithering noise, interface, fades to black, split panels or drawn minimaps. Art touches every edge.",
+    "layout": "Lay out the imported continuous road at 352 × 640, match the boundary pixels of the two adjoining map tiles, then clip the same texture on both sides of the seam."
+  },
+  {
+    "asset": "assets/generated/tideward/inner/contact_shadow.png",
+    "generator": "imagegen builtin",
+    "source_image": "exec-2003ff9d-a649-4b00-85a5-6b596be0f6b3.png",
+    "references": [],
+    "prompt": "Use case: stylized-concept. Asset type: transparent pixel-RPG ground-contact texture. One compact soft charcoal contact shadow sprite for grounding one small pixel art humanoid standing on an existing top-down RPG floor. A horizontal small ground contact puddle, aspect roughly 2.8:1 for the shadow itself, softly pixel-stepped edges. Dark desaturated purple-brown center is semitransparent and fades to fully transparent edges, moderately wide, slight organic asymmetry only. Single centered shadow as a genuine alpha layer, generous blank transparent surroundings. No feet, object, human, plane, checks, checkerboard, background, outline, text or effects. This will be cropped and reduced to a 32 px wide texture in a Godot game.",
+    "layout": "Crop the generated alpha footprint and normalize it to 32 × 12 for the ground-contact layer. Preserve alpha."
+  }
+]

@@ -1,0 +1,254 @@
+{
+  "mode": "未刊之路",
+  "version": "v0.8.6",
+  "sources_checked": "2026-11-26",
+  "generation": "Built-in imagegen. Original game sprites based on the listed meme movements. Assets split into uniform 112×88 cells, with the foot anchor at (59, 75).",
+  "style_reference": "assets/generated/tideward/skate-cat.png",
+  "frame_layout": "First row: two idle and two movement frames. Each subsequent row: two wind-up and two release frames for a separate move.",
+  "monsters": [
+    {
+      "id": "keycap_cat",
+      "name": "键帽猫",
+      "meme": "Keyboard Cat",
+      "source": "https://www.charlieschmidt.com/",
+      "origin": "Charlie Schmidt 拍下橘猫 Fatso 弹琴的画面。",
+      "asset": "assets/generated/tideward/monsters/keycap-cat.png",
+      "moves": [
+        "双击回车"
+      ]
+    },
+    {
+      "id": "rest_capybara",
+      "name": "放空水豚",
+      "meme": "Capybara / Okay I Pull Up",
+      "source": "https://knowyourmeme.com/memes/subcultures/capybaras",
+      "origin": "水豚悠闲、几乎一动不动的短视频常配上 Okay I Pull Up 的音频。",
+      "asset": "assets/generated/tideward/monsters/rest-capybara.png",
+      "moves": [
+        "慢半拍"
+      ]
+    },
+    {
+      "id": "cone_goose",
+      "name": "路障鹅",
+      "meme": "Goose Attacks Golfer",
+      "source": "https://golf.com/news/photos-goose-attacks-michigan-high-school-golfer-during-play/",
+      "origin": "密歇根一场校际高尔夫比赛的连拍拍到鹅追赶球手。",
+      "asset": "assets/generated/tideward/monsters/cone-goose.png",
+      "moves": [
+        "羽哨冲撞"
+      ]
+    },
+    {
+      "id": "dramatic_prairie_dog",
+      "name": "回头犬鼠",
+      "meme": "Dramatic Chipmunk",
+      "source": "https://knowyourmeme.com/memes/dramatic-chipmunk",
+      "origin": "日本电视节目中的草原犬鼠猛然转头，被剪成戏剧性短片。",
+      "asset": "assets/generated/tideward/monsters/dramatic-prairie-dog.png",
+      "moves": [
+        "回头定格"
+      ]
+    },
+    {
+      "id": "sneeze_panda",
+      "name": "喷嚏熊猫",
+      "meme": "Sneezing Baby Panda",
+      "source": "https://www.youtube.com/watch?v=O4rfQSgkZOE",
+      "origin": "原短片里，熊猫幼崽一声喷嚏让旁边的成年熊猫吓了一跳。",
+      "asset": "assets/generated/tideward/monsters/sneeze-panda.png",
+      "moves": [
+        "阿嚏风团"
+      ]
+    },
+    {
+      "id": "slice_rat",
+      "name": "披萨搬运鼠",
+      "meme": "Pizza Rat",
+      "source": "https://www.youtube.com/watch?v=UPXUG8q4jKU",
+      "origin": "Matt Little 拍到纽约地铁里的老鼠拖一片披萨下台阶。",
+      "asset": "assets/generated/tideward/monsters/slice-rat.png",
+      "moves": [
+        "热片回旋"
+      ]
+    },
+    {
+      "id": "pop_mouth_cat",
+      "name": "啵嘴猫",
+      "meme": "Pop Cat / Oatmeal",
+      "source": "https://knowyourmeme.com/memes/pop-cat",
+      "origin": "Oatmeal 的闭嘴和张嘴两张图被做成反复切换的动画。",
+      "asset": "assets/generated/tideward/monsters/pop-mouth-cat.png",
+      "moves": [
+        "大口音波"
+      ]
+    },
+    {
+      "id": "belly_seal",
+      "name": "拍肚海豹",
+      "meme": "Seal Slapping Belly",
+      "source": "https://www.youtube.com/watch?v=_qmqW2EOZzg",
+      "origin": "海豹以鳍反复拍身体的循环短片。",
+      "asset": "assets/generated/tideward/monsters/belly-seal.png",
+      "moves": [
+        "肚皮反拍"
+      ]
+    },
+    {
+      "id": "dance_roach",
+      "name": "摇摆蟑螂",
+      "meme": "Dancing Cockroach",
+      "source": "https://knowyourmeme.com/memes/dancing-cockroach",
+      "origin": "循环动画中的蟑螂站起来摇摆，后来出现不同配乐的剪辑。",
+      "asset": "assets/generated/tideward/monsters/dance-roach.png",
+      "moves": [
+        "低血加拍"
+      ]
+    },
+    {
+      "id": "party_kakapo",
+      "name": "节拍鸮鹦鹉",
+      "meme": "Party Parrot",
+      "source": "https://cultofthepartyparrot.com/",
+      "origin": "鸮鹦鹉 Sirocco 的视频演变成彩色甩头表情。",
+      "asset": "assets/generated/tideward/monsters/party-kakapo.png",
+      "moves": [
+        "节拍点啄",
+        "抢拍火羽"
+      ]
+    },
+    {
+      "id": "spin_raccoon",
+      "name": "转盘浣熊",
+      "meme": "Raccoon Dancing in a Circle / Pedro",
+      "source": "https://knowyourmeme.com/memes/raccoon-dancing-in-a-circle-pedro-pedro-pedro",
+      "origin": "@fleksa30 上传的圆形短片里，一只小浣熊边转边挥爪，之后被配上 Pedro。",
+      "asset": "assets/generated/tideward/monsters/spin-raccoon.png",
+      "moves": [
+        "环尾扫击",
+        "转盘举盾"
+      ]
+    },
+    {
+      "id": "shout_goat",
+      "name": "音响山羊",
+      "meme": "Yelling Goat / Screaming Goat",
+      "source": "https://knowyourmeme.com/memes/yelling-goat-screaming-goat",
+      "origin": "山羊发出近似人声的叫声，形成一系列剪辑和混剪。",
+      "asset": "assets/generated/tideward/monsters/shout-goat.png",
+      "moves": [
+        "前蹄顶",
+        "拖长高音"
+      ]
+    },
+    {
+      "id": "wrong_way_penguin",
+      "name": "逆路企鹅",
+      "meme": "Nihilist Penguin",
+      "source": "https://trending.knowyourmeme.com/editorials/guides/what-is-the-nihilist-penguin-meme-why-a-video-of-a-penguin-walking-toward-a-mountain-from-a-werner-herzog-film-is-going-viral-explained",
+      "origin": "Werner Herzog 纪录片里，有只企鹅独自走离群体、往山的方向前进，后来被做成梗。",
+      "asset": "assets/generated/tideward/monsters/wrong-way-penguin.png",
+      "moves": [
+        "歪头滑撞",
+        "逆向冰犁"
+      ]
+    },
+    {
+      "id": "overheat_kiln",
+      "name": "加班灶兽",
+      "source": "https://gunshowcomic.com/648",
+      "origin": "KC Green 的漫画用在火场里继续端杯的画面表达强装镇定。",
+      "asset": "assets/generated/tideward/monsters/overheat-kiln.png",
+      "moves": [
+        "举杯抖火",
+        "整炉过热"
+      ]
+    },
+    {
+      "id": "spindle_cat",
+      "name": "离线转轴猫",
+      "meme": "OIIA OIIA / Spinning Cat",
+      "source": "https://knowyourmeme.com/editorials/guides/what-is-the-origin-of-the-spinning-oiiai-cat-on-tiktok-oo-ee-a-e-a-cat-remix-memes-explained",
+      "origin": "一段把猫做成持续转动模型的剪辑配上拟声，衍生出 OIIA OIIA。",
+      "asset": "assets/generated/tideward/monsters/spindle-cat.png",
+      "moves": [
+        "正转扫尾",
+        "反向回卷"
+      ]
+    }
+  ],
+  "prompts": [
+    {
+      "group": "village-office",
+      "creatures": [
+        "keycap_cat",
+        "rest_capybara",
+        "cone_goose"
+      ],
+      "transparent_background": true,
+      "prompt": "Use case: stylized-concept. Create one original game animation atlas for a polished 16-bit pixel RPG. The supplied existing atlas is STYLE ONLY: borrow its small compact pixel clusters, limited warm palette and dark purple-brown outlines, with a common scale and short squat shape. Do not include the reference cat, skateboard or hat. Authored sprite artwork for an entirely new role.\nPRODUCTION: strict FOUR equal columns by 6 equal rows, exactly 24 discrete whole-body frames, one in every cell, on a truly transparent RGBA canvas. Portrait canvas, 2:3 aspect ratio. Treat this as a regular grid: no labels, no dividers, no panels, no floor marks. Center the silhouette at the horizontal midpoint of its cell. Put ground-contacting feet at about 78 percent of its cell height. Keep poses, character facial features, lighting, accessories, relative dimensions and scale consistent. Every pose shows nearly the same three-quarter screen-LEFT orientation. The first two images of a row 1 of a creature show subtle blink or breathing. Both locomotion poses use distinct clearly opposite leg motions. Attacks should read as distinct silhouettes, clear windup versus action. Leave wide transparent gutters for every frame. Use only a few small clustered effect pixels, and keep all effects next to its body entirely inside that frame. Sharp clean handmade pixel clusters with no textured semitransparent matte, no drop shadow, no checkerboard, no background; no antialiased painted realism, no numbers, no captions, no figures other than the specified series. Directly create this atlas with no text.\nRows 1–2 depict ONLY a compact orange tabby with rust stripes, a midnight-blue bandana, holding a tiny dark teal four-key tester like a shoulder strap keytar, no logo. Row 1: sleepy idle, alert idle, locomotion A, locomotion B. Row 2: two wind-up poses and two release poses in sequence, where it raises two paws separately, then slaps two different test keys with two little rectangular yellow sparks, rocking with a strong wrist pose.\nRows 3–4 depict ONLY a round brown capybara with droopy half-closed eyes and a rolled moss-colored tea-house towel strapped flat on its back, small resting stone under no paws. Row 3: sleepy idle, alert idle, locomotion A, locomotion B. Row 4: two wind-up poses and two release poses in sequence, where it twitches eyes and lifts its blunt head without standing, then bumps gently forward using its padded head and braces behind the rolled towel.\nRows 5–6 depict ONLY an angry white goose with an orange reflective crossing-guard chest strap, long white neck and russet bill, clear tiny wings and web feet. Row 5: sleepy idle, alert idle, locomotion A, locomotion B. Row 6: two wind-up poses and two release poses in sequence, where it lowers its long neck, spreads both wings once to warn, then charges with the bill pointed left and a single low fan of paper feather sparks."
+    },
+    {
+      "group": "forest-oasis",
+      "creatures": [
+        "dramatic_prairie_dog",
+        "sneeze_panda",
+        "slice_rat"
+      ],
+      "transparent_background": true,
+      "prompt": "Use case: stylized-concept. Create one original game animation atlas for a polished 16-bit pixel RPG. The supplied existing atlas is STYLE ONLY: borrow its small compact pixel clusters, limited warm palette and dark purple-brown outlines, with a common scale and short squat shape. Do not include the reference cat, skateboard or hat. Authored sprite artwork for an entirely new role.\nPRODUCTION: strict FOUR equal columns by 6 equal rows, exactly 24 discrete whole-body frames, one in every cell, on a truly transparent RGBA canvas. Portrait canvas, 2:3 aspect ratio. Treat this as a regular grid: no labels, no dividers, no panels, no floor marks. Center the silhouette at the horizontal midpoint of its cell. Put ground-contacting feet at about 78 percent of its cell height. Keep poses, character facial features, lighting, accessories, relative dimensions and scale consistent. Every pose shows nearly the same three-quarter screen-LEFT orientation. The first two images of a row 1 of a creature show subtle blink or breathing. Both locomotion poses use distinct clearly opposite leg motions. Attacks should read as distinct silhouettes, clear windup versus action. Leave wide transparent gutters for every frame. Use only a few small clustered effect pixels, and keep all effects next to its body entirely inside that frame. Sharp clean handmade pixel clusters with no textured semitransparent matte, no drop shadow, no checkerboard, no background; no antialiased painted realism, no numbers, no captions, no figures other than the specified series. Directly create this atlas with no text.\nRows 1–2 depict ONLY a small sandy prairie dog standing upright, amber tail and wide suspicious black eyes, red ranger neckcloth and tiny dark journal clipped to hip. Row 1: sleepy idle, alert idle, locomotion A, locomotion B. Row 2: two wind-up poses and two release poses in sequence, where it turns the face slightly away as if not watching, then snaps its wide eyes and forepaws back toward the left, small angular cream impact strokes, final glaring stance.\nRows 3–4 depict ONLY a chunky low baby panda with clean black ears and eye patches wearing a small faded blue fieldwork bib, clearly distinguishable arms and feet. Row 3: sleepy idle, alert idle, locomotion A, locomotion B. Row 4: two wind-up poses and two release poses in sequence, where it scrunches its nose tightly with both paws raised, then sneezes in a sharp cool cyan puff with leaves blowing left and tumbles back to an upright sit.\nRows 5–6 depict ONLY a short charcoal-gray subway rat with a long pale tail pulling a large triangular pepperoni pizza slice on an unbranded folded wax-paper sheet, oversized triangle very legible. Row 5: sleepy idle, alert idle, locomotion A, locomotion B. Row 6: two wind-up poses and two release poses in sequence, where it drags the tip of the pizza back like a paddle, whips the whole triangle forward left, then takes a tiny bite while holding the tip; hot orange crumbs compact."
+    },
+    {
+      "group": "wilds",
+      "creatures": [
+        "pop_mouth_cat",
+        "belly_seal",
+        "dance_roach"
+      ],
+      "transparent_background": true,
+      "prompt": "Use case: stylized-concept. Create one original game animation atlas for a polished 16-bit pixel RPG. The supplied existing atlas is STYLE ONLY: borrow its small compact pixel clusters, limited warm palette and dark purple-brown outlines, with a common scale and short squat shape. Do not include the reference cat, skateboard or hat. Authored sprite artwork for an entirely new role.\nPRODUCTION: strict FOUR equal columns by 6 equal rows, exactly 24 discrete whole-body frames, one in every cell, on a truly transparent RGBA canvas. Portrait canvas, 2:3 aspect ratio. Treat this as a regular grid: no labels, no dividers, no panels, no floor marks. Center the silhouette at the horizontal midpoint of its cell. Put ground-contacting feet at about 78 percent of its cell height. Keep poses, character facial features, lighting, accessories, relative dimensions and scale consistent. Every pose shows nearly the same three-quarter screen-LEFT orientation. The first two images of a row 1 of a creature show subtle blink or breathing. Both locomotion poses use distinct clearly opposite leg motions. Attacks should read as distinct silhouettes, clear windup versus action. Leave wide transparent gutters for every frame. Use only a few small clustered effect pixels, and keep all effects next to its body entirely inside that frame. Sharp clean handmade pixel clusters with no textured semitransparent matte, no drop shadow, no checkerboard, no background; no antialiased painted realism, no numbers, no captions, no figures other than the specified series. Directly create this atlas with no text.\nRows 1–2 depict ONLY a shy grey-and-ivory cat, very small pink nose and rounded gray patch above one eye, a little silver field decibel meter collar, compact crouch. Row 1: sleepy idle, alert idle, locomotion A, locomotion B. Row 2: two wind-up poses and two release poses in sequence, where it closes its tiny mouth to a dark dot as the chest draws back, then opens it into a large dark exact O and sends one thin mint ring left, recoils and settles.\nRows 3–4 depict ONLY a chubby slate-gray harbor seal with cream underside and irregular spots, a single teal rope tied loose around its waist, big rounded flippers and oval snout. Row 3: sleepy idle, alert idle, locomotion A, locomotion B. Row 4: two wind-up poses and two release poses in sequence, where it rolls just enough to show belly and lifts one flipper high, then smacks its belly, kicks up a small cold water splash beside the flipper and covers its belly.\nRows 5–6 depict ONLY a comic reddish-copper upright cockroach with six small limbs, broad segmented wing shells, two antennae and a pale blue miner safety goggle, cute rather than realistic. Row 5: sleepy idle, alert idle, locomotion A, locomotion B. Row 6: two wind-up poses and two release poses in sequence, where it tilts back on alternate feet twisting antennae, then does an exaggerated two-feet shuffle and swings its wing shell left, with two small beat marks drawn as sparks only."
+    },
+    {
+      "group": "office-forest-elites",
+      "creatures": [
+        "party_kakapo",
+        "spin_raccoon"
+      ],
+      "transparent_background": true,
+      "prompt": "Use case: stylized-concept. Create one original game animation atlas for a polished 16-bit pixel RPG. The supplied existing atlas is STYLE ONLY: borrow its small compact pixel clusters, limited warm palette and dark purple-brown outlines, with a common scale and short squat shape. Do not include the reference cat, skateboard or hat. Authored sprite artwork for an entirely new role.\nPRODUCTION: strict FOUR equal columns by 6 equal rows, exactly 24 discrete whole-body frames, one in every cell, on a truly transparent RGBA canvas. Portrait canvas, 2:3 aspect ratio. Treat this as a regular grid: no labels, no dividers, no panels, no floor marks. Center the silhouette at the horizontal midpoint of its cell. Put ground-contacting feet at about 78 percent of its cell height. Keep poses, character facial features, lighting, accessories, relative dimensions and scale consistent. Every pose shows nearly the same three-quarter screen-LEFT orientation. The first two images of a row 1 of a creature show subtle blink or breathing. Both locomotion poses use distinct clearly opposite leg motions. Attacks should read as distinct silhouettes, clear windup versus action. Leave wide transparent gutters for every frame. Use only a few small clustered effect pixels, and keep all effects next to its body entirely inside that frame. Sharp clean handmade pixel clusters with no textured semitransparent matte, no drop shadow, no checkerboard, no background; no antialiased painted realism, no numbers, no captions, no figures other than the specified series. Directly create this atlas with no text.\nRows 1–3 depict ONLY a stocky green kākāpō parrot, round olive feathers and sandy owl-like cheeks, dark purple padded soundproof QA headphones, finite highlights on feathers. Row 1: sleepy idle, alert idle, locomotion A, locomotion B. Row 2: two wind-up poses and two release poses in sequence, where it retracts its beak then darts in one short left-pointing rhythmic peck with a small white impact star. Row 3 is four poses of the same party kakapo: two independent wind-up poses then two attack-release poses for the distinctly different action that rocks its whole head noticeably back then pitches forward and launches an orange-and-green feather-shaped flare, saturated restrained pixel sparks.\nRows 4–6 depict ONLY a chunky silver-gray baby raccoon with a well-defined ink eye mask, thick striped tail, amber ranger badge, standing on a thin dark wood turntable disk with no lettering. Row 4: sleepy idle, alert idle, locomotion A, locomotion B. Row 5: two wind-up poses and two release poses in sequence, where it loads the striped tail to the right and swings it as a wide low sweep toward the left, a tiny dust arc over the disk. Row 6 is four poses of the same spin raccoon: two independent wind-up poses then two attack-release poses for the distinctly different action that distinct tall two-paw flourish while slowly spinning, then curls tail vertically around the body as a closed pinwheel shield, defensive pose with a subtle warm ring."
+    },
+    {
+      "group": "desert-coast-elites",
+      "creatures": [
+        "shout_goat",
+        "wrong_way_penguin"
+      ],
+      "transparent_background": true,
+      "prompt": "Use case: stylized-concept. Create one original game animation atlas for a polished 16-bit pixel RPG. The supplied existing atlas is STYLE ONLY: borrow its small compact pixel clusters, limited warm palette and dark purple-brown outlines, with a common scale and short squat shape. Do not include the reference cat, skateboard or hat. Authored sprite artwork for an entirely new role.\nPRODUCTION: strict FOUR equal columns by 6 equal rows, exactly 24 discrete whole-body frames, one in every cell, on a truly transparent RGBA canvas. Portrait canvas, 2:3 aspect ratio. Treat this as a regular grid: no labels, no dividers, no panels, no floor marks. Center the silhouette at the horizontal midpoint of its cell. Put ground-contacting feet at about 78 percent of its cell height. Keep poses, character facial features, lighting, accessories, relative dimensions and scale consistent. Every pose shows nearly the same three-quarter screen-LEFT orientation. The first two images of a row 1 of a creature show subtle blink or breathing. Both locomotion poses use distinct clearly opposite leg motions. Attacks should read as distinct silhouettes, clear windup versus action. Leave wide transparent gutters for every frame. Use only a few small clustered effect pixels, and keep all effects next to its body entirely inside that frame. Sharp clean handmade pixel clusters with no textured semitransparent matte, no drop shadow, no checkerboard, no background; no antialiased painted realism, no numbers, no captions, no figures other than the specified series. Directly create this atlas with no text.\nRows 1–3 depict ONLY a compact sandy desert goat with swept short graphite horns, a weathered crimson shoulder sash and small flared copper resonator bell, clearly angled left. Row 1: sleepy idle, alert idle, locomotion A, locomotion B. Row 2: two wind-up poses and two release poses in sequence, where it cocks one raised forehoof over a simple grounded crouch, then stamps and bumps head forward, small dark dirt marks only. Row 3 is four poses of the same shout goat: two independent wind-up poses then two attack-release poses for the distinctly different action that takes a big breath upright with mouth rounded, then screams left with a pronounced ochre orange jagged sound-wave erupting from its copper bell and no lettering.\nRows 4–6 depict ONLY a squat black-and-white Adelie-style penguin with thin blue scarf and tightly rolled beige tester map strapped to the back, rounded silhouette, no labels. Row 4: sleepy idle, alert idle, locomotion A, locomotion B. Row 5: two wind-up poses and two release poses in sequence, where it turns its head and balances on chilly orange feet, then slides sideways left, a little white ice spray. Row 6 is four poses of the same wrong way penguin: two independent wind-up poses then two attack-release poses for the distinctly different action that plants both feet in a visibly lower sled-start crouch while tightening scarf wings, then plows forward over cold ice flecks and ends with wings guarding the chest."
+    },
+    {
+      "group": "overheat-kiln",
+      "creatures": [
+        "overheat_kiln"
+      ],
+      "transparent_background": true,
+      "prompt": "Use case: stylized-concept. Create one original game animation atlas for a polished 16-bit pixel RPG. The supplied existing atlas is STYLE ONLY: borrow its small compact pixel clusters, limited warm palette and dark purple-brown outlines, with a common scale and short squat shape. Do not include the reference cat, skateboard or hat. Authored sprite artwork for an entirely new role.\nPRODUCTION: strict FOUR equal columns by 3 equal rows, exactly 12 discrete whole-body frames, one in every cell, on a truly transparent RGBA canvas. Landscape canvas, 3:2 aspect ratio. Treat this as a regular grid: no labels, no dividers, no panels, no floor marks. Center the silhouette at the horizontal midpoint of its cell. Put ground-contacting feet at about 78 percent of its cell height. Keep poses, character facial features, lighting, accessories, relative dimensions and scale consistent. Every pose shows nearly the same three-quarter screen-LEFT orientation. The first two images of a row 1 of a creature show subtle blink or breathing. Both locomotion poses use distinct clearly opposite leg motions. Attacks should read as distinct silhouettes, clear windup versus action. Leave wide transparent gutters for every frame. Use only a few small clustered effect pixels, and keep all effects next to its body entirely inside that frame. Sharp clean handmade pixel clusters with no textured semitransparent matte, no drop shadow, no checkerboard, no background; no antialiased painted realism, no numbers, no captions, no figures other than the specified series. Directly create this atlas with no text.\nRows 1–3 depict ONLY an original squat brick-red salamander boiler keeper, soot-black snout with no dog features, ochre industrial insulated short apron, tiny pearl teacup and compact hexagonal iron heat-sink furnace strapped on back, convincing firelight pixel highlights. Row 1: sleepy idle, alert idle, locomotion A, locomotion B. Row 2: two wind-up poses and two release poses in sequence, where it tightly cradles the teacup with both claws, then flicks a little orange fire left and takes a quick sip that closes the attack pose. Row 3 is four poses of the same overheat kiln: two independent wind-up poses then two attack-release poses for the distinctly different action that drops the cup near its feet, braces with clenched claws and opens the hatch on its iron furnace visibly, then belches a fan of hot segmented orange pixel flame toward the left, mouth and shoulders read as a strong lunge."
+    },
+    {
+      "group": "spindle-cat",
+      "creatures": [
+        "spindle_cat"
+      ],
+      "transparent_background": true,
+      "prompt": "Use case: stylized-concept. Create one original game animation atlas for a polished 16-bit pixel RPG. The supplied existing atlas is STYLE ONLY: borrow its small compact pixel clusters, limited warm palette and dark purple-brown outlines, with a common scale and short squat shape. Do not include the reference cat, skateboard or hat. Authored sprite artwork for an entirely new role.\nPRODUCTION: strict FOUR equal columns by 3 equal rows, exactly 12 discrete whole-body frames, one in every cell, on a truly transparent RGBA canvas. Landscape canvas, 3:2 aspect ratio. Treat this as a regular grid: no labels, no dividers, no panels, no floor marks. Center the silhouette at the horizontal midpoint of its cell. Put ground-contacting feet at about 78 percent of its cell height. Keep poses, character facial features, lighting, accessories, relative dimensions and scale consistent. Every pose shows nearly the same three-quarter screen-LEFT orientation. The first two images of a row 1 of a creature show subtle blink or breathing. Both locomotion poses use distinct clearly opposite leg motions. Attacks should read as distinct silhouettes, clear windup versus action. Leave wide transparent gutters for every frame. Use only a few small clustered effect pixels, and keep all effects next to its body entirely inside that frame. Sharp clean handmade pixel clusters with no textured semitransparent matte, no drop shadow, no checkerboard, no background; no antialiased painted realism, no numbers, no captions, no figures other than the specified series. Directly create this atlas with no text.\nRows 1–3 depict ONLY a powerful round grey-and-copper tabby mine cat with irregular spots, small oxidized miner goggles pushed high, clinging to an upright thick amber spindle glyph-free with a loose ivory paper strip, no photo realism. Row 1: sleepy idle, alert idle, locomotion A, locomotion B. Row 2: two wind-up poses and two release poses in sequence, where it pulls its tail taut along the spinning spindle, rotates left then swings the flat tail in a broad low sweep, a few bronze dust pixels. Row 3 is four poses of the same spindle cat: two independent wind-up poses then two attack-release poses for the distinctly different action that reverses the spindle with both paws and dangerously sucks loose papers tight to the body, then snaps a folded ivory paper whip left and ends within a wrapping low paper shield."
+    },
+    {
+      "group": "wrong-way-penguin-ice-plow",
+      "creatures": [
+        "wrong_way_penguin"
+      ],
+      "transparent_background": true,
+      "prompt": "Precise production sprite extension for this game. In the supplied game atlas, the black and white penguin with a blue scarf and a tightly rolled parchment map on its back is the character reference, appearing in the bottom three rows. Create only four new poses of that penguin for its separate ice-power move. Retain the same profile facing screen left, black-brown outlines, coloring, map, dark blue scarf, exact proportions, single pixel cluster scale and compact polish. No goat or other characters. Deliver four individual isolated sprites in a regular 2 by 2 layout on real transparent RGBA with clear gutters, no background, no backdrop or fog. Top left: crouches deeply facing left with flippers drawn far back and snow collecting at its feet. Top right: very wide grounded stance with the flippers pressing two visible icy fragments forward. Lower left: cross the flippers in front of the white chest and drive one big clean cyan and frosted white ice crescent out to the left. Lower right: still standing low with the flippers crossed, end inside an obvious solid crescent of ice in front of the chest as a guard shield, bright ice faceted with clear angular shapes. The four poses read as a grounded ice plow and shield, with noticeably different silhouette from a side-slide. Same feet contact and centered horizontally in each frame. No letters, badges or new costume parts. No painted light off the sprite, no noisy energy, pixel art and tiny restrained effects only."
+    }
+  ]
+}

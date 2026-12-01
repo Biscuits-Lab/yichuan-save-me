@@ -1,0 +1,68 @@
+[
+  {
+    "asset": "assets/generated/tideward/expansion/archive-map.png",
+    "generator": "imagegen builtin",
+    "source_image": "exec-39d1c14c-6235-4560-8328-f6a02ea5a285.png",
+    "references": [
+      "assets/generated/tideward/village-map.png"
+    ],
+    "prompt": "Use case: stylized-concept. Asset type: finished game terrain for the original Godot pixel RPG 毅川救我. A single 768 by 512 composition, landscape aspect ratio 3:2, filling all edges. Use the attached supplied scene as style reference, produce a new playable scene. A distinct district below the reference village: the old Version Archive and its open-air courtyards. A connected walkable dirt path enters from TOP middle at x=50% and runs downward into a large flat wide rectangular cobblestone courtyard occupying the center and lower middle (roughly x=18–82%, y=42–80%). Keep the central and lower middle open without furniture. Archive roof and windows are mainly on the upper left, terracotta roofs and stacked amber-lit reserve boxes on the upper right. A low timber lectern with open ledger near the north edge of the central courtyard at x=58%, and a sheltered books-and-seals workbench against the left side. An outdoor repairable paper mill channel and overgrown garden at the outer margins. The main entrance road connects unbroken to the upper edge, centered. Village character, visible warm office-company history in analog props. Real overhead orthographic map, all scenery from above and slightly from the front, same pixel grid, objects on the same scale as supplied image. Carefully composed coherent 16-bit handcrafted pixel painting, clear low-resolution pixel clusters, no blur, painted ground, small-scale environmental details with legible floors and cliffs. Top-down 3/4 view with no horizon or skyline. No players, animals, people, sprites, grid, signs with lettering, UI, watermark or legend. Painted art goes flush to every edge.",
+    "layout": "Scale the 3:2 gameplay scene to 768 × 512. Walkable bounds and interaction anchors follow the imported art."
+  },
+  {
+    "asset": "assets/generated/tideward/expansion/relay-map.png",
+    "generator": "imagegen builtin",
+    "source_image": "exec-2480f303-d30b-41e3-93c6-e641aa7eb8ab.png",
+    "references": [
+      "assets/generated/tideward/forest-map.png"
+    ],
+    "prompt": "Use case: stylized-concept. Asset type: finished game terrain for the original Godot pixel RPG 毅川救我. A single 768 by 512 composition, landscape aspect ratio 3:2, filling all edges. Use the attached supplied scene as style reference, produce a new playable scene. A playable autumn forest utility site called Mistfir Relay Station, distinct from the reference clearing. Single unmistakable ochre dirt trail runs from LEFT edge at y=50%, straight inward to a broad packed-earth clearing roughly x=14–85%, y=42–76%, and stops under a mast to the right. Keep that central area completely open and its floor continuously connected. At the upper-left edge of the clearing a small teal-copper cooling unit with pipes. At upper right, a tall aged amber timber relay mast on a tiny floor footing with copper wire and a weatherproof control box. Scattered dark teal pines and orange deciduous trees enclose the clearing at outer margins beneath grey granite. A creek with transparent turquoise water and tiny waterfalls along the far lower border, well off the playable clearing. Small lanterns, cables, and utility sheds establish a forest-line crew's station. No fences or debris across the entrance or clearing. Carefully composed coherent 16-bit handcrafted pixel painting, clear low-resolution pixel clusters, no blur, painted ground, small-scale environmental details with legible floors and cliffs. Top-down 3/4 view with no horizon or skyline. No players, animals, people, sprites, grid, signs with lettering, UI, watermark or legend. Painted art goes flush to every edge.",
+    "layout": "Scale the 3:2 gameplay scene to 768 × 512. Walkable bounds and interaction anchors follow the imported art."
+  },
+  {
+    "asset": "assets/generated/tideward/expansion/press-map.png",
+    "generator": "imagegen builtin",
+    "source_image": "exec-c7ffca31-f695-4066-b6e5-3eeaae38ca4c.png",
+    "references": [
+      "assets/generated/tideward/mine-map.png"
+    ],
+    "prompt": "Use case: stylized-concept. Asset type: finished game terrain for the original Godot pixel RPG 毅川救我. A single 768 by 512 composition, landscape aspect ratio 3:2, filling all edges. Use the attached supplied scene as style reference, produce a new playable scene. A distinct inhabited cavern floor beyond the reference mine: a disused tidal plateworks, saturated violet rock ribs, clear turquoise underground tidal water channels in outer corners, amber copper machinery. A main clear dark stone causeway enters from LEFT at y=56% and leads into a broad continuous level lit stone workfloor across x=15–85%, y=44–76%. Keep the entire central and lower middle walkable clear of props. A massive antique brass mechanical printing press with gears and slate rollers against the central far upper wall, its controls accessible in front. Galley trays with brass plates near the upper left entrance apron and a warm illuminated records counter toward the upper right. Copper pipe bridge leaking into the far bottom channels, old storage shelves at the outer wall. Warm lantern pools on dark charcoal stone. Genuine gameplay map plan, same overhead three-quarter terrain proportions as supplied cave. Carefully composed coherent 16-bit handcrafted pixel painting, clear low-resolution pixel clusters, no blur, painted ground, small-scale environmental details with legible floors and cliffs. Top-down 3/4 view with no horizon or skyline. No players, animals, people, sprites, grid, signs with lettering, UI, watermark or legend. Painted art goes flush to every edge.",
+    "layout": "Scale the 3:2 gameplay scene to 768 × 512. Walkable bounds and interaction anchors follow the imported art."
+  },
+  {
+    "asset": "assets/generated/tideward/roads/village-archive.png",
+    "generator": "imagegen builtin",
+    "source_image": "exec-06036817-0732-43af-bbb8-503643bd1273.png",
+    "references": [],
+    "prompt": "Use case: stylized-concept. Asset type: finished game terrain for the original Godot pixel RPG 毅川救我. Draw a continuous scenery slice connecting two maps for a stationary orthographic game camera. Wide landscape canvas 2:1. One upright uninterrupted dirt lane, exactly centered horizontally on x=50%, running from TOP to BOTTOM with visible identical lane positioning at both edges. Above: village garden fences and dark green pines, dark green shrubs and rocky slopes like a classic autumn RPG. Midpoint: same compact ochre garden lane, dense pines on both sides; bottom third naturally widens to gray-brown cobblestones, amber lanterns and old archive courtyard wall. Forest-ground transitions through a few natural little stones, no horizontal demarcation. Carefully composed coherent 16-bit handcrafted pixel painting, clear low-resolution pixel clusters, no blur, painted ground, small-scale environmental details with legible floors and cliffs. Top-down 3/4 view with no horizon or skyline. No players, animals, people, sprites, grid, signs with lettering, UI, watermark or legend. Painted art goes flush to every edge.",
+    "edge_tiles": [
+      "assets/generated/tideward/village-map.png",
+      "assets/generated/tideward/expansion/archive-map.png"
+    ],
+    "layout": "Crop and scale the generated road onto the matching gate axis. Feather both ends into the imported map tiles. Both directions sample the same road texture."
+  },
+  {
+    "asset": "assets/generated/tideward/roads/forest-relay.png",
+    "generator": "imagegen builtin",
+    "source_image": "exec-cc114909-9fdc-457d-ad0c-4a76687c9070.png",
+    "references": [],
+    "prompt": "Use case: stylized-concept. Asset type: finished game terrain for the original Godot pixel RPG 毅川救我. Draw a continuous scenery slice connecting two maps for a stationary orthographic game camera. Portrait canvas 3:5. One level clear forest path travels LEFT to RIGHT all the way through, y=50% at both edges. Same flat amber earth across middle; dense dark teal pine and rust orange autumn canopies, mossy grey rocks along both sides, small utility cable poles far at the right edge and held off the terrain. Slight gradual scattering of leaf litter and copper wire supports near far right to lead to a relay waystation. No obvious division or prop in the path. Carefully composed coherent 16-bit handcrafted pixel painting, clear low-resolution pixel clusters, no blur, painted ground, small-scale environmental details with legible floors and cliffs. Top-down 3/4 view with no horizon or skyline. No players, animals, people, sprites, grid, signs with lettering, UI, watermark or legend. Painted art goes flush to every edge.",
+    "edge_tiles": [
+      "assets/generated/tideward/forest-map.png",
+      "assets/generated/tideward/expansion/relay-map.png"
+    ],
+    "layout": "Crop and scale the generated road onto the matching gate axis. Feather both ends into the imported map tiles. Both directions sample the same road texture."
+  },
+  {
+    "asset": "assets/generated/tideward/roads/mine-press.png",
+    "generator": "imagegen builtin",
+    "source_image": "exec-da5666a7-e9f9-4b60-8b83-5841d25d0203.png",
+    "references": [],
+    "prompt": "Use case: stylized-concept. Asset type: finished game terrain for the original Godot pixel RPG 毅川救我. Draw a continuous scenery slice connecting two maps for a stationary orthographic game camera. Portrait canvas 3:5. A single clear grey-brown worn stone tunnel path from LEFT edge to RIGHT edge at y=50%, with a clear at least 14% vertical band for traversal through center. Both sides of the path share the same charcoal stone at the midpoint. The mine at the far left has violet rocky shelves, dark timber posts and sparse turquoise crystals. Toward the far right reveal brass water pipes, amber lantern pools and half-buried printing blocks in the geology. Small tidal pools at outer margins, unobstructed main tunnel. No bright doorway drawn across the center and no abrupt boundary. Carefully composed coherent 16-bit handcrafted pixel painting, clear low-resolution pixel clusters, no blur, painted ground, small-scale environmental details with legible floors and cliffs. Top-down 3/4 view with no horizon or skyline. No players, animals, people, sprites, grid, signs with lettering, UI, watermark or legend. Painted art goes flush to every edge.",
+    "edge_tiles": [
+      "assets/generated/tideward/mine-map.png",
+      "assets/generated/tideward/expansion/press-map.png"
+    ],
+    "layout": "Crop and scale the generated road onto the matching gate axis. Feather both ends into the imported map tiles. Both directions sample the same road texture."
+  }
+]

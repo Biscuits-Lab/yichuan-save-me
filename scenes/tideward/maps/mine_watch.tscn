@@ -1,0 +1,104 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/indoor_grounds/mine_watch.png" id="ground"]
+[ext_resource type="Script" path="res://scripts/tideward_map_element.gd" id="element"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/props/book_desk.png" id="art_book_desk"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/props/bookshelf.png" id="art_bookshelf"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/props/crates.png" id="art_crates"]
+
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/indoor_grounds/mine_watch-front.png" id="cutaway_front"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/indoor_grounds/furniture/mining_bench.png" id="furn_mining_bench"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/indoor_grounds/furniture/parcels.png" id="furn_parcels"]
+
+[node name="MineWatch" type="Node2D"]
+texture_filter = 1
+
+[node name="Ground" type="Sprite2D" parent="."]
+z_index = -4
+position = Vector2(-32, -12)
+texture = ExtResource("ground")
+centered = false
+
+[node name="Walkable" type="Node2D" parent="."]
+visible = false
+z_index = 4
+
+[node name="Floor1" type="Polygon2D" parent="Walkable"]
+color = Color(0.25, 0.89, 0.44, 0.36)
+polygon = PackedVector2Array(110, 194, 647, 194, 671, 274, 678, 411, 645, 428, 113, 428, 87, 413, 98, 267)
+
+[node name="Exit" type="Polygon2D" parent="Walkable"]
+color = Color(0.25, 0.89, 0.44, 0.36)
+polygon = PackedVector2Array(345, 392, 423, 392, 423, 466, 345, 466)
+
+[node name="Elements" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="ShiftDesk" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(202, 240)
+scale = Vector2(0.55625, 0.364405)
+texture = ExtResource("art_book_desk")
+centered = false
+offset = Vector2(-80, -118)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-70.4, -43.907136, 70.4, -43.907136, 70.4, 2.744196, -70.4, 2.744196)])
+
+[node name="MiningShelf" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(535, 242)
+scale = Vector2(0.513319, 0.375)
+texture = ExtResource("art_bookshelf")
+centered = false
+offset = Vector2(-75.5, -160)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-66.001846, -40, 66.001846, -40, 66.001846, 2.666667, -66.001846, 2.666667)])
+
+[node name="WatchStore" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(624, 258)
+scale = Vector2(0.220126, 0.300001)
+texture = ExtResource("art_crates")
+centered = false
+offset = Vector2(-80, -130)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-69.96, -39.999813, 69.96, -39.999813, 69.96, 3.333318, -69.96, 3.333318)])
+
+[node name="CutawayFront" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(384, 441)
+texture = ExtResource("cutaway_front")
+centered = false
+offset = Vector2(-337, -115)
+script = ExtResource("element")
+draw_order = 1
+
+[node name="PickBench" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(572, 348)
+scale = Vector2(0.364584, 0.232955)
+texture = ExtResource("furn_mining_bench")
+centered = false
+offset = Vector2(-96, -169.84)
+script = ExtResource("element")
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-84.479951, -64.390174, 84.479951, -64.390174, 84.479951, 4.292678, -84.479951, 4.292678)])
+draw_order = 1
+
+[node name="LampPartsCart" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(165, 376)
+scale = Vector2(0.239726, 0.203125)
+texture = ExtResource("furn_parcels")
+centered = false
+offset = Vector2(-73, -185.28)
+script = ExtResource("element")
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-64.239985, -59.076865, 64.239985, -59.076865, 64.239985, 4.923072, -64.239985, 4.923072)])
+draw_order = 1

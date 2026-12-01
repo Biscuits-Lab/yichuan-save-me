@@ -1,0 +1,277 @@
+{
+  "format": 1,
+  "game": "未刊之路",
+  "recipe": "tools/build_tideward_environment_atlases.py",
+  "playback": "按 frame_size 从左向右切分，首格为 0，末格后回到首格。alpha 为直通透明度。",
+  "notes": [
+    "近桥首样使用 ccstar 雾杉林 V04 的 TrailTree12。原画的尺寸、底部 32% 像素及首格不变；摆动从树冠内部向外层叶尖逐渐增大。",
+    "叶片和沙尘为原生 ImageGen 透明 4×3 姿态原画，按行裁切，然后逐帧安排位移和透明度；叶缘、水纹和浪花细节来自所列原画。",
+    "水纹条从左向右移动并周期重复，季节林溪、人工水槽、海浪具有不同的带宽、线长及步进。池纹以交错两圈扩散，岸沫向画面上方推移后回落。",
+    "落叶、落叶变体、地面风尘和岸边泡沫首末格透明。资源目录 sources/.gdignore 将母版排除在 Godot 导入之外。"
+  ],
+  "sources": {
+    "leaf": {
+      "file": "assets/generated/tideward/environment_animation/sources/leaf.png",
+      "sha256": "ebe874c20f3cfa39acb71f2a512f9d5502b8764b02a3b35d45082e1e7d21a80d",
+      "generator": "Codex built-in ImageGen",
+      "generated_file": "exec-385e7784-be31-406d-844d-7f1a4ab6e259.png",
+      "prompt": "Use case: stylized-concept. Production frame atlas for the muted, finely pixel-painted olive-green woods of the top-down Chinese RPG 未刊之路. A single tiny ochre-sage deciduous leaf caught in a breeze turning gracefully in the air. Create a perfectly aligned 4 COLUMN by 3 ROW sheet, TWELVE square equal-size cells on real transparent RGBA, blank gutters in each cell, one single isolated leaf at the center of each cell. Twelve chronological poses of the same small light olive maple-like deciduous leaf with a slightly bent stem; front three-quarter, side turn, narrow edge, back ochre-green, return front, gently land and roll. Leaf drawn as 12–15 native pixels wide with an irregular, pointed outline and only four earthy paint tones (deep olive, sage, muted dry ochre, warm light). No trail, branches, shadow, effects, lines, cell boundaries, checkerboard, numbers, symbols, text or scene. Fixed camera, same scale, same light from upper left. Icon-size clarity; each cell contains only one leaf. Every leaf stays near the center of its own cell, the trajectory will be composed later."
+    },
+    "dust": {
+      "file": "assets/generated/tideward/environment_animation/sources/dust.png",
+      "sha256": "055d9bcfdaa8b93872d66a4f1ebcab443963a46f3b86331858732d5b5e38f79b",
+      "generator": "Codex built-in ImageGen",
+      "generated_file": "exec-855c10e8-9977-4014-bb0b-a4c2606e0d88.png",
+      "prompt": "Use case: stylized-concept. Production frame atlas for top-down pixel-painted warm arid desert paths in Chinese RPG 未刊之路. A low skimming wisp of sandy wind viewed from the game camera, two very low broken ochre/sand streaks with occasional tiny grains separating from the trailing edge, air gaps through the center. Exactly 4 columns by 3 rows in a uniform 12-cell animation plate, all on true transparent background, no background color, panels, labels or grid lines. Sequence left-to-right in each row: few tan grains lift, stretch low, fuller sunlit gold wisps, trailing grains split and disperse, final few grains. Same wind direction blowing to the right; a subtle narrow horizontal impression very close to the road (3:1 or 4:1 prone shape in each cell). Upper-left warm light, desaturated sand-ochre/umber/pale gold. Sharp clustered pixels with sparse stepped contours. Absolutely no fluffy smoke balls, tall tornadoes, cartoon motion lines, cliff, ground, black outline, highlights brighter than pale gold or letters. Leave clear transparent space around every cell, same fixed camera and cell size."
+    },
+    "water": {
+      "file": "assets/generated/tideward/environment_animation/sources/water.png",
+      "sha256": "c63c4cc51d66640e76dd5ed1bfe0eb58c718a16cde1b481c2d8d58b6d20f737f",
+      "generator": "Codex built-in ImageGen",
+      "generated_file": "exec-d03c1019-b295-4af4-92c1-4bc61e2b3ef4.png",
+      "prompt": "Use case: stylized-concept. A texture-art source for hand-painted pixel-art water glints in top-down RPG exploration. Isolated horizontal shallow stream surface highlights only on true transparent background. One wide airy cluster of 9–14 separate slender, broken, tapered water streaks of varying lengths. Flow left to right, subtle staggered arcs, lit upper-left edges. Fine hand-clustered pixel edges, dark muted turquoise, soft blue-green, lighter sage-aqua for the few reflected crests. A few tiny pale fragments can trail, mostly clear space between glints. Subdued midtones for a gentle wooded creek; avoid white foam, illuminated magic, stylized arrows, filled bodies of water, cuboid tiles, horizon, waves seen from the side, highlights piled together, backgrounds, numbers, labels or grids. Transparent margin all around; output the marks alone, no rectangular ground patch. It will supply art for a game-sized repeating current line."
+    },
+    "pool": {
+      "file": "assets/generated/tideward/environment_animation/sources/pool.png",
+      "sha256": "c2d6ae66626dd0ab3d1267c4b30b154547e694e94d49f2715b848acfbd179064",
+      "generator": "Codex built-in ImageGen",
+      "generated_file": "exec-e05d9902-362f-406a-ba36-dc4794a0f0b5.png",
+      "prompt": "Use case: stylized-concept. One piece of production texture art for a small shallow pool in a painterly top-down pixel RPG. Exactly three concentric, widely spaced, broken shallow elliptical ripple contours, viewed at a low foreshortening consistent with a top-down three-quarter world map. Horizontal ellipse approximately 3:1, drawn with sparse, interrupted pixel clusters as if a breeze barely nudged an isolated oasis. Use muted teal, turquoise, grey-sage light at the upper-left edge, occasional dark teal accents. The open center and gaps are truly transparent, with transparent margin around the whole figure. Flat game sprite on transparent RGBA. Pixel clusters sized for reducing this to 32x12 pixels. No ground, sand, liquid fill, rectangular swatch, white, highlight glow, shading gradients around the rings, droplets, symbols, hard black ink, labels, or numbers."
+    },
+    "shore": {
+      "file": "assets/generated/tideward/environment_animation/sources/shore.png",
+      "sha256": "7790282ee6fd2f047c854eb6bb912e80a97d9cfb8a160b976d47c6e014e4ae57",
+      "generator": "Codex built-in ImageGen",
+      "generated_file": "exec-50fa477f-0727-4519-8d2b-a481bfad2f3a.png",
+      "prompt": "Use case: stylized-concept. Production pixel RPG sprite for tranquil tide foam touching a narrow sandy shore. Single long slender, slightly curving, scalloped strand of small sea foam, with 4–6 small adjoining irregular crests, scattered broken tiny flecks as a second strand immediately behind it. The line runs horizontally left to right, crest facing top of image, ratio about eight times as wide as tall; naturally thin near each end. The scale is small and observed from a top-down map camera as hand-painted pixel art, lit gently from top-left. Paint the foam itself in muted sea-glass pale teal, silver-sage, dusky turquoise shadow; sparse cream highlights, no white glow. All water and sand are entirely transparent: floating foam marks alone on true transparent background. No solid ocean, beach, color backdrop, graphic outline, text, grid or side-view crest."
+    },
+    "trailtree12": {
+      "file": "assets/generated/tideward/environment_animation/sources/trailtree12.png",
+      "sha256": "a3fecd7ad92f68b3807f5002502e779162594818c1ec74d738275f4281d5ecfc",
+      "origin": "E:/ccstar-tideward-opsx-20261129/g01-fogfir-g3-seam-v04/repo/assets/generated/tideward/map_kit/fogfir_g2_v03_full_crowns/trailtree12-build02-uncropped.png",
+      "provenance": "E:/ccstar-tideward-opsx-20261129/g01-fogfir-g3-seam-v04/repo/assets/generated/tideward/map_kit/fogfir_g2_v03_full_crowns/source-provenance-v03.json",
+      "method": "ccstar 雾杉林 V04 正式造型原图直接复制，保留未经二次绘制的原像素。"
+    },
+    "trailtree11": {
+      "file": "assets/generated/tideward/environment_animation/sources/trailtree11.png",
+      "sha256": "915b05ce1b7b4806a9b7fa86702a9c024088e0e154f3e198155d707c63930a20",
+      "origin": "E:/ccstar-tideward-opsx-20261129/g01-fogfir-g3-seam-v04/repo/assets/generated/tideward/map_kit/fogfir_g2_v03_full_crowns/trailtree11-build02-uncropped.png",
+      "provenance": "E:/ccstar-tideward-opsx-20261129/g01-fogfir-g3-seam-v04/repo/assets/generated/tideward/map_kit/fogfir_g2_v03_full_crowns/source-provenance-v03.json",
+      "method": "ccstar 雾杉林 V04 正式造型原图直接复制，保留未经二次绘制的原像素。"
+    },
+    "bankcypress": {
+      "file": "assets/generated/tideward/environment_animation/sources/bankcypress.png",
+      "sha256": "d683c92653ce3c51419dc99b1a3fd646232b134fb5bb1ba87eb09c16d7f8fcc4",
+      "origin": "E:/ccstar-tideward-opsx-20261129/g01-fogfir-g3-seam-v04/repo/assets/generated/tideward/map_kit/fogfir_g2_clean_v01/bankcypress-complete.png",
+      "provenance": "E:/ccstar-tideward-opsx-20261129/g01-fogfir-g3-seam-v04/repo/assets/generated/tideward/map_kit/fogfir_g2_clean_v01/source-provenance.json",
+      "method": "ccstar 雾杉林 V04 正式造型原图直接复制，保留未经二次绘制的原像素。"
+    },
+    "maple": {
+      "file": "assets/generated/tideward/map_kit/props/maple.png",
+      "sha256": "6b0ccc46a1d113a98479488336c050fca3d2d40e373cea7ba5e806846c466c09",
+      "generator": "Codex built-in ImageGen",
+      "provenance": "docs/tideward-map-kit-imagegen.json",
+      "source_part": "forest"
+    },
+    "orange_tree": {
+      "file": "assets/generated/tideward/map_kit/props/orange_tree.png",
+      "sha256": "0788e54d3dbddf73b7281ff712805fc56aaadcd5a671244f88c7487a4a328fcb",
+      "generator": "Codex built-in ImageGen",
+      "provenance": "docs/tideward-map-kit-imagegen.json",
+      "source_part": "forest"
+    },
+    "cypress": {
+      "file": "assets/generated/tideward/map_kit/props/cypress.png",
+      "sha256": "2c455d6c154ee0372c229afafc9bce7bed26f7625eb5c32cafa04467445a4316",
+      "generator": "Codex built-in ImageGen",
+      "provenance": "docs/tideward-map-kit-imagegen.json",
+      "source_part": "forest"
+    },
+    "palm": {
+      "file": "assets/generated/tideward/map_kit/props/palm.png",
+      "sha256": "969c310584cf319d95a525bb5ade9cb295b4e74392acb301022ee06cd54c0920",
+      "generator": "Codex built-in ImageGen",
+      "provenance": "docs/tideward-map-kit-imagegen.json",
+      "source_part": "wild"
+    }
+  },
+  "atlases": {
+    "trailtree12": {
+      "frame_size": [
+        160,
+        153
+      ],
+      "frames": 8,
+      "fps": 5,
+      "layout": "horizontal",
+      "transparent_frames": [],
+      "sha256": "76cea33501929fd8d13a7fb5748604547d06626a04fb20f5436f32ab0e1093b9"
+    },
+    "trailtree11": {
+      "frame_size": [
+        160,
+        156
+      ],
+      "frames": 8,
+      "fps": 5,
+      "layout": "horizontal",
+      "transparent_frames": [],
+      "sha256": "e9903ad62c6370c3dc617b4f050786b721868fc675fcf2bfdd81e96d1ed68f42"
+    },
+    "bankcypress": {
+      "frame_size": [
+        140,
+        185
+      ],
+      "frames": 8,
+      "fps": 4,
+      "layout": "horizontal",
+      "transparent_frames": [],
+      "sha256": "f5679832dbe7d3c1ce6e5899382d963f91952f89e481784a5338e54f6f098888"
+    },
+    "maple": {
+      "frame_size": [
+        160,
+        153
+      ],
+      "frames": 8,
+      "fps": 5,
+      "layout": "horizontal",
+      "transparent_frames": [],
+      "sha256": "e341f11eca3c042b40f1f825810f5f3f60c370fe7741885d2f2e277b2f73b03f"
+    },
+    "orange_tree": {
+      "frame_size": [
+        160,
+        156
+      ],
+      "frames": 8,
+      "fps": 5,
+      "layout": "horizontal",
+      "transparent_frames": [],
+      "sha256": "b8be936b0ff20557f0cc89db7af79cb02e0db220d791739160d8645878d047d4"
+    },
+    "cypress": {
+      "frame_size": [
+        56,
+        160
+      ],
+      "frames": 8,
+      "fps": 4,
+      "layout": "horizontal",
+      "transparent_frames": [],
+      "sha256": "4db84e92a6a54bc6d70f34284d9c5d3b0c38039a8f144850dcd0246fa359959e"
+    },
+    "palm": {
+      "frame_size": [
+        137,
+        160
+      ],
+      "frames": 10,
+      "fps": 6,
+      "layout": "horizontal",
+      "transparent_frames": [],
+      "sha256": "6cf3a71d626b5e34f0d3ab6f192193463848ac3ba3f5a466958dbd23bc98bd52"
+    },
+    "leaf": {
+      "frame_size": [
+        56,
+        64
+      ],
+      "frames": 12,
+      "fps": 8,
+      "layout": "horizontal",
+      "transparent_frames": [
+        0,
+        11
+      ],
+      "sha256": "ff8a7e0328c7dddb7d7eaa08cbf76916bf6306cf0e10e9d6b4b467497ea77860"
+    },
+    "leaf-drift": {
+      "frame_size": [
+        56,
+        64
+      ],
+      "frames": 12,
+      "fps": 8,
+      "layout": "horizontal",
+      "transparent_frames": [
+        0,
+        11
+      ],
+      "sha256": "44ec4525bcb0f0ed67766bf275af1ddc7ff5da8c7d9e08414eebf64ac4faa760"
+    },
+    "dust": {
+      "frame_size": [
+        96,
+        32
+      ],
+      "frames": 12,
+      "fps": 8,
+      "layout": "horizontal",
+      "transparent_frames": [
+        0,
+        11
+      ],
+      "sha256": "6d7d9d559e8eede2c8f6143211b70fda1bdad68ab51d85607a492c9160b5fcaf"
+    },
+    "stream": {
+      "frame_size": [
+        48,
+        16
+      ],
+      "frames": 12,
+      "fps": 8,
+      "layout": "horizontal",
+      "transparent_frames": [],
+      "sha256": "1ac52421a87cedbea34f01c2dd807fbd2ab4411dba3c06dabfba22bf44fc916a"
+    },
+    "channel": {
+      "frame_size": [
+        64,
+        16
+      ],
+      "frames": 8,
+      "fps": 8,
+      "layout": "horizontal",
+      "transparent_frames": [],
+      "sha256": "4cd633db8d916a5614e609eb28bcf893f14ea9bc7651f59fe551853c79b8136c"
+    },
+    "sea": {
+      "frame_size": [
+        64,
+        24
+      ],
+      "frames": 8,
+      "fps": 6,
+      "layout": "horizontal",
+      "transparent_frames": [],
+      "sha256": "f33d8a2987f1f70ac09a3707ac5aa3c490df0f710facf4b6647563adf15c1526"
+    },
+    "pool": {
+      "frame_size": [
+        40,
+        20
+      ],
+      "frames": 8,
+      "fps": 4,
+      "layout": "horizontal",
+      "transparent_frames": [],
+      "sha256": "616faf9b50fad443a62008260fe44dd801749d5848c30ca8f2ada7560b09ed0f"
+    },
+    "shore": {
+      "frame_size": [
+        64,
+        16
+      ],
+      "frames": 12,
+      "fps": 6,
+      "layout": "horizontal",
+      "transparent_frames": [
+        0,
+        11
+      ],
+      "sha256": "1dc76970bee909a80b389a5c6a297866af53c45073e29e5651cd728daa79e063"
+    }
+  }
+}

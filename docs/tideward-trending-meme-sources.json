@@ -1,0 +1,321 @@
+{
+  "mode": "未刊之路",
+  "version": "v0.8.8",
+  "checked_on": "2026-11-27",
+  "rarity_basis": "参考近年来中文互联网的传播范围、二创复用和近期关注度，对常见、稀有、史诗、传说作游戏内分档。采用定性资料，无统一的全网热度百分位。",
+  "runtime_layout": "每帧 112×88，脚底锚点 (59, 75)。首行两帧待机和两帧移动。之后每行各四帧，前两帧蓄力，后两帧出招。",
+  "monsters": [
+    {
+      "id": "happy_cat",
+      "name": "Happy猫",
+      "rarity": "史诗",
+      "meme": "Happy Happy Happy Cat",
+      "references": [
+        "https://knowyourmeme.com/memes/happy-happy-happy-cat",
+        "https://www.bilibili.com/opus/794354016969555989"
+      ],
+      "visual_reference": "https://img.europapress.es/fotoweb/fotonoticia_20151112104635_644.jpg",
+      "visual_features": "灰白幼猫、脑袋和耳朵的深斑、白色前爪，隔着黄框玻璃门反复跳起",
+      "rarity_rationale": "玻璃后连续起跳的猫咪动图进入中文猫 Meme 二创。",
+      "asset": "assets/generated/tideward/monsters/happy-cat.png"
+    },
+    {
+      "id": "jerry_mouse",
+      "name": "Jerry鼠",
+      "rarity": "史诗",
+      "meme": "《猫和老鼠》杰瑞表情包",
+      "references": [
+        "https://www.youtube.com/watch?v=_8A_swGCSnI",
+        "https://www.bilibili.com/video/BV1DkbGzVE7j/"
+      ],
+      "visual_reference": "https://i.pinimg.com/originals/6b/c0/8f/6bc08f39dc09da1ebae065f83ba5b82e.jpg",
+      "visual_features": "棕毛、圆粉耳、抱大三角奶酪时乐得眯眼",
+      "rarity_rationale": "经典动画片段在中文平台持续被截成表情和复用。",
+      "asset": "assets/generated/tideward/monsters/jerry-mouse.png"
+    },
+    {
+      "id": "tom_cat",
+      "name": "Tom猫",
+      "rarity": "史诗",
+      "meme": "《猫和老鼠》汤姆表情包",
+      "references": [
+        "https://www.youtube.com/watch?v=_8A_swGCSnI",
+        "https://www.bilibili.com/video/BV1DkbGzVE7j/"
+      ],
+      "visual_reference": "https://src.shuaigetu.net/uploads/img1/20251018/2f614b3824d255f8ec527a6b09ea97a1.jpg",
+      "visual_features": "蓝灰身体、白色嘴和手爪，斜眼抱臂",
+      "rarity_rationale": "经典动画的冷脸、揣手等反应图在国内长期复用。",
+      "asset": "assets/generated/tideward/monsters/tom-cat.png"
+    },
+    {
+      "id": "moo_calf",
+      "name": "哞哞小牛",
+      "rarity": "常见",
+      "meme": "「可怜、无助、但爱哞哞叫」草地牛表情",
+      "references": [
+        "https://www.douyin.com/video/7592491974340109745"
+      ],
+      "visual_reference": "https://n.sinaimg.cn/sinakd20260724ac/579/w689h690/20260724/eb87-808b86b08aa22e72bb6ea70514f4c527.jpg",
+      "visual_features": "「可怜、无助、但爱哞哞叫」的小牛，黑顶白身，眼皮低垂、浅粉鼻口",
+      "rarity_rationale": "参考中文社区的黑顶白牛「但爱哞哞叫」动图与梗图。采用耷拉眼皮和探头动作，按常见表情模板分档。",
+      "asset": "assets/generated/tideward/monsters/moo-calf.png"
+    },
+    {
+      "id": "hachiware_cat",
+      "name": "小猫小八",
+      "rarity": "史诗",
+      "meme": "用户提供的灰白小猫表情图",
+      "references": [
+        "docs/references/tideward/xiaomao-xiaoba.png"
+      ],
+      "visual_reference": "docs/references/tideward/xiaomao-xiaoba.png",
+      "visual_features": "灰白毛色、向两侧压低的耳朵、含泪的大眼睛和皱起的小嘴",
+      "rarity_rationale": "沿用游戏中小猫小八的史诗档位和存档编号。",
+      "asset": "assets/generated/tideward/monsters/xiaomao-xiaoba.png"
+    },
+    {
+      "id": "chiikawa_hachiware",
+      "name": "ハチワレ",
+      "rarity": "史诗",
+      "meme": "ちいかわ系列的ハチワレ",
+      "references": [
+        "https://www.anime-chiikawa.jp/index.html",
+        "https://www.thepaper.cn/newsDetail_forward_29121448"
+      ],
+      "visual_reference": "https://media.tenor.com/uMnsS4vDrZ0AAAAe/chiikawa-hachiware.png",
+      "visual_features": "蓝色八字刘海、白色圆身体、粉腮和游戏里的便签小挎包",
+      "rarity_rationale": "按原作在中文平台的传播和游戏内平衡，使用史诗档位。",
+      "asset": "assets/generated/tideward/monsters/hachiware-cat.png"
+    },
+    {
+      "id": "yellow_chick",
+      "name": "小黄鸡",
+      "rarity": "常见",
+      "meme": "用户提供的「怀疑」梗图",
+      "references": [
+        "docs/references/tideward/yellow-chick-suspect.png"
+      ],
+      "visual_reference": "docs/references/tideward/yellow-chick-suspect.png",
+      "visual_features": "黄色圆身、头顶短翘毛、红圆脸颊和带怀疑神情的斜眼。两翅抱着摊开的浅绿小册。",
+      "rarity_rationale": "用户选定的流传表情模板，游戏中使用常见稀有度。",
+      "asset": "assets/generated/tideward/monsters/yellow-chick.png"
+    },
+    {
+      "id": "qq_yellow_face",
+      "name": "黄豆人",
+      "rarity": "稀有",
+      "meme": "QQ 黄脸表情",
+      "references": [
+        "https://www.sina.cn/news/detail/5316171844552760.html",
+        "https://cloud.tencent.cn/developer/news/926318"
+      ],
+      "visual_reference": "https://upload.chinaz.com/2023/1110/6383521396853175362074249.png",
+      "visual_features": "QQ 小黄脸表格里的圆黄色轮廓、粗眼嘴和夸张表情，画成可行动的豆形小人",
+      "rarity_rationale": "取 QQ 常见黄脸聊天表情的捂脸动作。参考 QQ 表情的持续更新与群聊流传。",
+      "asset": "assets/generated/tideward/monsters/qq-yellow-face.png"
+    },
+    {
+      "id": "elegant_penguin",
+      "name": "高雅人士企鹅",
+      "rarity": "传说",
+      "meme": "高雅人士企鹅／三维威廉泰尔企鹅",
+      "references": [
+        "https://m.bjnews.com.cn/detail/1763561789019161.html",
+        "https://www.douyin.com/video/7566586856708672783"
+      ],
+      "visual_reference": "https://zdimg.lifeweek.com.cn/h5/sys/img/20259/20260102174003998_4cfdc8b10691462ab6c266838f5fbe09.jpg",
+      "visual_features": "黑白椭圆、厚方框墨镜、一鳍叉腰、一鳍端白色马克杯",
+      "rarity_rationale": "中国平台的大量「品鉴中」再剪辑和新闻专题将它列入近年现象级梗。",
+      "asset": "assets/generated/tideward/monsters/elegant-penguin.png"
+    },
+    {
+      "id": "fire_fan_inspector",
+      "name": "火扇巡检员",
+      "rarity": "稀有",
+      "meme": "不知火舞（人形、折扇和火焰动作参考）",
+      "references": [
+        "https://www.snk-corp.co.jp/us/games/kof-xv/characters/characters_mai.php",
+        "https://www.gamersky.com/zl/201807/1073305.shtml"
+      ],
+      "visual_reference": "https://www.snk-corp.co.jp/us/games/kof-xv/characters/img/character_mai.png",
+      "visual_features": "官方人形参考的深色高束发、折扇和发力姿态；以原创巡检服、人物比例与火焰帧改编",
+      "rarity_rationale": "参考该形象在格斗内容与中文梗中的折扇和火焰意象，改编为束发的人形巡检员。",
+      "asset": "assets/generated/tideward/monsters/fire-fan-inspector.png"
+    },
+    {
+      "id": "chiikawa_cloud",
+      "name": "ちいかわ",
+      "rarity": "传说",
+      "meme": "ちいかわ系列的ちいかわ",
+      "references": [
+        "https://www.anime-chiikawa.jp/index.html",
+        "https://www.thepaper.cn/newsDetail_forward_29121448"
+      ],
+      "visual_reference": "https://pbs.twimg.com/media/FNEsouhVIAUGqOs?format=jpg&name=large",
+      "visual_features": "圆圆白团、两只小圆耳、浅粉三笔腮红和抿嘴神情",
+      "rarity_rationale": "日本原作角色在中文表情包、联名展会与快闪活动中广泛传播，按近年现象级处理。",
+      "asset": "assets/generated/tideward/monsters/chiikawa-cloud.png"
+    },
+    {
+      "id": "snow_king",
+      "name": "雪王",
+      "rarity": "传说",
+      "meme": "蜜雪冰城雪王",
+      "references": [
+        "https://www.mxbc.com/encyclopedia.html"
+      ],
+      "visual_reference": "https://oss.mxbc.com/uploads/images/202508/9d480354bc675ef4ed43ab456ef7a17b.png",
+      "visual_features": "官网图里的圆身白雪人、白色三圆尖雪冠、蓝眼橙鼻、短红披风和甜筒权杖。",
+      "rarity_rationale": "品牌吉祥物、歌曲和动画在中文平台长期传播，游戏中使用传说稀有度。",
+      "asset": "assets/generated/tideward/monsters/snow-king.png"
+    },
+    {
+      "id": "luo_xiaohei",
+      "name": "小黑",
+      "rarity": "史诗",
+      "meme": "《罗小黑战记》猫形态小黑",
+      "references": [
+        "https://luoxiaohei-movie.com/tv/character/",
+        "https://luoxiaohei-movie.com/character/?page=xiaohei"
+      ],
+      "visual_reference": "https://luoxiaohei-movie.com/tv/assets/img/chara_01.jpg",
+      "visual_features": "黑色短身、墨绿色耳内、很浅的黄绿大眼和长尾。使用猫形态。",
+      "rarity_rationale": "系列动画和电影及相关表情广泛流传，游戏中使用史诗稀有度。",
+      "asset": "assets/generated/tideward/monsters/luo-xiaohei.png"
+    },
+    {
+      "id": "heixiu",
+      "name": "嘿咻",
+      "rarity": "稀有",
+      "meme": "《罗小黑战记》小黑的尾巴分身",
+      "references": [
+        "https://luoxiaohei-movie.com/tv/character/",
+        "https://luoxiaohei-movie.com/character/?page=xiaohei"
+      ],
+      "visual_reference": "https://luoxiaohei-movie.com/assets/img/character/photo_01-3.jpg",
+      "visual_features": "官方电影剧照里小黑脸侧的小黑球，浅黄绿色眼环。图集保留比小黑更小的圆团轮廓。",
+      "rarity_rationale": "随系列动画流传的尾巴分身，游戏中设为稀有档。",
+      "asset": "assets/generated/tideward/monsters/heixiu.png"
+    }
+  ],
+  "generation": [
+    {
+      "monsters": [
+        "hachiware_cat"
+      ],
+      "visual_references": [
+        "docs/references/tideward/xiaomao-xiaoba.png"
+      ],
+      "style_reference": "assets/generated/tideward/monsters/hachiware-cat.png",
+      "tool": "built-in imagegen",
+      "transparent_background": true,
+      "atlas": "assets/generated/tideward/monsters/xiaomao-xiaoba.png",
+      "packing": "按 4 列 3 行裁切生成图。以四分之一比例取样，各格对齐 (59, 75) 脚底锚点，保留边缘 Alpha。",
+      "prompt": "Use case: stylized-concept.\nAsset type: production 16-bit pixel RPG monster animation atlas for the original office-themed game 未刊之路. Generate a new pixel-art reinterpretation of 小猫小八.\nImage 1 is the sole CHARACTER reference: pale light gray upper head fading to a warm off-white rounded body, wide shallow ears bending slightly to the sides with the uneven head-top outline, huge gently downturned jet-black shiny tearful eyes with white glints and a thin pale yellow-green lower reflection, tiny wrinkled wavy black mouth, short plump body with nearly joined little white feet. Keep that exact recognizable worried expression, pale gray-and-white palette, few interior lines and no blue fur markings throughout. Give it subtle original pixel shading and a soft charcoal outline.\nImage 2 is the game's existing atlas, for grid layout, steps and 16-bit pixel cluster rendering ONLY. The new character from Image 1 has its own silhouette and large tearful eyes, gray crown, wide side ears, no blue patches and no costume or bag.\nMake a perfectly regular FOUR column by THREE row grid of twelve individually isolated full-body poses, in a landscape RGBA image with entirely transparent exterior. Every equal cell has one distinct pose centered horizontally with both feet around the same low baseline (82% down the cell) and wide clear transparent padding on all sides. All poses face shallow three-quarters LEFT, showing BOTH oversized eyes. Identity, angle, body proportions, colors and baseline match in every frame. Use broad contiguous clusters at approximately 55 native pixels character height, sharp visible square pixels, a restrained warm-gray and cream palette, dark charcoal outlines, restrained eye highlights. Do not render any ground, shadow below the sprites, background, frame, text, labels, gridlines, watermarks, glows or sheet annotations.\nRow 1, left to right: default anxious idle with both glassy eyes fully open; subtle blink with a tightened brow; hesitant walk stepping forward with left foot; complementary right-foot step. All leave the body silhouette wide and round.\nRow 2, first attack 打气一拍, left to right: paw held low in a windup; tighter crouch and paw pulled back; one forward gentle paw slap with a very small pixel fan of cream impact lines close to the paw; completed forward slap with the paw turning and a different short impact tick. Keep the face and whole body readable and the effect less than 1/4 of body width.\nRow 3, separate attack 便签展卷, left to right: looks down and crouches with a small folded warm yellow office sticky note clasped close to the belly; bends lower and unfolds it between the short paws; extends the small folded square towards the left with two tiny cream paper flakes beside the paws; recovers slightly and shows the open paper face with one flake. No written marks or effects detached far from the body. All rows preserve the endearing wobbling mouth and wet eye highlights of the provided gray-and-white reference."
+    },
+    {
+      "monsters": [
+        "happy_cat",
+        "jerry_mouse"
+      ],
+      "visual_references": [
+        "https://img.europapress.es/fotoweb/fotonoticia_20151112104635_644.jpg",
+        "https://i.pinimg.com/originals/6b/c0/8f/6bc08f39dc09da1ebae065f83ba5b82e.jpg"
+      ],
+      "style_reference": "assets/generated/tideward/skate-cat.png",
+      "tool": "built-in imagegen",
+      "transparent_background": true,
+      "prompt": "Create an original pixel RPG sprite atlas based on the indicated reference images. The first two images are the individual older cartoon, video, or meme VISUAL REFERENCES, mapped to the rows below. Third image shows STYLE ONLY: compact warm 16-bit pixel clusters and dark purple-brown ink outlines of an established original handheld pixel RPG. Keep the first two visual identities distinct and do not include the skateboard cat or hat from the style image. Create fresh studio/game wardrobe, no existing game character costume or published game sprites. No original photo pixels, logos, graphic labels, captions, letters, UI, decorative backgrounds or backgrounds copied from any reference.\nStrict regular grid FOUR columns × FIVE rows (TWENTY sprites), exactly one full-body sprite in each equally spaced cell on a 2:3 portrait transparent RGBA canvas. Keep both character designs, costume, anatomy, color, orientation and foot levels identical within their own rows. Fixed shallow three-quarter LEFT facing view throughout. Give wide clear transparent gutters on all sides. Body volume and smaller shadows strictly inside silhouette. Pixel-art clusters, transparent alpha outside. Do not bake a shadow floor, glow, fog, checkerboard or background color. Only very compact effects next to character. Readable attack holds vs release poses, distinct foot movement in the idle row. All twenty poses in the assigned order.\nRows 1 through 2: Source image 1 is the visual source for these rows. Reference its recognizable structure and gesture, such as 灰白幼猫、脑袋和耳朵的深斑、白色前爪，隔着黄框玻璃门反复跳起. Paint the sprite with new RPG styling, do not embed source photo pixels or source lettering. The original pixel design is a tiny gray-and-white real-kitten-inspired puff, white muzzle and belly, charcoal patches over one ear and on the back, little pale paws, small rosy mouth. It briefly paws a very small translucent yellow-edged test panel, not a full door. Row 1: idle blink, idle alert, walking pose A, walking pose B. Row 2: two readably different windups then two release poses. In that move it knees fold down and both paws rise onto an invisible glass pane, then springs upward left, paws outstretched, and descends with a couple of pale cyan landing squares.\nRows 3 through 5: Source image 2 is the visual source for these rows. Reference its recognizable structure and gesture, such as 棕毛、圆粉耳、抱大三角奶酪时乐得眯眼. Paint the sprite with new RPG styling, do not embed source photo pixels or source lettering. The original pixel design is short warm brown test mouse with large round rose inner ears and peach muzzle, tight mischievous smile with narrowed eyes and a tiny jade work apron. Include visibly oversized sharp triangular holey yellow cheese and a thin tail. Keep it brown, not beige. Row 3: idle blink, idle alert, walking pose A, walking pose B. Row 4: two readably different windups then two release poses. In that move it squints his clever eyes and pulls back a walnut-sized cheese wedge, then swings it forward as a low close-range hit with a small butter-colored impact star. Row 5: two windups followed by two releases for the clearly different secondary move, where it squats in a distinct two-handed curled pose as if protecting the wedge, then tosses two angular cool-white cheese trap shards forward from below, arms wide at release."
+    },
+    {
+      "monsters": [
+        "moo_calf",
+        "tom_cat"
+      ],
+      "visual_references": [
+        "https://n.sinaimg.cn/sinakd20260724ac/579/w689h690/20260724/eb87-808b86b08aa22e72bb6ea70514f4c527.jpg",
+        "https://src.shuaigetu.net/uploads/img1/20251018/2f614b3824d255f8ec527a6b09ea97a1.jpg"
+      ],
+      "style_reference": "assets/generated/tideward/skate-cat.png",
+      "tool": "built-in imagegen",
+      "transparent_background": true,
+      "prompt": "Create an original pixel RPG sprite atlas based on the indicated reference images. The first two images are the individual older cartoon, video, or meme VISUAL REFERENCES, mapped to the rows below. Third image shows STYLE ONLY: compact warm 16-bit pixel clusters and dark purple-brown ink outlines of an established original handheld pixel RPG. Keep the first two visual identities distinct and do not include the skateboard cat or hat from the style image. Create fresh studio/game wardrobe, no existing game character costume or published game sprites. No original photo pixels, logos, graphic labels, captions, letters, UI, decorative backgrounds or backgrounds copied from any reference.\nStrict regular grid FOUR columns × FIVE rows (TWENTY sprites), exactly one full-body sprite in each equally spaced cell on a 2:3 portrait transparent RGBA canvas. Keep both character designs, costume, anatomy, color, orientation and foot levels identical within their own rows. Fixed shallow three-quarter LEFT facing view throughout. Give wide clear transparent gutters on all sides. Body volume and smaller shadows strictly inside silhouette. Pixel-art clusters, transparent alpha outside. Do not bake a shadow floor, glow, fog, checkerboard or background color. Only very compact effects next to character. Readable attack holds vs release poses, distinct foot movement in the idle row. All twenty poses in the assigned order.\nRows 1 through 2: Source image 1 is the visual source for these rows. Reference its recognizable structure and gesture, such as 「可怜、无助、但爱哞哞叫」的小牛，黑顶白身，眼皮低垂、浅粉鼻口. Paint the sprite with new RPG styling, do not embed source photo pixels or source lettering. The original pixel design is upright extremely squat mostly WHITE baby cow with round black cap of fur split by a white center ridge, two small dark ears with olive inner tone, large pale pink blunt muzzle, heavy droopy eyelids, tiny stubby hooves. Its small forelimbs droop near the chest. One miniature dark brass pasture badge below the neck, mostly monochrome body. Row 1: idle blink, idle alert, walking pose A, walking pose B. Row 2: two readably different windups then two release poses. In that move it tilts its black-capped head uncertainly, gives a tiny open-mouth moo and then presses the rounded white forehead left in a soft bump with its little forehooves tucked.\nRows 3 through 5: Source image 2 is the visual source for these rows. Reference its recognizable structure and gesture, such as 蓝灰身体、白色嘴和手爪，斜眼抱臂. Paint the sprite with new RPG styling, do not embed source photo pixels or source lettering. The original pixel design is lanky blue-gray QA cat with white paws and muzzle, cream-yellow eyes narrowed sideways, small high cheek point, long thin bent tail, neutral charcoal waist tool strap. Both white paws folded in front for the default gesture. Original pixel facial shapes and not a still frame copy. Row 3: idle blink, idle alert, walking pose A, walking pose B. Row 4: two readably different windups then two release poses. In that move it peers left sideways and stores one raised paw near its chest, then flicks a fast long paw forward with a crisp white snap and straightens with a mildly disgusted face. Row 5: two windups followed by two releases for the clearly different secondary move, where it first checks a cold graphite testing glove in a high bent-elbow pose, then closes both crossed white paws in front of the chest as a clear blue cold guard ring lights up, holding the folded-paw pose."
+    },
+    {
+      "monsters": [
+        "chiikawa_hachiware"
+      ],
+      "visual_references": [
+        "https://img.soogif.com/0OLZUdFBRSv0DOuurR88hr4thbQth3DT.gif",
+        "https://media.tenor.com/uMnsS4vDrZ0AAAAe/chiikawa-hachiware.png"
+      ],
+      "style_reference": "assets/generated/tideward/skate-cat.png",
+      "tool": "built-in imagegen",
+      "transparent_background": true,
+      "prompt": "Create an original pixel RPG sprite atlas based on the indicated reference images. The first two images are the individual older cartoon, video, or meme VISUAL REFERENCES, mapped to the rows below. Third image shows STYLE ONLY: compact warm 16-bit pixel clusters and dark purple-brown ink outlines of an established original handheld pixel RPG. Keep the first two visual identities distinct and do not include the skateboard cat or hat from the style image. Create fresh studio/game wardrobe, no existing game character costume or published game sprites. No original photo pixels, logos, graphic labels, captions, letters, UI, decorative backgrounds or backgrounds copied from any reference.\nStrict regular grid FOUR columns × FIVE rows (TWENTY sprites), exactly one full-body sprite in each equally spaced cell on a 2:3 portrait transparent RGBA canvas. Keep both character designs, costume, anatomy, color, orientation and foot levels identical within their own rows. Fixed shallow three-quarter LEFT facing view throughout. Give wide clear transparent gutters on all sides. Body volume and smaller shadows strictly inside silhouette. Pixel-art clusters, transparent alpha outside. Do not bake a shadow floor, glow, fog, checkerboard or background color. Only very compact effects next to character. Readable attack holds vs release poses, distinct foot movement in the idle row. All twenty poses in the assigned order.\nRows 1 through 2: Source image 1 is the visual source for these rows. Reference its recognizable structure and gesture, such as 橙黑大耳麦、紧闭双眼、两只黄色荧光棒、上下打拍. Paint the sprite with new RPG styling, do not embed source photo pixels or source lettering. The original pixel design is golden baby chick with black and bright orange ear defenders spanning the top of its head, the eyes narrowed to dancing slits, stubby orange beak and feet, two small glowing orange-yellow sticks held in its wing tips. Row 1: idle blink, idle alert, walking pose A, walking pose B. Row 2: two readably different windups then two release poses. In that move it holds two little glow sticks nearly vertical and leans left, then swings one glowing stick down in a sharp beat and stamps on the offbeat, swaps the angle of both sticks during the release with a compact amber trail.\nRows 3 through 5: Source image 2 is the visual source for these rows. Reference its recognizable structure and gesture, such as 白色圆身体配蓝色八字分区、粉腮，表情易慌；采用哈奇喵版小八. Paint the sprite with new RPG styling, do not embed source photo pixels or source lettering. The original pixel design is round pearly cat with small pointed blue ears and the iconic split sky-blue cap of fur leaving a white triangle of forehead, little dot eyes and three pink cheek ticks. Original mint trail jacket with a tiny brown bag. Low jaunty body and distinctly blue tail. Row 3: idle blink, idle alert, walking pose A, walking pose B. Row 4: two readably different windups then two release poses. In that move it raises a stubby paw to cheer, crouches together on both legs then pokes one paw outward with a tiny warm star; preserve its blue white crown. Row 5: two windups followed by two releases for the clearly different secondary move, where it first reaches deeply into the satchel with both paws with a brave frown, then unfolds and fans three kraft ticket slips to the left like a neat map, each effect is attached to the lead paw and all sizes stay constant."
+    },
+    {
+      "monsters": [
+        "qq_yellow_face",
+        "elegant_penguin"
+      ],
+      "visual_references": [
+        "https://upload.chinaz.com/2023/1110/6383521396853175362074249.png",
+        "https://zdimg.lifeweek.com.cn/h5/sys/img/20259/20260102174003998_4cfdc8b10691462ab6c266838f5fbe09.jpg"
+      ],
+      "style_reference": "assets/generated/tideward/skate-cat.png",
+      "tool": "built-in imagegen",
+      "transparent_background": true,
+      "prompt": "Create an original pixel RPG sprite atlas based on the indicated reference images. The first two images are the individual older cartoon, video, or meme VISUAL REFERENCES, mapped to the rows below. Third image shows STYLE ONLY: compact warm 16-bit pixel clusters and dark purple-brown ink outlines of an established original handheld pixel RPG. Keep the first two visual identities distinct and do not include the skateboard cat or hat from the style image. Create fresh studio/game wardrobe, no existing game character costume or published game sprites. No original photo pixels, logos, graphic labels, captions, letters, UI, decorative backgrounds or backgrounds copied from any reference.\nStrict regular grid FOUR columns × FIVE rows (TWENTY sprites), exactly one full-body sprite in each equally spaced cell on a 2:3 portrait transparent RGBA canvas. Keep both character designs, costume, anatomy, color, orientation and foot levels identical within their own rows. Fixed shallow three-quarter LEFT facing view throughout. Give wide clear transparent gutters on all sides. Body volume and smaller shadows strictly inside silhouette. Pixel-art clusters, transparent alpha outside. Do not bake a shadow floor, glow, fog, checkerboard or background color. Only very compact effects next to character. Readable attack holds vs release poses, distinct foot movement in the idle row. All twenty poses in the assigned order.\nRows 1 through 2: Source image 1 is the visual source for these rows. Reference its recognizable structure and gesture, such as QQ 小黄脸表格里的圆黄色轮廓、粗眼嘴和夸张表情，画成可行动的豆形小人. Paint the sprite with new RPG styling, do not embed source photo pixels or source lettering. The original pixel design is plain round mustard-yellow QQ reaction-style bean creature with bold dark squinting eyebrow and mouth shapes matching the familiar emoji grid, tiny midnight blue feet and two stubby mustard arms; covers the mouth or eyes expressively with one mitten, no logo, no printed UI. Row 1: idle blink, idle alert, walking pose A, walking pose B. Row 2: two readably different windups then two release poses. In that move it covers its eyes with a mitten and peeks through two fingers in different positions, then reveals its eyes and makes a wide round shout with a compact reddish-orange reaction burst.\nRows 3 through 5: Source image 2 is the visual source for these rows. Reference its recognizable structure and gesture, such as 黑白椭圆、厚方框墨镜、一鳍叉腰、一鳍端白色马克杯. Paint the sprite with new RPG styling, do not embed source photo pixels or source lettering. The original pixel design is compact oval-bodied upright black and gray-white penguin with thick black square sunglasses, yellow beak and tiny web feet, one flipper bent akimbo and one holding a plain white mug with a handle at the belly. Small slate tie clip is the only added clothing. Keep flippers and relaxed lean silhouette. Row 3: idle blink, idle alert, walking pose A, walking pose B. Row 4: two readably different windups then two release poses. In that move it leans to the left and pushes up the glasses with one flipper, then strikes forward using a controlled half-turn and a small compact silver contact star. Row 5: two windups followed by two releases for the clearly different secondary move, where it raises the white mug for a deliberate sniff with one flipper and slightly lifts its beak, holds its other flipper horizontal and swipes a compact cool frost arc from the mug, then settles into an obviously braced flippers-crossed guard behind the mug."
+    },
+    {
+      "monsters": [
+        "chiikawa_cloud",
+        "fire_fan_inspector"
+      ],
+      "visual_references": [
+        "https://pbs.twimg.com/media/FNEsouhVIAUGqOs?format=jpg&name=large",
+        "https://www.snk-corp.co.jp/us/games/kof-xv/characters/img/character_mai.png"
+      ],
+      "style_reference": "assets/generated/tideward/skate-cat.png",
+      "tool": "built-in imagegen",
+      "transparent_background": true,
+      "prompt": "Create an original pixel RPG sprite atlas based on the indicated reference images. The first two images are the individual older cartoon, video, or meme VISUAL REFERENCES, mapped to the rows below. Third image shows STYLE ONLY: compact warm 16-bit pixel clusters and dark purple-brown ink outlines of an established original handheld pixel RPG. Keep the first two visual identities distinct and do not include the skateboard cat or hat from the style image. Create fresh studio/game wardrobe, no existing game character costume or published game sprites. No original photo pixels, logos, graphic labels, captions, letters, UI, decorative backgrounds or backgrounds copied from any reference.\nStrict regular grid FOUR columns × FIVE rows (TWENTY sprites), exactly one full-body sprite in each equally spaced cell on a 2:3 portrait transparent RGBA canvas. Keep both character designs, costume, anatomy, color, orientation and foot levels identical within their own rows. Fixed shallow three-quarter LEFT facing view throughout. Give wide clear transparent gutters on all sides. Body volume and smaller shadows strictly inside silhouette. Pixel-art clusters, transparent alpha outside. Do not bake a shadow floor, glow, fog, checkerboard or background color. Only very compact effects next to character. Readable attack holds vs release poses, distinct foot movement in the idle row. All twenty poses in the assigned order.\nRows 1 through 2: Source image 1 is the visual source for these rows. Reference its recognizable structure and gesture, such as 圆圆白团、两只小圆耳、浅粉三笔腮红和抿嘴神情. Paint the sprite with new RPG styling, do not embed source photo pixels or source lettering. The original pixel design is tiny pearl-white soft-bodied round cloud mascot with two distinct very small rounded white ears, almost no neck, thin dark eyebrows relaxed above bead eyes, three pink cheek hatch marks each side and a tiny closed smile. Original modest sage-green pocket and small mint safety pennant for the mine tester, no themed canon props. Row 1: idle blink, idle alert, walking pose A, walking pose B. Row 2: two readably different windups then two release poses. In that move it wipes one eye, clutches the pennant with both small paws while trembling visibly, then steps bravely forward to swat using the plain mint flag and one ivory dust spark, returns to a steadier quiet stance.\nRows 3 through 5: Source image 2 is the visual source for these rows. Reference its recognizable structure and gesture, such as 官方人形参考的深色高束发、折扇和发力姿态；以原创巡检服、人物比例与火焰帧改编. Paint the sprite with new RPG styling, do not embed source photo pixels or source lettering. The original pixel design is an original human female game QA field inspector with an athletic compact low chibi silhouette, high black-brown ponytail and two loose strands, taupe warm brown skin, a practical fitted vermilion canvas inspector jacket with a copper clasp, graphite loose narrow work trousers and tidy rust boots. A lacqured plum folding fire fan held in her right hand. Modest field clothing, no markings or logos, very specific clear human eyes and consistent detailed fingers as pixel clusters. Row 3: idle blink, idle alert, walking pose A, walking pose B. Row 4: two readably different windups then two release poses. In that move it first draws back her CLOSED folding fan beside her elbow while stepping with offset boots, then flicks the CLOSED fan forward horizontally left in a precise short strike with a tiny amber contact star and recovers with the fan low. Row 5: two windups followed by two releases for the clearly different secondary move, where it first holds the OPEN ochre-plum fan above her head, ponytail high, then crouches to coil and finally spins the open fan forward across her left side with a compact bright flame arc in release A and lowers one knee while fanning a tiny secondary flame arc in release B.",
+      "alpha_cleanup_prompt": "Precision image editing for a game production asset. The exact provided image is the EDIT TARGET. Remove the full pale grey studio lighting, hazy vignette, shadow floor, and any backing in EVERY gap including outside closely around the characters. Output true transparent RGBA, hard blank transparent pixels touching the existing silhouettes, plus the original crisp pixel antialias only at the actual character edge. Sample transparency in corners and in the gap between EVERY tile. Keep the original 4 column by 5 row regular layout, framing, proportions, poses, foot levels, cream-white and mint colors on the little round-eared creature in the top two rows, plus the original human red work-jacket graphite trousers, tied long dark hair and open/closed fan sprites in the bottom three rows. Preserve all 20 whole sprites exactly with their original body shapes and placement, orange fire pixels and tiny impact stars. Remove only the background. Do not alter face expressions or redraw the silhouette. No white/gray fill outside the character, no fake checkerboard, no background, no glow. Maintain the dark drawn strokes and all original cells."
+    },
+    {
+      "monsters": [
+        "yellow_chick",
+        "snow_king"
+      ],
+      "visual_references": [
+        "docs/references/tideward/yellow-chick-suspect.png",
+        "https://oss.mxbc.com/uploads/images/202508/9d480354bc675ef4ed43ab456ef7a17b.png"
+      ],
+      "style_reference": "assets/generated/tideward/skate-cat.png",
+      "tool": "built-in imagegen",
+      "transparent_background": true,
+      "prompt": "Generate a transparent crisp 16-bit production animation sprite sheet for an original Chinese handheld RPG, using source 1 and source 2 for character features and source 3 strictly for style, accurate small pixel clusters and tight ink outlines. Fresh original poses and pixel artwork. All poses are full-body, face screen left in a consistent slight three-quarter profile, same proportions, costume, facial features, horizontal center and a common ground contact line within the cell. Strict grid four columns by five equally spaced rows. Exactly 20 sprites, one per cell, on true transparent RGBA. Wide transparent gutters, no borders, no captions, no screenshot marks, no logos, no solid or wispy studio backdrop, no floor or large detached effects. Keep each effect entirely inside its assigned cell as a few bright crisp pixels.\nRows 1 and 2 are only the original RPG reinterpretation of reference 1, the supplied little yellow chick with the deeply skeptical side-eye, half-lidded pale angular eyes with plummy dark outline, orange-brown beak in a knowing smirk, red circle patches on the cheeks, one little raised feather crest, and the open pale jade-green blue booklet held in both wings. Keep the green booklet and incredulous eyelids in all poses. Do not include any text from the meme. Row 1 is skeptical squint idle, suspect something idle, small left step, small right step. Row 2 is the distinct Doubtful Look move: rounds up the front shoulder over the booklet, snaps it slightly shut and eyes across the edge, abruptly leans left narrowing the brows with a compact ivory-blue page accent, then tilts the open booklet back into the smirk. Two tells followed by two releases.\nRows 3–5 are only the original pixel adaptation of reference 2, the recognizable Snow King snowman mascot. Clean pearly white round two-part shape, a small white crown with three black-edged round lobes, blue dot eyes, warm orange nose, a little red cheek and short rich red cape, carrying a tall gold-waffle and soft white ice-cream-on-top scepter. Make a tiny sea-blue frozen-tester button on the original red cloak clasp. Retain the same head and scepter design across all twelve poses. Row 3 closed-eye idle, open-eyed idle, walking A and B with slightly alternating feet and cape easing. Row 4 the close strike: two different forward-lean windups with ice cream scepter tilted back, then two release movements with a low scepter tap on screen-left and one sharp blue crystal twinkle. Row 5 independent frozen swirl: two windups lifting the whole cone above shoulder level and drawing long white energy to the spiral, then two visibly different releases swinging a short pale aqua cold curl toward screen left at chest level. Render in limited explicit pixel colors with clean cutout edge. Do not incorporate brand logos, lettering, music icons, scenery, painted studio lights, or anything from the reference cat on a skateboard."
+    },
+    {
+      "monsters": [
+        "luo_xiaohei",
+        "heixiu"
+      ],
+      "visual_references": [
+        "https://luoxiaohei-movie.com/tv/assets/img/chara_01.jpg",
+        "https://luoxiaohei-movie.com/assets/img/character/photo_01-3.jpg"
+      ],
+      "heixiu_reference_crop": [
+        203,
+        119,
+        274,
+        184
+      ],
+      "style_reference": "assets/generated/tideward/skate-cat.png",
+      "tool": "built-in imagegen",
+      "transparent_background": true,
+      "prompt": "Create one original transparent pixel-game animation atlas for a warmly rendered 16-bit handheld RPG. Reference 1 is an official animation still as visual reference for Luo Xiaohei as a black CAT in the assigned rows. Reference 2 isolates a tiny separate black tail creature Heixiu from an official film still, use its own face and distinct little shape in the assigned rows. Reference 3 is only our established game style guide, compact chunky ink-purple outlines and small pixel clusters, no appearance of its skateboard, hat or character. Do not use any original photo pixels or scenery.\nStrict even grid of exactly FOUR columns × FIVE rows, total 20 independent intact whole sprites, each centered at the horizontal midpoint of its equal cell. Same feet ground anchor for all poses of each creature. True RGBA background that is completely transparent everywhere between and around the cutouts, no colored smoky lighting, no dark floor, drop shadow, text, backgrounds or checker patterns. Wide clear gutters and compact nearby effects within one cell. Draw crisp clusters and rich indigo-black inside silhouettes for contrast on a dark game map. Consistent face direction is screen LEFT in a shallow three-quarter view.\nRows 1–3: black-cat Xiaohei in original new pixel art with tiny compact dark body, two huge light pale lime-cream eyes with black pupils, short dark triangular ears with muted woodland-green inner panels, and one clearly long supple tapering tail. One tiny leaf clasp at neck. Same pale huge oval eyes, tuft-free silhouette and tail in every frame. Row 1 two idles (squint, alert) and two distinct walking strides with opposite paws extending. Row 2 two clearly different low crouches winding up with a forepaw loaded and the tail rising, then two releases leaning left for a sharp short pounce, one little bluish impact fleck. Row 3 a separate defensive tail move. First two frames pause and coil the tail up visibly above its back; then it wraps the long dark tail most of the way in front of the forelegs with a small cold crescent accent, ending in a distinct snug circular guarded posture.\nRows 4–5: Heixiu, matching the little black ball in reference 2. Smaller than the black kitten, a simple almost round soot-indigo ball, with the two characteristic very large cream-green rings around black eyes, one subtly smaller in this perspective, and a tiny dark silhouette nub on the lower edge. No cat ears, no full tail, no attire, clear separation from the large black kitten. Both round eyes belong on the same curved face. Row 4: two idles low (tiny blink, bright stare) and two opposite roll/bob alternations along the ground. Row 5: two compact distinct squash-down windups followed by two spring-and-recover releases, round ball rolling left with a short cyan momentum slash, outline still confined within its cell. Do not place a kitten or a second ball within any tile. Maintain exact cell count, cutout edges, and facing."
+    }
+  ]
+}

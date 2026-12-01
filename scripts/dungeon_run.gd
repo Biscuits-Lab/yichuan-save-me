@@ -136,6 +136,7 @@ var muted: bool = false
 var show_fps: bool = false
 
 func _ready() -> void:
+	muted = AudioServer.is_bus_mute(0)
 	var base: Font = load("res://assets/fonts/NotoSansSC.ttf")
 	var weight_tag: int = TextServerManager.get_primary_interface().name_to_tag("wght")
 	var regular := FontVariation.new()
@@ -2149,6 +2150,9 @@ func toggle_inventory() -> void:
 func start_sandbox() -> void:
 	get_tree().change_scene_to_file("res://scenes/sandbox.tscn")
 
+func start_tideward() -> void:
+	get_tree().change_scene_to_file("res://scenes/tideward.tscn")
+
 func _unhandled_input(event: InputEvent) -> void:
 	pad.observe(event)
 	if event is InputEventJoypadButton or event is InputEventJoypadMotion:
@@ -2184,6 +2188,8 @@ func gamepad_input(event: InputEvent) -> void:
 		JOY_BUTTON_X:
 			if state == "inventory":
 				view.overlay.open_focused_item()
+			elif state == "title":
+				start_tideward()
 		JOY_BUTTON_Y:
 			if state == "title":
 				start_sandbox()
@@ -2243,6 +2249,8 @@ func keyboard_shortcut(code: int) -> void:
 			start_run()
 		elif code == KEY_B:
 			start_sandbox()
+		elif code == KEY_C:
+			start_tideward()
 		elif code in [KEY_LEFT, KEY_A]:
 			selected_weapon = posmod(selected_weapon - 1, 4)
 		elif code in [KEY_RIGHT, KEY_D]:

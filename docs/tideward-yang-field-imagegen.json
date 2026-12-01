@@ -1,0 +1,124 @@
+{
+  "character_id": "yang",
+  "name": "杨梓亮",
+  "date": "2026-11-30",
+  "role": "《未刊之路》研发办公室提审负责人",
+  "generator": "OpenAI 内置 imagegen",
+  "transparent_background": true,
+  "prompt": "Identity-preserving sprite edit for the 2D pixel RPG 《未刊之路》. Image 1 is the sole character to redraw: office build reviewer Yang Ziliang, dark charcoal swept messy hair with a small lifted forelock, dark rectangular eyeglass frames and visible warm eyes, thoughtful slightly strict smile, white shirt, fitted navy suit, clear deep-red tie, black shoes. Preserve his gold-capped pen in the hand at screen left and gold-edged brown review clipboard with cream paper in the hand at screen right, small abstract check marks only. Image 2 is a ruler for body proportions and pixel-cluster style only. Do not copy its goggles, brown hair, clothing, backpack, screen or its turned stance. Produce ONE complete character, one still front-facing standing field sprite viewed mildly from above. Correct the overlarge head in image 1. Aim for 2.15 heads tall, from top hair to bottom of shoe. Hair crown to bottom of chin is 45–47% of height EVEN INCLUDING the forelock; chin-to-sole is the other 53–55%. Target equivalent to 15 px of head and 17 px of shoulders, torso, legs & shoes in a 32 px tall game figure. Head width about 17–18 units, shoulder width ~17, full character including pen and board ~26–28 units. Both feet on one baseline, leave clearly legible jacket, shirt collar, red tie, two trouser legs and shoes. Hold clipboard near the hip off to the side, top below the chin, not in front of the neck. Keep the original character's downward-looking camera, identity, confident stance and dark ink outlines; limited grouped navy shadows, clustered slate highlights, clean nearest-neighbor pixel art consistent with the second sprite. Crisp economic details at small scale. Full body centered, close framing with modest even transparent padding. Real RGBA transparent exterior, no ground shadow, no scenery, no glow, no labels, no typography, no panels, no grids, no ruler, no second character, no inset. The output is only Yang's corrected field portrait.",
+  "references": [
+    {
+      "role": "角色身份、朝向、服装与道具",
+      "path": "output/handoffs/角色组-杨梓亮-20261130/杨梓亮-原画裁片.png"
+    },
+    {
+      "role": "阿渡的身高、头部比例与描边",
+      "source": "res://assets/generated/dungeon/cast.png",
+      "frame_zero_based": 0
+    }
+  ],
+  "source_image": {
+    "file": "output/handoffs/角色组-杨梓亮-20261130/杨梓亮-新版生成原画.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "sha256": "88f84f802e11bae9b16732b3b3d7cfcdd355cc41d8f10988efbba7c70e314d27",
+    "crop_xywh": [
+      312,
+      80,
+      656,
+      1104
+    ],
+    "packing": "Godot Image 的 Lanczos 四倍缩小。最后将透明度小于 8/255 的像素清零。"
+  },
+  "game_image": {
+    "file": "res://assets/generated/tideward/npcs/yang-reviewer.png",
+    "size": [
+      164,
+      276
+    ],
+    "frame_zero_based": 0,
+    "dialog_portrait_recommended_xywh": [
+      3,
+      1,
+      144,
+      129
+    ],
+    "field_sampler_xywh": [
+      2,
+      2,
+      158,
+      270
+    ],
+    "sha256": "ee44af31d023d5d29604de86c3eef0dd57ae508666c9c3d478586db8bd261910",
+    "imported_rgba_sha256": "d3bff54f102296a6296a2b1b804c782910012adede71f4e4053284d801b9979c"
+  },
+  "field": {
+    "pose": "朝前站立、持笔与评审板，另有呼吸姿势",
+    "cell": [
+      30,
+      34
+    ],
+    "frames": "前两格分别为站姿、呼吸。后两格为对应姿势的交互描边。",
+    "foot_xy": [
+      15,
+      33
+    ],
+    "head_measurement": "站姿，从发尖到下巴。含耳侧发梢、镜框，排除肩领、笔与评审板。人工取界约有 1 像素误差。",
+    "head_xywh": [
+      5,
+      1,
+      17,
+      15
+    ],
+    "height_px": 32,
+    "heads": 2.13,
+    "previous_head_xywh": [
+      2,
+      1,
+      23,
+      20
+    ],
+    "previous_heads": 1.6,
+    "comparison_role": {
+      "id": "apprentice",
+      "name": "阿渡",
+      "head_wh": [
+        18,
+        15
+      ],
+      "height_px": 32,
+      "heads": 2.13
+    },
+    "idle_strip": "output/handoffs/角色组-杨梓亮-20261130/杨梓亮-新版探索待机.png"
+  },
+  "office_actions": "docs/tideward-yang-office-actions.json",
+  "verification": {
+    "engine": "Godot 4.5.2",
+    "location": "研发办公室",
+    "viewport": [
+      1280,
+      720
+    ],
+    "npc_foot_world": [
+      665,
+      333
+    ],
+    "npc_foot_screen": [
+      728,
+      471
+    ],
+    "camera_xywh": [
+      267,
+      75.25,
+      700,
+      393.75
+    ],
+    "screen_comparison": "同一缩放与机位。站姿和呼吸的脚点一致。两姿分别核对 1299、1255 个实机像素，颜色通道误差最大 1/255。",
+    "proof": "output/handoffs/角色组-杨梓亮-20261130/杨梓亮-比例修订对照.png",
+    "source_and_export": "日常源码与按 Windows Desktop 预设生成的资源包具有相同的 113 个角色量尺样本与 51 张导入图集。",
+    "release": "核对时默认启动包 v0.13.1 使用旧版杨梓亮，其余 68 个角色的 112 帧取样与源码一致。",
+    "tests": "无缓存导入及主菜单初始化、隔离桌面菜单与办公室实拍、探索回归 811 项通过。"
+  }
+}

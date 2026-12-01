@@ -95,6 +95,14 @@ def write_bundle(exe: Path, bundle: Path) -> None:
         for document in (
             "sandbox-mode.md", "sandbox-self-check.md", "sandbox-adventure.md",
             "sandbox-priest-imagegen-prompt.txt", "sandbox-system-fault-imagegen.md",
+            "tideward-imagegen-prompts.json",
+            "tideward-road-imagegen.json",
+            "tideward-world-expansion-imagegen.json",
+            "tideward-interiors-imagegen.json",
+            "tideward-inner-world-imagegen.json",
+            "tideward-monster-sources.json",
+            "tideward-trending-meme-sources.json",
+            "references/tideward/yellow-chick-suspect.png",
         ):
             archive.write(ROOT / "docs" / document, "docs/" + document)
         for license_path in (ROOT / "assets/fonts").glob("*-OFL.txt"):
@@ -107,8 +115,8 @@ def main() -> None:
     fetch_template()
     build = ROOT / "build"
     build.mkdir(exist_ok=True)
-    exe = build / "windows-v0.7.1/毅川救我.exe"
-    bundle = build / "毅川救我-v0.7.1-地牢与沙盒-Windows-x64.zip"
+    exe = build / "windows-v0.13.2-preview.1/毅川救我.exe"
+    bundle = build / "毅川救我-v0.13.2-preview.1-未刊之路序章-Windows-x64.zip"
     with tempfile.TemporaryDirectory(prefix=".windows-build-", dir=build) as staging:
         staged_exe = Path(staging) / exe.name
         run_godot(

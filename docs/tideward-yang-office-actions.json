@@ -1,0 +1,103 @@
+{
+  "id": "yang",
+  "name": "杨梓亮",
+  "date": "2026-11-30",
+  "scope": "《未刊之路》研发办公室的提审负责人，单角色行为样板。",
+  "generator": "OpenAI 内置 imagegen",
+  "transparent_background": true,
+  "prompt": "Use case: identity-preserve. One production transparent pixel RPG sprite sheet, a strict 3-column × 2-row grid of EXACTLY SIX complete isolated figures of the SAME office reviewer from the supplied identity master. Image 1 is the canonical 2.13-heads-tall Yang Ziliang: dark charcoal wavy forelock, rectangular glasses with warm eyes, navy waistcoat over white sleeves, red necktie, black trousers and shoes, gold pen held in anatomical right hand (screen left when facing the viewer), gold-framed cream clipboard in the other hand. Preserve the same hair, compact graphic palette, ink outline, proportions, jacket length and shoe scale in every frame. Hair crown to chin is 46–47 percent of sole-to-crown standing height, lower body 53–54 percent. Mildly overhead RPG field viewpoint. Clear chunky pixel clusters at a 32-pixel display height. Landscape sheet with 3 evenly spaced columns and 2 evenly spaced rows. Every character stays within its own equal cell with ample fully transparent gutters, no touching. All six characters same full-body height, aligned sole baseline within every row. TOP ROW full front, keeping feet perfectly stationary and torso nearly still, animate strictly left to right: (1) LOOK: gaze down over glasses, lift clipboard upward at chest, gold pen still outside the paper. (2) MARK: tilt head slightly down and cross writing hand to the clipboard, the nib visibly touching a checkbox; keep face exposed. (3) FINISH: tip moved down the card, small wrist follow-through, raise gaze and hold the clipboard. Make the board and forearms move enough to read at 32px, retain body width. BOTTOM ROW all face and travel toward the viewer's RIGHT (right-facing 3/4 side, glasses, forelock and red tie visible); same natural walking cycle, no running: left foot forward and right foot trailing; a narrow passing pose with feet closer; opposite foot forward and trailing heel lifted. Meaningfully alternate knees and shoe silhouettes, keep the board under one arm and the pen in the other. Flat transparent exterior. NO text, labels, arrows, guides, borders, shadows on the ground, background, scene, or additional characters.",
+  "reference": "res://assets/generated/tideward/npcs/yang-reviewer.png",
+  "reference_sha256": "ee44af31d023d5d29604de86c3eef0dd57ae508666c9c3d478586db8bd261910",
+  "generated_source": "output/handoffs/角色组-杨梓亮-20261130/杨梓亮-办公室动作生成稿.png",
+  "generated_source_sha256": "92285a3a8f31ced620b57b5df3acbf327faf75c9fdca8ecd5341016625165e29",
+  "asset": "res://assets/generated/tideward/npcs/yang-office-actions.png",
+  "asset_sha256": "ec88c6c1edc74597f0a4e64c5889c14a80d56c44377eff6b22eb15dceef86eff",
+  "production": {
+    "raw_size": [
+      1536,
+      1024
+    ],
+    "raw_crop_xywh": [
+      [
+        97,
+        6,
+        410,
+        490
+      ],
+      [
+        578,
+        6,
+        410,
+        490
+      ],
+      [
+        1058,
+        6,
+        410,
+        490
+      ],
+      [
+        95,
+        525,
+        410,
+        480
+      ],
+      [
+        576,
+        525,
+        410,
+        480
+      ],
+      [
+        1056,
+        525,
+        410,
+        480
+      ]
+    ],
+    "processing": "每格补齐隐藏边缘颜色，以 Lanczos 降采样到 30 × 32。透明度按 145/255 二值化，写入 30 × 34 画布的第 1 行，0 起算。",
+    "atlas_size": [
+      180,
+      34
+    ],
+    "columns": 6,
+    "cell": [
+      30,
+      34
+    ],
+    "anchor": [
+      15,
+      33
+    ],
+    "native_standing_height": 32,
+    "zero_based_frames": [
+      "低头举板",
+      "纸上勾选",
+      "抬眼收笔",
+      "右行迈步",
+      "经过中位",
+      "换脚迈步"
+    ],
+    "travel": "朝右使用源帧，朝左水平翻转；按移动距离播放 3、4、5、4。"
+  },
+  "behavior": {
+    "script": "res://scripts/tideward_yang_patrol.gd",
+    "route": [
+      "评审席前 (665, 333)",
+      "投影屏右侧 (711, 318)",
+      "西侧过道 (623, 318)",
+      "返回评审席前"
+    ],
+    "movement": "步速 30 世界像素/秒，每站停留 3.7 秒。靠近交互距离时停脚，离开后接续原路。",
+    "idle": "停站后 0.38 秒低头看单，1.22 秒落笔，2.38 秒抬眼收笔，3.15 秒恢复原站姿。",
+    "speech": "在停站时轻声念一句。每句可显示 2.5 秒，两句起点最少相隔 7.5 秒。按 QA 未签、已签、已放行选择台词。正式交谈、菜单和战斗期间隐藏气泡。",
+    "interaction": "实时脚点供绘制、碰撞、交互提示及鼠标点击共用。各存档进入时从工位开始，若玩家存档就在工位，则从路线下一站开始。"
+  },
+  "verification": {
+    "test": "res://tools/test_tideward_yang_patrol.gd",
+    "checks": "角色行为 26 项在日常工程和独立 Windows 资源包均通过。探索回归 811 项、地图布局 60 项、存档 23 项通过。",
+    "recording": "Godot Movie Maker 以每秒 30 帧从 Windows 验收资源包连续录制，游戏视口 1280 × 720。成片共 842 帧，右栏显示同一画面的 3 倍局部。",
+    "timestamps_s": {"first_remark": 0.53, "right_stop": 5.33, "west_stop": 12.0, "second_remark": 12.57, "return_to_seats": 17.23, "dialogue_opens": 22.27, "dialogue_closes": 25.33},
+    "video": "output/handoffs/角色组-杨梓亮-20261130/杨梓亮-办公室巡逻实机.mp4"
+  }
+}

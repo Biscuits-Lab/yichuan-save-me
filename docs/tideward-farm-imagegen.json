@@ -1,0 +1,12 @@
+{
+  "generator": "OpenAI ImageGen built-in",
+  "assets": [
+    {
+      "path": "assets/generated/tideward/farm/field-objects.png",
+      "transparent_background": true,
+      "mode": "generate",
+      "prompt": "Use case: production sprite atlas for the in-world food garden of an original cozy Chinese 16-bit pixel RPG. Output one true transparent RGBA image with a 4-column by 2-row even grid, 8 isolated tiny objects, four across each row, evenly centered with ample clear gutters. Every object entirely in its own cell, no borders, labels, numbers, scenery or interface. Ground-level 3/4 top-down RPG perspective with light from above left and crisp hand-placed pixel clusters. Each drawing is simple and dense enough to read at 22–65 screen pixels, with dark amber outlines and warm earthy garden colors. Order is strict. Top row left to right: one flat shallow rectangular patch of dry brown garden soil with sparse green weeds and two small stones; one flat shallow rectangular patch of warm dark freshly tilled garden soil showing three very subtle furrows, same width and length in the frame as first tile; a small low tuft of three just-emerged bright green seedlings; an older young seedling with five distinct leaves. Bottom row left to right: a small mature head of Chinese bok choy with lime green leaves and pale stems; a low round plant with three bunches of small red forest berries; a small yellow-green round salt melon resting low among dark sprawling vine leaves; one compact beige tied sack of garden seeds with a couple loose seeds beside its base. Only the two soil slabs in row 1 have ground pixels. Each other crop is a clean cutout with crisp opaque pixel-art clusters and alpha 0 outside the plant. No baked drop shadow on the transparent canvas. All four plant types keep a clear root base so the game can place two plants across a miniature plot.",
+      "usage": "供田块、不同生长阶段、种子袋和农产交易使用的 4×2 透明图集。"
+    }
+  ]
+}

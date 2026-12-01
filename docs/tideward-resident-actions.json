@@ -1,0 +1,2765 @@
+{
+  "game": "未刊之路",
+  "asset": "res://assets/generated/tideward/npcs/resident-field-actions.png",
+  "sha256": "222011403ce6863027398fb642a0dc30eea86b08b4cde76447e7414e1b27a19a",
+  "generator": "OpenAI imagegen",
+  "date": "2026-11-30",
+  "source_archive": "output/handoffs/角色组-地图居民行动-20261130/22位居民-动作生成原图.zip",
+  "route_profiles": "res://scripts/tideward_resident_routes.gd",
+  "layout": {
+    "size": [
+      240,
+      748
+    ],
+    "cell": [
+      40,
+      34
+    ],
+    "anchor": [
+      20,
+      33
+    ],
+    "native_height": 32,
+    "columns": [
+      "准备动作",
+      "执行岗位动作",
+      "收势",
+      "向右迈步",
+      "并步",
+      "换脚迈步"
+    ],
+    "source_order": "3 列 × 2 行，上排为岗位动作，下排为向右步态。",
+    "processing": "按不透明主体和脚底重心裁切，以原角色头宽校正宽度，Lanczos 采样，145/255 二值化透明度，脚底统一落在第 33 行边界。向左行走时镜像。"
+  },
+  "residents": [
+    {
+      "id": "rhode",
+      "name": "罗德",
+      "map": "研发办公室",
+      "room": "",
+      "site": "office/",
+      "row": 0,
+      "work": "工单对号",
+      "route": [
+        {
+          "place": "工单架",
+          "world_foot": [
+            222,
+            253
+          ]
+        },
+        {
+          "place": "分派过道",
+          "world_foot": [
+            262,
+            241
+          ]
+        },
+        {
+          "place": "回单位",
+          "world_foot": [
+            248,
+            271
+          ]
+        }
+      ],
+      "speed": 31,
+      "before": [
+        "先按工位分一摞。",
+        "这张少了接单人。",
+        "回单夹在蓝页里。"
+      ],
+      "milestone": "qa",
+      "after": [
+        "验收单别折角。",
+        "签好的单放上层。",
+        "这一摞送评审室。"
+      ],
+      "reference": "res://assets/generated/tideward/npcs/work-order-cast.png",
+      "reference_sha256": "c3502db0e131aed6fd62630ab72ec573f34c1f41ccf30617b695ce2622bcbbc6",
+      "source_rect": [
+        416,
+        0,
+        208,
+        232
+      ],
+      "generated": "rhode.png",
+      "generated_size": [
+        1536,
+        1024
+      ],
+      "generated_sha256": "4674cdbb4724315e8d8971277987296847529f747903ac0fcc34dca891125839",
+      "prompt": "Use case: identity-preserve. Production transparent pixel-RPG animation atlas for ONE map resident 罗德. The single supplied reference is the authoritative in-game body, face, clothing, equipment, relative head size, palette, and drawing style. Preserve it exactly while animating. Native height 32 units; head including hair/hat approximately 15 units wide and 13 units high, do not enlarge the head. Output ONE 3-COLUMN by 2-ROW transparent sprite sheet, SIX complete full-body figures of this SAME character arranged on an even grid with transparent margins between cells. Top row, front-facing at a mild RPG overhead angle, feet stay planted at the same baseline: tabby cat dispatch clerk holding an upright clipboard; look down at the job slip, tap one specific checkbox with a paw, then hold the signed slip out slightly and look up — show the three distinct key poses, one per cell, left to right. Hands and prop should visibly move, face remains legible. Bottom row, 3/4 side view looking and walking to the viewer's RIGHT with the same clothing and prop: lead foot forward; narrow passing pose; opposite foot forward with trailing heel raised. Keep step silhouettes distinct. Anchor shoes, crown height, knees and palette consistent between all six, matching the identity reference and the actual 32px hero. Clean chunky pixel clusters, readable at small size. No labels, scene, boxes, gridlines, ground, drop shadows or additional characters. Truly transparent exterior RGBA.",
+      "pack": [
+        {
+          "crop": [
+            93,
+            28,
+            331,
+            448
+          ],
+          "width": 22,
+          "x": 8
+        },
+        {
+          "crop": [
+            576,
+            33,
+            326,
+            443
+          ],
+          "width": 22,
+          "x": 8
+        },
+        {
+          "crop": [
+            1058,
+            22,
+            391,
+            454
+          ],
+          "width": 25,
+          "x": 9
+        },
+        {
+          "crop": [
+            93,
+            543,
+            351,
+            450
+          ],
+          "width": 23,
+          "x": 7
+        },
+        {
+          "crop": [
+            606,
+            542,
+            316,
+            451
+          ],
+          "width": 21,
+          "x": 10
+        },
+        {
+          "crop": [
+            1088,
+            543,
+            345,
+            450
+          ],
+          "width": 23,
+          "x": 7
+        }
+      ],
+      "video_start_frame": 0,
+      "video_start_seconds": 0.0
+    },
+    {
+      "id": "jiahao",
+      "name": "嘉豪",
+      "map": "研发办公室",
+      "room": "",
+      "site": "office/",
+      "row": 1,
+      "work": "试扳手",
+      "route": [
+        {
+          "place": "工具箱",
+          "world_foot": [
+            197,
+            312
+          ]
+        },
+        {
+          "place": "补给架",
+          "world_foot": [
+            235,
+            316
+          ]
+        },
+        {
+          "place": "发放台",
+          "world_foot": [
+            205,
+            334
+          ]
+        }
+      ],
+      "speed": 30,
+      "before": [
+        "扳口再收一格。",
+        "探针装够三支。",
+        "扳手回原槽。"
+      ],
+      "milestone": "qa",
+      "after": [
+        "回归前再查一遍。",
+        "给伙伴多备一盒。",
+        "有松动就叫我。"
+      ],
+      "reference": "res://assets/generated/dungeon/jiahao.png",
+      "reference_sha256": "e2820d8c5c4be400402c44e327ba8eff094fddb181ca020631ee22e84e5d55b0",
+      "source_rect": [
+        0,
+        0,
+        887,
+        887
+      ],
+      "generated": "jiahao.png",
+      "generated_size": [
+        1536,
+        1024
+      ],
+      "generated_sha256": "6d9fe0faf8be39f6bdf6ad90b56b8dd891bc72cb1a3b7ba6a12d516b832cc37a",
+      "prompt": "Use case: identity-preserve. Production transparent pixel-RPG animation atlas for ONE map resident 嘉豪. The single supplied reference is the authoritative in-game body, face, clothing, equipment, relative head size, palette, and drawing style. Preserve it exactly while animating. Native height 32 units; head including hair/hat approximately 16 units wide and 13 units high, do not enlarge the head. Output ONE 3-COLUMN by 2-ROW transparent sprite sheet, SIX complete full-body figures of this SAME character arranged on an even grid with transparent margins between cells. Top row, front-facing at a mild RPG overhead angle, feet stay planted at the same baseline: mechanic wearing goggles and navy coveralls; raise the wrench over the toolbox, rotate it to check the jaw, then hook it back over the toolbox handle — show the three distinct key poses, one per cell, left to right. Hands and prop should visibly move, face remains legible. Bottom row, 3/4 side view looking and walking to the viewer's RIGHT with the same clothing and prop: lead foot forward; narrow passing pose; opposite foot forward with trailing heel raised. Keep step silhouettes distinct. Anchor shoes, crown height, knees and palette consistent between all six, matching the identity reference and the actual 32px hero. Clean chunky pixel clusters, readable at small size. No labels, scene, boxes, gridlines, ground, drop shadows or additional characters. Truly transparent exterior RGBA.",
+      "pack": [
+        {
+          "crop": [
+            117,
+            12,
+            288,
+            472
+          ],
+          "width": 21,
+          "x": 9
+        },
+        {
+          "crop": [
+            630,
+            12,
+            259,
+            472
+          ],
+          "width": 19,
+          "x": 9
+        },
+        {
+          "crop": [
+            1142,
+            13,
+            259,
+            471
+          ],
+          "width": 19,
+          "x": 9
+        },
+        {
+          "crop": [
+            117,
+            529,
+            286,
+            458
+          ],
+          "width": 21,
+          "x": 9
+        },
+        {
+          "crop": [
+            660,
+            529,
+            231,
+            458
+          ],
+          "width": 17,
+          "x": 12
+        },
+        {
+          "crop": [
+            1144,
+            532,
+            275,
+            456
+          ],
+          "width": 21,
+          "x": 8
+        }
+      ],
+      "video_start_frame": 167,
+      "video_start_seconds": 5.567
+    },
+    {
+      "id": "ruoyu",
+      "name": "Moon Presence 月之血姬",
+      "map": "研发办公室",
+      "room": "",
+      "site": "office/",
+      "row": 2,
+      "work": "按键验收",
+      "route": [
+        {
+          "place": "测试台",
+          "world_foot": [
+            381,
+            356
+          ]
+        },
+        {
+          "place": "右侧工位",
+          "world_foot": [
+            421,
+            346
+          ]
+        },
+        {
+          "place": "记录架",
+          "world_foot": [
+            347,
+            348
+          ]
+        }
+      ],
+      "speed": 30,
+      "before": [
+        "复现一遍看看。",
+        "先记哪颗键亮。",
+        "这格得再测。"
+      ],
+      "milestone": "qa",
+      "after": [
+        "签名的墨干了。",
+        "日志也留一份。",
+        "结果递给评审室。"
+      ],
+      "reference": "res://assets/generated/tideward/npcs/work-order-cast.png",
+      "reference_sha256": "c3502db0e131aed6fd62630ab72ec573f34c1f41ccf30617b695ce2622bcbbc6",
+      "source_rect": [
+        208,
+        232,
+        208,
+        232
+      ],
+      "generated": "ruoyu.png",
+      "generated_size": [
+        1536,
+        1024
+      ],
+      "generated_sha256": "e457cad466c6ecf7074cfa7d45b7cfb8a5c5d9abda72b6a06c4e8887d8648055",
+      "prompt": "Use case: identity-preserve. Production transparent pixel-RPG animation atlas for ONE map resident 若羽. The single supplied reference is the authoritative in-game body, face, clothing, equipment, relative head size, palette, and drawing style. Preserve it exactly while animating. Native height 32 units; head including hair/hat approximately 17 units wide and 14 units high, do not enlarge the head. Output ONE 3-COLUMN by 2-ROW transparent sprite sheet, SIX complete full-body figures of this SAME character arranged on an even grid with transparent margins between cells. Top row, front-facing at a mild RPG overhead angle, feet stay planted at the same baseline: short-haired female tester wearing a maroon coat and moon badge; raise the crescent-marked handheld tester, press its side switch with one finger, then tilt the display toward the viewer to read it — show the three distinct key poses, one per cell, left to right. Hands and prop should visibly move, face remains legible. Bottom row, 3/4 side view looking and walking to the viewer's RIGHT with the same clothing and prop: lead foot forward; narrow passing pose; opposite foot forward with trailing heel raised. Keep step silhouettes distinct. Anchor shoes, crown height, knees and palette consistent between all six, matching the identity reference and the actual 32px hero. Clean chunky pixel clusters, readable at small size. No labels, scene, boxes, gridlines, ground, drop shadows or additional characters. Truly transparent exterior RGBA.",
+      "pack": [
+        {
+          "crop": [
+            188,
+            26,
+            236,
+            453
+          ],
+          "width": 17,
+          "x": 12
+        },
+        {
+          "crop": [
+            662,
+            27,
+            221,
+            452
+          ],
+          "width": 16,
+          "x": 12
+        },
+        {
+          "crop": [
+            1130,
+            27,
+            205,
+            452
+          ],
+          "width": 15,
+          "x": 12
+        },
+        {
+          "crop": [
+            172,
+            543,
+            252,
+            447
+          ],
+          "width": 18,
+          "x": 10
+        },
+        {
+          "crop": [
+            656,
+            543,
+            228,
+            447
+          ],
+          "width": 17,
+          "x": 12
+        },
+        {
+          "crop": [
+            1125,
+            543,
+            241,
+            447
+          ],
+          "width": 18,
+          "x": 10
+        }
+      ],
+      "video_start_frame": 334,
+      "video_start_seconds": 11.133
+    },
+    {
+      "id": "steward",
+      "name": "菈雅",
+      "map": "归档村",
+      "room": "",
+      "site": "village/",
+      "row": 3,
+      "work": "展开村图",
+      "route": [
+        {
+          "place": "交接处",
+          "world_foot": [
+            334,
+            217
+          ]
+        },
+        {
+          "place": "村路口",
+          "world_foot": [
+            368,
+            209
+          ]
+        },
+        {
+          "place": "广场东沿",
+          "world_foot": [
+            356,
+            239
+          ]
+        }
+      ],
+      "speed": 28,
+      "before": [
+        "地图角又卷了。",
+        "东边路标还正。",
+        "这一折朝井边。"
+      ],
+      "milestone": "complete",
+      "after": [
+        "外测的图收好了。",
+        "给夜路留一份。",
+        "这笔是村里人补的。"
+      ],
+      "reference": "res://assets/generated/tideward/npcs/work-order-cast.png",
+      "reference_sha256": "c3502db0e131aed6fd62630ab72ec573f34c1f41ccf30617b695ce2622bcbbc6",
+      "source_rect": [
+        0,
+        232,
+        208,
+        232
+      ],
+      "generated": "steward.png",
+      "generated_size": [
+        1536,
+        1024
+      ],
+      "generated_sha256": "76d1b54547ccae9befe34df4d15d78ba303eda3909dc023dca4902700a728ed0",
+      "prompt": "Use case: identity-preserve. Production transparent pixel-RPG animation atlas for ONE map resident 菈雅. The single supplied reference is the authoritative in-game body, face, clothing, equipment, relative head size, palette, and drawing style. Preserve it exactly while animating. Native height 32 units; head including hair/hat approximately 16 units wide and 14 units high, do not enlarge the head. Output ONE 3-COLUMN by 2-ROW transparent sprite sheet, SIX complete full-body figures of this SAME character arranged on an even grid with transparent margins between cells. Top row, front-facing at a mild RPG overhead angle, feet stay planted at the same baseline: red-haired scout with a green cape and folded village map; unfold the map a little, trace a route with one finger, then fold the near corner back against the palm — show the three distinct key poses, one per cell, left to right. Hands and prop should visibly move, face remains legible. Bottom row, 3/4 side view looking and walking to the viewer's RIGHT with the same clothing and prop: lead foot forward; narrow passing pose; opposite foot forward with trailing heel raised. Keep step silhouettes distinct. Anchor shoes, crown height, knees and palette consistent between all six, matching the identity reference and the actual 32px hero. Clean chunky pixel clusters, readable at small size. No labels, scene, boxes, gridlines, ground, drop shadows or additional characters. Truly transparent exterior RGBA.",
+      "pack": [
+        {
+          "crop": [
+            122,
+            13,
+            253,
+            468
+          ],
+          "width": 15,
+          "x": 12
+        },
+        {
+          "crop": [
+            625,
+            12,
+            265,
+            470
+          ],
+          "width": 16,
+          "x": 11
+        },
+        {
+          "crop": [
+            1141,
+            13,
+            257,
+            468
+          ],
+          "width": 15,
+          "x": 12
+        },
+        {
+          "crop": [
+            109,
+            532,
+            291,
+            471
+          ],
+          "width": 17,
+          "x": 11
+        },
+        {
+          "crop": [
+            625,
+            532,
+            264,
+            471
+          ],
+          "width": 16,
+          "x": 12
+        },
+        {
+          "crop": [
+            1136,
+            536,
+            278,
+            468
+          ],
+          "width": 17,
+          "x": 11
+        }
+      ],
+      "video_start_frame": 501,
+      "video_start_seconds": 16.7
+    },
+    {
+      "id": "fire_keeper",
+      "name": "火防",
+      "map": "归档村",
+      "room": "",
+      "site": "village/",
+      "row": 4,
+      "work": "护住灯芯",
+      "route": [
+        {
+          "place": "留灯处",
+          "world_foot": [
+            265,
+            220
+          ]
+        },
+        {
+          "place": "旅店小路",
+          "world_foot": [
+            231,
+            218
+          ]
+        },
+        {
+          "place": "灯架旁",
+          "world_foot": [
+            247,
+            240
+          ]
+        }
+      ],
+      "speed": 23,
+      "before": [
+        "灯芯再短一点。",
+        "风从门缝里来。",
+        "这盏给夜归的人。"
+      ],
+      "milestone": "complete",
+      "after": [
+        "交回的图也得避火。",
+        "夜里这盏还亮。",
+        "门边留一盏。"
+      ],
+      "reference": "res://assets/generated/tideward/npcs/work-order-cast.png",
+      "reference_sha256": "c3502db0e131aed6fd62630ab72ec573f34c1f41ccf30617b695ce2622bcbbc6",
+      "source_rect": [
+        0,
+        464,
+        208,
+        232
+      ],
+      "generated": "fire_keeper.png",
+      "generated_size": [
+        1536,
+        1024
+      ],
+      "generated_sha256": "05c38fb02b0d0e606f999bb2de328349c31ccd60fd2fb009f5534eb84ccf18b6",
+      "prompt": "Use case: identity-preserve. Production transparent pixel-RPG animation atlas for ONE map resident 火防. The single supplied reference is the authoritative in-game body, face, clothing, equipment, relative head size, palette, and drawing style. Preserve it exactly while animating. Native height 32 units; head including hair/hat approximately 15 units wide and 14 units high, do not enlarge the head. Output ONE 3-COLUMN by 2-ROW transparent sprite sheet, SIX complete full-body figures of this SAME character arranged on an even grid with transparent margins between cells. Top row, front-facing at a mild RPG overhead angle, feet stay planted at the same baseline: blindfolded inn-side keeper in blue dress and russet apron; lift the gold lantern, cup the warm flame with a free hand, then lower it by the handle — show the three distinct key poses, one per cell, left to right. Hands and prop should visibly move, face remains legible. Bottom row, 3/4 side view looking and walking to the viewer's RIGHT with the same clothing and prop: lead foot forward; narrow passing pose; opposite foot forward with trailing heel raised. Keep step silhouettes distinct. Anchor shoes, crown height, knees and palette consistent between all six, matching the identity reference and the actual 32px hero. Clean chunky pixel clusters, readable at small size. No labels, scene, boxes, gridlines, ground, drop shadows or additional characters. Truly transparent exterior RGBA.",
+      "pack": [
+        {
+          "crop": [
+            165,
+            27,
+            234,
+            462
+          ],
+          "width": 16,
+          "x": 11
+        },
+        {
+          "crop": [
+            652,
+            26,
+            225,
+            463
+          ],
+          "width": 15,
+          "x": 11
+        },
+        {
+          "crop": [
+            1148,
+            27,
+            232,
+            463
+          ],
+          "width": 15,
+          "x": 12
+        },
+        {
+          "crop": [
+            137,
+            542,
+            270,
+            450
+          ],
+          "width": 18,
+          "x": 10
+        },
+        {
+          "crop": [
+            653,
+            542,
+            248,
+            450
+          ],
+          "width": 17,
+          "x": 12
+        },
+        {
+          "crop": [
+            1139,
+            546,
+            267,
+            447
+          ],
+          "width": 18,
+          "x": 10
+        }
+      ],
+      "video_start_frame": 668,
+      "video_start_seconds": 22.267
+    },
+    {
+      "id": "apprentice",
+      "name": "阿渡",
+      "map": "归档村",
+      "room": "",
+      "site": "village/",
+      "row": 5,
+      "work": "调试终端",
+      "route": [
+        {
+          "place": "村口",
+          "world_foot": [
+            515,
+            263
+          ]
+        },
+        {
+          "place": "东侧土路",
+          "world_foot": [
+            553,
+            271
+          ]
+        },
+        {
+          "place": "观察点",
+          "world_foot": [
+            499,
+            289
+          ]
+        }
+      ],
+      "speed": 32,
+      "before": [
+        "终端还有两格电。",
+        "草叶动了一下。",
+        "桥头再记一笔。"
+      ],
+      "milestone": "forest",
+      "after": [
+        "回传箱有记录了。",
+        "脚印往林里去了。",
+        "这段路能走通。"
+      ],
+      "reference": "res://assets/generated/dungeon/cast.png",
+      "reference_sha256": "5dbd3ec08085d545f27b3d44b67238a4ac025a0dfbc32336ad099746d7d0957b",
+      "source_rect": [
+        0,
+        0,
+        313,
+        313
+      ],
+      "generated": "apprentice.png",
+      "generated_size": [
+        1536,
+        1024
+      ],
+      "generated_sha256": "e28b673ff9f87e9c650f4b2ba78542f1bb6b6fa85e78f91b10d0ef0edb3a462a",
+      "prompt": "Use case: identity-preserve. Production transparent pixel-RPG animation atlas for ONE map resident 阿渡. The single supplied reference is the authoritative in-game body, face, clothing, equipment, relative head size, palette, and drawing style. Preserve it exactly while animating. Native height 32 units; head including hair/hat approximately 18 units wide and 15 units high, do not enlarge the head. Output ONE 3-COLUMN by 2-ROW transparent sprite sheet, SIX complete full-body figures of this SAME character arranged on an even grid with transparent margins between cells. Top row, front-facing at a mild RPG overhead angle, feet stay planted at the same baseline: goggle-wearing young scout with green handheld terminal and backpack; pull the terminal close, tap two buttons, then hold the glowing green screen slightly outward — show the three distinct key poses, one per cell, left to right. Hands and prop should visibly move, face remains legible. Bottom row, 3/4 side view looking and walking to the viewer's RIGHT with the same clothing and prop: lead foot forward; narrow passing pose; opposite foot forward with trailing heel raised. Keep step silhouettes distinct. Anchor shoes, crown height, knees and palette consistent between all six, matching the identity reference and the actual 32px hero. Clean chunky pixel clusters, readable at small size. No labels, scene, boxes, gridlines, ground, drop shadows or additional characters. Truly transparent exterior RGBA.",
+      "pack": [
+        {
+          "crop": [
+            145,
+            19,
+            268,
+            453
+          ],
+          "width": 19,
+          "x": 10
+        },
+        {
+          "crop": [
+            630,
+            20,
+            273,
+            454
+          ],
+          "width": 19,
+          "x": 10
+        },
+        {
+          "crop": [
+            1121,
+            19,
+            270,
+            454
+          ],
+          "width": 19,
+          "x": 10
+        },
+        {
+          "crop": [
+            140,
+            539,
+            266,
+            435
+          ],
+          "width": 20,
+          "x": 9
+        },
+        {
+          "crop": [
+            628,
+            539,
+            270,
+            442
+          ],
+          "width": 20,
+          "x": 9
+        },
+        {
+          "crop": [
+            1141,
+            539,
+            271,
+            440
+          ],
+          "width": 20,
+          "x": 9
+        }
+      ],
+      "video_start_frame": 835,
+      "video_start_seconds": 27.833
+    },
+    {
+      "id": "map_reader",
+      "name": "余砚",
+      "map": "版本档案馆",
+      "room": "",
+      "site": "archive/",
+      "row": 6,
+      "work": "记录脚印",
+      "route": [
+        {
+          "place": "观察点",
+          "world_foot": [
+            168,
+            273
+          ]
+        },
+        {
+          "place": "广场路沿",
+          "world_foot": [
+            206,
+            267
+          ]
+        },
+        {
+          "place": "记录处",
+          "world_foot": [
+            182,
+            299
+          ]
+        }
+      ],
+      "speed": 27,
+      "before": [
+        "这枚爪印带着泥。",
+        "草尖倒向南边。",
+        "画在上一页旁。"
+      ],
+      "milestone": "archive",
+      "after": [
+        "蓝墨那笔对上了。",
+        "旧桥和新图各一页。",
+        "签注别夹反。"
+      ],
+      "reference": "res://assets/generated/dungeon/cast.png",
+      "reference_sha256": "5dbd3ec08085d545f27b3d44b67238a4ac025a0dfbc32336ad099746d7d0957b",
+      "source_rect": [
+        626,
+        0,
+        313,
+        313
+      ],
+      "generated": "map_reader.png",
+      "generated_size": [
+        1536,
+        1024
+      ],
+      "generated_sha256": "137e18dd0cc2f15aaef6dcf69fc754791682c02a193108a509430df10310876a",
+      "prompt": "Use case: identity-preserve. Production transparent pixel-RPG animation atlas for ONE map resident 余砚. The single supplied reference is the authoritative in-game body, face, clothing, equipment, relative head size, palette, and drawing style. Preserve it exactly while animating. Native height 32 units; head including hair/hat approximately 18 units wide and 15 units high, do not enlarge the head. Output ONE 3-COLUMN by 2-ROW transparent sprite sheet, SIX complete full-body figures of this SAME character arranged on an even grid with transparent margins between cells. Top row, front-facing at a mild RPG overhead angle, feet stay planted at the same baseline: bespectacled field observer in an ochre coat with scrolls; raise the notepad, sketch a tiny observation mark, then compare it with the rolled sheet at the belt — show the three distinct key poses, one per cell, left to right. Hands and prop should visibly move, face remains legible. Bottom row, 3/4 side view looking and walking to the viewer's RIGHT with the same clothing and prop: lead foot forward; narrow passing pose; opposite foot forward with trailing heel raised. Keep step silhouettes distinct. Anchor shoes, crown height, knees and palette consistent between all six, matching the identity reference and the actual 32px hero. Clean chunky pixel clusters, readable at small size. No labels, scene, boxes, gridlines, ground, drop shadows or additional characters. Truly transparent exterior RGBA.",
+      "pack": [
+        {
+          "crop": [
+            126,
+            13,
+            287,
+            444
+          ],
+          "width": 21,
+          "x": 8
+        },
+        {
+          "crop": [
+            606,
+            13,
+            293,
+            444
+          ],
+          "width": 21,
+          "x": 9
+        },
+        {
+          "crop": [
+            1085,
+            13,
+            330,
+            444
+          ],
+          "width": 24,
+          "x": 8
+        },
+        {
+          "crop": [
+            128,
+            529,
+            285,
+            456
+          ],
+          "width": 20,
+          "x": 9
+        },
+        {
+          "crop": [
+            626,
+            532,
+            267,
+            453
+          ],
+          "width": 19,
+          "x": 10
+        },
+        {
+          "crop": [
+            1122,
+            535,
+            273,
+            450
+          ],
+          "width": 20,
+          "x": 9
+        }
+      ],
+      "video_start_frame": 1002,
+      "video_start_seconds": 33.4
+    },
+    {
+      "id": "rogier",
+      "name": "Rogier",
+      "map": "版本档案馆",
+      "room": "",
+      "site": "archive/",
+      "row": 7,
+      "work": "校准罗盘",
+      "route": [
+        {
+          "place": "制图点",
+          "world_foot": [
+            511,
+            281
+          ]
+        },
+        {
+          "place": "广场石沿",
+          "world_foot": [
+            547,
+            291
+          ]
+        },
+        {
+          "place": "测线处",
+          "world_foot": [
+            487,
+            303
+          ]
+        }
+      ],
+      "speed": 29,
+      "before": [
+        "针尖先稳住。",
+        "这段桥往西偏。",
+        "两端得量两次。"
+      ],
+      "milestone": "archive",
+      "after": [
+        "桥工签的是这里。",
+        "新线正对旧石阶。",
+        "这回把水位也抄上。"
+      ],
+      "reference": "res://assets/generated/tideward/npcs/work-order-cast.png",
+      "reference_sha256": "c3502db0e131aed6fd62630ab72ec573f34c1f41ccf30617b695ce2622bcbbc6",
+      "source_rect": [
+        0,
+        0,
+        208,
+        232
+      ],
+      "generated": "rogier.png",
+      "generated_size": [
+        1536,
+        1024
+      ],
+      "generated_sha256": "50e364b7c76970ec1533c1f0943f06e5678e56672fb3b8706a12473bec6dca2c",
+      "prompt": "Use case: identity-preserve. Production transparent pixel-RPG animation atlas for ONE map resident Rogier. The single supplied reference is the authoritative in-game body, face, clothing, equipment, relative head size, palette, and drawing style. Preserve it exactly while animating. Native height 32 units; head including hair/hat approximately 17 units wide and 15 units high, do not enlarge the head. Output ONE 3-COLUMN by 2-ROW transparent sprite sheet, SIX complete full-body figures of this SAME character arranged on an even grid with transparent margins between cells. Top row, front-facing at a mild RPG overhead angle, feet stay planted at the same baseline: map surveyor in blue cap with brass compass decoration and cream scarf; lift a small brass compass over the rolled map, level it with both hands, then turn its dial — show the three distinct key poses, one per cell, left to right. Hands and prop should visibly move, face remains legible. Bottom row, 3/4 side view looking and walking to the viewer's RIGHT with the same clothing and prop: lead foot forward; narrow passing pose; opposite foot forward with trailing heel raised. Keep step silhouettes distinct. Anchor shoes, crown height, knees and palette consistent between all six, matching the identity reference and the actual 32px hero. Clean chunky pixel clusters, readable at small size. No labels, scene, boxes, gridlines, ground, drop shadows or additional characters. Truly transparent exterior RGBA.",
+      "pack": [
+        {
+          "crop": [
+            172,
+            14,
+            243,
+            471
+          ],
+          "width": 18,
+          "x": 10
+        },
+        {
+          "crop": [
+            642,
+            14,
+            242,
+            471
+          ],
+          "width": 18,
+          "x": 11
+        },
+        {
+          "crop": [
+            1111,
+            14,
+            242,
+            471
+          ],
+          "width": 18,
+          "x": 11
+        },
+        {
+          "crop": [
+            175,
+            527,
+            266,
+            463
+          ],
+          "width": 20,
+          "x": 10
+        },
+        {
+          "crop": [
+            641,
+            527,
+            226,
+            463
+          ],
+          "width": 17,
+          "x": 10
+        },
+        {
+          "crop": [
+            1103,
+            530,
+            259,
+            460
+          ],
+          "width": 20,
+          "x": 9
+        }
+      ],
+      "video_start_frame": 1169,
+      "video_start_seconds": 38.967
+    },
+    {
+      "id": "relay_host",
+      "name": "苏栈",
+      "map": "雾杉巡线站",
+      "room": "",
+      "site": "relay/",
+      "row": 8,
+      "work": "扣紧行囊",
+      "route": [
+        {
+          "place": "补给台",
+          "world_foot": [
+            571,
+            212
+          ]
+        },
+        {
+          "place": "站台东沿",
+          "world_foot": [
+            597,
+            218
+          ]
+        },
+        {
+          "place": "休息点",
+          "world_foot": [
+            549,
+            230
+          ]
+        }
+      ],
+      "speed": 23,
+      "before": [
+        "扣子要扣到底。",
+        "水和干粮分开放。",
+        "夜班这包轻些。"
+      ],
+      "milestone": "relay",
+      "after": [
+        "塔的回信到了。",
+        "给交班人留份水。",
+        "这一包随底稿走。"
+      ],
+      "reference": "res://assets/generated/dungeon/cast.png",
+      "reference_sha256": "5dbd3ec08085d545f27b3d44b67238a4ac025a0dfbc32336ad099746d7d0957b",
+      "source_rect": [
+        0,
+        939,
+        313,
+        313
+      ],
+      "generated": "relay_host.png",
+      "generated_size": [
+        1536,
+        1024
+      ],
+      "generated_sha256": "e3b2c069bfe8472214bf65f651957685fec590b3e9fd33f4544702de77a91bde",
+      "prompt": "Use case: identity-preserve. Production transparent pixel-RPG animation atlas for ONE map resident 苏栈. The single supplied reference is the authoritative in-game body, face, clothing, equipment, relative head size, palette, and drawing style. Preserve it exactly while animating. Native height 32 units; head including hair/hat approximately 20 units wide and 15 units high, do not enlarge the head. Output ONE 3-COLUMN by 2-ROW transparent sprite sheet, SIX complete full-body figures of this SAME character arranged on an even grid with transparent margins between cells. Top row, front-facing at a mild RPG overhead angle, feet stay planted at the same baseline: short onion-shaped silver armour with teal scarf; swing a small travel pouch to the front, tighten its brass clasp with gloved hands, then pat the closed pouch — show the three distinct key poses, one per cell, left to right. Hands and prop should visibly move, face remains legible. Bottom row, 3/4 side view looking and walking to the viewer's RIGHT with the same clothing and prop: lead foot forward; narrow passing pose; opposite foot forward with trailing heel raised. Keep step silhouettes distinct. Anchor shoes, crown height, knees and palette consistent between all six, matching the identity reference and the actual 32px hero. Clean chunky pixel clusters, readable at small size. No labels, scene, boxes, gridlines, ground, drop shadows or additional characters. Truly transparent exterior RGBA.",
+      "pack": [
+        {
+          "crop": [
+            99,
+            18,
+            348,
+            446
+          ],
+          "width": 25,
+          "x": 6
+        },
+        {
+          "crop": [
+            597,
+            17,
+            322,
+            446
+          ],
+          "width": 23,
+          "x": 6
+        },
+        {
+          "crop": [
+            1092,
+            17,
+            322,
+            447
+          ],
+          "width": 23,
+          "x": 7
+        },
+        {
+          "crop": [
+            102,
+            527,
+            339,
+            446
+          ],
+          "width": 25,
+          "x": 5
+        },
+        {
+          "crop": [
+            613,
+            527,
+            293,
+            447
+          ],
+          "width": 21,
+          "x": 7
+        },
+        {
+          "crop": [
+            1092,
+            527,
+            314,
+            447
+          ],
+          "width": 23,
+          "x": 5
+        }
+      ],
+      "video_start_frame": 1336,
+      "video_start_seconds": 44.533
+    },
+    {
+      "id": "guardian_ape",
+      "name": "狮子猿",
+      "map": "雾杉巡线站",
+      "room": "",
+      "site": "relay/",
+      "row": 9,
+      "work": "试桥绳",
+      "route": [
+        {
+          "place": "桥绳堆",
+          "world_foot": [
+            251,
+            294
+          ]
+        },
+        {
+          "place": "桥头路沿",
+          "world_foot": [
+            287,
+            302
+          ]
+        },
+        {
+          "place": "盘绳处",
+          "world_foot": [
+            229,
+            316
+          ]
+        }
+      ],
+      "speed": 25,
+      "before": [
+        "这个结还能再紧。",
+        "湿绳得摊开晾。",
+        "多盘一圈备用。"
+      ],
+      "milestone": "relay",
+      "after": [
+        "夜巡能照图回了。",
+        "旧绳换到干处。",
+        "绳头收好。"
+      ],
+      "reference": "res://assets/generated/tideward/npcs/work-order-cast.png",
+      "reference_sha256": "c3502db0e131aed6fd62630ab72ec573f34c1f41ccf30617b695ce2622bcbbc6",
+      "source_rect": [
+        208,
+        464,
+        208,
+        232
+      ],
+      "generated": "guardian_ape.png",
+      "generated_size": [
+        1536,
+        1024
+      ],
+      "generated_sha256": "04a9c5cd44154063474ece11d8058a13c3a558145c9e7fdc6b62600df159e72d",
+      "prompt": "Use case: identity-preserve. Production transparent pixel-RPG animation atlas for ONE map resident 狮子猿. The single supplied reference is the authoritative in-game body, face, clothing, equipment, relative head size, palette, and drawing style. Preserve it exactly while animating. Native height 32 units; head including hair/hat approximately 14 units wide and 12 units high, do not enlarge the head. Output ONE 3-COLUMN by 2-ROW transparent sprite sheet, SIX complete full-body figures of this SAME character arranged on an even grid with transparent margins between cells. Top row, front-facing at a mild RPG overhead angle, feet stay planted at the same baseline: friendly pale-furred ape bridge keeper in a brown work harness; shift the coiled rope, pull its knot firmly with both hands, then recoil the slack — show the three distinct key poses, one per cell, left to right. Hands and prop should visibly move, face remains legible. Bottom row, 3/4 side view looking and walking to the viewer's RIGHT with the same clothing and prop: lead foot forward; narrow passing pose; opposite foot forward with trailing heel raised. Keep step silhouettes distinct. Anchor shoes, crown height, knees and palette consistent between all six, matching the identity reference and the actual 32px hero. Clean chunky pixel clusters, readable at small size. No labels, scene, boxes, gridlines, ground, drop shadows or additional characters. Truly transparent exterior RGBA.",
+      "pack": [
+        {
+          "crop": [
+            95,
+            26,
+            362,
+            443
+          ],
+          "width": 24,
+          "x": 7
+        },
+        {
+          "crop": [
+            559,
+            26,
+            404,
+            443
+          ],
+          "width": 27,
+          "x": 6
+        },
+        {
+          "crop": [
+            1058,
+            26,
+            379,
+            443
+          ],
+          "width": 25,
+          "x": 7
+        },
+        {
+          "crop": [
+            118,
+            538,
+            324,
+            446
+          ],
+          "width": 22,
+          "x": 9
+        },
+        {
+          "crop": [
+            621,
+            538,
+            298,
+            446
+          ],
+          "width": 20,
+          "x": 11
+        },
+        {
+          "crop": [
+            1107,
+            543,
+            309,
+            442
+          ],
+          "width": 21,
+          "x": 9
+        }
+      ],
+      "video_start_frame": 1503,
+      "video_start_seconds": 50.1
+    },
+    {
+      "id": "beacon",
+      "name": "海德骑士",
+      "map": "回声海湾",
+      "room": "",
+      "site": "coast/",
+      "row": 10,
+      "work": "检查引航灯",
+      "route": [
+        {
+          "place": "守灯点",
+          "world_foot": [
+            618,
+            195
+          ]
+        },
+        {
+          "place": "礁口一侧",
+          "world_foot": [
+            640,
+            207
+          ]
+        },
+        {
+          "place": "栈桥上沿",
+          "world_foot": [
+            622,
+            229
+          ]
+        }
+      ],
+      "speed": 24,
+      "before": [
+        "灯罩又沾了盐。",
+        "礁口朝这一边。",
+        "手摇灯挂稳了。"
+      ],
+      "milestone": "mine",
+      "after": [
+        "晚船见得着岸了。",
+        "栈道那头也亮着。",
+        "盐霜还是得擦。"
+      ],
+      "reference": "res://assets/generated/tideward/npcs/work-order-cast.png",
+      "reference_sha256": "c3502db0e131aed6fd62630ab72ec573f34c1f41ccf30617b695ce2622bcbbc6",
+      "source_rect": [
+        208,
+        0,
+        208,
+        232
+      ],
+      "generated": "beacon.png",
+      "generated_size": [
+        1536,
+        1024
+      ],
+      "generated_sha256": "b4602dd21233b5a1bd07ee3cfd2ce6da8c3a80e8fd9c4d889d19227cbc872136",
+      "prompt": "Use case: identity-preserve. Production transparent pixel-RPG animation atlas for ONE map resident 海德骑士. The single supplied reference is the authoritative in-game body, face, clothing, equipment, relative head size, palette, and drawing style. Preserve it exactly while animating. Native height 32 units; head including hair/hat approximately 13 units wide and 13 units high, do not enlarge the head. Output ONE 3-COLUMN by 2-ROW transparent sprite sheet, SIX complete full-body figures of this SAME character arranged on an even grid with transparent margins between cells. Top row, front-facing at a mild RPG overhead angle, feet stay planted at the same baseline: silver-helmeted light keeper in blue coat and white scarf; raise the brass lantern by its ring, shield its glass with the other glove, then point its light forward — show the three distinct key poses, one per cell, left to right. Hands and prop should visibly move, face remains legible. Bottom row, 3/4 side view looking and walking to the viewer's RIGHT with the same clothing and prop: lead foot forward; narrow passing pose; opposite foot forward with trailing heel raised. Keep step silhouettes distinct. Anchor shoes, crown height, knees and palette consistent between all six, matching the identity reference and the actual 32px hero. Clean chunky pixel clusters, readable at small size. No labels, scene, boxes, gridlines, ground, drop shadows or additional characters. Truly transparent exterior RGBA.",
+      "pack": [
+        {
+          "crop": [
+            130,
+            13,
+            280,
+            463
+          ],
+          "width": 15,
+          "x": 13
+        },
+        {
+          "crop": [
+            622,
+            13,
+            258,
+            463
+          ],
+          "width": 14,
+          "x": 13
+        },
+        {
+          "crop": [
+            1126,
+            13,
+            249,
+            463
+          ],
+          "width": 13,
+          "x": 14
+        },
+        {
+          "crop": [
+            117,
+            533,
+            304,
+            448
+          ],
+          "width": 17,
+          "x": 11
+        },
+        {
+          "crop": [
+            621,
+            532,
+            276,
+            449
+          ],
+          "width": 15,
+          "x": 13
+        },
+        {
+          "crop": [
+            1121,
+            532,
+            281,
+            449
+          ],
+          "width": 15,
+          "x": 12
+        }
+      ],
+      "video_start_frame": 1670,
+      "video_start_seconds": 55.667
+    },
+    {
+      "id": "dock_vendor",
+      "name": "温澜",
+      "map": "回声海湾",
+      "room": "",
+      "site": "coast/",
+      "row": 11,
+      "work": "包好便当",
+      "route": [
+        {
+          "place": "补给摊",
+          "world_foot": [
+            129,
+            255
+          ]
+        },
+        {
+          "place": "摊位西沿",
+          "world_foot": [
+            113,
+            263
+          ]
+        },
+        {
+          "place": "包餐处",
+          "world_foot": [
+            139,
+            268
+          ]
+        }
+      ],
+      "speed": 24,
+      "before": [
+        "饭盒系个活结。",
+        "船工的多包一份。",
+        "这包得趁热。"
+      ],
+      "milestone": "mine",
+      "after": [
+        "晚船的饭还热。",
+        "给巡灯的留一盒。",
+        "靠岸就能取。"
+      ],
+      "reference": "res://assets/generated/tideward/interiors/service_cast.png",
+      "reference_sha256": "f85b82682753214f6998611b18d703ff5451f0c0f7dfc2c758bcd325722c1038",
+      "source_rect": [
+        256,
+        0,
+        256,
+        256
+      ],
+      "generated": "dock_vendor.png",
+      "generated_size": [
+        1536,
+        1024
+      ],
+      "generated_sha256": "f9995ccb9f8ac007acd58ca5ac81ad05766389afbc7115620b4687a8c14ba2e4",
+      "prompt": "Use case: identity-preserve. Production transparent pixel-RPG animation atlas for ONE map resident 温澜. The single supplied reference is the authoritative in-game body, face, clothing, equipment, relative head size, palette, and drawing style. Preserve it exactly while animating. Native height 32 units; head including hair/hat approximately 18 units wide and 14 units high, do not enlarge the head. Output ONE 3-COLUMN by 2-ROW transparent sprite sheet, SIX complete full-body figures of this SAME character arranged on an even grid with transparent margins between cells. Top row, front-facing at a mild RPG overhead angle, feet stay planted at the same baseline: red headscarf, blue apron, white cloth; wrap a small harbor lunch box with the cloth, tuck a corner under and present the parcel at waist height — show the three distinct key poses, one per cell, left to right. Hands and prop should visibly move, face remains legible. Bottom row, 3/4 side view looking and walking to the viewer's RIGHT with the same clothing and prop: lead foot forward; narrow passing pose; opposite foot forward with trailing heel raised. Keep step silhouettes distinct. Anchor shoes, crown height, knees and palette consistent between all six, matching the identity reference and the actual 32px hero. Clean chunky pixel clusters, readable at small size. No labels, scene, boxes, gridlines, ground, drop shadows or additional characters. Truly transparent exterior RGBA.",
+      "pack": [
+        {
+          "crop": [
+            158,
+            17,
+            262,
+            459
+          ],
+          "width": 18,
+          "x": 12
+        },
+        {
+          "crop": [
+            621,
+            17,
+            265,
+            459
+          ],
+          "width": 18,
+          "x": 11
+        },
+        {
+          "crop": [
+            1088,
+            17,
+            261,
+            459
+          ],
+          "width": 18,
+          "x": 11
+        },
+        {
+          "crop": [
+            144,
+            528,
+            266,
+            457
+          ],
+          "width": 18,
+          "x": 11
+        },
+        {
+          "crop": [
+            624,
+            528,
+            262,
+            460
+          ],
+          "width": 18,
+          "x": 12
+        },
+        {
+          "crop": [
+            1096,
+            528,
+            268,
+            460
+          ],
+          "width": 18,
+          "x": 12
+        }
+      ],
+      "video_start_frame": 1837,
+      "video_start_seconds": 61.233
+    },
+    {
+      "id": "tide_watcher",
+      "name": "闻汐",
+      "map": "回声海湾",
+      "room": "",
+      "site": "coast/",
+      "row": 12,
+      "work": "读潮位",
+      "route": [
+        {
+          "place": "观潮点",
+          "world_foot": [
+            170,
+            245
+          ]
+        },
+        {
+          "place": "东侧岸线",
+          "world_foot": [
+            202,
+            255
+          ]
+        },
+        {
+          "place": "读尺处",
+          "world_foot": [
+            182,
+            271
+          ]
+        }
+      ],
+      "speed": 24,
+      "before": [
+        "刻线刚露一格。",
+        "浪头比刚才低。",
+        "这一笔用蓝墨。"
+      ],
+      "milestone": "mine",
+      "after": [
+        "灯影越过第二格。",
+        "今晚的潮记下了。",
+        "栈道影子在退。"
+      ],
+      "reference": "res://assets/generated/dungeon/cast.png",
+      "reference_sha256": "5dbd3ec08085d545f27b3d44b67238a4ac025a0dfbc32336ad099746d7d0957b",
+      "source_rect": [
+        626,
+        626,
+        313,
+        313
+      ],
+      "generated": "tide_watcher.png",
+      "generated_size": [
+        1536,
+        1024
+      ],
+      "generated_sha256": "ac0e4167f7262ad72b10bfc4bc8c172fd1d37a7f8e0712fa40c1f6f85832af20",
+      "prompt": "Use case: identity-preserve. Production transparent pixel-RPG animation atlas for ONE map resident 闻汐. The single supplied reference is the authoritative in-game body, face, clothing, equipment, relative head size, palette, and drawing style. Preserve it exactly while animating. Native height 32 units; head including hair/hat approximately 25 units wide and 15 units high, do not enlarge the head. Output ONE 3-COLUMN by 2-ROW transparent sprite sheet, SIX complete full-body figures of this SAME character arranged on an even grid with transparent margins between cells. Top row, front-facing at a mild RPG overhead angle, feet stay planted at the same baseline: gold hooded cape and broad hat with blue-green accents; lift a hanging tide gauge token on a short cord, mark the water notch with a fingertip, then lower the cord — show the three distinct key poses, one per cell, left to right. Hands and prop should visibly move, face remains legible. Bottom row, 3/4 side view looking and walking to the viewer's RIGHT with the same clothing and prop: lead foot forward; narrow passing pose; opposite foot forward with trailing heel raised. Keep step silhouettes distinct. Anchor shoes, crown height, knees and palette consistent between all six, matching the identity reference and the actual 32px hero. Clean chunky pixel clusters, readable at small size. No labels, scene, boxes, gridlines, ground, drop shadows or additional characters. Truly transparent exterior RGBA.",
+      "pack": [
+        {
+          "crop": [
+            107,
+            19,
+            341,
+            437
+          ],
+          "width": 27,
+          "x": 7
+        },
+        {
+          "crop": [
+            599,
+            19,
+            344,
+            437
+          ],
+          "width": 27,
+          "x": 7
+        },
+        {
+          "crop": [
+            1102,
+            19,
+            341,
+            437
+          ],
+          "width": 27,
+          "x": 7
+        },
+        {
+          "crop": [
+            105,
+            524,
+            328,
+            458
+          ],
+          "width": 25,
+          "x": 6
+        },
+        {
+          "crop": [
+            606,
+            524,
+            321,
+            458
+          ],
+          "width": 24,
+          "x": 9
+        },
+        {
+          "crop": [
+            1110,
+            524,
+            320,
+            460
+          ],
+          "width": 24,
+          "x": 7
+        }
+      ],
+      "video_start_frame": 2004,
+      "video_start_seconds": 66.8
+    },
+    {
+      "id": "onion_knight",
+      "name": "洋葱骑士",
+      "map": "回声海湾",
+      "room": "",
+      "site": "coast/",
+      "row": 13,
+      "work": "掂量水囊",
+      "route": [
+        {
+          "place": "送餐点",
+          "world_foot": [
+            142,
+            298
+          ]
+        },
+        {
+          "place": "西侧歇脚处",
+          "world_foot": [
+            130,
+            286
+          ]
+        },
+        {
+          "place": "锅边",
+          "world_foot": [
+            166,
+            304
+          ]
+        }
+      ],
+      "speed": 23,
+      "before": [
+        "壶里还有半壶。",
+        "别把塞子拧歪。",
+        "这份给船工。"
+      ],
+      "milestone": "mine",
+      "after": [
+        "晚船靠岸再盛。",
+        "锅里留着一份。",
+        "栈道的灯亮啦。"
+      ],
+      "reference": "res://assets/generated/tideward/npcs/work-order-cast.png",
+      "reference_sha256": "c3502db0e131aed6fd62630ab72ec573f34c1f41ccf30617b695ce2622bcbbc6",
+      "source_rect": [
+        416,
+        464,
+        208,
+        232
+      ],
+      "generated": "onion_knight.png",
+      "generated_size": [
+        1536,
+        1024
+      ],
+      "generated_sha256": "64a6cfef48ad65c2b50e31ca01105febd43433565478fecd8790c4c16893ec4c",
+      "prompt": "Use case: identity-preserve. Production transparent pixel-RPG animation atlas for ONE map resident 洋葱骑士. The single supplied reference is the authoritative in-game body, face, clothing, equipment, relative head size, palette, and drawing style. Preserve it exactly while animating. Native height 32 units; head including hair/hat approximately 16 units wide and 14 units high, do not enlarge the head. Output ONE 3-COLUMN by 2-ROW transparent sprite sheet, SIX complete full-body figures of this SAME character arranged on an even grid with transparent margins between cells. Top row, front-facing at a mild RPG overhead angle, feet stay planted at the same baseline: round copper-scaled armor, bucket helm and green canteen; lift the canteen, tilt it to judge how much water remains, then tighten its stopper — show the three distinct key poses, one per cell, left to right. Hands and prop should visibly move, face remains legible. Bottom row, 3/4 side view looking and walking to the viewer's RIGHT with the same clothing and prop: lead foot forward; narrow passing pose; opposite foot forward with trailing heel raised. Keep step silhouettes distinct. Anchor shoes, crown height, knees and palette consistent between all six, matching the identity reference and the actual 32px hero. Clean chunky pixel clusters, readable at small size. No labels, scene, boxes, gridlines, ground, drop shadows or additional characters. Truly transparent exterior RGBA.",
+      "pack": [
+        {
+          "crop": [
+            125,
+            16,
+            326,
+            460
+          ],
+          "width": 22,
+          "x": 8
+        },
+        {
+          "crop": [
+            591,
+            16,
+            321,
+            460
+          ],
+          "width": 21,
+          "x": 8
+        },
+        {
+          "crop": [
+            1100,
+            16,
+            300,
+            460
+          ],
+          "width": 20,
+          "x": 10
+        },
+        {
+          "crop": [
+            131,
+            527,
+            315,
+            468
+          ],
+          "width": 20,
+          "x": 9
+        },
+        {
+          "crop": [
+            648,
+            527,
+            258,
+            466
+          ],
+          "width": 17,
+          "x": 11
+        },
+        {
+          "crop": [
+            1131,
+            527,
+            281,
+            468
+          ],
+          "width": 18,
+          "x": 10
+        }
+      ],
+      "video_start_frame": 2171,
+      "video_start_seconds": 72.367
+    },
+    {
+      "id": "printer",
+      "name": "槐生",
+      "map": "潮汐制版所",
+      "room": "",
+      "site": "press/",
+      "row": 14,
+      "work": "检查校样",
+      "route": [
+        {
+          "place": "校样桌",
+          "world_foot": [
+            628,
+            222
+          ]
+        },
+        {
+          "place": "印台一侧",
+          "world_foot": [
+            594,
+            234
+          ]
+        },
+        {
+          "place": "晾纸处",
+          "world_foot": [
+            614,
+            253
+          ]
+        }
+      ],
+      "speed": 24,
+      "before": [
+        "纸边先压平。",
+        "墨要再晾一会。",
+        "版角对齐了。"
+      ],
+      "milestone": "press",
+      "after": [
+        "试印本先放平。",
+        "签注齐了再收版。",
+        "这一页留给村里。"
+      ],
+      "reference": "res://assets/generated/dungeon/cast.png",
+      "reference_sha256": "5dbd3ec08085d545f27b3d44b67238a4ac025a0dfbc32336ad099746d7d0957b",
+      "source_rect": [
+        0,
+        313,
+        313,
+        313
+      ],
+      "generated": "printer.png",
+      "generated_size": [
+        1536,
+        1024
+      ],
+      "generated_sha256": "1b0d2e21ab50bf792a6a7f2b09b55478858eae60fd981f693be517e2e1b10725",
+      "prompt": "Use case: identity-preserve. Production transparent pixel-RPG animation atlas for ONE map resident 槐生. The single supplied reference is the authoritative in-game body, face, clothing, equipment, relative head size, palette, and drawing style. Preserve it exactly while animating. Native height 32 units; head including hair/hat approximately 15 units wide and 13 units high, do not enlarge the head. Output ONE 3-COLUMN by 2-ROW transparent sprite sheet, SIX complete full-body figures of this SAME character arranged on an even grid with transparent margins between cells. Top row, front-facing at a mild RPG overhead angle, feet stay planted at the same baseline: silver hooded plated proofreader, cream cloak and a sheathed blade; bring up a modest tan printer proof with armored gloves, flatten its edge, then glance across the proof. Ignore any stray fragment outside the single silver hooded figure in the reference — show the three distinct key poses, one per cell, left to right. Hands and prop should visibly move, face remains legible. Bottom row, 3/4 side view looking and walking to the viewer's RIGHT with the same clothing and prop: lead foot forward; narrow passing pose; opposite foot forward with trailing heel raised. Keep step silhouettes distinct. Anchor shoes, crown height, knees and palette consistent between all six, matching the identity reference and the actual 32px hero. Clean chunky pixel clusters, readable at small size. No labels, scene, boxes, gridlines, ground, drop shadows or additional characters. Truly transparent exterior RGBA.",
+      "pack": [
+        {
+          "crop": [
+            114,
+            18,
+            322,
+            439
+          ],
+          "width": 23,
+          "x": 5
+        },
+        {
+          "crop": [
+            605,
+            17,
+            316,
+            432
+          ],
+          "width": 23,
+          "x": 4
+        },
+        {
+          "crop": [
+            1095,
+            21,
+            311,
+            432
+          ],
+          "width": 23,
+          "x": 4
+        },
+        {
+          "crop": [
+            97,
+            529,
+            314,
+            436
+          ],
+          "width": 23,
+          "x": 2
+        },
+        {
+          "crop": [
+            610,
+            534,
+            291,
+            427
+          ],
+          "width": 21,
+          "x": 6
+        },
+        {
+          "crop": [
+            1095,
+            537,
+            296,
+            428
+          ],
+          "width": 22,
+          "x": 2
+        }
+      ],
+      "video_start_frame": 2338,
+      "video_start_seconds": 77.933
+    },
+    {
+      "id": "merchant",
+      "name": "阿棠",
+      "map": "归档村",
+      "room": "归档杂货铺",
+      "site": "village/general_store",
+      "row": 15,
+      "work": "清点货签",
+      "route": [
+        {
+          "place": "杂货柜台",
+          "world_foot": [
+            349,
+            260
+          ]
+        },
+        {
+          "place": "货签架",
+          "world_foot": [
+            381,
+            266
+          ]
+        },
+        {
+          "place": "收货处",
+          "world_foot": [
+            319,
+            266
+          ]
+        }
+      ],
+      "speed": 24,
+      "before": [
+        "货签别压反。",
+        "探针还余一盒。",
+        "进价记在背面。"
+      ],
+      "milestone": "forest",
+      "after": [
+        "外测的人来得早。",
+        "把种子往前摆。",
+        "柜台留点零钱。"
+      ],
+      "reference": "res://assets/generated/tideward/interiors/service_cast.png",
+      "reference_sha256": "f85b82682753214f6998611b18d703ff5451f0c0f7dfc2c758bcd325722c1038",
+      "source_rect": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "generated": "merchant.png",
+      "generated_size": [
+        1536,
+        1024
+      ],
+      "generated_sha256": "28f5de777cbbc3552d84bf32590ea14d87ec589bc071aff048a91be8d31aa645",
+      "prompt": "Use case: identity-preserve. Production transparent pixel-RPG animation atlas for ONE map resident 阿棠. The single supplied reference is the authoritative in-game body, face, clothing, equipment, relative head size, palette, and drawing style. Preserve it exactly while animating. Native height 32 units; head including hair/hat approximately 17 units wide and 14 units high, do not enlarge the head. Output ONE 3-COLUMN by 2-ROW transparent sprite sheet, SIX complete full-body figures of this SAME character arranged on an even grid with transparent margins between cells. Top row, front-facing at a mild RPG overhead angle, feet stay planted at the same baseline: dark-haired shopkeeper in a russet scarf and olive apron holding a small tag board; lift the board, tick a stock tag with the thumb, then slide the tag back into its clip — show the three distinct key poses, one per cell, left to right. Hands and prop should visibly move, face remains legible. Bottom row, 3/4 side view looking and walking to the viewer's RIGHT with the same clothing and prop: lead foot forward; narrow passing pose; opposite foot forward with trailing heel raised. Keep step silhouettes distinct. Anchor shoes, crown height, knees and palette consistent between all six, matching the identity reference and the actual 32px hero. Clean chunky pixel clusters, readable at small size. No labels, scene, boxes, gridlines, ground, drop shadows or additional characters. Truly transparent exterior RGBA.",
+      "pack": [
+        {
+          "crop": [
+            179,
+            23,
+            221,
+            457
+          ],
+          "width": 17,
+          "x": 12
+        },
+        {
+          "crop": [
+            662,
+            23,
+            219,
+            457
+          ],
+          "width": 17,
+          "x": 12
+        },
+        {
+          "crop": [
+            1140,
+            23,
+            221,
+            457
+          ],
+          "width": 17,
+          "x": 12
+        },
+        {
+          "crop": [
+            168,
+            534,
+            248,
+            456
+          ],
+          "width": 19,
+          "x": 10
+        },
+        {
+          "crop": [
+            658,
+            534,
+            234,
+            453
+          ],
+          "width": 18,
+          "x": 11
+        },
+        {
+          "crop": [
+            1145,
+            533,
+            243,
+            454
+          ],
+          "width": 19,
+          "x": 11
+        }
+      ],
+      "video_start_frame": 2505,
+      "video_start_seconds": 83.5
+    },
+    {
+      "id": "inn",
+      "name": "栖禾",
+      "map": "归档村",
+      "room": "归档旅店",
+      "site": "village/inn_room",
+      "row": 16,
+      "work": "叠好客巾",
+      "route": [
+        {
+          "place": "旅店柜前",
+          "world_foot": [
+            249,
+            198
+          ]
+        },
+        {
+          "place": "布草台",
+          "world_foot": [
+            277,
+            204
+          ]
+        },
+        {
+          "place": "登记处",
+          "world_foot": [
+            227,
+            210
+          ]
+        }
+      ],
+      "speed": 22,
+      "before": [
+        "巾角要对齐。",
+        "再叠一条干的。",
+        "楼上那间留灯。"
+      ],
+      "milestone": "complete",
+      "after": [
+        "房间已经收拾好。",
+        "夜归的人用得着。",
+        "灯留到天亮。"
+      ],
+      "reference": "res://assets/generated/tideward/interiors/service_cast.png",
+      "reference_sha256": "f85b82682753214f6998611b18d703ff5451f0c0f7dfc2c758bcd325722c1038",
+      "source_rect": [
+        256,
+        0,
+        256,
+        256
+      ],
+      "generated": "inn.png",
+      "generated_size": [
+        1536,
+        1024
+      ],
+      "generated_sha256": "c6fb4f82516db52a8ff58d8d53643b542df80fd105a6e56df9392255240cc780",
+      "prompt": "Use case: identity-preserve. Production transparent pixel-RPG animation atlas for ONE map resident 栖禾. The single supplied reference is the authoritative in-game body, face, clothing, equipment, relative head size, palette, and drawing style. Preserve it exactly while animating. Native height 32 units; head including hair/hat approximately 18 units wide and 14 units high, do not enlarge the head. Output ONE 3-COLUMN by 2-ROW transparent sprite sheet, SIX complete full-body figures of this SAME character arranged on an even grid with transparent margins between cells. Top row, front-facing at a mild RPG overhead angle, feet stay planted at the same baseline: red headscarf and blue apron; open a soft white guest towel between both hands, fold it neatly and press it flat against her apron — show the three distinct key poses, one per cell, left to right. Hands and prop should visibly move, face remains legible. Bottom row, 3/4 side view looking and walking to the viewer's RIGHT with the same clothing and prop: lead foot forward; narrow passing pose; opposite foot forward with trailing heel raised. Keep step silhouettes distinct. Anchor shoes, crown height, knees and palette consistent between all six, matching the identity reference and the actual 32px hero. Clean chunky pixel clusters, readable at small size. No labels, scene, boxes, gridlines, ground, drop shadows or additional characters. Truly transparent exterior RGBA.",
+      "pack": [
+        {
+          "crop": [
+            151,
+            12,
+            270,
+            463
+          ],
+          "width": 19,
+          "x": 11
+        },
+        {
+          "crop": [
+            630,
+            12,
+            253,
+            463
+          ],
+          "width": 18,
+          "x": 11
+        },
+        {
+          "crop": [
+            1115,
+            12,
+            251,
+            463
+          ],
+          "width": 18,
+          "x": 11
+        },
+        {
+          "crop": [
+            151,
+            528,
+            248,
+            459
+          ],
+          "width": 18,
+          "x": 11
+        },
+        {
+          "crop": [
+            636,
+            528,
+            248,
+            460
+          ],
+          "width": 18,
+          "x": 11
+        },
+        {
+          "crop": [
+            1126,
+            528,
+            247,
+            460
+          ],
+          "width": 18,
+          "x": 11
+        }
+      ],
+      "video_start_frame": 2809,
+      "video_start_seconds": 93.633
+    },
+    {
+      "id": "archivist",
+      "name": "岑遥",
+      "map": "版本档案馆",
+      "room": "档案阅览室",
+      "site": "archive/archive_hall",
+      "row": 17,
+      "work": "核对卷签",
+      "route": [
+        {
+          "place": "阅览台",
+          "world_foot": [
+            490,
+            247
+          ]
+        },
+        {
+          "place": "卷架一侧",
+          "world_foot": [
+            454,
+            253
+          ]
+        },
+        {
+          "place": "盖章台",
+          "world_foot": [
+            508,
+            271
+          ]
+        }
+      ],
+      "speed": 24,
+      "before": [
+        "卷签朝外才好找。",
+        "蓝章在这一页。",
+        "摊平再收卷。"
+      ],
+      "milestone": "archive",
+      "after": [
+        "签注归回原卷。",
+        "借图记录补齐了。",
+        "这枚章认得了。"
+      ],
+      "reference": "res://assets/generated/dungeon/cast.png",
+      "reference_sha256": "5dbd3ec08085d545f27b3d44b67238a4ac025a0dfbc32336ad099746d7d0957b",
+      "source_rect": [
+        626,
+        626,
+        313,
+        313
+      ],
+      "generated": "archivist.png",
+      "generated_size": [
+        1536,
+        1024
+      ],
+      "generated_sha256": "cbfee4f577d941e84f81e251f58d3eb8df13fa43ef64cbfed3f7eff93ef5926d",
+      "prompt": "Use case: identity-preserve. Production transparent pixel-RPG animation atlas for ONE map resident 岑遥. The single supplied reference is the authoritative in-game body, face, clothing, equipment, relative head size, palette, and drawing style. Preserve it exactly while animating. Native height 32 units; head including hair/hat approximately 25 units wide and 15 units high, do not enlarge the head. Output ONE 3-COLUMN by 2-ROW transparent sprite sheet, SIX complete full-body figures of this SAME character arranged on an even grid with transparent margins between cells. Top row, front-facing at a mild RPG overhead angle, feet stay planted at the same baseline: broad gold hat and yellow cape, antique tags at the belt; take a parchment roll from the satchel, unfurl the tag and press the seal, then roll the corner down — show the three distinct key poses, one per cell, left to right. Hands and prop should visibly move, face remains legible. Bottom row, 3/4 side view looking and walking to the viewer's RIGHT with the same clothing and prop: lead foot forward; narrow passing pose; opposite foot forward with trailing heel raised. Keep step silhouettes distinct. Anchor shoes, crown height, knees and palette consistent between all six, matching the identity reference and the actual 32px hero. Clean chunky pixel clusters, readable at small size. No labels, scene, boxes, gridlines, ground, drop shadows or additional characters. Truly transparent exterior RGBA.",
+      "pack": [
+        {
+          "crop": [
+            115,
+            18,
+            355,
+            457
+          ],
+          "width": 27,
+          "x": 7
+        },
+        {
+          "crop": [
+            588,
+            19,
+            343,
+            456
+          ],
+          "width": 26,
+          "x": 7
+        },
+        {
+          "crop": [
+            1070,
+            19,
+            343,
+            455
+          ],
+          "width": 26,
+          "x": 6
+        },
+        {
+          "crop": [
+            122,
+            534,
+            318,
+            450
+          ],
+          "width": 25,
+          "x": 6
+        },
+        {
+          "crop": [
+            607,
+            534,
+            313,
+            449
+          ],
+          "width": 24,
+          "x": 8
+        },
+        {
+          "crop": [
+            1093,
+            540,
+            317,
+            446
+          ],
+          "width": 25,
+          "x": 6
+        }
+      ],
+      "video_start_frame": 2976,
+      "video_start_seconds": 99.2
+    },
+    {
+      "id": "rusted_coin",
+      "name": "锈斑金币",
+      "map": "版本档案馆",
+      "room": "图版库",
+      "site": "archive/chart_store",
+      "row": 18,
+      "work": "辨认旧币",
+      "route": [
+        {
+          "place": "鉴定台",
+          "world_foot": [
+            427,
+            249
+          ]
+        },
+        {
+          "place": "侧窗",
+          "world_foot": [
+            459,
+            251
+          ]
+        },
+        {
+          "place": "出库核对处",
+          "world_foot": [
+            401,
+            267
+          ]
+        }
+      ],
+      "speed": 23,
+      "before": [
+        "币沿有一道细口。",
+        "斜着才看得清。",
+        "印记正对渡口。"
+      ],
+      "milestone": "archive",
+      "after": [
+        "和抄件是同个章。",
+        "旧版也要留底。",
+        "这枚先压着图角。"
+      ],
+      "reference": "res://assets/generated/tideward/npcs/work-order-cast.png",
+      "reference_sha256": "c3502db0e131aed6fd62630ab72ec573f34c1f41ccf30617b695ce2622bcbbc6",
+      "source_rect": [
+        624,
+        0,
+        208,
+        232
+      ],
+      "generated": "rusted_coin.png",
+      "generated_size": [
+        1536,
+        1024
+      ],
+      "generated_sha256": "f69ff471e53df50681644797c6704585ccc0a94d525b086c3ae9edae9847337e",
+      "prompt": "Use case: identity-preserve. Production transparent pixel-RPG animation atlas for ONE map resident 锈斑金币. The single supplied reference is the authoritative in-game body, face, clothing, equipment, relative head size, palette, and drawing style. Preserve it exactly while animating. Native height 32 units; head including hair/hat approximately 16 units wide and 14 units high, do not enlarge the head. Output ONE 3-COLUMN by 2-ROW transparent sprite sheet, SIX complete full-body figures of this SAME character arranged on an even grid with transparent margins between cells. Top row, front-facing at a mild RPG overhead angle, feet stay planted at the same baseline: bespectacled older conservator with ochre vest, gloves and a large patinated copper coin; lift the coin to eye level, turn it to catch the light, then point at the mint mark — show the three distinct key poses, one per cell, left to right. Hands and prop should visibly move, face remains legible. Bottom row, 3/4 side view looking and walking to the viewer's RIGHT with the same clothing and prop: lead foot forward; narrow passing pose; opposite foot forward with trailing heel raised. Keep step silhouettes distinct. Anchor shoes, crown height, knees and palette consistent between all six, matching the identity reference and the actual 32px hero. Clean chunky pixel clusters, readable at small size. No labels, scene, boxes, gridlines, ground, drop shadows or additional characters. Truly transparent exterior RGBA.",
+      "pack": [
+        {
+          "crop": [
+            146,
+            13,
+            282,
+            465
+          ],
+          "width": 20,
+          "x": 8
+        },
+        {
+          "crop": [
+            636,
+            13,
+            277,
+            465
+          ],
+          "width": 20,
+          "x": 9
+        },
+        {
+          "crop": [
+            1122,
+            14,
+            270,
+            464
+          ],
+          "width": 19,
+          "x": 10
+        },
+        {
+          "crop": [
+            162,
+            532,
+            266,
+            449
+          ],
+          "width": 20,
+          "x": 9
+        },
+        {
+          "crop": [
+            668,
+            528,
+            240,
+            453
+          ],
+          "width": 18,
+          "x": 12
+        },
+        {
+          "crop": [
+            1137,
+            529,
+            256,
+            452
+          ],
+          "width": 19,
+          "x": 9
+        }
+      ],
+      "video_start_frame": 3143,
+      "video_start_seconds": 104.767
+    },
+    {
+      "id": "sekiro",
+      "name": "Sekiro",
+      "map": "雾杉林",
+      "room": "巡林工棚",
+      "site": "forest/forest_hut",
+      "row": 19,
+      "work": "系水壶",
+      "route": [
+        {
+          "place": "水壶架",
+          "world_foot": [
+            399,
+            267
+          ]
+        },
+        {
+          "place": "棚内过道",
+          "world_foot": [
+            429,
+            281
+          ]
+        },
+        {
+          "place": "出发点",
+          "world_foot": [
+            373,
+            274
+          ]
+        }
+      ],
+      "speed": 31,
+      "before": [
+        "绳扣得留活头。",
+        "水晃声刚刚好。",
+        "走前再摸摸壶塞。"
+      ],
+      "milestone": "coast",
+      "after": [
+        "泵送来的水清了。",
+        "渡口也能添满。",
+        "路上别省这口水。"
+      ],
+      "reference": "res://assets/generated/tideward/npcs/work-order-cast.png",
+      "reference_sha256": "c3502db0e131aed6fd62630ab72ec573f34c1f41ccf30617b695ce2622bcbbc6",
+      "source_rect": [
+        416,
+        232,
+        208,
+        232
+      ],
+      "generated": "sekiro.png",
+      "generated_size": [
+        1536,
+        1024
+      ],
+      "generated_sha256": "eb367d9b6d9243fc72744965de92fc7173a0d79c17c59e4881394ed66a2d5d91",
+      "prompt": "Use case: identity-preserve. Production transparent pixel-RPG animation atlas for ONE map resident Sekiro. The single supplied reference is the authoritative in-game body, face, clothing, equipment, relative head size, palette, and drawing style. Preserve it exactly while animating. Native height 32 units; head including hair/hat approximately 17 units wide and 12 units high, do not enlarge the head. Output ONE 3-COLUMN by 2-ROW transparent sprite sheet, SIX complete full-body figures of this SAME character arranged on an even grid with transparent margins between cells. Top row, front-facing at a mild RPG overhead angle, feet stay planted at the same baseline: straw-hatted courier with articulated brass arm and blue water flask; lift the flask by its loop, retie the cord using the brass fingers, then lower the flask — show the three distinct key poses, one per cell, left to right. Hands and prop should visibly move, face remains legible. Bottom row, 3/4 side view looking and walking to the viewer's RIGHT with the same clothing and prop: lead foot forward; narrow passing pose; opposite foot forward with trailing heel raised. Keep step silhouettes distinct. Anchor shoes, crown height, knees and palette consistent between all six, matching the identity reference and the actual 32px hero. Clean chunky pixel clusters, readable at small size. No labels, scene, boxes, gridlines, ground, drop shadows or additional characters. Truly transparent exterior RGBA.",
+      "pack": [
+        {
+          "crop": [
+            154,
+            14,
+            254,
+            472
+          ],
+          "width": 17,
+          "x": 11
+        },
+        {
+          "crop": [
+            634,
+            14,
+            255,
+            472
+          ],
+          "width": 17,
+          "x": 11
+        },
+        {
+          "crop": [
+            1115,
+            14,
+            254,
+            472
+          ],
+          "width": 17,
+          "x": 11
+        },
+        {
+          "crop": [
+            165,
+            533,
+            266,
+            464
+          ],
+          "width": 18,
+          "x": 11
+        },
+        {
+          "crop": [
+            656,
+            533,
+            224,
+            464
+          ],
+          "width": 16,
+          "x": 12
+        },
+        {
+          "crop": [
+            1132,
+            529,
+            242,
+            468
+          ],
+          "width": 17,
+          "x": 11
+        }
+      ],
+      "video_start_frame": 3310,
+      "video_start_seconds": 110.333
+    },
+    {
+      "id": "lineman",
+      "name": "向殊",
+      "map": "雾杉巡线站",
+      "room": "巡线值班室",
+      "site": "relay/relay_room",
+      "row": 20,
+      "work": "检修护腕",
+      "route": [
+        {
+          "place": "值守台",
+          "world_foot": [
+            466,
+            257
+          ]
+        },
+        {
+          "place": "测线点",
+          "world_foot": [
+            500,
+            267
+          ]
+        },
+        {
+          "place": "交接处",
+          "world_foot": [
+            446,
+            276
+          ]
+        }
+      ],
+      "speed": 28,
+      "before": [
+        "护套松了半扣。",
+        "听听接头声。",
+        "表针没乱跳。"
+      ],
+      "milestone": "relay",
+      "after": [
+        "回传信号稳了。",
+        "底稿按班次夹。",
+        "交班要写水位。"
+      ],
+      "reference": "res://assets/generated/dungeon/cast.png",
+      "reference_sha256": "5dbd3ec08085d545f27b3d44b67238a4ac025a0dfbc32336ad099746d7d0957b",
+      "source_rect": [
+        626,
+        313,
+        313,
+        313
+      ],
+      "generated": "lineman.png",
+      "generated_size": [
+        1536,
+        1024
+      ],
+      "generated_sha256": "cf6abf8515b5fb74dd7280ac51e1e42f258e43ff4edd64897740c228b3726cd4",
+      "prompt": "Use case: identity-preserve. Production transparent pixel-RPG animation atlas for ONE map resident 向殊. The single supplied reference is the authoritative in-game body, face, clothing, equipment, relative head size, palette, and drawing style. Preserve it exactly while animating. Native height 32 units; head including hair/hat approximately 16 units wide and 15 units high, do not enlarge the head. Output ONE 3-COLUMN by 2-ROW transparent sprite sheet, SIX complete full-body figures of this SAME character arranged on an even grid with transparent margins between cells. Top row, front-facing at a mild RPG overhead angle, feet stay planted at the same baseline: dark-haired line technician with a red scarf and metal forearm; bring the cuff across the body, tighten a metal fitting with the other hand, then turn the wrist to inspect it — show the three distinct key poses, one per cell, left to right. Hands and prop should visibly move, face remains legible. Bottom row, 3/4 side view looking and walking to the viewer's RIGHT with the same clothing and prop: lead foot forward; narrow passing pose; opposite foot forward with trailing heel raised. Keep step silhouettes distinct. Anchor shoes, crown height, knees and palette consistent between all six, matching the identity reference and the actual 32px hero. Clean chunky pixel clusters, readable at small size. No labels, scene, boxes, gridlines, ground, drop shadows or additional characters. Truly transparent exterior RGBA.",
+      "pack": [
+        {
+          "crop": [
+            134,
+            20,
+            281,
+            458
+          ],
+          "width": 18,
+          "x": 11
+        },
+        {
+          "crop": [
+            623,
+            20,
+            266,
+            458
+          ],
+          "width": 17,
+          "x": 11
+        },
+        {
+          "crop": [
+            1102,
+            20,
+            280,
+            458
+          ],
+          "width": 18,
+          "x": 11
+        },
+        {
+          "crop": [
+            134,
+            534,
+            298,
+            455
+          ],
+          "width": 20,
+          "x": 11
+        },
+        {
+          "crop": [
+            632,
+            534,
+            260,
+            455
+          ],
+          "width": 17,
+          "x": 13
+        },
+        {
+          "crop": [
+            1113,
+            535,
+            279,
+            454
+          ],
+          "width": 18,
+          "x": 11
+        }
+      ],
+      "video_start_frame": 3477,
+      "video_start_seconds": 115.9
+    },
+    {
+      "id": "ashen_worker",
+      "name": "燃烬者",
+      "map": "鸣铁矿洞",
+      "room": "矿井值班室",
+      "site": "mine/mine_watch",
+      "row": 21,
+      "work": "查检修灯",
+      "route": [
+        {
+          "place": "交接台",
+          "world_foot": [
+            434,
+            244
+          ]
+        },
+        {
+          "place": "检灯处",
+          "world_foot": [
+            469,
+            249
+          ]
+        },
+        {
+          "place": "值班桌边",
+          "world_foot": [
+            418,
+            268
+          ]
+        }
+      ],
+      "speed": 26,
+      "before": [
+        "灯轮还能再拧。",
+        "夜班先看指示灯。",
+        "把手套烘干。"
+      ],
+      "milestone": "return",
+      "after": [
+        "绿灯这回稳了。",
+        "构建单夹这里。",
+        "矿机吐出新图了。"
+      ],
+      "reference": "res://assets/generated/tideward/npcs/work-order-cast.png",
+      "reference_sha256": "c3502db0e131aed6fd62630ab72ec573f34c1f41ccf30617b695ce2622bcbbc6",
+      "source_rect": [
+        624,
+        232,
+        208,
+        232
+      ],
+      "generated": "ashen_worker.png",
+      "generated_size": [
+        1536,
+        1024
+      ],
+      "generated_sha256": "4b927a825192268ca3fa7be3631ba0fe127c0e321bcad7f33ea58f3aa9b9c33f",
+      "prompt": "Use case: identity-preserve. Production transparent pixel-RPG animation atlas for ONE map resident 燃烬者. The single supplied reference is the authoritative in-game body, face, clothing, equipment, relative head size, palette, and drawing style. Preserve it exactly while animating. Native height 32 units; head including hair/hat approximately 15 units wide and 14 units high, do not enlarge the head. Output ONE 3-COLUMN by 2-ROW transparent sprite sheet, SIX complete full-body figures of this SAME character arranged on an even grid with transparent margins between cells. Top row, front-facing at a mild RPG overhead angle, feet stay planted at the same baseline: goggle-wearing engineer in charcoal workwear with copper trim and amber lantern; bring the lamp up, test the wick wheel with one glove, then hold it steady to inspect the light — show the three distinct key poses, one per cell, left to right. Hands and prop should visibly move, face remains legible. Bottom row, 3/4 side view looking and walking to the viewer's RIGHT with the same clothing and prop: lead foot forward; narrow passing pose; opposite foot forward with trailing heel raised. Keep step silhouettes distinct. Anchor shoes, crown height, knees and palette consistent between all six, matching the identity reference and the actual 32px hero. Clean chunky pixel clusters, readable at small size. No labels, scene, boxes, gridlines, ground, drop shadows or additional characters. Truly transparent exterior RGBA.",
+      "pack": [
+        {
+          "crop": [
+            154,
+            27,
+            262,
+            457
+          ],
+          "width": 15,
+          "x": 12
+        },
+        {
+          "crop": [
+            650,
+            27,
+            233,
+            457
+          ],
+          "width": 13,
+          "x": 13
+        },
+        {
+          "crop": [
+            1135,
+            27,
+            242,
+            457
+          ],
+          "width": 14,
+          "x": 12
+        },
+        {
+          "crop": [
+            141,
+            543,
+            272,
+            438
+          ],
+          "width": 16,
+          "x": 11
+        },
+        {
+          "crop": [
+            652,
+            543,
+            243,
+            438
+          ],
+          "width": 14,
+          "x": 13
+        },
+        {
+          "crop": [
+            1132,
+            543,
+            260,
+            438
+          ],
+          "width": 15,
+          "x": 11
+        }
+      ],
+      "video_start_frame": 3644,
+      "video_start_seconds": 121.467
+    }
+  ],
+  "recording": {
+    "video": "output/handoffs/角色组-地图居民行动-20261130/地图居民巡逻实机-22人.mp4",
+    "index": "output/handoffs/角色组-地图居民行动-20261130/22位地图居民-实机索引.png",
+    "sha256": "bfd2f730284cec5e3e545e7c8183dcef18c6fb2e13120a5b79970a3be6ed93ec",
+    "fps": 30,
+    "frames": 3982,
+    "duration_seconds": 132.733,
+    "chapters": 22,
+    "source": "Windows Desktop 验收资源包的 Godot Movie Maker 实机画面。各角色独立取景，动作与气泡由游戏行为逻辑触发。左侧为完整视口，右侧为同一帧局部。",
+    "coverage": "每章包含停站岗位动作、碎碎念气泡和行走。三站路线的连续两圈由运行测试核对。"
+  },
+  "verification": {
+    "resident_regression": "res://tools/test_tideward_resident_patrols.gd",
+    "resident_checks": 520,
+    "populated_scenes": 13,
+    "total_interactive_residents": 23,
+    "campaign_checks": 811,
+    "pilot_checks": 26,
+    "room_checks": 99,
+    "map_layout_checks": 60,
+    "save_checks": 23,
+    "waypoint_regression": "通过"
+  }
+}

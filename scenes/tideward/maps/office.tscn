@@ -1,0 +1,2128 @@
+[gd_scene load_steps=90 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_conduit_local_v17/conduit-local-short-shadow-and-lamp-spill-253x28.png" id="v17_copper_spill"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_conduit_local_v17/conduit-low-amber-lamp-actual-bracket.png" id="v17_copper_lamp"]
+
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_clear_layout_v16/support-east-column-mounted-10x135.png" id="v16_column"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_clear_layout_v16/support-local-light-inward-120x94.png" id="v16_support_light"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_clear_layout_v16/meeting-chair-northleft.png" id="v16_meeting_chairnorthleft"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_clear_layout_v16/meeting-chair-northright.png" id="v16_meeting_chairnorthright"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_clean_sources_v18/meeting-south-left-clean.png" id="v16_meeting_chairsouthleft"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_clean_sources_v18/meeting-south-right-clean.png" id="v16_meeting_chairsouthright"]
+
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_finish_v14/approved-reception-notice.png" id="v14_notice"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_finish_v14/approved-support-hanging-plant.png" id="v14_vine"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_finish_v14/approved-support-open-shelf.png" id="v14_shelf"]
+
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_finish_v14/reception-leg-contact-receiver.png" id="recv_reception"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_material_shadows_v15/sofa-contact-receiver.png" id="recv_sofa"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_clear_layout_v16/meeting-contact-v16.png" id="recv_meeting"]
+
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_clean_sources_v18/a03-ground-no-legacy-props.png" id="ground"]
+[ext_resource type="Script" path="res://scripts/tideward_map_element.gd" id="element"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/props/ferns.png" id="art_ferns"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/props/wall_office.png" id="art_wall_office"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/outdoor_village_edges_r07i/west-office-exterior-sleeve.png" id="road1"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/props/lantern.png" id="art_lantern"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/props/moss_wall.png" id="art_moss_wall"]
+
+
+
+
+
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_clean_sources_v18/east-frame-two-true-lamps-clean.png" id="rep_a03_east_gray_and_amber_frame"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_full_replica_v09/a03-east-short-near-jamb.png" id="rep_a03_east_short_near_jamb"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_clean_sources_v18/east-passage-sill-clean.png" id="rep_a03_east_threshold_physical_y217"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_clear_layout_v16/a03-foot-contacts-four-layout-v16.png" id="rep_a03_foot_contacts"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_material_shadows_v15/a03-narrow-tea-55x23.png" id="rep_a03_narrow_tea_55x23"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_full_replica_v09/a03-real-ring-53x72.png" id="rep_a03_real_ring_53x72"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_full_replica_v09/a03-rug-137x48.png" id="rep_a03_rug_137x48"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_full_replica_v09/a03-rug-88x50.png" id="rep_a03_rug_88x50"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_full_replica_v09/a03-rug-93x51.png" id="rep_a03_rug_93x51"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_full_replica_v09/a03-waypoint-surround-59x68.png" id="rep_a03_waypoint_surround_59x68"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_clear_layout_v16/tea-sideboard-69x58.png" id="rep_approval_coffee_113x58"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_material_shadows_v15/approval-collab-reading-79x51.png" id="rep_approval_collab_reading_79x51"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_material_shadows_v15/approval-crt-52x43.png" id="rep_approval_crt_52x43"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_full_replica_v09/approval-flower-25x40.png" id="rep_approval_flower_25x40"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_clear_layout_v16/meeting-oval-table-actual-feet-74x56.png" id="rep_approval_oval_74x56"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_material_shadows_v15/approval-reception-desk-117x50.png" id="rep_approval_reception_desk_117x50"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_full_replica_v09/approval-reception-lamp-23x32.png" id="rep_approval_reception_lamp_23x32"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_clean_sources_v18/qa-sofa-clean.png" id="rep_approval_sofa_82x47"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_material_shadows_v15/approved-chair-left-34x36.png" id="rep_approved_chair_left_34x36"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_material_shadows_v15/approved-chair-right-35x36.png" id="rep_approved_chair_right_35x36"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_clean_sources_v18/server-A-clean.png" id="rep_approved_machine_A_29x54"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_material_shadows_v15/approved-machine-B-30x54.png" id="rep_approved_machine_B_30x54"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_material_shadows_v15/approved-render-control-34x42.png" id="rep_approved_render_control_34x42"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_clean_sources_v18/reception-bookcase-clean.png" id="rep_approved_review_books_52x34"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_material_shadows_v15/approved-round-lamp-31x36.png" id="rep_approved_round_lamp_31x36"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_full_replica_v09/approved-support-case-19x35.png" id="rep_approved_support_case_19x35"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_full_replica_v09/approved-support-case-22x26.png" id="rep_approved_support_case_22x26"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_clear_layout_v16/support-wall-luminaire-bracket-17x24.png" id="rep_approved_support_sconce_28x10"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_full_replica_v09/approved-support-true-wall-foot.png" id="rep_approved_support_true_wall_foot"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_full_replica_v09/books-wall-24x22.png" id="rep_books_wall_24x22"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_full_replica_v09/books-wall-25x38.png" id="rep_books_wall_25x38"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_full_replica_v09/books-wall-26x24.png" id="rep_books_wall_26x24"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_full_replica_v09/books-wall-30x26.png" id="rep_books_wall_30x26"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_full_replica_v09/briefing-wall-43x25.png" id="rep_briefing_wall_43x25"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_full_replica_v09/flat-sill-31x3.png" id="rep_flat_sill_31x3"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_full_replica_v09/flat-sill-32x3.png" id="rep_flat_sill_32x3"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_full_replica_v09/flat-sill-33x3.png" id="rep_flat_sill_33x3"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_full_replica_v09/flat-sill-36x3.png" id="rep_flat_sill_36x3"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_full_replica_v09/flat-sill-38x3.png" id="rep_flat_sill_38x3"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_full_replica_v09/glass-12x18.png" id="rep_glass_12x18"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_full_replica_v09/glass-15x18.png" id="rep_glass_15x18"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_full_replica_v09/glass-18x18.png" id="rep_glass_18x18"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_full_replica_v09/glass-23x18.png" id="rep_glass_23x18"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_full_replica_v09/glass-25x17.png" id="rep_glass_25x17"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_full_replica_v09/glass-29x18.png" id="rep_glass_29x18"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_full_replica_v09/glass-31x18.png" id="rep_glass_31x18"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_full_replica_v09/glass-33x17.png" id="rep_glass_33x17"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_full_replica_v09/glass-41x18.png" id="rep_glass_41x18"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_full_replica_v09/glass-42x18.png" id="rep_glass_42x18"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_full_replica_v09/glass-44x18.png" id="rep_glass_44x18"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_full_replica_v09/glass-51x18.png" id="rep_glass_51x18"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_full_replica_v09/glass-5x18.png" id="rep_glass_5x18"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_full_replica_v09/glass-63x18.png" id="rep_glass_63x18"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_full_replica_v09/glass-6x18.png" id="rep_glass_6x18"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_conduit_local_v17/conduit-continuous-local-253x28.png" id="rep_overhead_conduit_253x28"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_full_replica_v09/south-front-original.png" id="rep_south_front_original"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_full_replica_v09/steel-22.png" id="rep_steel_22"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_full_replica_v09/steel-23.png" id="rep_steel_23"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_full_replica_v09/vase-foliage-18x25.png" id="rep_vase_foliage_18x25"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_full_replica_v09/vase-foliage-24x33.png" id="rep_vase_foliage_24x33"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_full_replica_v09/vase-foliage-24x34.png" id="rep_vase_foliage_24x34"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_full_replica_v09/vertical-frame-10x132.png" id="rep_vertical_frame_10x132"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_full_replica_v09/vertical-frame-10x135.png" id="rep_vertical_frame_10x135"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_full_replica_v09/vertical-frame-10x42.png" id="rep_vertical_frame_10x42"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_full_replica_v09/vertical-frame-11x135.png" id="rep_vertical_frame_11x135"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_full_replica_v09/vertical-frame-12x104.png" id="rep_vertical_frame_12x104"]
+
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/office_a03_clean_sources_v18/east-two-lamps-spill-only.png" id="v18c_east_lamp_spill"]
+
+[sub_resource type="AtlasTexture" id="road_crop1"]
+atlas = ExtResource("road1")
+region = Rect2(0, 103, 176, 512)
+
+[node name="Office" type="Node2D"]
+texture_filter = 1
+
+[node name="Ground" type="Sprite2D" parent="."]
+z_index = -4
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("ground")
+centered = false
+
+[node name="Roads" type="Node2D" parent="."]
+z_index = -4
+
+[node name="Road1" type="Sprite2D" parent="Roads"]
+position = Vector2(768, 0)
+texture = SubResource("road_crop1")
+centered = false
+
+[node name="Walkable" type="Node2D" parent="."]
+visible = false
+z_index = 4
+
+[node name="Floor1" type="Polygon2D" parent="Walkable"]
+color = Color(0.25, 0.89, 0.44, 0.36)
+polygon = PackedVector2Array(47, 202, 746, 202, 746, 229, 47, 229)
+
+[node name="Floor2" type="Polygon2D" parent="Walkable"]
+color = Color(0.25, 0.89, 0.44, 0.36)
+polygon = PackedVector2Array(746, 210, 768, 210, 768, 225, 746, 225)
+
+[node name="Floor3" type="Polygon2D" parent="Walkable"]
+color = Color(0.25, 0.89, 0.44, 0.36)
+polygon = PackedVector2Array(195, 225, 584, 225, 584, 345, 195, 345)
+
+[node name="Floor4" type="Polygon2D" parent="Walkable"]
+color = Color(0.25, 0.89, 0.44, 0.36)
+polygon = PackedVector2Array(33, 225, 260, 225, 260, 345, 33, 345)
+
+[node name="Floor5" type="Polygon2D" parent="Walkable"]
+color = Color(0.25, 0.89, 0.44, 0.36)
+polygon = PackedVector2Array(33, 115, 467, 115, 467, 224, 33, 224)
+
+[node name="Floor6" type="Polygon2D" parent="Walkable"]
+color = Color(0.25, 0.89, 0.44, 0.36)
+polygon = PackedVector2Array(477, 115, 744, 115, 744, 224, 477, 224)
+
+[node name="Floor7" type="Polygon2D" parent="Walkable"]
+color = Color(0.25, 0.89, 0.44, 0.36)
+polygon = PackedVector2Array(542, 192, 595, 192, 595, 229, 542, 229)
+
+[node name="Floor8" type="Polygon2D" parent="Walkable"]
+color = Color(0.25, 0.89, 0.44, 0.36)
+polygon = PackedVector2Array(168, 313, 408, 313, 408, 449, 168, 449)
+
+[node name="Floor9" type="Polygon2D" parent="Walkable"]
+color = Color(0.25, 0.89, 0.44, 0.36)
+polygon = PackedVector2Array(412, 313, 509, 313, 509, 420, 412, 420)
+
+[node name="Floor10" type="Polygon2D" parent="Walkable"]
+color = Color(0.25, 0.89, 0.44, 0.36)
+polygon = PackedVector2Array(542, 229, 585, 229, 585, 384, 542, 384)
+
+[node name="Floor11" type="Polygon2D" parent="Walkable"]
+color = Color(0.25, 0.89, 0.44, 0.36)
+polygon = PackedVector2Array(515, 309, 742, 309, 742, 450, 515, 450)
+
+[node name="Floor12" type="Polygon2D" parent="Walkable"]
+color = Color(0.25, 0.89, 0.44, 0.36)
+polygon = PackedVector2Array(33, 313, 165, 313, 165, 449, 33, 449)
+
+[node name="Floor13" type="Polygon2D" parent="Walkable"]
+color = Color(0.25, 0.89, 0.44, 0.36)
+polygon = PackedVector2Array(582, 224, 686, 224, 686, 310, 582, 310)
+
+[node name="Floor14" type="Polygon2D" parent="Walkable"]
+color = Color(0.25, 0.89, 0.44, 0.36)
+polygon = PackedVector2Array(42, 201, 746, 201, 746, 224, 42, 224)
+
+[node name="Elements" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="StudioOuterWall1" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(61, 113)
+scale = Vector2(1, 1.88462)
+centered = false
+offset = Vector2(-32, -26)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -4.2449, 32, -4.2449, 32, 1.06122, -32, 1.06122)])
+
+[node name="StudioOuterWall2" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(125, 113)
+scale = Vector2(1, 1.88462)
+centered = false
+offset = Vector2(-32, -26)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -4.2449, 32, -4.2449, 32, 1.06122, -32, 1.06122)])
+
+[node name="StudioOuterWall3" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(189, 113)
+scale = Vector2(1, 1.88462)
+centered = false
+offset = Vector2(-32, -26)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -4.2449, 32, -4.2449, 32, 1.06122, -32, 1.06122)])
+
+[node name="StudioOuterWall4" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(253, 113)
+scale = Vector2(1, 1.88462)
+centered = false
+offset = Vector2(-32, -26)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -4.2449, 32, -4.2449, 32, 1.06122, -32, 1.06122)])
+
+[node name="StudioOuterWall5" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(317, 113)
+scale = Vector2(1, 1.88462)
+centered = false
+offset = Vector2(-32, -26)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -4.2449, 32, -4.2449, 32, 1.06122, -32, 1.06122)])
+
+[node name="StudioOuterWall6" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(381, 113)
+scale = Vector2(1, 1.88462)
+centered = false
+offset = Vector2(-32, -26)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -4.2449, 32, -4.2449, 32, 1.06122, -32, 1.06122)])
+
+[node name="StudioOuterWall7" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(445, 113)
+scale = Vector2(1, 1.88462)
+centered = false
+offset = Vector2(-32, -26)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -4.2449, 32, -4.2449, 32, 1.06122, -32, 1.06122)])
+
+[node name="StudioOuterWall8" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(509, 113)
+scale = Vector2(1, 1.88462)
+centered = false
+offset = Vector2(-32, -26)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -4.2449, 32, -4.2449, 32, 1.06122, -32, 1.06122)])
+
+[node name="StudioOuterWall9" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(573, 113)
+scale = Vector2(1, 1.88462)
+centered = false
+offset = Vector2(-32, -26)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -4.2449, 32, -4.2449, 32, 1.06122, -32, 1.06122)])
+
+[node name="StudioOuterWall10" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(637, 113)
+scale = Vector2(1, 1.88462)
+centered = false
+offset = Vector2(-32, -26)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -4.2449, 32, -4.2449, 32, 1.06122, -32, 1.06122)])
+
+[node name="StudioOuterWall11" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(701, 113)
+scale = Vector2(1, 1.88462)
+centered = false
+offset = Vector2(-32, -26)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -4.2449, 32, -4.2449, 32, 1.06122, -32, 1.06122)])
+
+[node name="StudioOuterWall12" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(739, 113)
+scale = Vector2(1, 1.88462)
+centered = false
+offset = Vector2(-6, -26)
+region_enabled = true
+region_rect = Rect2(0, 0, 12, 26)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-6, -4.2449, 6, -4.2449, 6, 1.06122, -6, 1.06122)])
+
+[node name="StudioSouthWall1" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(62, 490)
+scale = Vector2(1, 1.11538)
+centered = false
+offset = Vector2(-32, -26)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -7.17241, 32, -7.17241, 32, 1.7931, -32, 1.7931)])
+
+[node name="StudioSouthWall2" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(126, 490)
+scale = Vector2(1, 1.11538)
+centered = false
+offset = Vector2(-32, -26)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -7.17241, 32, -7.17241, 32, 1.7931, -32, 1.7931)])
+
+[node name="StudioSouthWall3" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(190, 490)
+scale = Vector2(1, 1.11538)
+centered = false
+offset = Vector2(-32, -26)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -7.17241, 32, -7.17241, 32, 1.7931, -32, 1.7931)])
+
+[node name="StudioSouthWall4" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(254, 490)
+scale = Vector2(1, 1.11538)
+centered = false
+offset = Vector2(-32, -26)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -7.17241, 32, -7.17241, 32, 1.7931, -32, 1.7931)])
+
+[node name="StudioSouthWall5" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(318, 490)
+scale = Vector2(1, 1.11538)
+centered = false
+offset = Vector2(-32, -26)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -7.17241, 32, -7.17241, 32, 1.7931, -32, 1.7931)])
+
+[node name="StudioSouthWall6" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(382, 490)
+scale = Vector2(1, 1.11538)
+centered = false
+offset = Vector2(-32, -26)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -7.17241, 32, -7.17241, 32, 1.7931, -32, 1.7931)])
+
+[node name="StudioSouthWall7" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(446, 490)
+scale = Vector2(1, 1.11538)
+centered = false
+offset = Vector2(-32, -26)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -7.17241, 32, -7.17241, 32, 1.7931, -32, 1.7931)])
+
+[node name="StudioSouthWall8" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(510, 490)
+scale = Vector2(1, 1.11538)
+centered = false
+offset = Vector2(-32, -26)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -7.17241, 32, -7.17241, 32, 1.7931, -32, 1.7931)])
+
+[node name="StudioSouthWall9" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(574, 490)
+scale = Vector2(1, 1.11538)
+centered = false
+offset = Vector2(-32, -26)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -7.17241, 32, -7.17241, 32, 1.7931, -32, 1.7931)])
+
+[node name="StudioSouthWall10" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(638, 490)
+scale = Vector2(1, 1.11538)
+centered = false
+offset = Vector2(-32, -26)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -7.17241, 32, -7.17241, 32, 1.7931, -32, 1.7931)])
+
+[node name="StudioSouthWall11" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(678.5, 490)
+scale = Vector2(1, 1.11538)
+centered = false
+offset = Vector2(-8.5, -26)
+region_enabled = true
+region_rect = Rect2(0, 0, 17, 26)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-8.5, -7.17241, 8.5, -7.17241, 8.5, 1.7931, -8.5, 1.7931)])
+
+[node name="Waypoint" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(470, 255)
+scale = Vector2(0.875, 0.875)
+texture = ExtResource("rep_a03_real_ring_53x72")
+centered = false
+offset = Vector2(-26.5, -72)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-14.85714, -10.28571, 14.85714, -10.28571, 14.85714, 2.28571, -14.85714, 2.28571)])
+site_id = "waypoint"
+site_offset = Vector2(0, 0)
+
+[node name="RoadsideToVillage" type="Node2D" parent="Elements"]
+position = Vector2(768.0, 217.0)
+y_sort_enabled = true
+
+[node name="Scenery01" type="Sprite2D" parent="Elements/RoadsideToVillage"]
+z_index = 1
+position = Vector2(29.0, 67.0)
+scale = Vector2(1.01562, 1.01562)
+texture = ExtResource("art_wall_office")
+centered = false
+offset = Vector2(-32.0, -26)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-11.8154, -5.9800, 11.8154, -5.9800, 11.8154, 0, -11.8154, 0)])
+
+[node name="Scenery02" type="Sprite2D" parent="Elements/RoadsideToVillage"]
+z_index = 1
+position = Vector2(76.0, 96.0)
+scale = Vector2(0.96875, 0.96875)
+texture = ExtResource("art_wall_office")
+centered = false
+offset = Vector2(-32.0, -26)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-12.3871, -5.9800, 12.3871, -5.9800, 12.3871, 0, -12.3871, 0)])
+
+[node name="Scenery03" type="Sprite2D" parent="Elements/RoadsideToVillage"]
+z_index = 1
+position = Vector2(122.0, 63.0)
+scale = Vector2(0.29375, 0.29375)
+texture = ExtResource("art_ferns")
+centered = false
+offset = Vector2(-80.0, -99)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-40.8511, -22.7700, 40.8511, -22.7700, 40.8511, 0, -40.8511, 0)])
+
+[node name="Scenery04" type="Sprite2D" parent="Elements/RoadsideToVillage"]
+z_index = 1
+position = Vector2(150.0, 130.0)
+scale = Vector2(0.33750, 0.33750)
+texture = ExtResource("art_moss_wall")
+centered = false
+offset = Vector2(-80.0, -78)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-35.5556, -17.9400, 35.5556, -17.9400, 35.5556, 0, -35.5556, 0)])
+
+[node name="Scenery05" type="Sprite2D" parent="Elements/RoadsideToVillage"]
+z_index = 1
+position = Vector2(27.0, -63.0)
+scale = Vector2(0.26250, 0.26250)
+texture = ExtResource("art_ferns")
+centered = false
+offset = Vector2(-80.0, -99)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-45.7143, -22.7700, 45.7143, -22.7700, 45.7143, 0, -45.7143, 0)])
+
+[node name="Scenery06" type="Sprite2D" parent="Elements/RoadsideToVillage"]
+z_index = 1
+position = Vector2(67.0, -112.0)
+scale = Vector2(0.21569, 0.21569)
+texture = ExtResource("art_lantern")
+centered = false
+offset = Vector2(-25.5, -160)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-20.9100, -36.8000, 20.9100, -36.8000, 20.9100, 0, -20.9100, 0)])
+
+[node name="Scenery07" type="Sprite2D" parent="Elements/RoadsideToVillage"]
+z_index = 1
+position = Vector2(114.0, -68.0)
+scale = Vector2(0.17647, 0.17647)
+texture = ExtResource("art_lantern")
+centered = false
+offset = Vector2(-25.5, -160)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-20.9100, -36.8000, 20.9100, -36.8000, 20.9100, 0, -20.9100, 0)])
+
+[node name="Scenery08" type="Sprite2D" parent="Elements/RoadsideToVillage"]
+z_index = 1
+position = Vector2(157.0, -122.0)
+scale = Vector2(0.33333, 0.33333)
+texture = ExtResource("art_lantern")
+centered = false
+offset = Vector2(-25.5, -160)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-20.9100, -30.0000, 20.9100, -30.0000, 20.9100, 0, -20.9100, 0)])
+
+[node name="Scenery09" type="Sprite2D" parent="Elements/RoadsideToVillage"]
+z_index = 1
+position = Vector2(115.0, 187.0)
+scale = Vector2(0.31373, 0.31373)
+texture = ExtResource("art_lantern")
+centered = false
+offset = Vector2(-25.5, -160)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-20.9100, -31.8750, 20.9100, -31.8750, 20.9100, 0, -20.9100, 0)])
+
+[node name="Scenery10" type="Sprite2D" parent="Elements/RoadsideToVillage"]
+z_index = 1
+position = Vector2(61.0, -184.0)
+scale = Vector2(0.27451, 0.27451)
+texture = ExtResource("art_lantern")
+centered = false
+offset = Vector2(-25.5, -160)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-20.9100, -36.4286, 20.9100, -36.4286, 20.9100, 0, -20.9100, 0)])
+
+[node name="StudioEastRealLampSpillV18c" type="Sprite2D" parent="Elements"]
+z_index = 0
+position = Vector2(700, 130)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("v18c_east_lamp_spill")
+centered = false
+offset = Vector2(0, 132)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="StudioEastEgressTreadV04" type="Sprite2D" parent="Elements"]
+z_index = 0
+position = Vector2(726, 156)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("rep_a03_east_threshold_physical_y217")
+centered = false
+script = ExtResource("element")
+passage = 0
+offset = Vector2(0, 0)
+draw_order = 0
+
+[node name="StudioEastEgressFrameV04" type="Sprite2D" parent="Elements"]
+z_index = 0
+position = Vector2(726, 156)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("rep_a03_east_gray_and_amber_frame")
+centered = false
+script = ExtResource("element")
+passage = 0
+offset = Vector2(0, 0)
+draw_order = 0
+
+[node name="StudioEastEgressJambV04" type="Sprite2D" parent="Elements"]
+z_index = 0
+position = Vector2(748, 235)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("rep_a03_east_short_near_jamb")
+centered = false
+script = ExtResource("element")
+passage = 0
+offset = Vector2(24, -102)
+draw_order = 1
+
+[node name="ReplicaFootContacts" type="Sprite2D" parent="Elements"]
+z_index = 0
+position = Vector2(0, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("rep_a03_foot_contacts")
+centered = false
+script = ExtResource("element")
+draw_order = 0
+passage = 0
+
+[node name="ReplicaWorkstation0" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(84, 156)
+texture = ExtResource("rep_approval_crt_52x43")
+centered = false
+offset = Vector2(-26, -43)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-21.32, -15, 21.32, -15, 21.32, 1, -21.32, 1)])
+
+[node name="ReplicaWorkstation1" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(160, 156)
+texture = ExtResource("rep_approval_crt_52x43")
+centered = false
+offset = Vector2(-26, -43)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-21.32, -15, 21.32, -15, 21.32, 1, -21.32, 1)])
+
+[node name="ReplicaWorkstation2" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(222, 156)
+texture = ExtResource("rep_approval_crt_52x43")
+centered = false
+offset = Vector2(-26, -43)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-21.32, -15, 21.32, -15, 21.32, 1, -21.32, 1)])
+
+[node name="ReplicaWorkstation3" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(287, 156)
+texture = ExtResource("rep_approval_crt_52x43")
+centered = false
+offset = Vector2(-26, -43)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-21.32, -15, 21.32, -15, 21.32, 1, -21.32, 1)])
+
+[node name="ReplicaWorkstation4" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(84, 201)
+texture = ExtResource("rep_approval_crt_52x43")
+centered = false
+offset = Vector2(-26, -43)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-21.32, -15, 21.32, -15, 21.32, 1, -21.32, 1)])
+
+[node name="ReplicaWorkstation5" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(160, 201)
+texture = ExtResource("rep_approval_crt_52x43")
+centered = false
+offset = Vector2(-26, -43)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-21.32, -15, 21.32, -15, 21.32, 1, -21.32, 1)])
+
+[node name="ReplicaWorkstation6" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(222, 201)
+texture = ExtResource("rep_approval_crt_52x43")
+centered = false
+offset = Vector2(-26, -43)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-21.32, -15, 21.32, -15, 21.32, 1, -21.32, 1)])
+
+[node name="ReplicaWorkstation7" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(287, 201)
+texture = ExtResource("rep_approval_crt_52x43")
+centered = false
+offset = Vector2(-26, -43)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-21.32, -15, 21.32, -15, 21.32, 1, -21.32, 1)])
+
+[node name="ReplicaWorkGlassA03West0" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(33, 224)
+texture = ExtResource("rep_glass_63x18")
+centered = false
+offset = Vector2(0, -18)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(0, -3, 63, -3, 63, 3, 0, 3)])
+
+[node name="ReplicaWorkGlassA03West1" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(96, 224)
+texture = ExtResource("rep_glass_63x18")
+centered = false
+offset = Vector2(0, -18)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(0, -3, 63, -3, 63, 3, 0, 3)])
+
+[node name="ReplicaWorkGlassA03West2" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(159, 224)
+texture = ExtResource("rep_glass_12x18")
+centered = false
+offset = Vector2(0, -18)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(0, -3, 12, -3, 12, 3, 0, 3)])
+
+[node name="ReplicaWorkGlassA03WestL" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(35, 224)
+texture = ExtResource("rep_steel_23")
+centered = false
+offset = Vector2(-2.5, -23)
+script = ExtResource("element")
+draw_order = 1
+passage = 0
+
+[node name="ReplicaWorkGlassA03WestR" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(169, 224)
+texture = ExtResource("rep_steel_23")
+centered = false
+offset = Vector2(-2.5, -23)
+script = ExtResource("element")
+draw_order = 1
+passage = 0
+
+[node name="ReplicaWorkGlassA03East0" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(204, 224)
+texture = ExtResource("rep_glass_63x18")
+centered = false
+offset = Vector2(0, -18)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(0, -3, 63, -3, 63, 3, 0, 3)])
+
+[node name="ReplicaWorkGlassA03East1" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(267, 224)
+texture = ExtResource("rep_glass_63x18")
+centered = false
+offset = Vector2(0, -18)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(0, -3, 63, -3, 63, 3, 0, 3)])
+
+[node name="ReplicaWorkGlassA03East2" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(330, 224)
+texture = ExtResource("rep_glass_5x18")
+centered = false
+offset = Vector2(0, -18)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(0, -3, 5, -3, 5, 3, 0, 3)])
+
+[node name="ReplicaWorkGlassA03EastL" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(206, 224)
+texture = ExtResource("rep_steel_23")
+centered = false
+offset = Vector2(-2.5, -23)
+script = ExtResource("element")
+draw_order = 1
+passage = 0
+
+[node name="ReplicaWorkGlassA03EastR" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(333, 224)
+texture = ExtResource("rep_steel_23")
+centered = false
+offset = Vector2(-2.5, -23)
+script = ExtResource("element")
+draw_order = 1
+passage = 0
+
+[node name="ReplicaNorthMeetingDivider" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(333, 213)
+texture = ExtResource("rep_vertical_frame_12x104")
+centered = false
+offset = Vector2(-6, -104)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-5, -101, 5, -101, 5, 2, -5, 2)])
+
+[node name="ReplicaMountedBookcaseWest" type="Sprite2D" parent="Elements"]
+z_index = 0
+position = Vector2(48, 143)
+texture = ExtResource("rep_books_wall_26x24")
+centered = false
+offset = Vector2(-13, -24)
+script = ExtResource("element")
+draw_order = 0
+passage = 0
+
+[node name="ReplicaWorkBooks" type="Sprite2D" parent="Elements"]
+z_index = 0
+position = Vector2(314, 132)
+texture = ExtResource("rep_books_wall_24x22")
+centered = false
+offset = Vector2(-12, -22)
+script = ExtResource("element")
+draw_order = 0
+passage = 0
+
+[node name="ReplicaWorkPotted" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(40, 208)
+texture = ExtResource("rep_vase_foliage_18x25")
+centered = false
+offset = Vector2(-9, -25)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-4.92, -7, 4.92, -7, 4.92, 1, -4.92, 1)])
+
+[node name="ReplicaMeetingCarpet" type="Sprite2D" parent="Elements"]
+z_index = 0
+position = Vector2(405, 196)
+texture = ExtResource("rep_a03_rug_88x50")
+centered = false
+offset = Vector2(-44, -50)
+script = ExtResource("element")
+draw_order = 0
+passage = 0
+
+[node name="ReplicaMeetingOval" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(404, 195)
+texture = ExtResource("rep_approval_oval_74x56")
+centered = false
+offset = Vector2(-37, -53)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-33, -23, 33, -23, 33, -10, -33, -10), PackedVector2Array(-6.5, -13, 5.5, -13, 5.5, 0.5, -6.5, 0.5)])
+
+[node name="ReplicaMeetingNotes" type="Sprite2D" parent="Elements"]
+z_index = 0
+position = Vector2(402, 134)
+texture = ExtResource("rep_briefing_wall_43x25")
+centered = false
+offset = Vector2(-21.5, -25)
+script = ExtResource("element")
+draw_order = 0
+passage = 0
+
+[node name="ReplicaMeetingShelf" type="Sprite2D" parent="Elements"]
+z_index = 0
+position = Vector2(357, 140)
+texture = ExtResource("rep_books_wall_26x24")
+centered = false
+offset = Vector2(-13, -24)
+script = ExtResource("element")
+draw_order = 0
+passage = 0
+
+[node name="ReplicaMeetingLeft0" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(335, 224)
+texture = ExtResource("rep_glass_51x18")
+centered = false
+offset = Vector2(0, -18)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(0, -3, 51, -3, 51, 3, 0, 3)])
+
+[node name="ReplicaMeetingLeftL" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(337, 224)
+texture = ExtResource("rep_steel_23")
+centered = false
+offset = Vector2(-2.5, -23)
+script = ExtResource("element")
+draw_order = 1
+passage = 0
+
+[node name="ReplicaMeetingLeftR" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(384, 224)
+texture = ExtResource("rep_steel_23")
+centered = false
+offset = Vector2(-2.5, -23)
+script = ExtResource("element")
+draw_order = 1
+passage = 0
+
+[node name="ReplicaMeetingRight0" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(421, 224)
+texture = ExtResource("rep_glass_42x18")
+centered = false
+offset = Vector2(0, -18)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(0, -3, 42, -3, 42, 3, 0, 3)])
+
+[node name="ReplicaMeetingRightL" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(423, 224)
+texture = ExtResource("rep_steel_23")
+centered = false
+offset = Vector2(-2.5, -23)
+script = ExtResource("element")
+draw_order = 1
+passage = 0
+
+[node name="ReplicaMeetingRightR" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(461, 224)
+texture = ExtResource("rep_steel_23")
+centered = false
+offset = Vector2(-2.5, -23)
+script = ExtResource("element")
+draw_order = 1
+passage = 0
+
+[node name="ReplicaNorthServerDivider" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(473, 213)
+texture = ExtResource("rep_vertical_frame_12x104")
+centered = false
+offset = Vector2(-6, -104)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-5, -101, 5, -101, 5, 2, -5, 2)])
+
+[node name="ReplicaConduit" type="Sprite2D" parent="Elements"]
+z_index = 0
+position = Vector2(608, 140)
+texture = ExtResource("rep_overhead_conduit_253x28")
+centered = false
+offset = Vector2(-126.5, -28)
+script = ExtResource("element")
+draw_order = 0
+passage = 0
+
+[node name="ReplicaServerRack0" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(504, 188)
+texture = ExtResource("rep_approved_machine_A_29x54")
+centered = false
+offset = Vector2(-14.5, -54)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-11.89, -13, 11.89, -13, 11.89, 1, -11.89, 1)])
+
+[node name="ReplicaServerRack1" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(553, 188)
+texture = ExtResource("rep_approved_machine_B_30x54")
+centered = false
+offset = Vector2(-15, -54)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-11.89, -13, 11.89, -13, 11.89, 1, -11.89, 1)])
+
+[node name="ReplicaServerRack2" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(587, 188)
+texture = ExtResource("rep_approved_machine_B_30x54")
+centered = false
+offset = Vector2(-15, -54)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-11.89, -13, 11.89, -13, 11.89, 1, -11.89, 1)])
+
+[node name="ReplicaServerRack3" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(621, 188)
+texture = ExtResource("rep_approved_machine_B_30x54")
+centered = false
+offset = Vector2(-15, -54)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-11.89, -13, 11.89, -13, 11.89, 1, -11.89, 1)])
+
+[node name="ReplicaServerRack4" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(656, 188)
+texture = ExtResource("rep_approved_machine_B_30x54")
+centered = false
+offset = Vector2(-15, -54)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-11.89, -13, 11.89, -13, 11.89, 1, -11.89, 1)])
+
+[node name="ReplicaMachineSideDesk" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(699, 191)
+texture = ExtResource("rep_approved_render_control_34x42")
+centered = false
+offset = Vector2(-17, -42)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-13.94, -12, 13.94, -12, 13.94, 1, -13.94, 1)])
+
+[node name="ReplicaRenderRimL0" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(479, 224)
+texture = ExtResource("rep_glass_63x18")
+centered = false
+offset = Vector2(0, -18)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(0, -3, 63, -3, 63, 3, 0, 3)])
+
+[node name="ReplicaRenderRimL1" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(542, 224)
+texture = ExtResource("rep_glass_15x18")
+centered = false
+offset = Vector2(0, -18)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(0, -3, 15, -3, 15, 3, 0, 3)])
+
+[node name="ReplicaRenderRimLL" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(481, 224)
+texture = ExtResource("rep_steel_23")
+centered = false
+offset = Vector2(-2.5, -23)
+script = ExtResource("element")
+draw_order = 1
+passage = 0
+
+[node name="ReplicaRenderRimLR" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(555, 224)
+texture = ExtResource("rep_steel_23")
+centered = false
+offset = Vector2(-2.5, -23)
+script = ExtResource("element")
+draw_order = 1
+passage = 0
+
+[node name="ReplicaRenderRimR0" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(597, 224)
+texture = ExtResource("rep_glass_63x18")
+centered = false
+offset = Vector2(0, -18)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(0, -3, 63, -3, 63, 3, 0, 3)])
+
+[node name="ReplicaRenderRimR1" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(660, 224)
+texture = ExtResource("rep_glass_29x18")
+centered = false
+offset = Vector2(0, -18)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(0, -3, 29, -3, 29, 3, 0, 3)])
+
+[node name="ReplicaRenderRimRL" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(599, 224)
+texture = ExtResource("rep_steel_23")
+centered = false
+offset = Vector2(-2.5, -23)
+script = ExtResource("element")
+draw_order = 1
+passage = 0
+
+[node name="ReplicaRenderRimRR" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(687, 224)
+texture = ExtResource("rep_steel_23")
+centered = false
+offset = Vector2(-2.5, -23)
+script = ExtResource("element")
+draw_order = 1
+passage = 0
+
+[node name="ReplicaWorkshopA03EastEnd" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(689, 264)
+texture = ExtResource("rep_vertical_frame_10x42")
+centered = false
+offset = Vector2(-5, -42)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-4, -39, 4, -39, 4, 2, -4, 2)])
+
+[node name="ReplicaTeaNorthL0" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(33, 316)
+texture = ExtResource("rep_glass_63x18")
+centered = false
+offset = Vector2(0, -18)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(0, -3, 63, -3, 63, 3, 0, 3)])
+
+[node name="ReplicaTeaNorthL1" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(96, 316)
+texture = ExtResource("rep_glass_6x18")
+centered = false
+offset = Vector2(0, -18)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(0, -3, 6, -3, 6, 3, 0, 3)])
+
+[node name="ReplicaTeaNorthLL" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(35, 316)
+texture = ExtResource("rep_steel_23")
+centered = false
+offset = Vector2(-2.5, -23)
+script = ExtResource("element")
+draw_order = 1
+passage = 0
+
+[node name="ReplicaTeaNorthLR" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(100, 316)
+texture = ExtResource("rep_steel_23")
+centered = false
+offset = Vector2(-2.5, -23)
+script = ExtResource("element")
+draw_order = 1
+passage = 0
+
+[node name="ReplicaTeaNorthR0" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(136, 316)
+texture = ExtResource("rep_glass_31x18")
+centered = false
+offset = Vector2(0, -18)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(0, -3, 31, -3, 31, 3, 0, 3)])
+
+[node name="ReplicaTeaNorthRL" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(138, 316)
+texture = ExtResource("rep_steel_23")
+centered = false
+offset = Vector2(-2.5, -23)
+script = ExtResource("element")
+draw_order = 1
+passage = 0
+
+[node name="ReplicaTeaNorthRR" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(165, 316)
+texture = ExtResource("rep_steel_23")
+centered = false
+offset = Vector2(-2.5, -23)
+script = ExtResource("element")
+draw_order = 1
+passage = 0
+
+[node name="ReplicaTeaSouthDivider" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(166, 448)
+texture = ExtResource("rep_vertical_frame_10x132")
+centered = false
+offset = Vector2(-5, -132)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-4, -129, 4, -129, 4, 2, -4, 2)])
+
+[node name="ReplicaCoffeeCounter" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(68.5, 392)
+texture = ExtResource("rep_approval_coffee_113x58")
+centered = false
+offset = Vector2(-34.5, -58)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-33, -23, 32.5, -23, 32.5, 0.8, -33, 0.8)])
+
+[node name="ReplicaTeaFlower" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(45, 433)
+texture = ExtResource("rep_approval_flower_25x40")
+centered = false
+offset = Vector2(-12.5, -40)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-7.38, -11, 7.38, -11, 7.38, 1, -7.38, 1)])
+
+[node name="ReplicaCollabNorthSolid0" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(168, 316)
+texture = ExtResource("rep_glass_63x18")
+centered = false
+offset = Vector2(0, -18)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(0, -3, 63, -3, 63, 3, 0, 3)])
+
+[node name="ReplicaCollabNorthSolid1" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(231, 316)
+texture = ExtResource("rep_glass_63x18")
+centered = false
+offset = Vector2(0, -18)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(0, -3, 63, -3, 63, 3, 0, 3)])
+
+[node name="ReplicaCollabNorthSolid2" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(294, 316)
+texture = ExtResource("rep_glass_41x18")
+centered = false
+offset = Vector2(0, -18)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(0, -3, 41, -3, 41, 3, 0, 3)])
+
+[node name="ReplicaCollabNorthSolidL" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(170, 316)
+texture = ExtResource("rep_steel_23")
+centered = false
+offset = Vector2(-2.5, -23)
+script = ExtResource("element")
+draw_order = 1
+passage = 0
+
+[node name="ReplicaCollabNorthSolidR" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(333, 316)
+texture = ExtResource("rep_steel_23")
+centered = false
+offset = Vector2(-2.5, -23)
+script = ExtResource("element")
+draw_order = 1
+passage = 0
+
+[node name="ReplicaCollabNorthShort0" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(369, 316)
+texture = ExtResource("rep_glass_42x18")
+centered = false
+offset = Vector2(0, -18)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(0, -3, 42, -3, 42, 3, 0, 3)])
+
+[node name="ReplicaCollabNorthShortL" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(371, 316)
+texture = ExtResource("rep_steel_23")
+centered = false
+offset = Vector2(-2.5, -23)
+script = ExtResource("element")
+draw_order = 1
+passage = 0
+
+[node name="ReplicaCollabNorthShortR" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(409, 316)
+texture = ExtResource("rep_steel_23")
+centered = false
+offset = Vector2(-2.5, -23)
+script = ExtResource("element")
+draw_order = 1
+passage = 0
+
+[node name="ReplicaCollabDeskL" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(246, 362)
+texture = ExtResource("rep_approval_crt_52x43")
+centered = false
+offset = Vector2(-26, -43)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-21.32, -13, 21.32, -13, 21.32, 1, -21.32, 1)])
+
+[node name="ReplicaCollabDeskR" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(342, 362)
+texture = ExtResource("rep_approval_crt_52x43")
+centered = false
+offset = Vector2(-26, -43)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-21.32, -13, 21.32, -13, 21.32, 1, -21.32, 1)])
+
+[node name="ReplicaCollabReadingTable" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(237, 421)
+texture = ExtResource("rep_approval_collab_reading_79x51")
+centered = false
+offset = Vector2(-39.5, -51)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-35, -23, 35, -23, 35, -7, -35, -7), PackedVector2Array(-26, -7, -9, -7, -9, 1, -26, 1), PackedVector2Array(10, -7, 27, -7, 27, 1, 10, 1)])
+
+[node name="ReplicaSofaCarpet" type="Sprite2D" parent="Elements"]
+z_index = 0
+position = Vector2(352, 447)
+texture = ExtResource("rep_a03_rug_93x51")
+centered = false
+offset = Vector2(-46.5, -51)
+script = ExtResource("element")
+draw_order = 0
+passage = 0
+
+[node name="ReplicaSofa" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(351, 424)
+texture = ExtResource("rep_approval_sofa_82x47")
+centered = false
+offset = Vector2(-41, -47)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-35.67, -21, 35.67, -21, 35.67, 1, -35.67, 1)])
+
+[node name="ReplicaCouchTeaTable" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(351, 439)
+texture = ExtResource("rep_a03_narrow_tea_55x23")
+centered = false
+offset = Vector2(-27.5, -23)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-22.55, -12, 22.55, -12, 22.55, 1, -22.55, 1)])
+
+[node name="ReplicaCollabLibrary" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(192, 355)
+texture = ExtResource("rep_books_wall_25x38")
+centered = false
+offset = Vector2(-12.5, -38)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-9.02, -12, 9.02, -12, 9.02, 1, -9.02, 1)])
+
+[node name="ReplicaCollabPotted" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(182, 432)
+texture = ExtResource("rep_vase_foliage_24x34")
+centered = false
+offset = Vector2(-12, -34)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-8.2, -11, 8.2, -11, 8.2, 1, -8.2, 1)])
+
+[node name="ReplicaOfficeA03SupportLeft" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(412, 449)
+texture = ExtResource("rep_vertical_frame_11x135")
+centered = false
+offset = Vector2(-5.5, -135)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-4.5, -132, 4.5, -132, 4.5, 2, -4.5, 2)])
+
+[node name="ReplicaSupportNorthA0" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(413, 316)
+texture = ExtResource("rep_glass_25x17")
+centered = false
+offset = Vector2(0, -17)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(0, -3, 25, -3, 25, 3, 0, 3)])
+
+[node name="ReplicaSupportNorthAL" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(415, 316)
+texture = ExtResource("rep_steel_22")
+centered = false
+offset = Vector2(-2.5, -22)
+script = ExtResource("element")
+draw_order = 1
+passage = 0
+
+[node name="ReplicaSupportNorthAR" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(436, 316)
+texture = ExtResource("rep_steel_22")
+centered = false
+offset = Vector2(-2.5, -22)
+script = ExtResource("element")
+draw_order = 1
+passage = 0
+
+[node name="ReplicaSupportNorthB0" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(478, 316)
+texture = ExtResource("rep_glass_33x17")
+centered = false
+offset = Vector2(0, -17)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(0, -3, 33, -3, 33, 3, 0, 3)])
+
+[node name="ReplicaSupportNorthBL" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(480, 316)
+texture = ExtResource("rep_steel_22")
+centered = false
+offset = Vector2(-2.5, -22)
+script = ExtResource("element")
+draw_order = 1
+passage = 0
+
+[node name="ReplicaSupportNorthBR" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(509, 316)
+texture = ExtResource("rep_steel_22")
+centered = false
+offset = Vector2(-2.5, -22)
+script = ExtResource("element")
+draw_order = 1
+passage = 0
+
+[node name="ReplicaSupportWallShelves" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(436, 349)
+texture = ExtResource("v14_shelf")
+centered = false
+offset = Vector2(-16, -27)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-12.3, -10, 12.3, -10, 12.3, 1, -12.3, 1)])
+
+[node name="ReplicaServiceCabinet1" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(425, 417)
+texture = ExtResource("rep_approved_support_case_19x35")
+centered = false
+offset = Vector2(-9.5, -35)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-7.79, -12, 7.79, -12, 7.79, 1, -7.79, 1)])
+
+[node name="ReplicaServiceCabinet2" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(495, 418)
+texture = ExtResource("rep_approved_support_case_22x26")
+centered = false
+offset = Vector2(-11, -26)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-8.2, -11, 8.2, -11, 8.2, 1, -8.2, 1)])
+
+[node name="ReplicaSupportWallFoot" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(462, 427)
+texture = ExtResource("rep_approved_support_true_wall_foot")
+centered = false
+offset = Vector2(-44, -14)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-44, -13, 44, -13, 44, -6, -44, -6)])
+
+[node name="ReplicaSupportDivision" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(511, 449)
+texture = ExtResource("v16_column")
+centered = false
+offset = Vector2(-5, -135)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-4, -132, 4, -132, 4, 2, -4, 2)])
+
+[node name="ReplicaSupportWallWarmLamp" type="Sprite2D" parent="Elements"]
+z_index = 0
+position = Vector2(509, 337)
+texture = ExtResource("rep_approved_support_sconce_28x10")
+centered = false
+offset = Vector2(-17, -24)
+script = ExtResource("element")
+draw_order = 0
+passage = 0
+
+[node name="ReplicaReceptionNorthL0" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(513, 316)
+texture = ExtResource("rep_glass_23x18")
+centered = false
+offset = Vector2(0, -18)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(0, -3, 23, -3, 23, 3, 0, 3)])
+
+[node name="ReplicaReceptionNorthLL" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(515, 316)
+texture = ExtResource("rep_steel_23")
+centered = false
+offset = Vector2(-2.5, -23)
+script = ExtResource("element")
+draw_order = 1
+passage = 0
+
+[node name="ReplicaReceptionNorthLR" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(534, 316)
+texture = ExtResource("rep_steel_23")
+centered = false
+offset = Vector2(-2.5, -23)
+script = ExtResource("element")
+draw_order = 1
+passage = 0
+
+[node name="ReplicaReceptionNorthR0" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(573, 316)
+texture = ExtResource("rep_glass_63x18")
+centered = false
+offset = Vector2(0, -18)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(0, -3, 63, -3, 63, 3, 0, 3)])
+
+[node name="ReplicaReceptionNorthR1" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(636, 316)
+texture = ExtResource("rep_glass_63x18")
+centered = false
+offset = Vector2(0, -18)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(0, -3, 63, -3, 63, 3, 0, 3)])
+
+[node name="ReplicaReceptionNorthR2" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(699, 316)
+texture = ExtResource("rep_glass_44x18")
+centered = false
+offset = Vector2(0, -18)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(0, -3, 44, -3, 44, 3, 0, 3)])
+
+[node name="ReplicaReceptionNorthRL" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(575, 316)
+texture = ExtResource("rep_steel_23")
+centered = false
+offset = Vector2(-2.5, -23)
+script = ExtResource("element")
+draw_order = 1
+passage = 0
+
+[node name="ReplicaReceptionNorthRR" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(741, 316)
+texture = ExtResource("rep_steel_23")
+centered = false
+offset = Vector2(-2.5, -23)
+script = ExtResource("element")
+draw_order = 1
+passage = 0
+
+[node name="ReplicaReceptionFiles" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(675, 349)
+texture = ExtResource("rep_approved_review_books_52x34")
+centered = false
+offset = Vector2(-26, -34)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-21.32, -7, 21.32, -7, 21.32, 1, -21.32, 1)])
+
+[node name="ReplicaReceptionCounter" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(645, 384)
+texture = ExtResource("rep_approval_reception_desk_117x50")
+centered = false
+offset = Vector2(-58.5, -50)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-54.405, -18, 54.405, -18, 54.405, 1, -54.405, 1)])
+
+[node name="ReplicaReceptionDeskLamp" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(594, 359)
+texture = ExtResource("rep_approval_reception_lamp_23x32")
+centered = false
+offset = Vector2(-11.5, -32)
+script = ExtResource("element")
+draw_order = 1
+passage = 0
+
+[node name="ReplicaReceptionCarpet" type="Sprite2D" parent="Elements"]
+z_index = 0
+position = Vector2(622, 436)
+texture = ExtResource("rep_a03_rug_137x48")
+centered = false
+offset = Vector2(-68.5, -48)
+script = ExtResource("element")
+draw_order = 0
+passage = 0
+
+[node name="ReplicaReceptionChairLeft" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(580, 422)
+texture = ExtResource("rep_approved_chair_left_34x36")
+centered = false
+offset = Vector2(-17, -36)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-13.94, -13, 13.94, -13, 13.94, 1, -13.94, 1)])
+
+[node name="ReplicaReceptionRound" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(624, 424)
+texture = ExtResource("rep_approved_round_lamp_31x36")
+centered = false
+offset = Vector2(-15.5, -36)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-10.66, -11, 10.66, -11, 10.66, 1, -10.66, 1)])
+
+[node name="ReplicaReceptionChairRight" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(665, 422)
+texture = ExtResource("rep_approved_chair_right_35x36")
+centered = false
+offset = Vector2(-17.5, -36)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-14.35, -13, 14.35, -13, 14.35, 1, -14.35, 1)])
+
+[node name="ReplicaReceptionTallFlowers" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(725, 366)
+texture = ExtResource("rep_approval_flower_25x40")
+centered = false
+offset = Vector2(-12.5, -40)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-9.43, -11, 9.43, -11, 9.43, 1, -9.43, 1)])
+
+[node name="ReplicaReceptionPotted" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(531, 434)
+texture = ExtResource("rep_vase_foliage_24x33")
+centered = false
+offset = Vector2(-12, -33)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-8.2, -9, 8.2, -9, 8.2, 1, -8.2, 1)])
+
+[node name="ReplicaSouthCellGlass0" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(32, 452)
+texture = ExtResource("rep_glass_63x18")
+centered = false
+offset = Vector2(0, -18)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(0, -3, 63, -3, 63, 3, 0, 3)])
+
+[node name="ReplicaSouthCellGlass1" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(95, 452)
+texture = ExtResource("rep_glass_63x18")
+centered = false
+offset = Vector2(0, -18)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(0, -3, 63, -3, 63, 3, 0, 3)])
+
+[node name="ReplicaSouthCellGlass2" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(158, 452)
+texture = ExtResource("rep_glass_63x18")
+centered = false
+offset = Vector2(0, -18)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(0, -3, 63, -3, 63, 3, 0, 3)])
+
+[node name="ReplicaSouthCellGlass3" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(221, 452)
+texture = ExtResource("rep_glass_63x18")
+centered = false
+offset = Vector2(0, -18)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(0, -3, 63, -3, 63, 3, 0, 3)])
+
+[node name="ReplicaSouthCellGlass4" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(284, 452)
+texture = ExtResource("rep_glass_63x18")
+centered = false
+offset = Vector2(0, -18)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(0, -3, 63, -3, 63, 3, 0, 3)])
+
+[node name="ReplicaSouthCellGlass5" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(347, 452)
+texture = ExtResource("rep_glass_63x18")
+centered = false
+offset = Vector2(0, -18)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(0, -3, 63, -3, 63, 3, 0, 3)])
+
+[node name="ReplicaSouthCellGlass6" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(410, 452)
+texture = ExtResource("rep_glass_63x18")
+centered = false
+offset = Vector2(0, -18)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(0, -3, 63, -3, 63, 3, 0, 3)])
+
+[node name="ReplicaSouthCellGlass7" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(473, 452)
+texture = ExtResource("rep_glass_63x18")
+centered = false
+offset = Vector2(0, -18)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(0, -3, 63, -3, 63, 3, 0, 3)])
+
+[node name="ReplicaSouthCellGlass8" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(536, 452)
+texture = ExtResource("rep_glass_63x18")
+centered = false
+offset = Vector2(0, -18)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(0, -3, 63, -3, 63, 3, 0, 3)])
+
+[node name="ReplicaSouthCellGlass9" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(599, 452)
+texture = ExtResource("rep_glass_63x18")
+centered = false
+offset = Vector2(0, -18)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(0, -3, 63, -3, 63, 3, 0, 3)])
+
+[node name="ReplicaSouthCellGlass10" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(662, 452)
+texture = ExtResource("rep_glass_63x18")
+centered = false
+offset = Vector2(0, -18)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(0, -3, 63, -3, 63, 3, 0, 3)])
+
+[node name="ReplicaSouthCellGlass11" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(725, 452)
+texture = ExtResource("rep_glass_18x18")
+centered = false
+offset = Vector2(0, -18)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(0, -3, 18, -3, 18, 3, 0, 3)])
+
+[node name="ReplicaSouthCellGlassL" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(34, 452)
+texture = ExtResource("rep_steel_23")
+centered = false
+offset = Vector2(-2.5, -23)
+script = ExtResource("element")
+draw_order = 1
+passage = 0
+
+[node name="ReplicaSouthCellGlassR" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(741, 452)
+texture = ExtResource("rep_steel_23")
+centered = false
+offset = Vector2(-2.5, -23)
+script = ExtResource("element")
+draw_order = 1
+passage = 0
+
+[node name="ReplicaFrontWallGlass" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(26, 493)
+texture = ExtResource("rep_south_front_original")
+centered = false
+offset = Vector2(0, -34)
+script = ExtResource("element")
+draw_order = 1
+passage = 0
+
+[node name="ReplicaPlanningTread" type="Sprite2D" parent="Elements"]
+z_index = 0
+position = Vector2(187, 224)
+texture = ExtResource("rep_flat_sill_31x3")
+centered = false
+offset = Vector2(-15.5, -3)
+script = ExtResource("element")
+draw_order = 0
+passage = 0
+
+[node name="ReplicaDiscussionTread" type="Sprite2D" parent="Elements"]
+z_index = 0
+position = Vector2(403, 224)
+texture = ExtResource("rep_flat_sill_33x3")
+centered = false
+offset = Vector2(-16.5, -3)
+script = ExtResource("element")
+draw_order = 0
+passage = 0
+
+[node name="ReplicaEngineTread" type="Sprite2D" parent="Elements"]
+z_index = 0
+position = Vector2(577, 224)
+texture = ExtResource("rep_flat_sill_38x3")
+centered = false
+offset = Vector2(-19, -3)
+script = ExtResource("element")
+draw_order = 0
+passage = 0
+
+[node name="ReplicaCafeTread" type="Sprite2D" parent="Elements"]
+z_index = 0
+position = Vector2(119, 316)
+texture = ExtResource("rep_flat_sill_32x3")
+centered = false
+offset = Vector2(-16, -3)
+script = ExtResource("element")
+draw_order = 0
+passage = 0
+
+[node name="ReplicaSupportTread" type="Sprite2D" parent="Elements"]
+z_index = 0
+position = Vector2(458, 316)
+texture = ExtResource("rep_flat_sill_38x3")
+centered = false
+offset = Vector2(-19, -3)
+script = ExtResource("element")
+draw_order = 0
+passage = 0
+
+[node name="ReplicaQATread" type="Sprite2D" parent="Elements"]
+z_index = 0
+position = Vector2(352, 316)
+texture = ExtResource("rep_flat_sill_32x3")
+centered = false
+offset = Vector2(-16, -3)
+script = ExtResource("element")
+draw_order = 0
+passage = 0
+
+[node name="ReplicaWaitingTread" type="Sprite2D" parent="Elements"]
+z_index = 0
+position = Vector2(554, 316)
+texture = ExtResource("rep_flat_sill_36x3")
+centered = false
+offset = Vector2(-18, -3)
+script = ExtResource("element")
+draw_order = 0
+passage = 0
+
+[node name="ReplicaWaypointSurround" type="Sprite2D" parent="Elements"]
+z_index = 0
+position = Vector2(470, 255)
+texture = ExtResource("rep_a03_waypoint_surround_59x68")
+centered = false
+offset = Vector2(-29.5, -68)
+script = ExtResource("element")
+draw_order = 0
+passage = 0
+
+
+[node name="ReplicaReceptionRugAO" type="Sprite2D" parent="Elements"]
+z_index = 0
+position = Vector2(622, 437)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("recv_reception")
+centered = false
+offset = Vector2(-137, -98)
+script = ExtResource("element")
+draw_order = 0
+passage = 0
+
+[node name="ReplicaSofaRugAO" type="Sprite2D" parent="Elements"]
+z_index = 0
+position = Vector2(352, 448)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("recv_sofa")
+centered = false
+offset = Vector2(-93, -104)
+script = ExtResource("element")
+draw_order = 0
+passage = 0
+
+[node name="ReplicaMeetingRugAO" type="Sprite2D" parent="Elements"]
+z_index = 0
+position = Vector2(405, 197)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("recv_meeting")
+centered = false
+offset = Vector2(-88, -102)
+script = ExtResource("element")
+draw_order = 0
+passage = 0
+
+[node name="ReplicaReceptionWallNoticeA03" type="Sprite2D" parent="Elements"]
+z_index = 0
+position = Vector2(626, 339)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("v14_notice")
+centered = false
+offset = Vector2(-32, -47)
+script = ExtResource("element")
+draw_order = 0
+passage = 0
+
+[node name="ReplicaSupportHangingPlantA03" type="Sprite2D" parent="Elements"]
+z_index = 0
+position = Vector2(424, 374)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("v14_vine")
+centered = false
+offset = Vector2(-22, -116)
+script = ExtResource("element")
+draw_order = 0
+passage = 0
+
+
+[node name="ReplicaSupportSconceSpill" type="Sprite2D" parent="Elements"]
+z_index = 0
+position = Vector2(447, 316)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("v16_support_light")
+centered = false
+offset = Vector2(0, 0)
+script = ExtResource("element")
+draw_order = 0
+passage = 0
+
+
+[node name="ReplicaMeetingChairV16NorthLeft" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(385, 156)
+texture = ExtResource("v16_meeting_chairnorthleft")
+centered = false
+offset = Vector2(-9, -14)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-7, -5, 10, -5, 10, 1, -7, 1)])
+
+
+[node name="ReplicaMeetingChairV16NorthRight" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(416, 156)
+texture = ExtResource("v16_meeting_chairnorthright")
+centered = false
+offset = Vector2(-9, -14)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-7, -5, 10, -5, 10, 1, -7, 1)])
+
+
+[node name="ReplicaMeetingChairV16SouthLeft" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(382, 194)
+texture = ExtResource("v16_meeting_chairsouthleft")
+centered = false
+offset = Vector2(-10, -18)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-7.5, -16, 12, -16, 12, 0, -7.5, 0)])
+
+
+[node name="ReplicaMeetingChairV16SouthRight" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(418, 194)
+texture = ExtResource("v16_meeting_chairsouthright")
+centered = false
+offset = Vector2(-12, -18)
+script = ExtResource("element")
+draw_order = 1
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-8, -16, 12, -16, 12, 0, -8, 0)])
+
+[node name="ReplicaConduitLocalSpillV17" type="Sprite2D" parent="Elements"]
+z_index = 0
+position = Vector2(608, 139)
+texture = ExtResource("v17_copper_spill")
+centered = false
+offset = Vector2(-126.5, -27)
+script = ExtResource("element")
+draw_order = 0
+passage = 0
+
+[node name="ReplicaConduitMountLampV17" type="Sprite2D" parent="Elements"]
+z_index = 0
+position = Vector2(525.5, 141)
+texture = ExtResource("v17_copper_lamp")
+centered = false
+offset = Vector2(0, -29.0)
+script = ExtResource("element")
+draw_order = 0
+passage = 0

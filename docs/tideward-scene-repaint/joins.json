@@ -1,0 +1,770 @@
+{
+  "to_archive": {
+    "bounds": [
+      0.0,
+      512.0,
+      768.0,
+      176.0
+    ],
+    "core_asset": "res://assets/generated/tideward/map_kit/outdoor_village_edges_r07i/village-ground-no-fade.png",
+    "core_edge": [
+      368.0,
+      512.0
+    ],
+    "core_rect": [
+      0.0,
+      0.0,
+      768.0,
+      512.0
+    ],
+    "dir": [
+      0.0,
+      1.0
+    ],
+    "display_texture_size": [
+      768.0,
+      176.0
+    ],
+    "edge": [
+      368.0,
+      688.0
+    ],
+    "location": "village",
+    "native_size": [
+      768.0,
+      176.0
+    ],
+    "other": "to_village_north",
+    "region": [
+      48.0,
+      0.0,
+      768.0,
+      176.0
+    ],
+    "road": "village-archive",
+    "road_asset": "res://assets/generated/tideward/map_kit/lighting_repaint/roads/village-archive.png",
+    "strip_index": 3
+  },
+  "to_coast": {
+    "bounds": [
+      768.0,
+      0.0,
+      176.0,
+      512.0
+    ],
+    "core_asset": "res://assets/generated/tideward/map_kit/lighting_repaint/registered/ground/desert.png",
+    "core_edge": [
+      768.0,
+      252.0
+    ],
+    "core_rect": [
+      0.0,
+      0.0,
+      768.0,
+      512.0
+    ],
+    "dir": [
+      1.0,
+      0.0
+    ],
+    "display_texture_size": [
+      176.0,
+      512.0
+    ],
+    "edge": [
+      944.0,
+      252.0
+    ],
+    "location": "desert",
+    "native_size": [
+      176.0,
+      512.0
+    ],
+    "other": "to_desert_west",
+    "region": [],
+    "road": "desert-coast",
+    "road_asset": "res://assets/generated/tideward/map_kit/lighting_repaint/roads/registered/coast-desert-right.png",
+    "strip_index": 2
+  },
+  "to_coast_west": {
+    "bounds": [
+      -176.0,
+      0.0,
+      176.0,
+      512.0
+    ],
+    "core_asset": "res://assets/generated/tideward/map_kit/lighting_repaint/registered/painted/ground/mine.png",
+    "core_edge": [
+      0.0,
+      286.0
+    ],
+    "core_rect": [
+      0.0,
+      0.0,
+      768.0,
+      512.0
+    ],
+    "dir": [
+      -1.0,
+      0.0
+    ],
+    "display_texture_size": [
+      176.0,
+      512.0
+    ],
+    "edge": [
+      -176.0,
+      286.0
+    ],
+    "location": "mine",
+    "native_size": [
+      176.0,
+      512.0
+    ],
+    "other": "to_mine",
+    "region": [],
+    "road": "coast-mine",
+    "road_asset": "res://assets/generated/tideward/map_kit/lighting_repaint/roads/registered/coast-mine-left.png",
+    "strip_index": 1
+  },
+  "to_desert": {
+    "bounds": [
+      0.0,
+      -176.0,
+      768.0,
+      176.0
+    ],
+    "core_asset": "res://assets/generated/tideward/map_kit/lighting_repaint/registered/fogfir_g1_r02/forest-ground-r02.png",
+    "core_edge": [
+      384.0,
+      0.0
+    ],
+    "core_rect": [
+      0.0,
+      0.0,
+      768.0,
+      512.0
+    ],
+    "dir": [
+      0.0,
+      -1.0
+    ],
+    "display_texture_size": [
+      768.0,
+      176.0
+    ],
+    "edge": [
+      384.0,
+      -176.0
+    ],
+    "location": "forest",
+    "native_size": [
+      768.0,
+      176.0
+    ],
+    "other": "to_forest_south",
+    "region": [],
+    "road": "forest-desert",
+    "road_asset": "res://assets/generated/tideward/map_kit/lighting_repaint/roads/registered/village-forest-up.png",
+    "strip_index": 2
+  },
+  "to_desert_west": {
+    "bounds": [
+      -176.0,
+      0.0,
+      176.0,
+      512.0
+    ],
+    "core_asset": "res://assets/generated/tideward/map_kit/lighting_repaint/registered/ground/coast.png",
+    "core_edge": [
+      0.0,
+      282.0
+    ],
+    "core_rect": [
+      0.0,
+      0.0,
+      768.0,
+      512.0
+    ],
+    "dir": [
+      -1.0,
+      0.0
+    ],
+    "display_texture_size": [
+      176.0,
+      512.0
+    ],
+    "edge": [
+      -176.0,
+      282.0
+    ],
+    "location": "coast",
+    "native_size": [
+      176.0,
+      512.0
+    ],
+    "other": "to_coast",
+    "region": [],
+    "road": "desert-coast",
+    "road_asset": "res://assets/generated/tideward/map_kit/lighting_repaint/roads/registered/b01-live-coast-west.png",
+    "strip_index": 1
+  },
+  "to_forest": {
+    "bounds": [
+      768.0,
+      0.0,
+      176.0,
+      512.0
+    ],
+    "core_asset": "res://assets/generated/tideward/map_kit/outdoor_village_edges_r07i/village-ground-no-fade.png",
+    "core_edge": [
+      768.0,
+      261.0
+    ],
+    "core_rect": [
+      0.0,
+      0.0,
+      768.0,
+      512.0
+    ],
+    "dir": [
+      1.0,
+      0.0
+    ],
+    "display_texture_size": [
+      176.0,
+      512.0
+    ],
+    "edge": [
+      944.0,
+      261.0
+    ],
+    "location": "village",
+    "native_size": [
+      176.0,
+      512.0
+    ],
+    "other": "to_village_west",
+    "region": [],
+    "road": "village-forest",
+    "road_asset": "res://assets/generated/tideward/map_kit/lighting_repaint/roads/registered/forest-village-right.png",
+    "strip_index": 2
+  },
+  "to_forest_south": {
+    "bounds": [
+      0.0,
+      512.0,
+      768.0,
+      176.0
+    ],
+    "core_asset": "res://assets/generated/tideward/map_kit/lighting_repaint/registered/ground/desert.png",
+    "core_edge": [
+      383.0,
+      512.0
+    ],
+    "core_rect": [
+      0.0,
+      0.0,
+      768.0,
+      512.0
+    ],
+    "dir": [
+      0.0,
+      1.0
+    ],
+    "display_texture_size": [
+      768.0,
+      176.0
+    ],
+    "edge": [
+      383.0,
+      688.0
+    ],
+    "location": "desert",
+    "native_size": [
+      768.0,
+      176.0
+    ],
+    "other": "to_desert",
+    "region": [],
+    "road": "forest-desert",
+    "road_asset": "res://assets/generated/tideward/map_kit/lighting_repaint/roads/registered/village-desert-down.png",
+    "strip_index": 1
+  },
+  "to_forest_west": {
+    "bounds": [
+      -176.0,
+      0.0,
+      176.0,
+      512.0
+    ],
+    "core_asset": "res://assets/generated/tideward/map_kit/lighting_repaint/registered/ground/relay.png",
+    "core_edge": [
+      0.0,
+      269.0
+    ],
+    "core_rect": [
+      0.0,
+      0.0,
+      768.0,
+      512.0
+    ],
+    "dir": [
+      -1.0,
+      0.0
+    ],
+    "display_texture_size": [
+      176.0,
+      512.0
+    ],
+    "edge": [
+      -176.0,
+      269.0
+    ],
+    "location": "relay",
+    "native_size": [
+      176.0,
+      512.0
+    ],
+    "other": "to_relay",
+    "region": [],
+    "road": "forest-relay",
+    "road_asset": "res://assets/generated/tideward/map_kit/lighting_repaint/roads/registered/forest-relay-left.png",
+    "strip_index": 1
+  },
+  "to_inner_archive": {
+    "bounds": [
+      -176.0,
+      0.0,
+      176.0,
+      512.0
+    ],
+    "core_asset": "res://assets/generated/tideward/map_kit/lighting_repaint/registered/ground/inner_relay.png",
+    "core_edge": [
+      0.0,
+      256.0
+    ],
+    "core_rect": [
+      0.0,
+      0.0,
+      768.0,
+      512.0
+    ],
+    "dir": [
+      -1.0,
+      0.0
+    ],
+    "display_texture_size": [
+      352.0,
+      1024.0
+    ],
+    "edge": [
+      -176.0,
+      256.0
+    ],
+    "location": "inner_relay",
+    "native_size": [
+      352.0,
+      1024.0
+    ],
+    "other": "to_inner_relay",
+    "region": [],
+    "road": "inner-archive-relay",
+    "road_asset": "res://assets/generated/tideward/map_kit/lighting_repaint/roads/registered/inner-relay-inner_relay-left.png",
+    "strip_index": 1
+  },
+  "to_inner_press": {
+    "bounds": [
+      768.0,
+      0.0,
+      176.0,
+      512.0
+    ],
+    "core_asset": "res://assets/generated/tideward/map_kit/lighting_repaint/registered/ground/inner_relay.png",
+    "core_edge": [
+      768.0,
+      256.0
+    ],
+    "core_rect": [
+      0.0,
+      0.0,
+      768.0,
+      512.0
+    ],
+    "dir": [
+      1.0,
+      0.0
+    ],
+    "display_texture_size": [
+      352.0,
+      1024.0
+    ],
+    "edge": [
+      944.0,
+      256.0
+    ],
+    "location": "inner_relay",
+    "native_size": [
+      352.0,
+      1024.0
+    ],
+    "other": "to_inner_relay_west",
+    "region": [],
+    "road": "inner-relay-press",
+    "road_asset": "res://assets/generated/tideward/map_kit/lighting_repaint/roads/registered/inner-relay-inner_relay-right.png",
+    "strip_index": 2
+  },
+  "to_inner_relay": {
+    "bounds": [
+      768.0,
+      0.0,
+      176.0,
+      512.0
+    ],
+    "core_asset": "res://assets/generated/tideward/map_kit/lighting_repaint/registered/painted/ground/inner_archive.png",
+    "core_edge": [
+      768.0,
+      256.0
+    ],
+    "core_rect": [
+      0.0,
+      0.0,
+      768.0,
+      512.0
+    ],
+    "dir": [
+      1.0,
+      0.0
+    ],
+    "display_texture_size": [
+      176.0,
+      512.0
+    ],
+    "edge": [
+      944.0,
+      256.0
+    ],
+    "location": "inner_archive",
+    "native_size": [
+      176.0,
+      512.0
+    ],
+    "other": "to_inner_archive",
+    "region": [
+      0.0,
+      64.0,
+      176.0,
+      512.0
+    ],
+    "road": "inner-archive-relay",
+    "road_asset": "res://assets/generated/tideward/map_kit/lighting_repaint/roads/inner-archive-relay.png",
+    "strip_index": 1
+  },
+  "to_inner_relay_west": {
+    "bounds": [
+      -176.0,
+      0.0,
+      176.0,
+      512.0
+    ],
+    "core_asset": "res://assets/generated/tideward/map_kit/lighting_repaint/registered/painted/ground/inner_press.png",
+    "core_edge": [
+      0.0,
+      277.0
+    ],
+    "core_rect": [
+      0.0,
+      0.0,
+      768.0,
+      512.0
+    ],
+    "dir": [
+      -1.0,
+      0.0
+    ],
+    "display_texture_size": [
+      176.0,
+      512.0
+    ],
+    "edge": [
+      -176.0,
+      277.0
+    ],
+    "location": "inner_press",
+    "native_size": [
+      176.0,
+      512.0
+    ],
+    "other": "to_inner_press",
+    "region": [
+      176.0,
+      43.0,
+      176.0,
+      512.0
+    ],
+    "road": "inner-relay-press",
+    "road_asset": "res://assets/generated/tideward/map_kit/lighting_repaint/roads/inner-relay-press.png",
+    "strip_index": 1
+  },
+  "to_mine": {
+    "bounds": [
+      768.0,
+      0.0,
+      176.0,
+      512.0
+    ],
+    "core_asset": "res://assets/generated/tideward/map_kit/lighting_repaint/registered/ground/coast.png",
+    "core_edge": [
+      768.0,
+      283.0
+    ],
+    "core_rect": [
+      0.0,
+      0.0,
+      768.0,
+      512.0
+    ],
+    "dir": [
+      1.0,
+      0.0
+    ],
+    "display_texture_size": [
+      176.0,
+      512.0
+    ],
+    "edge": [
+      944.0,
+      283.0
+    ],
+    "location": "coast",
+    "native_size": [
+      176.0,
+      512.0
+    ],
+    "other": "to_coast_west",
+    "region": [],
+    "road": "coast-mine",
+    "road_asset": "res://assets/generated/tideward/map_kit/lighting_repaint/roads/registered/b01-live-coast-east.png",
+    "strip_index": 2
+  },
+  "to_mine_west": {
+    "bounds": [
+      -176.0,
+      0.0,
+      176.0,
+      512.0
+    ],
+    "core_asset": "res://assets/generated/tideward/map_kit/lighting_repaint/registered/painted/ground/press.png",
+    "core_edge": [
+      0.0,
+      297.0
+    ],
+    "core_rect": [
+      0.0,
+      0.0,
+      768.0,
+      512.0
+    ],
+    "dir": [
+      -1.0,
+      0.0
+    ],
+    "display_texture_size": [
+      176.0,
+      512.0
+    ],
+    "edge": [
+      -176.0,
+      297.0
+    ],
+    "location": "press",
+    "native_size": [
+      176.0,
+      512.0
+    ],
+    "other": "to_press",
+    "region": [
+      176.0,
+      23.0,
+      176.0,
+      512.0
+    ],
+    "road": "mine-press",
+    "road_asset": "res://assets/generated/tideward/map_kit/lighting_repaint/roads/mine-press.png",
+    "strip_index": 1
+  },
+  "to_press": {
+    "bounds": [
+      768.0,
+      0.0,
+      176.0,
+      512.0
+    ],
+    "core_asset": "res://assets/generated/tideward/map_kit/lighting_repaint/registered/painted/ground/mine.png",
+    "core_edge": [
+      768.0,
+      294.0
+    ],
+    "core_rect": [
+      0.0,
+      0.0,
+      768.0,
+      512.0
+    ],
+    "dir": [
+      1.0,
+      0.0
+    ],
+    "display_texture_size": [
+      176.0,
+      512.0
+    ],
+    "edge": [
+      944.0,
+      294.0
+    ],
+    "location": "mine",
+    "native_size": [
+      176.0,
+      512.0
+    ],
+    "other": "to_mine_west",
+    "region": [
+      0.0,
+      26.0,
+      176.0,
+      512.0
+    ],
+    "road": "mine-press",
+    "road_asset": "res://assets/generated/tideward/map_kit/lighting_repaint/roads/mine-press.png",
+    "strip_index": 2
+  },
+  "to_relay": {
+    "bounds": [
+      768.0,
+      0.0,
+      176.0,
+      512.0
+    ],
+    "core_asset": "res://assets/generated/tideward/map_kit/lighting_repaint/registered/fogfir_g1_r02/forest-ground-r02.png",
+    "core_edge": [
+      768.0,
+      263.0
+    ],
+    "core_rect": [
+      0.0,
+      0.0,
+      768.0,
+      512.0
+    ],
+    "dir": [
+      1.0,
+      0.0
+    ],
+    "display_texture_size": [
+      176.0,
+      512.0
+    ],
+    "edge": [
+      944.0,
+      263.0
+    ],
+    "location": "forest",
+    "native_size": [
+      176.0,
+      512.0
+    ],
+    "other": "to_forest_west",
+    "region": [],
+    "road": "forest-relay",
+    "road_asset": "res://assets/generated/tideward/map_kit/lighting_repaint/roads/registered/forest-forest-right.png",
+    "strip_index": 3
+  },
+  "to_village_north": {
+    "bounds": [
+      0.0,
+      -176.0,
+      768.0,
+      176.0
+    ],
+    "core_asset": "res://assets/generated/tideward/map_kit/lighting_repaint/registered/painted/ground/archive.png",
+    "core_edge": [
+      381.0,
+      0.0
+    ],
+    "core_rect": [
+      0.0,
+      0.0,
+      768.0,
+      512.0
+    ],
+    "dir": [
+      0.0,
+      -1.0
+    ],
+    "display_texture_size": [
+      768.0,
+      176.0
+    ],
+    "edge": [
+      381.0,
+      -176.0
+    ],
+    "location": "archive",
+    "native_size": [
+      768.0,
+      176.0
+    ],
+    "other": "to_archive",
+    "region": [
+      35.0,
+      176.0,
+      768.0,
+      176.0
+    ],
+    "road": "village-archive",
+    "road_asset": "res://assets/generated/tideward/map_kit/lighting_repaint/roads/village-archive.png",
+    "strip_index": 1
+  },
+  "to_village_west": {
+    "bounds": [
+      -176.0,
+      0.0,
+      176.0,
+      512.0
+    ],
+    "core_asset": "res://assets/generated/tideward/map_kit/lighting_repaint/registered/fogfir_g1_r02/forest-ground-r02.png",
+    "core_edge": [
+      0.0,
+      257.0
+    ],
+    "core_rect": [
+      0.0,
+      0.0,
+      768.0,
+      512.0
+    ],
+    "dir": [
+      -1.0,
+      0.0
+    ],
+    "display_texture_size": [
+      176.0,
+      512.0
+    ],
+    "edge": [
+      -176.0,
+      257.0
+    ],
+    "location": "forest",
+    "native_size": [
+      176.0,
+      512.0
+    ],
+    "other": "to_forest",
+    "region": [],
+    "road": "village-forest",
+    "road_asset": "res://assets/generated/tideward/map_kit/lighting_repaint/roads/registered/forest-forest-left.png",
+    "strip_index": 1
+  }
+}

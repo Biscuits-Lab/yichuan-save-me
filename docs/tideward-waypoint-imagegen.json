@@ -1,0 +1,12 @@
+{
+  "generator": "OpenAI ImageGen built-in",
+  "assets": [
+    {
+      "path": "assets/generated/tideward/waypoint.png",
+      "mode": "generate",
+      "transparent_background": true,
+      "prompt": "Use case: illustration-story. Create one production environment sprite on genuine transparent alpha for the original Chinese 16-bit pixel RPG ‘未刊之路’. Subject: a compact fast-travel waypoint device, a worn octagonal stone plinth with two short riveted brass supports holding an upright, hollow turquoise energy ring. The viewer can see through the clean open middle of the ring. Use a restrained mint pixel highlight around the ring so it reads as a functioning device at about 42 pixels tall in the game. Style: chunky hand-placed SNES-era pixel clusters, clean stepped edges, a dark warm outline, muted moss-gray stone with a few copper and ivory edge accents, near-orthographic three-quarter overhead view matching a top-down RPG with horizontal architecture. Compact, roughly as wide as it is tall. Show the top and front of the base; the bottom edge is the ground contact. Center one full device in the canvas with padding on every side, on true transparent alpha. No surrounding floor, cast shadow outside the silhouette, hazy bloom, background color or checkerboard, text, icon overlay, sign, pedestal decoration beyond the functional supports, characters, border, or additional objects. This must be an isolated game prop with a crisp silhouette, suitable for an alpha crop and nearest-neighbor downscale.",
+      "processing": "Cropped the alpha bounds and downscaled with nearest-neighbor sampling to a 50 × 64 px sprite."
+    }
+  ]
+}

@@ -1,0 +1,1899 @@
+{
+  "references": [
+    {
+      "id": "village",
+      "path": "docs/tideward-scene-repaint/masters/guides/village.png",
+      "sha256": "7a84d6e546ada78f4527062e2293f5571c31e0d7701d28d899926eb9ca12cae3"
+    },
+    {
+      "id": "office",
+      "path": "docs/tideward-scene-repaint/masters/guides/office.png",
+      "sha256": "85450ef042bfd838cc08ca32248de5ed3917331012e98123ee51b47f4e5588aa"
+    }
+  ],
+  "sheets": {
+    "outdoor-a": {
+      "kind": "ground",
+      "columns": 2,
+      "rows": 2,
+      "guide": "docs/tideward-scene-repaint/masters/guides/outdoor-a.png",
+      "items": [
+        {
+          "id": "archive",
+          "size": [
+            768,
+            512
+          ],
+          "registration": "docs/tideward-scene-repaint/masters/registration/outdoor-a--archive.png",
+          "resource": "res://assets/generated/tideward/map_kit/painted/ground/archive.png",
+          "sha256_original": "44260de013d48bd254b9558193e4f62372a42354842c74a5ec736431ac683c9c"
+        },
+        {
+          "id": "forest",
+          "size": [
+            768,
+            512
+          ],
+          "registration": "docs/tideward-scene-repaint/masters/registration/outdoor-a--forest.png",
+          "resource": "res://assets/generated/tideward/map_kit/fogfir_g1_r02/forest-ground-r02.png",
+          "sha256_original": "68a13ad67b90dd56c49fc8e057b0377c2ac3eb8dac4f72729df2dc5c3b18e03b"
+        },
+        {
+          "id": "relay",
+          "size": [
+            1536,
+            1024
+          ],
+          "registration": "docs/tideward-scene-repaint/masters/registration/outdoor-a--relay.png",
+          "resource": "res://assets/generated/tideward/map_kit/relay_approved_a02_r03/relay-core-ground.png",
+          "sha256_original": "b7f40646d82deabc29ec1ddb0e053d4131c7622a186dbbd28f0e60053a2327ec"
+        },
+        {
+          "id": "desert",
+          "size": [
+            1536,
+            1024
+          ],
+          "registration": "docs/tideward-scene-repaint/masters/registration/outdoor-a--desert.png",
+          "resource": "res://assets/generated/tideward/map_kit/outdoor_concept_r05/desert-ground.png",
+          "sha256_original": "fbcd9fbc9350106a9520630b2792af225986ee2778b8cebac9805cb6f17cf0f0"
+        }
+      ],
+      "master": "docs/tideward-scene-repaint/masters/outdoor-a.png",
+      "sha256": "5a82c418b91849e9da9244c7daede7d56ac74c5e2ef3ed26ecec40a5d91974b4",
+      "prompt": "Use case: style-transfer. A professional native painted-pixel RPG production ground atlas, exactly 2 equal columns and 2 equal rows, 3:2 overall landscape; deliver 1536×1024 or larger. Reference 1 is the entire source atlas, edit in place. Every distinct rectangular cell goes from the very beginning to the end of its exact grid coordinates. Keep all four corners, framing, road layout, floor zones, orientation and entrances in each cell; no borders, gutters, labels, letters or decorations around panels. References 2 and 3 are the STYLE TARGET ONLY (do not copy their buildings into empty cells): top-down/three-quarter camera, beautifully authored sharp pixel clusters at game resolution, thoughtful warm reflected light against cool coloured material shadows. Dark values retain texture, grounded period detail without photographic blur or uniform vignette. Directional left-front light for exteriors, local light obeying apertures for interiors. The visible separate objects, characters and their cast shadows will be drawn by the engine; repaint only the fixed bare terrain or architectural shell shown in ref 1. TL version archive garden: honey-grey irregular fieldstone courtyard and narrow N approach, light grazes stone lips, worn crowns and moss in cracks. TR fogfir woodland: same trails, angled blue creek in exact position, fine silt on inside bends, submerged pebbles, complex indirect green light and glimpses of sun between unseen trees. BL relay station: painted permanent forested margins with fir foliage around a mossy flagstone clearing, preserve existing terrain masses. BR red-page desert: retain red buttes and warm sand corridors including original camp forms where present, fine wind-cut bedding on lee slopes, keep bottom exit continuous, repair rectangular plain cutout seams with matching ground. Do not place any new gates, huts or bridge on any panel. Always fill all cells, match source coordinates, no collage margins or UI.",
+      "transparent": false
+    },
+    "outdoor-b": {
+      "kind": "ground",
+      "columns": 2,
+      "rows": 2,
+      "guide": "docs/tideward-scene-repaint/masters/guides/outdoor-b.png",
+      "items": [
+        {
+          "id": "coast",
+          "size": [
+            768,
+            512
+          ],
+          "registration": "docs/tideward-scene-repaint/masters/registration/outdoor-b--coast.png",
+          "resource": "",
+          "sha256_original": "bda2f3ddb7ce9186cabbfbf0b64ab9282b449bc93ea417b64b7753462ecce614",
+          "registered_core": {
+            "source": "coast_b01_authored/a02-floor.bin",
+            "rect": [
+              176,
+              0,
+              768,
+              512
+            ]
+          }
+        },
+        {
+          "id": "inner_archive",
+          "size": [
+            768,
+            512
+          ],
+          "registration": "assets/generated/tideward/map_kit/painted/ground/inner_archive.png",
+          "resource": "res://assets/generated/tideward/map_kit/painted/ground/inner_archive.png",
+          "sha256_original": "31832c305053f9a1b4341dc3a65fd3dd6037c33b182f238ba30975ac59305097"
+        },
+        {
+          "id": "inner_relay",
+          "size": [
+            1536,
+            1024
+          ],
+          "registration": "docs/tideward-scene-repaint/masters/registration/outdoor-b--inner_relay.png",
+          "resource": "res://assets/generated/tideward/map_kit/inner_relay_b01/wet-grit.png",
+          "sha256_original": "20dc0559817ff27ed3e28327b16b5bd226b9ec8eb976fc14a94c6128434f89ec"
+        },
+        {
+          "id": "inner_press",
+          "size": [
+            768,
+            512
+          ],
+          "registration": "assets/generated/tideward/map_kit/painted/ground/inner_press.png",
+          "resource": "res://assets/generated/tideward/map_kit/painted/ground/inner_press.png",
+          "sha256_original": "a367640312bb8cea5a307e2da3e4a6e2d76487758965685a5ef89e7cca8449f8"
+        }
+      ],
+      "master": "docs/tideward-scene-repaint/masters/outdoor-b.png",
+      "sha256": "f299501cc543d35343bb82bd8c7ba0f0d445cb405add7c715f981f9d83b579cf",
+      "prompt": "Use case: style-transfer. A professional native painted-pixel RPG production ground atlas, exactly 2 equal columns and 2 equal rows, 3:2 overall landscape; deliver 1536×1024 or larger. Reference 1 is the entire source atlas, edit in place. Every distinct rectangular cell goes from the very beginning to the end of its exact grid coordinates. Keep all four corners, framing, road layout, floor zones, orientation and entrances in each cell; no borders, gutters, labels, letters or decorations around panels. References 2 and 3 are the STYLE TARGET ONLY (do not copy their buildings into empty cells): top-down/three-quarter camera, beautifully authored sharp pixel clusters at game resolution, thoughtful warm reflected light against cool coloured material shadows. Dark values retain texture, grounded period detail without photographic blur or uniform vignette. Directional left-front light for exteriors, local light obeying apertures for interiors. The visible separate objects, characters and their cast shadows will be drawn by the engine; repaint only the fixed bare terrain or architectural shell shown in ref 1. TL Echo Bay: same two sandy headlands in the exact same places with open water between, richly layered deep teal sea, submerged sand ridges, thin foam at the beaches, no bridge/boat/palms on this bare. TR inverted archive: broad sword-grey flagstone courtyard in the existing footprint, pebbled needle-dry brown earth outside, warm grazed lips, restrained cool shadows instead of purple fill. BL disused relay station: preserve sparse sombre trees/edges already painted in this plate and their placement, wet gravel, slate-blue evening, old radials in the dirt. BR reverse printing works: same long yard and same narrow channel, night stone washed with blue-green skylight and a few restrained iron oxide accents. Keep grounds readable. Always fill all cells, match source coordinates, no collage margins or UI.",
+      "transparent": false
+    },
+    "daily-geometry": {
+      "kind": "ground",
+      "columns": 2,
+      "rows": 2,
+      "guide": "docs/tideward-scene-repaint/masters/guides/daily-geometry.png",
+      "items": [
+        {
+          "id": "forest_daily",
+          "size": [
+            768,
+            512
+          ],
+          "registration": "assets/generated/tideward/map_kit/painted/ground/forest.png",
+          "resource": "res://assets/generated/tideward/map_kit/painted/ground/forest.png",
+          "sha256_original": "8754fa561c66a13b27695b7ac73d21f326f58b863da5aff429961015dd549157"
+        },
+        {
+          "id": "relay_daily",
+          "size": [
+            768,
+            512
+          ],
+          "registration": "assets/generated/tideward/map_kit/painted/ground/relay.png",
+          "resource": "res://assets/generated/tideward/map_kit/painted/ground/relay.png",
+          "sha256_original": "275c9dcf7b9ca07716ca1b087971d2c55e78322d8bb4e10e7d84cb07234781ea"
+        },
+        {
+          "id": "desert_daily",
+          "size": [
+            768,
+            512
+          ],
+          "registration": "assets/generated/tideward/map_kit/painted/ground/desert.png",
+          "resource": "res://assets/generated/tideward/map_kit/painted/ground/desert.png",
+          "sha256_original": "d7f8a3f2b7735f29c89fba0af7d084cb0472f24832f1e065ce8d2009cae71981"
+        },
+        {
+          "id": "coast_daily",
+          "size": [
+            768,
+            512
+          ],
+          "registration": "assets/generated/tideward/map_kit/painted/ground/coast.png",
+          "resource": "res://assets/generated/tideward/map_kit/painted/ground/coast.png",
+          "sha256_original": "1cce67d7558dee72a46eba5f1805a1cd60f0f2c163f35f7f34015fbf631035a1"
+        }
+      ],
+      "master": "docs/tideward-scene-repaint/masters/daily-geometry.png",
+      "sha256": "70a28b4d35bc93f386319301440d253be4ff2396e2bd52399ff1d271fed1d19f",
+      "prompt": "Use case: style-transfer. A professional native painted-pixel RPG production ground atlas, exactly 2 equal columns and 2 equal rows, 3:2 overall landscape; deliver 1536×1024 or larger. Reference 1 is the entire source atlas, edit in place. Every distinct rectangular cell goes from the very beginning to the end of its exact grid coordinates. Keep all four corners, framing, road layout, floor zones, orientation and entrances in each cell; no borders, gutters, labels, letters or decorations around panels. References 2 and 3 are the STYLE TARGET ONLY (do not copy their buildings into empty cells): top-down/three-quarter camera, beautifully authored sharp pixel clusters at game resolution, thoughtful warm reflected light against cool coloured material shadows. Dark values retain texture, grounded period detail without photographic blur or uniform vignette. Directional left-front light for exteriors, local light obeying apertures for interiors. The visible separate objects, characters and their cast shadows will be drawn by the engine; repaint only the fixed bare terrain or architectural shell shown in ref 1. Alternative playable geometry, same visual universe throughout. TL woodland clearings, red earth path and same meandering blue creek, mossy reed banks and directional woodland light. TR relay glade gravel and grass, moss gathering at the edge, beautifully graded warm limestone and cool soil occlusion. BL red desert sand, small turquoise oasis at lower left in its exact outline, tawny worn lanes and soft sand shadows. BR sea and sandy islands precisely as in map, paint optically believable shallow depth following every shore, not new land. Keep each panel's land/water boundaries exact. Always fill all cells, match source coordinates, no collage margins or UI.",
+      "transparent": false
+    },
+    "room-a": {
+      "kind": "ground",
+      "columns": 2,
+      "rows": 2,
+      "guide": "docs/tideward-scene-repaint/masters/guides/room-a.png",
+      "items": [
+        {
+          "id": "general_store",
+          "size": [
+            768,
+            512
+          ],
+          "registration": "assets/generated/tideward/map_kit/ground/general_store.png",
+          "resource": "res://assets/generated/tideward/map_kit/ground/general_store.png",
+          "sha256_original": "58c926cbb7077266b54f10ab3c70ef3473b5f182bd19c7c936dc260c9d099192"
+        },
+        {
+          "id": "inn_room",
+          "size": [
+            768,
+            512
+          ],
+          "registration": "assets/generated/tideward/map_kit/ground/inn_room.png",
+          "resource": "res://assets/generated/tideward/map_kit/ground/inn_room.png",
+          "sha256_original": "3e7da1d0f462ae0874fe7d1c5b582b82b70c09cbcf7ebf298e22923c27b83e19"
+        },
+        {
+          "id": "archive_hall",
+          "size": [
+            768,
+            512
+          ],
+          "registration": "docs/tideward-scene-repaint/masters/registration/room-a--archive_hall.png",
+          "resource": "res://assets/generated/tideward/map_kit/indoor_r01/archive_hall/ground.png",
+          "sha256_original": "9b3e3255f17946291593831e47b2fa7aec4f0ce81b13e2555fedcd3c8d78fadf"
+        },
+        {
+          "id": "chart_store",
+          "size": [
+            768,
+            512
+          ],
+          "registration": "assets/generated/tideward/map_kit/ground/chart_store.png",
+          "resource": "res://assets/generated/tideward/map_kit/ground/chart_store.png",
+          "sha256_original": "c9ae3fc58ddac41f1a95e855461ffd731ba8905b42d9f7ca2380caf718b2a863"
+        }
+      ],
+      "master": "docs/tideward-scene-repaint/masters/room-a.png",
+      "sha256": "875a96cb6742cc7c248996c0d6266e84b432c86279a08efc0651cada3a54309f",
+      "prompt": "Use case: style-transfer. A professional native painted-pixel RPG production ground atlas, exactly 2 equal columns and 2 equal rows, 3:2 overall landscape; deliver 1536×1024 or larger. Reference 1 is the entire source atlas, edit in place. Every distinct rectangular cell goes from the very beginning to the end of its exact grid coordinates. Keep all four corners, framing, road layout, floor zones, orientation and entrances in each cell; no borders, gutters, labels, letters or decorations around panels. References 2 and 3 are the STYLE TARGET ONLY (do not copy their buildings into empty cells): top-down/three-quarter camera, beautifully authored sharp pixel clusters at game resolution, thoughtful warm reflected light against cool coloured material shadows. Dark values retain texture, grounded period detail without photographic blur or uniform vignette. Directional left-front light for exteriors, local light obeying apertures for interiors. The visible separate objects, characters and their cast shadows will be drawn by the engine; repaint only the fixed bare terrain or architectural shell shown in ref 1. TL village general store: leave its empty rectangular oak-plank floor and bottom threshold, warm light from high left doorway catching worn oak, low soft falloff. TR inn: warm honey timber, individual wide planed boards and narrower worn paths to beds/doors, a broad cool skylight on wood. BL reading room: preserve existing shell and arched mullioned window and central bottom opening, same layout, a believable small window pool feathered only at distal end, grey limestone with a subtle waxed patina. BR chart store: pale limestone pavers, restrained deep teal in stone joints, angled ambient skylight in precise rectangular floor zone and entrance. Every other object is a later independent sprite; no furniture, counters, shelves or people. Paint existing outside-of-room dark space subdued and simple. Always fill all cells, match source coordinates, no collage margins or UI.",
+      "transparent": false
+    },
+    "room-b": {
+      "kind": "ground",
+      "columns": 2,
+      "rows": 2,
+      "guide": "docs/tideward-scene-repaint/masters/guides/room-b.png",
+      "items": [
+        {
+          "id": "forest_hut",
+          "size": [
+            768,
+            512
+          ],
+          "registration": "docs/tideward-scene-repaint/masters/registration/room-b--forest_hut.png",
+          "resource": "res://assets/generated/tideward/map_kit/indoor_r01/forest_hut/ground.png",
+          "sha256_original": "c91e3e7bb9320431a131d44909e8e0a569eb4bf44059f8d82978e2d717ac7316"
+        },
+        {
+          "id": "relay_room",
+          "size": [
+            768,
+            512
+          ],
+          "registration": "assets/generated/tideward/map_kit/ground/relay_room.png",
+          "resource": "res://assets/generated/tideward/map_kit/ground/relay_room.png",
+          "sha256_original": "85c13f0bc137228daf3e4b062be7dc15f5296939f8b3ebefcea9bad2c3fe16bb"
+        },
+        {
+          "id": "desert_tent",
+          "size": [
+            768,
+            512
+          ],
+          "registration": "assets/generated/tideward/map_kit/ground/desert_tent.png",
+          "resource": "res://assets/generated/tideward/map_kit/ground/desert_tent.png",
+          "sha256_original": "9e58df7cf546334e0a38254b67c61cab94fd754cd6033e95029c99312bffcc6a"
+        },
+        {
+          "id": "lighthouse_room",
+          "size": [
+            768,
+            512
+          ],
+          "registration": "assets/generated/tideward/map_kit/ground/lighthouse_room.png",
+          "resource": "res://assets/generated/tideward/map_kit/ground/lighthouse_room.png",
+          "sha256_original": "84693b0c0c6561972fcac46e54ea9c5442d710b7d10bbeb764fe61d66f047876"
+        }
+      ],
+      "master": "docs/tideward-scene-repaint/masters/room-b.png",
+      "sha256": "1b199de9ccd8b666835ee1bc2d25a5ced9275aaf4e8d22ac159cd57ab33eeb42",
+      "prompt": "Use case: style-transfer. A professional native painted-pixel RPG production ground atlas, exactly 2 equal columns and 2 equal rows, 3:2 overall landscape; deliver 1536×1024 or larger. Reference 1 is the entire source atlas, edit in place. Every distinct rectangular cell goes from the very beginning to the end of its exact grid coordinates. Keep all four corners, framing, road layout, floor zones, orientation and entrances in each cell; no borders, gutters, labels, letters or decorations around panels. References 2 and 3 are the STYLE TARGET ONLY (do not copy their buildings into empty cells): top-down/three-quarter camera, beautifully authored sharp pixel clusters at game resolution, thoughtful warm reflected light against cool coloured material shadows. Dark values retain texture, grounded period detail without photographic blur or uniform vignette. Directional left-front light for exteriors, local light obeying apertures for interiors. The visible separate objects, characters and their cast shadows will be drawn by the engine; repaint only the fixed bare terrain or architectural shell shown in ref 1. TL ranger hut: keep this existing masonry-and-timber shell and original openings, red-brown aged boards, the small back window, late-day soft firelight already present, no extra furniture. TR radio duty room: same rectangular wood floor of dark chestnut with areas of wear from technical work, cool teal indirect light from upper window and short warm edge at doorway. BL desert guard tent: hard-packed sand with much finer sand grain, sand-colored sun diffused through linen from left, preserve 60-wide southern door and broad clear central aisle, no equipment or outside columns. BR beacon interior: fitted pale grey limestone washed with reflected sea light from upper left, warm brass glints only implied by offscreen optics. Leave original floor zones and exact rectangular south openings; nothing freestanding or interactive painted in. Always fill all cells, match source coordinates, no collage margins or UI.",
+      "transparent": false
+    },
+    "room-c": {
+      "kind": "ground",
+      "columns": 2,
+      "rows": 2,
+      "guide": "docs/tideward-scene-repaint/masters/guides/room-c.png",
+      "items": [
+        {
+          "id": "mine_watch",
+          "size": [
+            768,
+            512
+          ],
+          "registration": "assets/generated/tideward/map_kit/ground/mine_watch.png",
+          "resource": "res://assets/generated/tideward/map_kit/ground/mine_watch.png",
+          "sha256_original": "0734fafee442a1dc51a6ccb3b3372186b69d362ee03fc42a2f52719820ac6479"
+        },
+        {
+          "id": "archive_hall_daily",
+          "size": [
+            768,
+            512
+          ],
+          "registration": "assets/generated/tideward/map_kit/ground/archive_hall.png",
+          "resource": "res://assets/generated/tideward/map_kit/ground/archive_hall.png",
+          "sha256_original": "f93a190e7c1eaa5ea25ba5fde7404c2a2c46b4c81bb2d3ffdb9ba8ffe9e60f23"
+        },
+        {
+          "id": "inner_relay_daily",
+          "size": [
+            768,
+            512
+          ],
+          "registration": "assets/generated/tideward/map_kit/painted/ground/inner_relay.png",
+          "resource": "res://assets/generated/tideward/map_kit/painted/ground/inner_relay.png",
+          "sha256_original": "d22414e6bf268b12245503a89d7aaa019ff3ce20c7f47b291e4d0377a1bab952"
+        },
+        {
+          "id": "coop",
+          "size": [
+            1672,
+            941
+          ],
+          "registration": "assets/generated/tideward/interiors/milk-hen-shed-nesting.png",
+          "resource": "res://assets/generated/tideward/interiors/milk-hen-shed-nesting.png",
+          "sha256_original": "c30049606e6fca0819fa93f4076a618ebeb10acf3f919013690c6f5574aff9fa"
+        }
+      ],
+      "master": "docs/tideward-scene-repaint/masters/room-c.png",
+      "sha256": "7607f4f1b79859b25ad3e0a96e80dbb8e07073dfc9fe00375312d432f62a27b7",
+      "prompt": "Use case: style-transfer. A professional native painted-pixel RPG production ground atlas, exactly 2 equal columns and 2 equal rows, 3:2 overall landscape; deliver 1536×1024 or larger. Reference 1 is the entire source atlas, edit in place. Every distinct rectangular cell goes from the very beginning to the end of its exact grid coordinates. Keep all four corners, framing, road layout, floor zones, orientation and entrances in each cell; no borders, gutters, labels, letters or decorations around panels. References 2 and 3 are the STYLE TARGET ONLY (do not copy their buildings into empty cells): top-down/three-quarter camera, beautifully authored sharp pixel clusters at game resolution, thoughtful warm reflected light against cool coloured material shadows. Dark values retain texture, grounded period detail without photographic blur or uniform vignette. Directional left-front light for exteriors, local light obeying apertures for interiors. The visible separate objects, characters and their cast shadows will be drawn by the engine; repaint only the fixed bare terrain or architectural shell shown in ref 1. TL mine watch room: the reference is dark slate all across. Keep its seamless dark slate geology, create a soft pool of natural work light across the middle roughly x15%-86%, y25%-84%, more legible pewter stone with seams and spalls, no walls or appliances. TR former reading room compatible footprint: cooler old dressed stone floor within original rectangle and central entry, soft window wash. BL old relay courtyard: cool graphite stone apron, earthy east-west path in exact original outline, weather-dark ground and amber grazing light. BR hen nesting house (front-facing interior): faithfully preserve every EXISTING exterior wall, three back windows, long horizontal nest bench, workbench, wicker basket, chopping stump and doorway in their exact positions. Render warm translucent daylight on straw fragments, sloped penumbrae and deep contact under the existing bench, timber with soft sky fill. Do not paint hens, nests, UI, labels or new tools in any panel. Always fill all cells, match source coordinates, no collage margins or UI.",
+      "transparent": false
+    },
+    "road-a": {
+      "kind": "ground",
+      "columns": 3,
+      "rows": 2,
+      "guide": "docs/tideward-scene-repaint/masters/guides/road-a.png",
+      "items": [
+        {
+          "id": "village-forest",
+          "size": [
+            352,
+            640
+          ],
+          "registration": "assets/generated/tideward/map_kit/painted/roads/village-forest.png",
+          "resource": "res://assets/generated/tideward/map_kit/painted/roads/village-forest.png",
+          "sha256_original": "c628be1c117f003207143c69e22f6806e2aebb77afc8318ebf3ecda79318ab1c"
+        },
+        {
+          "id": "village-archive",
+          "size": [
+            832,
+            352
+          ],
+          "registration": "assets/generated/tideward/map_kit/painted/roads/village-archive.png",
+          "resource": "res://assets/generated/tideward/map_kit/painted/roads/village-archive.png",
+          "sha256_original": "9446fbf1c5ad15d182682b366c7c34d9bcef070dbf31ebc94e6ff98c5a58c9b8"
+        },
+        {
+          "id": "forest-desert",
+          "size": [
+            832,
+            352
+          ],
+          "registration": "assets/generated/tideward/map_kit/painted/roads/forest-desert.png",
+          "resource": "res://assets/generated/tideward/map_kit/painted/roads/forest-desert.png",
+          "sha256_original": "bb3bad1d81973802f8a2dd295d63cad6b5068884e8c916c753392130d4c30278"
+        },
+        {
+          "id": "forest-relay",
+          "size": [
+            352,
+            640
+          ],
+          "registration": "assets/generated/tideward/map_kit/painted/roads/forest-relay.png",
+          "resource": "res://assets/generated/tideward/map_kit/painted/roads/forest-relay.png",
+          "sha256_original": "d8b8b4f678f3e564a901108f306f9205ab04e6f20cf030e39547ae8f200781a5"
+        },
+        {
+          "id": "desert-coast",
+          "size": [
+            352,
+            640
+          ],
+          "registration": "assets/generated/tideward/map_kit/painted/roads/desert-coast.png",
+          "resource": "res://assets/generated/tideward/map_kit/painted/roads/desert-coast.png",
+          "sha256_original": "6207051f7de946190d1c5d7525be09087ca3d91143a1361346a5fe485e9d4a90"
+        },
+        {
+          "id": "coast-mine",
+          "size": [
+            352,
+            640
+          ],
+          "registration": "assets/generated/tideward/map_kit/painted/roads/coast-mine.png",
+          "resource": "res://assets/generated/tideward/map_kit/painted/roads/coast-mine.png",
+          "sha256_original": "52eafbefd1df7376786cf799c063a2db5f9c86d98372a100869ca98bf4553630"
+        }
+      ],
+      "master": "docs/tideward-scene-repaint/masters/road-a.png",
+      "sha256": "afd01b247a59d5ce7c1060c05230dae2419a9257c719cc0db08683c16e19f0c2",
+      "prompt": "Use case: style-transfer. A professional native painted-pixel RPG production ground atlas, exactly 3 equal columns and 2 equal rows, overall 9:4 panoramic. Reference 1 is the entire source atlas, edit in place. Every distinct rectangular cell goes from the very beginning to the end of its exact grid coordinates. Keep all four corners, framing, road layout, floor zones, orientation and entrances in each cell; no borders, gutters, labels, letters or decorations around panels. References 2 and 3 are the STYLE TARGET ONLY (do not copy their buildings into empty cells): top-down/three-quarter camera, beautifully authored sharp pixel clusters at game resolution, thoughtful warm reflected light against cool coloured material shadows. Dark values retain texture, grounded period detail without photographic blur or uniform vignette. Directional left-front light for exteriors, local light obeying apertures for interiors. The visible separate objects, characters and their cast shadows will be drawn by the engine; repaint only the fixed bare terrain or architectural shell shown in ref 1. Six transition terrain strips in 3 columns and 2 rows. TL village/forest woodland crossroad with green verge and river sleeve; TM vertical stone archive path; TR vertical sand-and-grass trail; BL conifer road with stream at original horizontal band; BM ochre desert to teal bay; BR bay beach to graphite mine. Preserve centerline, all branch widths, shore boundaries and the two addressed halves within each panel. Render continuous directional light across each join, varied stone, moisture along shore and loose dust. No props, walls, gates, buildings, signs, printed grid or people. Always fill all cells, match source coordinates, no collage margins or UI.",
+      "transparent": false
+    },
+    "road-b": {
+      "kind": "ground",
+      "columns": 2,
+      "rows": 2,
+      "guide": "docs/tideward-scene-repaint/masters/guides/road-b.png",
+      "items": [
+        {
+          "id": "mine-press",
+          "size": [
+            352,
+            640
+          ],
+          "registration": "assets/generated/tideward/map_kit/painted/roads/mine-press.png",
+          "resource": "res://assets/generated/tideward/map_kit/painted/roads/mine-press.png",
+          "sha256_original": "cdb9524aa76ab20bb8d2c552f3432ebedd16f7fe7bffafc16ddab511f4b34497"
+        },
+        {
+          "id": "inner-archive-relay",
+          "size": [
+            352,
+            640
+          ],
+          "registration": "assets/generated/tideward/map_kit/painted/roads/inner-archive-relay.png",
+          "resource": "res://assets/generated/tideward/map_kit/painted/roads/inner-archive-relay.png",
+          "sha256_original": "180ec14e212e06da6cb679de5f3e22f38d1151393b8d5c542716167d8e3ae4cb"
+        },
+        {
+          "id": "inner-relay-press",
+          "size": [
+            352,
+            640
+          ],
+          "registration": "assets/generated/tideward/map_kit/painted/roads/inner-relay-press.png",
+          "resource": "res://assets/generated/tideward/map_kit/painted/roads/inner-relay-press.png",
+          "sha256_original": "5ebbcf2c7738389ee44b89ddba1dd9ca46b3a757b2cdbf4dd79bc7774af50b49"
+        },
+        {
+          "id": "studio-village",
+          "size": [
+            352,
+            640
+          ],
+          "registration": "assets/generated/tideward/map_kit/painted/roads/studio-village.png",
+          "resource": "res://assets/generated/tideward/map_kit/painted/roads/studio-village.png",
+          "sha256_original": "54e65d798db343035469f87c633dbb035cb4836f58a195fdfd251eb5a7d2b597"
+        }
+      ],
+      "master": "docs/tideward-scene-repaint/masters/road-b.png",
+      "sha256": "c71553c8e96cbcecf2d74a9e83b38e2e04fdf7ecab962db25ca64d31d42a7004",
+      "prompt": "Use case: style-transfer. A professional native painted-pixel RPG production ground atlas, exactly 2 equal columns and 2 equal rows, 3:2 overall landscape; deliver 1536×1024 or larger. Reference 1 is the entire source atlas, edit in place. Every distinct rectangular cell goes from the very beginning to the end of its exact grid coordinates. Keep all four corners, framing, road layout, floor zones, orientation and entrances in each cell; no borders, gutters, labels, letters or decorations around panels. References 2 and 3 are the STYLE TARGET ONLY (do not copy their buildings into empty cells): top-down/three-quarter camera, beautifully authored sharp pixel clusters at game resolution, thoughtful warm reflected light against cool coloured material shadows. Dark values retain texture, grounded period detail without photographic blur or uniform vignette. Directional left-front light for exteriors, local light obeying apertures for interiors. The visible separate objects, characters and their cast shadows will be drawn by the engine; repaint only the fixed bare terrain or architectural shell shown in ref 1. Four seamless transition terrains. TL west mine/east print yard with lower water channel. TR inverted archive to derelict relay ground. BL derelict relay to reverse print works with the lower channel. BR office vestibule stone to sunny village dirt; preserve straight path at the same exact height, with a natural threshold. Maintain all half-strip registration positions, direction, lanes, river bands and edges. Empty navigable terrain, no gate, wall, machinery, vegetation taller than ankle, buildings or new story objects. Always fill all cells, match source coordinates, no collage margins or UI.",
+      "transparent": false
+    },
+    "vegetation": {
+      "kind": "prop",
+      "columns": 3,
+      "rows": 2,
+      "guide": "docs/tideward-scene-repaint/masters/guides/vegetation.png",
+      "items": [
+        {
+          "id": "maple",
+          "size": [
+            160,
+            153
+          ],
+          "registration": "assets/generated/tideward/map_kit/props/maple.png",
+          "resource": "res://assets/generated/tideward/map_kit/props/maple.png",
+          "sha256_original": "6b0ccc46a1d113a98479488336c050fca3d2d40e373cea7ba5e806846c466c09"
+        },
+        {
+          "id": "orange_tree",
+          "size": [
+            160,
+            156
+          ],
+          "registration": "assets/generated/tideward/map_kit/props/orange_tree.png",
+          "resource": "res://assets/generated/tideward/map_kit/props/orange_tree.png",
+          "sha256_original": "0788e54d3dbddf73b7281ff712805fc56aaadcd5a671244f88c7487a4a328fcb"
+        },
+        {
+          "id": "cypress",
+          "size": [
+            56,
+            160
+          ],
+          "registration": "assets/generated/tideward/map_kit/props/cypress.png",
+          "resource": "res://assets/generated/tideward/map_kit/props/cypress.png",
+          "sha256_original": "2c455d6c154ee0372c229afafc9bce7bed26f7625eb5c32cafa04467445a4316"
+        },
+        {
+          "id": "palm",
+          "size": [
+            137,
+            160
+          ],
+          "registration": "assets/generated/tideward/map_kit/props/palm.png",
+          "resource": "res://assets/generated/tideward/map_kit/props/palm.png",
+          "sha256_original": "969c310584cf319d95a525bb5ade9cb295b4e74392acb301022ee06cd54c0920"
+        },
+        {
+          "id": "ferns",
+          "size": [
+            160,
+            99
+          ],
+          "registration": "assets/generated/tideward/map_kit/props/ferns.png",
+          "resource": "res://assets/generated/tideward/map_kit/props/ferns.png",
+          "sha256_original": "c7c84b23eb37663b4799a3f6243cc00465986ea1c488db51f41b508de4b7e7bd"
+        },
+        {
+          "id": "flowers",
+          "size": [
+            160,
+            96
+          ],
+          "registration": "assets/generated/tideward/map_kit/props/flowers.png",
+          "resource": "res://assets/generated/tideward/map_kit/props/flowers.png",
+          "sha256_original": "42e9dafe1165dfb263122a3383fee3ca242be2b4d7ca599f3f682548c252c0d6"
+        }
+      ],
+      "master": "docs/tideward-scene-repaint/masters/vegetation.png",
+      "sha256": "4679a9fac853cd45f47db1320af87ff192f5eb084857d75ea0628e7f709de983",
+      "prompt": "Use case: style-transfer. Production RGBA game sprite atlas with EXACTLY 3 columns × 2 rows of independent objects in equal cells, landscape 1536×1024. Image 1 shows the required six individual object silhouettes and their order. Image 2 (village) and image 3 (office) specify the game's unified pixel-painting style, oblique top-down camera and material-dependent lighting. Redraw the six objects for the engine. TL split-lobed amber maple with visible forked trunk; TM rounded russet deciduous tree; TR tall narrow green cypress; BL fronded date palm with fibrous trunk; BM low mixed fern clump; BR ochre wildflowers and fine grass. Preserve species and crown silhouettes. Deep cool interior clusters, yellow-green bounced light on limbs, sun grazes LEFT-FRONT of foliage. Natural mass with clear stems and openings, no ground or heavy outlines. Same object counts, identity, facing and center feet as reference, enough space in all directions for each object completely inside its own cell and at least 8% clear gap. Image 1 is a reference for silhouettes, not a black board: output TRUE TRANSPARENT RGBA all around every item, between items, and in openings, zero alpha outside. Darken self-occluded joints and undersides ON THE OBJECT; the engine separately draws grounded contact and height-dependent directional shadows. Warm directional key from left front, blue-grey reflected shadows, disciplined pixels and selective highlight edge. No opaque background, texture swatches, labels, words, extra icons, people, ground pads, flattened ground shadows or grain over the transparent area. Each slot separable and ready to crop.",
+      "transparent": true
+    },
+    "geology": {
+      "kind": "prop",
+      "columns": 3,
+      "rows": 2,
+      "guide": "docs/tideward-scene-repaint/masters/guides/geology.png",
+      "items": [
+        {
+          "id": "moss_rock",
+          "size": [
+            160,
+            112
+          ],
+          "registration": "assets/generated/tideward/map_kit/props/moss_rock.png",
+          "resource": "res://assets/generated/tideward/map_kit/props/moss_rock.png",
+          "sha256_original": "841915de0383eb75b6569821cb8a84f760c1b52f58646b7e56d915724b32644b"
+        },
+        {
+          "id": "beach_rock",
+          "size": [
+            160,
+            124
+          ],
+          "registration": "assets/generated/tideward/map_kit/props/beach_rock.png",
+          "resource": "res://assets/generated/tideward/map_kit/props/beach_rock.png",
+          "sha256_original": "1c3d89f8ee8e015e1b165614324c24f588ea710db61b3afd895a3105c57c6856"
+        },
+        {
+          "id": "crystal_rock",
+          "size": [
+            160,
+            150
+          ],
+          "registration": "assets/generated/tideward/map_kit/props/crystal_rock.png",
+          "resource": "res://assets/generated/tideward/map_kit/props/crystal_rock.png",
+          "sha256_original": "5612c2a31f44d3e2a4d216d2c5d02d962da5512ce56600ac43565708a1cfd750"
+        },
+        {
+          "id": "sandstone",
+          "size": [
+            160,
+            137
+          ],
+          "registration": "assets/generated/tideward/map_kit/props/sandstone.png",
+          "resource": "res://assets/generated/tideward/map_kit/props/sandstone.png",
+          "sha256_original": "8bca487152085fa9acc6c635ea7fcdb6e92e396730f57b62a8b37a9c0369143a"
+        },
+        {
+          "id": "moss_cliff",
+          "size": [
+            160,
+            107
+          ],
+          "registration": "assets/generated/tideward/map_kit/props/moss_cliff.png",
+          "resource": "res://assets/generated/tideward/map_kit/props/moss_cliff.png",
+          "sha256_original": "2eb563e110e74c75eac41bd116269663f69615986c6c1084714c9409c19cb129"
+        },
+        {
+          "id": "moss_wall",
+          "size": [
+            160,
+            78
+          ],
+          "registration": "assets/generated/tideward/map_kit/props/moss_wall.png",
+          "resource": "res://assets/generated/tideward/map_kit/props/moss_wall.png",
+          "sha256_original": "d2388b19884216ce916d851ad93a99022a3afa93b97fdbfeb0a1a35ac2aeecb2"
+        }
+      ],
+      "master": "docs/tideward-scene-repaint/masters/geology.png",
+      "sha256": "c934dfa6b4813d14cea94eac76eba0718e6a668631e3dfad498fe283a674e1e8",
+      "prompt": "Use case: style-transfer. Production RGBA game sprite atlas with EXACTLY 3 columns × 2 rows of independent objects in equal cells, landscape 1536×1024. Image 1 shows the required six individual object silhouettes and their order. Image 2 (village) and image 3 (office) specify the game's unified pixel-painting style, oblique top-down camera and material-dependent lighting. Redraw the six objects for the engine. TL one mossy granite boulder; TM pale weathered shore stone cluster; TR a dark iron mineral boulder with just a few translucent violet mineral faces embedded in rock (reduce the cartoon purple); BL tiered warm desert sandstone; BM grey block of mossy fractured cliff; BR short grey mossy masonry wall repeat, front face and cap. For wall, match top height at left and right, straight cut sides, texture continuous, NO end cap, no posts; rocks show real facets and fine indirect shadow in recesses. Same object counts, identity, facing and center feet as reference, enough space in all directions for each object completely inside its own cell and at least 8% clear gap. Image 1 is a reference for silhouettes, not a black board: output TRUE TRANSPARENT RGBA all around every item, between items, and in openings, zero alpha outside. Darken self-occluded joints and undersides ON THE OBJECT; the engine separately draws grounded contact and height-dependent directional shadows. Warm directional key from left front, blue-grey reflected shadows, disciplined pixels and selective highlight edge. No opaque background, texture swatches, labels, words, extra icons, people, ground pads, flattened ground shadows or grain over the transparent area. Each slot separable and ready to crop.",
+      "transparent": true
+    },
+    "buildings": {
+      "kind": "prop",
+      "columns": 3,
+      "rows": 2,
+      "guide": "docs/tideward-scene-repaint/masters/guides/buildings.png",
+      "items": [
+        {
+          "id": "archive_hall",
+          "size": [
+            149,
+            160
+          ],
+          "registration": "assets/generated/tideward/map_kit/props/archive_hall.png",
+          "resource": "res://assets/generated/tideward/map_kit/props/archive_hall.png",
+          "sha256_original": "0120d26ec9375bdf48f3e7bfda2acdfcc6955217897ecd44292ab631c6251c04"
+        },
+        {
+          "id": "ranger_hut",
+          "size": [
+            160,
+            158
+          ],
+          "registration": "assets/generated/tideward/map_kit/props/ranger_hut.png",
+          "resource": "res://assets/generated/tideward/map_kit/props/ranger_hut.png",
+          "sha256_original": "4b48ae3989e0886900fa70ae5d61cb893b148907076395efe5c9a179e5411020"
+        },
+        {
+          "id": "relay_hut",
+          "size": [
+            160,
+            143
+          ],
+          "registration": "assets/generated/tideward/map_kit/props/relay_hut.png",
+          "resource": "res://assets/generated/tideward/map_kit/props/relay_hut.png",
+          "sha256_original": "e14e5bee8f90ed603526bf8ffafae04bc89072e01a30c3372ba6af8db7827cdc"
+        },
+        {
+          "id": "shop",
+          "size": [
+            160,
+            131
+          ],
+          "registration": "assets/generated/tideward/map_kit/props/shop.png",
+          "resource": "res://assets/generated/tideward/map_kit/props/shop.png",
+          "sha256_original": "a9edea0cb182a92e62aa0a7a5f2f2a6ede2562b3aad537a61cee26219571e294"
+        },
+        {
+          "id": "seaside_house",
+          "size": [
+            160,
+            151
+          ],
+          "registration": "assets/generated/tideward/map_kit/props/seaside_house.png",
+          "resource": "res://assets/generated/tideward/map_kit/props/seaside_house.png",
+          "sha256_original": "d79aa628be0b56a5d0a803bbba7056ff0dd052be1e5ed44e5ca373b06073c474"
+        },
+        {
+          "id": "lighthouse",
+          "size": [
+            70,
+            160
+          ],
+          "registration": "assets/generated/tideward/map_kit/props/lighthouse.png",
+          "resource": "res://assets/generated/tideward/map_kit/props/lighthouse.png",
+          "sha256_original": "79efbd6477597546cab6da0225037efc62c20b9bfc5a012c2613e98d0991ec1d"
+        }
+      ],
+      "master": "docs/tideward-scene-repaint/masters/buildings.png",
+      "sha256": "944b5cb9c226e80807fa3272abba83d6ae46c421d1c2be03796bdc49c9c21abd",
+      "prompt": "Use case: style-transfer. Production RGBA game sprite atlas with EXACTLY 3 columns × 2 rows of independent objects in equal cells, landscape 1536×1024. Image 1 shows the required six individual object silhouettes and their order. Image 2 (village) and image 3 (office) specify the game's unified pixel-painting style, oblique top-down camera and material-dependent lighting. Redraw the six objects for the engine. TL stone and blue-slate archive hall with central doorway; TM orange-roofed open ranger shelter; TR compact timber relay duty hut with rope; BL small village shop under striped awning; BM a weatherboard seaside house; BR lighthouse with white stone, warm brass glazing and a copper cap. Strong architectural silhouette and truly recessed portals. Stagger warm slate/tile glints across roof, rafters shade plaster, worn thresholds. Preserve precise footprint/door framing; keep every eave inside its cell. Same object counts, identity, facing and center feet as reference, enough space in all directions for each object completely inside its own cell and at least 8% clear gap. Image 1 is a reference for silhouettes, not a black board: output TRUE TRANSPARENT RGBA all around every item, between items, and in openings, zero alpha outside. Darken self-occluded joints and undersides ON THE OBJECT; the engine separately draws grounded contact and height-dependent directional shadows. Warm directional key from left front, blue-grey reflected shadows, disciplined pixels and selective highlight edge. No opaque background, texture swatches, labels, words, extra icons, people, ground pads, flattened ground shadows or grain over the transparent area. Each slot separable and ready to crop.",
+      "transparent": true
+    },
+    "facilities": {
+      "kind": "prop",
+      "columns": 3,
+      "rows": 2,
+      "guide": "docs/tideward-scene-repaint/masters/guides/facilities.png",
+      "items": [
+        {
+          "id": "press",
+          "size": [
+            151,
+            160
+          ],
+          "registration": "assets/generated/tideward/map_kit/props/press.png",
+          "resource": "res://assets/generated/tideward/map_kit/props/press.png",
+          "sha256_original": "7fc2dc1cc5c55ef09fff29ec3112a0ea2a6ebcc5d0b56b6d0f2c9b5c78eb186d"
+        },
+        {
+          "id": "radio_tower",
+          "size": [
+            78,
+            160
+          ],
+          "registration": "assets/generated/tideward/map_kit/props/radio_tower.png",
+          "resource": "res://assets/generated/tideward/map_kit/props/radio_tower.png",
+          "sha256_original": "947ebffedae4bdb53d851848d20ef1c037da8911023a18e48d54609f99465ec2"
+        },
+        {
+          "id": "water_pump",
+          "size": [
+            141,
+            160
+          ],
+          "registration": "assets/generated/tideward/map_kit/props/water_pump.png",
+          "resource": "res://assets/generated/tideward/map_kit/props/water_pump.png",
+          "sha256_original": "59c85ca12337f56f0d1c267abedd0f22b9f47547897d1ba6843aae70ba5c58cc"
+        },
+        {
+          "id": "hoist",
+          "size": [
+            131,
+            160
+          ],
+          "registration": "assets/generated/tideward/map_kit/props/hoist.png",
+          "resource": "res://assets/generated/tideward/map_kit/props/hoist.png",
+          "sha256_original": "9edc3401a622c40ef5d20ddcc31fe9f3b678dc1c565710bcc5939fe3c216dc34"
+        },
+        {
+          "id": "servers",
+          "size": [
+            160,
+            159
+          ],
+          "registration": "assets/generated/tideward/map_kit/props/servers.png",
+          "resource": "res://assets/generated/tideward/map_kit/props/servers.png",
+          "sha256_original": "89f2763b51446efdd3749eacf4ce60538c0afa79e29b82321998a835e58ef294"
+        },
+        {
+          "id": "tent",
+          "size": [
+            160,
+            135
+          ],
+          "registration": "assets/generated/tideward/map_kit/props/tent.png",
+          "resource": "res://assets/generated/tideward/map_kit/props/tent.png",
+          "sha256_original": "04cf86b84dfaebdc6864d9ad15c21adac4ebff9add3ec1efcaa8af3c3d30a79c"
+        }
+      ],
+      "master": "docs/tideward-scene-repaint/masters/facilities.png",
+      "sha256": "a2aee107019c2b092feb190d704ffd7e37f918d14a7f6828da043c77eb40fcdb",
+      "prompt": "Use case: style-transfer. Production RGBA game sprite atlas with EXACTLY 3 columns × 2 rows of independent objects in equal cells, landscape 1536×1024. Image 1 shows the required six individual object silhouettes and their order. Image 2 (village) and image 3 (office) specify the game's unified pixel-painting style, oblique top-down camera and material-dependent lighting. Redraw the six objects for the engine. TL outdoor printing press, structurally believable matte dark forged iron and aged timber, a few warm polished brass rollers, paper bed; TM narrow timber tower with dish and copper insulators; TR cast-iron green manual water pump; BL hanging iron hoist plus wheel, chain and hook; BM pair of industrial service cabinets with restrained gauge and indicator lights; BR ochre canvas desert tent with the same central flap entrance. Cast self-shadow under overhangs on object itself with small worn glints. No new function or foundation slab. Same object counts, identity, facing and center feet as reference, enough space in all directions for each object completely inside its own cell and at least 8% clear gap. Image 1 is a reference for silhouettes, not a black board: output TRUE TRANSPARENT RGBA all around every item, between items, and in openings, zero alpha outside. Darken self-occluded joints and undersides ON THE OBJECT; the engine separately draws grounded contact and height-dependent directional shadows. Warm directional key from left front, blue-grey reflected shadows, disciplined pixels and selective highlight edge. No opaque background, texture swatches, labels, words, extra icons, people, ground pads, flattened ground shadows or grain over the transparent area. Each slot separable and ready to crop.",
+      "transparent": true
+    },
+    "passages": {
+      "kind": "prop",
+      "columns": 3,
+      "rows": 2,
+      "guide": "docs/tideward-scene-repaint/masters/guides/passages.png",
+      "items": [
+        {
+          "id": "forest_arch",
+          "size": [
+            160,
+            148
+          ],
+          "registration": "assets/generated/tideward/map_kit/props/forest_arch.png",
+          "resource": "res://assets/generated/tideward/map_kit/props/forest_arch.png",
+          "sha256_original": "3b006aa15de55d0f8eb7dc21e569b346c33331489e3c5beccf729cac07c70e6d"
+        },
+        {
+          "id": "desert_arch",
+          "size": [
+            160,
+            135
+          ],
+          "registration": "assets/generated/tideward/map_kit/props/desert_arch.png",
+          "resource": "res://assets/generated/tideward/map_kit/props/desert_arch.png",
+          "sha256_original": "d7ef6d46330cb70fc71582c9b8410c1f663225193ef23751d5f0a1793a84d8a7"
+        },
+        {
+          "id": "mine_arch",
+          "size": [
+            160,
+            138
+          ],
+          "registration": "assets/generated/tideward/map_kit/props/mine_arch.png",
+          "resource": "res://assets/generated/tideward/map_kit/props/mine_arch.png",
+          "sha256_original": "83bbad2819e2a6f4fda47c4ba6d70fb9d85345ae98de2810b00cbc48ee5f0dc3"
+        },
+        {
+          "id": "bridge_deck",
+          "size": [
+            98,
+            160
+          ],
+          "registration": "assets/generated/tideward/map_kit/props/bridge_deck.png",
+          "resource": "res://assets/generated/tideward/map_kit/props/bridge_deck.png",
+          "sha256_original": "f5855143cfc34dc7fb9814f13135473715665012f38ecb79fee968616fc7c8f4"
+        },
+        {
+          "id": "bridge_rail",
+          "size": [
+            31,
+            160
+          ],
+          "registration": "assets/generated/tideward/map_kit/props/bridge_rail.png",
+          "resource": "res://assets/generated/tideward/map_kit/props/bridge_rail.png",
+          "sha256_original": "e0306a46802f0285061e8ff9037f4685510fc720aad379f11f3e1411ee73ba71"
+        },
+        {
+          "id": "boardwalk",
+          "size": [
+            160,
+            89
+          ],
+          "registration": "assets/generated/tideward/map_kit/props/boardwalk.png",
+          "resource": "res://assets/generated/tideward/map_kit/props/boardwalk.png",
+          "sha256_original": "4303492a62a3d80ea871200579dd9c54c8c35eca29a91ee8a7716f30a453704d"
+        }
+      ],
+      "master": "docs/tideward-scene-repaint/masters/passages.png",
+      "sha256": "a09c84503219c524d19d793112a012d204a28ceaf9042575f283a45c6ea607af",
+      "prompt": "Use case: style-transfer. Production RGBA game sprite atlas with EXACTLY 3 columns × 2 rows of independent objects in equal cells, landscape 1536×1024. Image 1 shows the required six individual object silhouettes and their order. Image 2 (village) and image 3 (office) specify the game's unified pixel-painting style, oblique top-down camera and material-dependent lighting. Redraw the six objects for the engine. TL green mossed stone arch, clear transparent open middle; TM ochre sandstone desert arch; TR mining timber portal, open center, bolted iron straps; BL top-down narrow vertical wooden bridge deck with planks and legs; BM original slim vertical near-side wooden handrail; BR horizontal pier module with the original three leg anchors and end posts. Keep openings and orientation, and the bridge geometry and plank direction. The central openings must be actual alpha, no courtyard scenery; no ground shadow. Same object counts, identity, facing and center feet as reference, enough space in all directions for each object completely inside its own cell and at least 8% clear gap. Image 1 is a reference for silhouettes, not a black board: output TRUE TRANSPARENT RGBA all around every item, between items, and in openings, zero alpha outside. Darken self-occluded joints and undersides ON THE OBJECT; the engine separately draws grounded contact and height-dependent directional shadows. Warm directional key from left front, blue-grey reflected shadows, disciplined pixels and selective highlight edge. No opaque background, texture swatches, labels, words, extra icons, people, ground pads, flattened ground shadows or grain over the transparent area. Each slot separable and ready to crop.",
+      "transparent": true
+    },
+    "furniture": {
+      "kind": "prop",
+      "columns": 3,
+      "rows": 2,
+      "guide": "docs/tideward-scene-repaint/masters/guides/furniture.png",
+      "items": [
+        {
+          "id": "counter",
+          "size": [
+            160,
+            117
+          ],
+          "registration": "assets/generated/tideward/map_kit/props/counter.png",
+          "resource": "res://assets/generated/tideward/map_kit/props/counter.png",
+          "sha256_original": "4095a5d2ff131670812ed38b7eb10e9329d7f9ce4c5400bac0d9bcc72c0639a8"
+        },
+        {
+          "id": "book_desk",
+          "size": [
+            160,
+            118
+          ],
+          "registration": "assets/generated/tideward/map_kit/props/book_desk.png",
+          "resource": "res://assets/generated/tideward/map_kit/props/book_desk.png",
+          "sha256_original": "663851ca67756834e756e08b8e7bd4f90b35a884e8d326975ad689fb09c3c75b"
+        },
+        {
+          "id": "bookshelf",
+          "size": [
+            151,
+            160
+          ],
+          "registration": "assets/generated/tideward/map_kit/props/bookshelf.png",
+          "resource": "res://assets/generated/tideward/map_kit/props/bookshelf.png",
+          "sha256_original": "c045fcdeb3f1fd4ddaec030d8d41c2e8f95391f114d4a335fb2242223d99e5d4"
+        },
+        {
+          "id": "lectern",
+          "size": [
+            127,
+            160
+          ],
+          "registration": "assets/generated/tideward/map_kit/props/lectern.png",
+          "resource": "res://assets/generated/tideward/map_kit/props/lectern.png",
+          "sha256_original": "999db944e7c8e80f01a536665f335f1ed017c267baed9874567ada1f3b29fd9d"
+        },
+        {
+          "id": "beds",
+          "size": [
+            160,
+            122
+          ],
+          "registration": "assets/generated/tideward/map_kit/props/beds.png",
+          "resource": "res://assets/generated/tideward/map_kit/props/beds.png",
+          "sha256_original": "69084e1822ab54108c102f2f071f24b68353235a80ccc5bb55adc7c1cedc9a0c"
+        },
+        {
+          "id": "lens",
+          "size": [
+            128,
+            160
+          ],
+          "registration": "assets/generated/tideward/map_kit/props/lens.png",
+          "resource": "res://assets/generated/tideward/map_kit/props/lens.png",
+          "sha256_original": "8f2ca234a183a1baea779907b79c730dd12ac473e81d0c0c4485f73e58482858"
+        }
+      ],
+      "master": "docs/tideward-scene-repaint/masters/furniture.png",
+      "sha256": "5ea6c85f240b0e81288b82e1cba46e6bee2671f865cee9ccb42421c6b4a322b0",
+      "prompt": "Use case: style-transfer. Production RGBA game sprite atlas with EXACTLY 3 columns × 2 rows of independent objects in equal cells, landscape 1536×1024. Image 1 shows the required six individual object silhouettes and their order. Image 2 (village) and image 3 (office) specify the game's unified pixel-painting style, oblique top-down camera and material-dependent lighting. Redraw the six objects for the engine. TL wooden shop counter with ledger, bell and small vase; TM archive writing desk with open log and globe; TR tall bookcase in oak with an aged-brass lock and cloth-bound volumes; BL book on lectern; BM two wooden inn beds side by side with dull wine quilts; BR aged brass lighthouse Fresnel optic on pedestal. Leg gaps and spaces remain transparent. Wood responds with soft satin light, metal has crisp reflections, fabric stays matte; no light source unrelated to held object. Same object counts, identity, facing and center feet as reference, enough space in all directions for each object completely inside its own cell and at least 8% clear gap. Image 1 is a reference for silhouettes, not a black board: output TRUE TRANSPARENT RGBA all around every item, between items, and in openings, zero alpha outside. Darken self-occluded joints and undersides ON THE OBJECT; the engine separately draws grounded contact and height-dependent directional shadows. Warm directional key from left front, blue-grey reflected shadows, disciplined pixels and selective highlight edge. No opaque background, texture swatches, labels, words, extra icons, people, ground pads, flattened ground shadows or grain over the transparent area. Each slot separable and ready to crop.",
+      "transparent": true
+    },
+    "supplies": {
+      "kind": "prop",
+      "columns": 3,
+      "rows": 2,
+      "guide": "docs/tideward-scene-repaint/masters/guides/supplies.png",
+      "items": [
+        {
+          "id": "crates",
+          "size": [
+            160,
+            130
+          ],
+          "registration": "assets/generated/tideward/map_kit/props/crates.png",
+          "resource": "res://assets/generated/tideward/map_kit/props/crates.png",
+          "sha256_original": "32da4f4ed0cc70f22c57162eca8b016f16932a10d2dcde1e060eca217e517df9"
+        },
+        {
+          "id": "stall",
+          "size": [
+            160,
+            124
+          ],
+          "registration": "assets/generated/tideward/map_kit/props/stall.png",
+          "resource": "res://assets/generated/tideward/map_kit/props/stall.png",
+          "sha256_original": "fb7cc0da6bc5e656231c6142dc215256a65e1d22f7ffd5132346ac74d4fe9f21"
+        },
+        {
+          "id": "lantern",
+          "size": [
+            51,
+            160
+          ],
+          "registration": "assets/generated/tideward/map_kit/props/lantern.png",
+          "resource": "res://assets/generated/tideward/map_kit/props/lantern.png",
+          "sha256_original": "faf0b43c880e803865f4f168097f9a62cecdc87e0c1678b8102e4c460d8a8fbf"
+        },
+        {
+          "id": "mirror",
+          "size": [
+            160,
+            156
+          ],
+          "registration": "assets/generated/tideward/map_kit/props/mirror.png",
+          "resource": "res://assets/generated/tideward/map_kit/props/mirror.png",
+          "sha256_original": "723009e15c8a4f6353b5f1cbcb992a222e0533fb54f044fa92127502904a929f"
+        },
+        {
+          "id": "patrol_desk",
+          "size": [
+            171,
+            101
+          ],
+          "registration": "assets/generated/tideward/map_kit/indoor_r01/forest_hut/patrol_desk.png",
+          "resource": "res://assets/generated/tideward/map_kit/indoor_r01/forest_hut/patrol_desk.png",
+          "sha256_original": "9b16718848c9717f4f773dddfff7013daf52cdb9e3f56ba3d15fc3b79f228c79"
+        },
+        {
+          "id": "tool_rack",
+          "size": [
+            227,
+            115
+          ],
+          "registration": "assets/generated/tideward/map_kit/indoor_r01/forest_hut/tool_rack.png",
+          "resource": "res://assets/generated/tideward/map_kit/indoor_r01/forest_hut/tool_rack.png",
+          "sha256_original": "1f13dee3fc53d869a68d023681affcd7a34988f1dd78fd8a5463db137fba9d39"
+        }
+      ],
+      "master": "docs/tideward-scene-repaint/masters/supplies.png",
+      "sha256": "edd4dac32c6da6e37390110cd98538253c2e190a6a5dc497e333cbc6aae2fd38",
+      "prompt": "Use case: style-transfer. Production RGBA game sprite atlas with EXACTLY 3 columns × 2 rows of independent objects in equal cells, landscape 1536×1024. Image 1 shows the required six individual object silhouettes and their order. Image 2 (village) and image 3 (office) specify the game's unified pixel-painting style, oblique top-down camera and material-dependent lighting. Redraw the six objects for the engine. TL pile of crates plus one bound barrel, show individual boards/grain; TM one self-contained little striped market stall (remove the accidental unrelated scrap of building at far left of its cell); TR a warm lantern on iron post; BL one dark-violet stone portal frame, no interior fill so an independent active mirror can show behind it; BM long ranger writing desk; BR broad ranger tool shelf. No people. Use restrained metals and reflected local light. The lantern's glass can glow within the lantern only. Same object counts, identity, facing and center feet as reference, enough space in all directions for each object completely inside its own cell and at least 8% clear gap. Image 1 is a reference for silhouettes, not a black board: output TRUE TRANSPARENT RGBA all around every item, between items, and in openings, zero alpha outside. Darken self-occluded joints and undersides ON THE OBJECT; the engine separately draws grounded contact and height-dependent directional shadows. Warm directional key from left front, blue-grey reflected shadows, disciplined pixels and selective highlight edge. No opaque background, texture swatches, labels, words, extra icons, people, ground pads, flattened ground shadows or grain over the transparent area. Each slot separable and ready to crop.",
+      "transparent": true
+    },
+    "finish": {
+      "kind": "prop",
+      "columns": 3,
+      "rows": 2,
+      "guide": "docs/tideward-scene-repaint/masters/guides/finish.png",
+      "items": [
+        {
+          "id": "wall_wood",
+          "size": [
+            64,
+            26
+          ],
+          "registration": "assets/generated/tideward/map_kit/props/wall_wood.png",
+          "resource": "res://assets/generated/tideward/map_kit/props/wall_wood.png",
+          "sha256_original": "73e090e686a4e84f456920d90232a04b59243cf2337de5a5150e1c2ebabacae6"
+        },
+        {
+          "id": "wall_stone",
+          "size": [
+            64,
+            26
+          ],
+          "registration": "assets/generated/tideward/map_kit/props/wall_stone.png",
+          "resource": "res://assets/generated/tideward/map_kit/props/wall_stone.png",
+          "sha256_original": "0cfb679fb2a15050150e807921b5a0ac80482b237e8158526174c6eb328c3113"
+        },
+        {
+          "id": "wall_cave",
+          "size": [
+            64,
+            26
+          ],
+          "registration": "assets/generated/tideward/map_kit/props/wall_cave.png",
+          "resource": "res://assets/generated/tideward/map_kit/props/wall_cave.png",
+          "sha256_original": "97ead1e5f11b523c2ec339cfcddfe765489449664ba4f36be394b4cf321eaf88"
+        },
+        {
+          "id": "supply_crates",
+          "size": [
+            55,
+            55
+          ],
+          "registration": "assets/generated/tideward/map_kit/indoor_r01/forest_hut/supply_crates.png",
+          "resource": "res://assets/generated/tideward/map_kit/indoor_r01/forest_hut/supply_crates.png",
+          "sha256_original": "5f1308212fc9d91a52b3de3f50b37d2dc57cc23828b2fa99ee4d0388cd407e70"
+        },
+        {
+          "id": "south_timber_open_frame",
+          "size": [
+            146,
+            67
+          ],
+          "registration": "assets/generated/tideward/map_kit/indoor_r01/forest_hut/south_timber_open_frame.png",
+          "resource": "res://assets/generated/tideward/map_kit/indoor_r01/forest_hut/south_timber_open_frame.png",
+          "sha256_original": "7ed28370ca60954510c459c3ce94648fc36e3f329573204f1eb8885a651809eb"
+        },
+        {
+          "id": "nest",
+          "size": [
+            1536,
+            1024
+          ],
+          "registration": "assets/generated/tideward/milk-hen-straw-nest.png",
+          "resource": "res://assets/generated/tideward/milk-hen-straw-nest.png",
+          "sha256_original": "8093dde421d08cb42f4b49cbb54c3c05574a996fc0466acc52e9f884d6f69778"
+        }
+      ],
+      "master": "docs/tideward-scene-repaint/masters/finish.png",
+      "sha256": "f660ed5e01333e6d6435675002691cd0ab4916fa2d4199fe440150d415f0ebf7",
+      "prompt": "Use case: style-transfer. Production RGBA game sprite atlas with EXACTLY 3 columns × 2 rows of independent objects in equal cells, landscape 1536×1024. Image 1 shows the required six individual object silhouettes and their order. Image 2 (village) and image 3 (office) specify the game's unified pixel-painting style, oblique top-down camera and material-dependent lighting. Redraw the six objects for the engine. TL narrow horizontal timber wall texture repeat, TM narrow horizontal pale ashlar wall repeat, TR narrow horizontal mine wall repeat of dark basalt, BL a cluster of supply crates and small cask, BM two separate upright timber sides flanking an empty gate, BR one empty straw nesting basket. For each of the THREE wall strips, generate one rectangular uniform-height straight front-elevation repeat segment with NEUTRAL CUT ENDS; absolutely no post, caps, protruding end faces or feature at either edge. Top course flat across the entire tile, bottom and top match in height at left/right. Each isolated cell has a generous transparent gap around its content. Nest is empty, tight braided straw with textured hollow, no eggs/hens. Same object counts, identity, facing and center feet as reference, enough space in all directions for each object completely inside its own cell and at least 8% clear gap. Image 1 is a reference for silhouettes, not a black board: output TRUE TRANSPARENT RGBA all around every item, between items, and in openings, zero alpha outside. Darken self-occluded joints and undersides ON THE OBJECT; the engine separately draws grounded contact and height-dependent directional shadows. Warm directional key from left front, blue-grey reflected shadows, disciplined pixels and selective highlight edge. No opaque background, texture swatches, labels, words, extra icons, people, ground pads, flattened ground shadows or grain over the transparent area. Each slot separable and ready to crop.",
+      "transparent": true
+    },
+    "special-architecture": {
+      "kind": "prop",
+      "columns": 3,
+      "rows": 2,
+      "guide": "docs/tideward-scene-repaint/masters/guides/special-architecture.png",
+      "items": [
+        {
+          "id": "archive-hall-original-east-columns",
+          "size": [
+            168,
+            160
+          ],
+          "registration": "docs/tideward-scene-repaint/masters/registration/special-architecture--archive-hall-original-east-columns.png",
+          "resource": "res://assets/generated/tideward/map_kit/archive_restore_v02/archive-hall-original-east-columns.png",
+          "sha256_original": "033ea8f37c2f8e9ae81524ae7512ba028cfa30f23ee0773b818f7dc70048d6be"
+        },
+        {
+          "id": "archive-stall-original-no-foreign-column",
+          "size": [
+            160,
+            124
+          ],
+          "registration": "docs/tideward-scene-repaint/masters/registration/special-architecture--archive-stall-original-no-foreign-column.png",
+          "resource": "res://assets/generated/tideward/map_kit/archive_restore_v02/archive-stall-original-no-foreign-column.png",
+          "sha256_original": "21432e19193c976c794af202d40ec598ef6120eeb895ccfaa318cd5932f8bd13"
+        },
+        {
+          "id": "desert-oasis-tent",
+          "size": [
+            130,
+            92
+          ],
+          "registration": "docs/tideward-scene-repaint/masters/registration/special-architecture--desert-oasis-tent.png",
+          "resource": "res://assets/generated/tideward/map_kit/outdoor_concept_r04/desert-oasis-tent.png",
+          "sha256_original": "dc3f273ed246425a836de02c6fdd6f5026726b0632e7b4b01bf16fb379b14718"
+        },
+        {
+          "id": "desert-water-pump",
+          "size": [
+            118,
+            132
+          ],
+          "registration": "docs/tideward-scene-repaint/masters/registration/special-architecture--desert-water-pump.png",
+          "resource": "res://assets/generated/tideward/map_kit/outdoor_concept_r04/desert-water-pump.png",
+          "sha256_original": "60efb77f43bd8b8d8d7d6e9d0f7e4f6dd6339ad3587f46d1bd33f8dc5c4be4c8"
+        },
+        {
+          "id": "reading_table",
+          "size": [
+            243,
+            101
+          ],
+          "registration": "docs/tideward-scene-repaint/masters/registration/special-architecture--reading_table.png",
+          "resource": "res://assets/generated/tideward/map_kit/indoor_r01/archive_hall/reading_table.png",
+          "sha256_original": "dca6ac9a9b411334a186aea60974795fc5401a0f1b8e9a8b6019077bc415e665"
+        },
+        {
+          "id": "book_shelf_left",
+          "size": [
+            128,
+            112
+          ],
+          "registration": "docs/tideward-scene-repaint/masters/registration/special-architecture--book_shelf_left.png",
+          "resource": "res://assets/generated/tideward/map_kit/indoor_r01/archive_hall/book_shelf_left.png",
+          "sha256_original": "92127138c2309404d5fe8c910343063ef6e28127e33b0483fa10747330f31852"
+        }
+      ],
+      "master": "docs/tideward-scene-repaint/masters/special-architecture.png",
+      "sha256": "73b385fee16c92270929bc840bb190756b5a8b58eca3f0ccf0b6236da0e8a135",
+      "prompt": "Use case: style-transfer. Create one production transparent RGBA object sheet in exact 3 columns by 2 rows. Reference 1 is the required exact six silhouettes and order: stone archive with arched doorway and pillars, canopied bookstall, oasis tent, piston water pump, reading table with brass lamp, bookcase. Keep the shapes, silhouette, orientation, foot, gaps and openings. The objects must each be entirely inside its own cell with a 12% transparent gutter. References 2 and 3 establish the pixel-painted oblique overhead adventure world, realistic ochre light from the left-front, cool occlusion in seated joints and thick walls, selective pinpoint material highlights and reflected ambient shadow. Aim at the village and office quality in each separate sprite. Irregular stone edges, believable wood joints, fabric tension or bark as appropriate. Transparent space between individual objects, around the outside and inside openings. No ground, no cast shadows, no text or labels. Engine casts contact and directional shadow separately from the feet. Six discrete items, no duplicates.",
+      "transparent": true
+    },
+    "special-landforms": {
+      "kind": "prop",
+      "columns": 3,
+      "rows": 2,
+      "guide": "docs/tideward-scene-repaint/masters/guides/special-landforms.png",
+      "items": [
+        {
+          "id": "current-arch",
+          "size": [
+            160,
+            148
+          ],
+          "registration": "docs/tideward-scene-repaint/masters/registration/special-landforms--current-arch.png",
+          "resource": "res://assets/generated/tideward/map_kit/pilot_fogfir_painted_r08/current-arch.png",
+          "sha256_original": "7f7227b7e7a1b945046e5f860abc7f7665a363f861c3dd26d0c83bb95ead5121"
+        },
+        {
+          "id": "current-rock",
+          "size": [
+            160,
+            112
+          ],
+          "registration": "docs/tideward-scene-repaint/masters/registration/special-landforms--current-rock.png",
+          "resource": "res://assets/generated/tideward/map_kit/pilot_fogfir_painted_r08/current-rock.png",
+          "sha256_original": "3f72348359f25873a0edc324ba6b866241b6d8d24cc44a70d7dc2ae0678c1370"
+        },
+        {
+          "id": "east-rock-drain",
+          "size": [
+            70,
+            45
+          ],
+          "registration": "docs/tideward-scene-repaint/masters/registration/special-landforms--east-rock-drain.png",
+          "resource": "res://assets/generated/tideward/map_kit/pilot_fogfir_painted_r08/east-rock-drain.png",
+          "sha256_original": "1ba40d3c578cee84ccdcd116005052a5c198dd42650f5478a40159b676adac6d"
+        },
+        {
+          "id": "desert-central-sandstone",
+          "size": [
+            184,
+            168
+          ],
+          "registration": "docs/tideward-scene-repaint/masters/registration/special-landforms--desert-central-sandstone.png",
+          "resource": "res://assets/generated/tideward/map_kit/outdoor_concept_r04/desert-central-sandstone.png",
+          "sha256_original": "f4abd2a4de854a67cd2fcae7f8e5dcc64c8e0bbebb819ad477482822616e7180"
+        },
+        {
+          "id": "desert-east-palm",
+          "size": [
+            124,
+            154
+          ],
+          "registration": "docs/tideward-scene-repaint/masters/registration/special-landforms--desert-east-palm.png",
+          "resource": "res://assets/generated/tideward/map_kit/outdoor_concept_r04/desert-east-palm.png",
+          "sha256_original": "6d91db8605d06bf69c6e12f2d4260934486871014d9b40f30a422c258e42b253"
+        },
+        {
+          "id": "book_shelf_right",
+          "size": [
+            137,
+            113
+          ],
+          "registration": "docs/tideward-scene-repaint/masters/registration/special-landforms--book_shelf_right.png",
+          "resource": "res://assets/generated/tideward/map_kit/indoor_r01/archive_hall/book_shelf_right.png",
+          "sha256_original": "954e9f22edce39fca1fdca9483dbb09b94c621453b21a0cd4e1af23482b1e497"
+        }
+      ],
+      "master": "docs/tideward-scene-repaint/masters/special-landforms.png",
+      "sha256": "2ecdb1226c8574a494e0761aa59076b56f777da3b3574cf4d2a81c2b168ed9b0",
+      "prompt": "Use case: style-transfer. Create one production transparent RGBA object sheet in exact 3 columns by 2 rows. Reference 1 is the required exact six silhouettes and order: moss-coated ruined arch with both piers, rounded mossy boulder, small low mossy drain rock, stratified sandstone outcrop, date palm, archivist bookcase. Keep the shapes, silhouette, orientation, foot, gaps and openings. The objects must each be entirely inside its own cell with a 12% transparent gutter. References 2 and 3 establish the pixel-painted oblique overhead adventure world, realistic ochre light from the left-front, cool occlusion in seated joints and thick walls, selective pinpoint material highlights and reflected ambient shadow. Aim at the village and office quality in each separate sprite. Irregular stone edges, believable wood joints, fabric tension or bark as appropriate. Transparent space between individual objects, around the outside and inside openings. No ground, no cast shadows, no text or labels. Engine casts contact and directional shadow separately from the feet. Six discrete items, no duplicates.",
+      "transparent": true
+    },
+    "mine-relief": {
+      "kind": "prop",
+      "columns": 3,
+      "rows": 2,
+      "guide": "docs/tideward-scene-repaint/masters/guides/mine-relief.png",
+      "items": [
+        {
+          "id": "iron-vein",
+          "size": [
+            160,
+            150
+          ],
+          "registration": "assets/generated/tideward/map_kit/props/crystal_rock.png",
+          "resource": "res://assets/generated/tideward/map_kit/props/crystal_rock.png",
+          "sha256_original": "5612c2a31f44d3e2a4d216d2c5d02d962da5512ce56600ac43565708a1cfd750"
+        },
+        {
+          "id": "quartz-fan",
+          "size": [
+            160,
+            150
+          ],
+          "registration": "assets/generated/tideward/map_kit/props/crystal_rock.png",
+          "resource": "res://assets/generated/tideward/map_kit/props/crystal_rock.png",
+          "sha256_original": "5612c2a31f44d3e2a4d216d2c5d02d962da5512ce56600ac43565708a1cfd750"
+        },
+        {
+          "id": "slate-shelf",
+          "size": [
+            160,
+            150
+          ],
+          "registration": "assets/generated/tideward/map_kit/props/crystal_rock.png",
+          "resource": "res://assets/generated/tideward/map_kit/props/crystal_rock.png",
+          "sha256_original": "5612c2a31f44d3e2a4d216d2c5d02d962da5512ce56600ac43565708a1cfd750"
+        },
+        {
+          "id": "damp-cleft",
+          "size": [
+            160,
+            107
+          ],
+          "registration": "assets/generated/tideward/map_kit/props/moss_cliff.png",
+          "resource": "res://assets/generated/tideward/map_kit/props/moss_cliff.png",
+          "sha256_original": "2eb563e110e74c75eac41bd116269663f69615986c6c1084714c9409c19cb129"
+        },
+        {
+          "id": "lichen-ledge",
+          "size": [
+            160,
+            107
+          ],
+          "registration": "assets/generated/tideward/map_kit/props/moss_cliff.png",
+          "resource": "res://assets/generated/tideward/map_kit/props/moss_cliff.png",
+          "sha256_original": "2eb563e110e74c75eac41bd116269663f69615986c6c1084714c9409c19cb129"
+        },
+        {
+          "id": "rust-seam",
+          "size": [
+            160,
+            107
+          ],
+          "registration": "assets/generated/tideward/map_kit/props/moss_cliff.png",
+          "resource": "res://assets/generated/tideward/map_kit/props/moss_cliff.png",
+          "sha256_original": "2eb563e110e74c75eac41bd116269663f69615986c6c1084714c9409c19cb129"
+        }
+      ],
+      "master": "docs/tideward-scene-repaint/masters/mine-relief.png",
+      "sha256": "58d43cb4b918bb5f5b301188692aa03d33f4ad47010a18de2b1d8fad21b0dd5b",
+      "prompt": "Use case: asset. Exact 3 columns by 2 rows, all six objects fully separate on genuine transparent RGBA. Two rows of physical rock sprite variations. Image 1 repeats placeholders, produce SIX VISIBLY DIFFERENT SILHOUETTES and surface structures that all fit their source footprint. Top left a right-rising split wedge of dark charcoal iron ore with a single thin rusty vein, top middle a stepped slate mass with a small pale quartz fan nestled between layers, top right an arching laminated long blue slate slab leaning left with a shadowed undercut. Bottom left a low wet fractured rock ledge bluish gray with tiny lichen and absolutely no bright moss topping, bottom middle a discontinuous mossy terrace with three irregular steps and one amber grass tuft, bottom right a longitudinal russet seam with a cool shaded notch and two small stones at its base. Broad material value hierarchy. Much more varied than the repeated draft. Use Image 1 for respective camera, size relationships, and object use. Ref 2 is the gold standard outdoor painting, ref 3 the lighting detail standard. Oblique top down, carefully grouped native-scale pixels, readable at 90-150 px high. Directional left-front golden sunlight with physically reasonable cool ambient material shadows. Self-occlusion under overhang, restrained highlights, preserve the source foot and original approximate envelope. Each of the six objects completely inside its own equally sized cell with generous 14% clear margins all around. No flattening on a floor, no ground planes or cast shadows; no labels, numbers or UI. Transparent between and inside shapes, no matte.",
+      "transparent": true
+    },
+    "forest-canopies": {
+      "kind": "prop",
+      "columns": 3,
+      "rows": 2,
+      "guide": "docs/tideward-scene-repaint/masters/guides/forest-canopies.png",
+      "items": [
+        {
+          "id": "needle",
+          "size": [
+            56,
+            160
+          ],
+          "registration": "docs/tideward-scene-repaint/masters/registration/forest-canopies--needle.png",
+          "resource": "res://assets/generated/tideward/map_kit/pilot_fogfir_light_r07/needle.png",
+          "sha256_original": "f0f76472b6a5ededecc9f24442448ac15cf3a2a3fa9ab1e59c676ef1a81ed890"
+        },
+        {
+          "id": "needle-mirror",
+          "size": [
+            56,
+            160
+          ],
+          "registration": "docs/tideward-scene-repaint/masters/registration/forest-canopies--needle-mirror.png",
+          "resource": "res://assets/generated/tideward/map_kit/pilot_fogfir_light_r07/needle-mirror.png",
+          "sha256_original": "f0681d3cd56a620acd7cffdbc2a72e8b8ac640c3afcf6e0d61f717f30e929de0"
+        },
+        {
+          "id": "maple-ink",
+          "size": [
+            160,
+            153
+          ],
+          "registration": "docs/tideward-scene-repaint/masters/registration/forest-canopies--maple-ink.png",
+          "resource": "res://assets/generated/tideward/map_kit/pilot_fogfir_light_r07/maple-ink.png",
+          "sha256_original": "fe5fee0942fdc6fe474473fd90bdffcfe8070990bc55639e7dec3fb0473d11f7"
+        },
+        {
+          "id": "maple-ink-mirror",
+          "size": [
+            160,
+            153
+          ],
+          "registration": "docs/tideward-scene-repaint/masters/registration/forest-canopies--maple-ink-mirror.png",
+          "resource": "res://assets/generated/tideward/map_kit/pilot_fogfir_light_r07/maple-ink-mirror.png",
+          "sha256_original": "8ef37dde4fa76faae765daad8b978d58bc7245c18f3169a2d1b9776116b8b982"
+        },
+        {
+          "id": "spring-rim-side",
+          "size": [
+            27,
+            18
+          ],
+          "registration": "docs/tideward-scene-repaint/masters/registration/forest-canopies--spring-rim-side.png",
+          "resource": "res://assets/generated/tideward/map_kit/pilot_fogfir_painted_r08/spring-rim-side.png",
+          "sha256_original": "28f0a6f98b028c1536da0ada3c8fc67306a4ab8bdf2d80f8956ab03cce032d97"
+        },
+        {
+          "id": "wet-low-fern-med",
+          "size": [
+            52,
+            37
+          ],
+          "registration": "docs/tideward-scene-repaint/masters/registration/forest-canopies--wet-low-fern-med.png",
+          "resource": "res://assets/generated/tideward/map_kit/fogfir_prototype_v01/wet-low-fern-med.png",
+          "sha256_original": "5f0d82c786ea2779d6a140da96005f04c9caa222584e1cff09afbbfa96ab3ed5"
+        }
+      ],
+      "master": "docs/tideward-scene-repaint/masters/forest-canopies.png",
+      "sha256": "2fa9befad68eb3136857e5dea7cef749b712a3fbee9f349922298869ab2bc327",
+      "prompt": "Use case: asset. Exact 3 columns by 2 rows, all six objects fully separate on genuine transparent RGBA. Six unique full separate items. Upright narrow forest conifer with asymmetrical needle crown, second upright conifer with forked crown and lower-reaching branch, wide asymmetrical green maple with roots and light to the front LEFT, second green maple with shorter wider crown and a hollow between branches revealing alpha, a small mossy pebble ledge, low woodland fern groundcover. Keep the forest cool green as in the reference silhouettes, sun is grazing front LEFT. Preserve feet, holes around branches. Use Image 1 for respective camera, size relationships, and object use. Ref 2 is the gold standard outdoor painting, ref 3 the lighting detail standard. Oblique top down, carefully grouped native-scale pixels, readable at 90-150 px high. Directional left-front golden sunlight with physically reasonable cool ambient material shadows. Self-occlusion under overhang, restrained highlights, preserve the source foot and original approximate envelope. Each of the six objects completely inside its own equally sized cell with generous 14% clear margins all around. No flattening on a floor, no ground planes or cast shadows; no labels, numbers or UI. Transparent between and inside shapes, no matte.",
+      "transparent": true
+    },
+    "rooms-wall-one": {
+      "kind": "inset",
+      "columns": 1,
+      "rows": 4,
+      "guide": "docs/tideward-scene-repaint/masters/guides/rooms-wall-one.png",
+      "items": [
+        {
+          "id": "general_store",
+          "size": [
+            596,
+            59
+          ],
+          "rect": [
+            81,
+            135,
+            677,
+            194
+          ],
+          "registration": "docs/tideward-scene-repaint/masters/registration/rooms-wall-one--general_store.png",
+          "resource": "",
+          "sha256_original": "6165779738b60c1d51f83cda506fbad0cfc2ce1e938d9c32728116dd8d31b00c"
+        },
+        {
+          "id": "inn_room",
+          "size": [
+            630,
+            59
+          ],
+          "rect": [
+            73,
+            111,
+            703,
+            170
+          ],
+          "registration": "docs/tideward-scene-repaint/masters/registration/rooms-wall-one--inn_room.png",
+          "resource": "",
+          "sha256_original": "3f4e107756c64a01c387fc63b70c4e77d8ab4dbab1719ea1e4449fa2622f5ab4"
+        },
+        {
+          "id": "chart_store",
+          "size": [
+            609,
+            59
+          ],
+          "rect": [
+            63,
+            93,
+            672,
+            152
+          ],
+          "registration": "docs/tideward-scene-repaint/masters/registration/rooms-wall-one--chart_store.png",
+          "resource": "",
+          "sha256_original": "421696651a7033a59394a27881c7c35fdf3cb691ec99ab2144e8896af9277ff8"
+        },
+        {
+          "id": "lighthouse_room",
+          "size": [
+            582,
+            59
+          ],
+          "rect": [
+            91,
+            123,
+            673,
+            182
+          ],
+          "registration": "docs/tideward-scene-repaint/masters/registration/rooms-wall-one--lighthouse_room.png",
+          "resource": "",
+          "sha256_original": "1e24ee51dd5f41b928d87553f24271c0bcd3aa1a9e2c8779a88b9f6baf283164"
+        }
+      ],
+      "master": "docs/tideward-scene-repaint/masters/rooms-wall-one.png",
+      "sha256": "21ec5cfd0fc09c794bebe4a235f23b8c190800107528ec176806f9ceafc438dc",
+      "prompt": "Use case: asset. A FOUR-ROW 1-column sprite atlas of exactly FOUR equally tall horizontal panoramic back-wall elevations for rooms in a detailed oblique pixel-art RPG. Each row fully fills the same width edge to edge and ends at the next quarter-height boundary; NO gutters or captions or border. Each band is WALL FACE ONLY, frame filling, NO floor, furniture, desks, bookcases, chairs, counters or freestanding objects; the engine adds them as separate occluding foreground sprites. First reference ONLY shows the framing, the old furniture is foreground to omit. References 2 and 3 specify finished game style with hand-clustered pixels, correct directional light, physically plausible cast shadows on wood/plaster/stone, convincing reflected low light. Render each band as a finished wall viewed from front in a slightly overhead RPG. Understated mid-value surrounding wall that lets the foreground objects read, richly varied plaster and timber rather than repeated tile grid. A modest horizontal baseboard or foundation at bottom of each band grounds the surface to the floor. Row 1 merchant general store: warm lime plaster above oak wainscot, one slim square sunlit lattice casement at x=15%, a few small festive spoons on pegs and quiet patina. Row 2 inn bedroom: weathered umber wood, linen curtain framing a high narrow blue-light wall window at x=24%, dark timber accents. Row 3 sea-chart shop: cream weathered masonry, diamond leaded window at x=18%, faded, unreadable, physically pinned navy coastal chart in the right recess. Row 4 lighthouse watch: cool salt-worn pale cut stone, one narrow arched cyan sea-light aperture at x=21%, 2 warm bronze bolts, moss low by mortar. Output a 3:2 image, four horizontal bands, no extra labels, central line or presentation.",
+      "transparent": false
+    },
+    "rooms-wall-two": {
+      "kind": "inset",
+      "columns": 1,
+      "rows": 4,
+      "guide": "docs/tideward-scene-repaint/masters/guides/rooms-wall-two.png",
+      "items": [
+        {
+          "id": "relay_room",
+          "size": [
+            588,
+            59
+          ],
+          "rect": [
+            106,
+            152,
+            694,
+            211
+          ],
+          "registration": "docs/tideward-scene-repaint/masters/registration/rooms-wall-two--relay_room.png",
+          "resource": "",
+          "sha256_original": "e97c201755799278615c628f220add409648a09c8ec87420d412b9c8c939acb6"
+        },
+        {
+          "id": "desert_tent",
+          "size": [
+            578,
+            59
+          ],
+          "rect": [
+            86,
+            129,
+            664,
+            188
+          ],
+          "registration": "docs/tideward-scene-repaint/masters/registration/rooms-wall-two--desert_tent.png",
+          "resource": "",
+          "sha256_original": "7f94f69780f68ea3e038aaf4535831c5227a981b82fb2ffa691f9d7a429799a2"
+        },
+        {
+          "id": "mine_watch",
+          "size": [
+            615,
+            59
+          ],
+          "rect": [
+            75,
+            120,
+            690,
+            179
+          ],
+          "registration": "docs/tideward-scene-repaint/masters/registration/rooms-wall-two--mine_watch.png",
+          "resource": "",
+          "sha256_original": "2117c23307e64a77a69866bb6f90ff2eebf681835818485fcf151bd0aeeb6a87"
+        },
+        {
+          "id": "archive_hall_daily",
+          "size": [
+            588,
+            59
+          ],
+          "rect": [
+            85,
+            99,
+            673,
+            158
+          ],
+          "registration": "docs/tideward-scene-repaint/masters/registration/rooms-wall-two--archive_hall_daily.png",
+          "resource": "",
+          "sha256_original": "28615bb570c0ef0dfbb5c5ba92ec0bf44c8ac079d816861c420ea41c98499c9b"
+        }
+      ],
+      "master": "docs/tideward-scene-repaint/masters/rooms-wall-two.png",
+      "sha256": "ff75d562ee6265f5a936fb852f712e3ad855afe2abac3026c44a3e4d93777b73",
+      "prompt": "Use case: asset. A FOUR-ROW 1-column sprite atlas of exactly FOUR equally tall horizontal panoramic back-wall elevations for rooms in a detailed oblique pixel-art RPG. Each row fully fills the same width edge to edge and ends at the next quarter-height boundary; NO gutters or captions or border. Each band is WALL FACE ONLY, frame filling, NO floor, furniture, desks, bookcases, chairs, counters or freestanding objects; the engine adds them as separate occluding foreground sprites. First reference ONLY shows the framing, the old furniture is foreground to omit. References 2 and 3 specify finished game style with hand-clustered pixels, correct directional light, physically plausible cast shadows on wood/plaster/stone, convincing reflected low light. Render each band as a finished wall viewed from front in a slightly overhead RPG. Understated mid-value surrounding wall that lets the foreground objects read, richly varied plaster and timber rather than repeated tile grid. A modest horizontal baseboard or foundation at bottom of each band grounds the surface to the floor. Row 1 relay station: dim blue iron industrial wainscot, ceramic knobs, a high green maintenance aperture at x=52%, restrained service conduits fixed to the wall. Row 2 desert tent: layered tawny linen stretched between wooden uprights, one stitched flap letting in warm sunlight at x=13%, disciplined visible cloth tension and narrow stitched pattern. Row 3 mine watch: chunky grey slate and mineral seams with timber braces, a SINGLE warmly glowing caged lamp at x=12%, shadows on distant stone decay naturally. Row 4 archive: cool hewn stone and dark wood panelling, one high arched warm gold opening on the centerline x=50%, restrained aged brass fittings. Output a 3:2 image, four horizontal bands, no extra labels, central line or presentation.",
+      "transparent": false
+    },
+    "sleeves-1": {
+      "kind": "sleeve",
+      "columns": 2,
+      "rows": 4,
+      "items": [
+        {
+          "id": "office-office-right",
+          "size": [
+            176,
+            512
+          ],
+          "atlas": "res://assets/generated/tideward/map_kit/outdoor_village_edges_r07i/west-office-exterior-sleeve.png",
+          "rect": [
+            768.0,
+            0.0,
+            176.0,
+            512.0
+          ],
+          "quarter_turn": true,
+          "digest": "9fa8867d542be2e33bd71210927b0cb0b88cc022739beb62770216db902eba09",
+          "registration": "docs/tideward-scene-repaint/masters/registration/sleeves-1--office-office-right.png",
+          "resource": "",
+          "sha256_original": "b97ff7ba167e4bc373797a2531c4a3ba65872edf3b295a16acf9d637423b54b1"
+        },
+        {
+          "id": "office-village-left",
+          "size": [
+            352,
+            1024
+          ],
+          "atlas": "res://assets/generated/tideward/map_kit/outdoor_village_edges_r07i/west-village-exterior-sleeve.png",
+          "rect": [
+            -176.0,
+            0.0,
+            176.0,
+            512.0
+          ],
+          "quarter_turn": true,
+          "digest": "08a93ee843b95afe2007939331b03e91859291998f49c83b03fe752a0a2e9009",
+          "registration": "docs/tideward-scene-repaint/masters/registration/sleeves-1--office-village-left.png",
+          "resource": "",
+          "sha256_original": "df01ee32631de6af22fbb93439d97a0f2b77ae3dcf7c2b58be669ed9789d8781"
+        },
+        {
+          "id": "inner-relay-inner_relay-left",
+          "size": [
+            352,
+            1024
+          ],
+          "atlas": "res://assets/generated/tideward/map_kit/inner_relay_b01/wet-grit-west-sleeve.png",
+          "rect": [
+            -176.0,
+            0.0,
+            176.0,
+            512.0
+          ],
+          "quarter_turn": true,
+          "digest": "d8e383149200994a14996cf85ecf4f801461087f07722d4aed68f9f7b81dfb52",
+          "registration": "docs/tideward-scene-repaint/masters/registration/sleeves-1--inner-relay-inner_relay-left.png",
+          "resource": "",
+          "sha256_original": "c5af26a42a539197739fccbf7e45fc2e504dbbc2c465879ab378c50e47033556"
+        },
+        {
+          "id": "inner-relay-inner_relay-right",
+          "size": [
+            352,
+            1024
+          ],
+          "atlas": "res://assets/generated/tideward/map_kit/inner_relay_b01/wet-grit-east-sleeve.png",
+          "rect": [
+            768.0,
+            0.0,
+            176.0,
+            512.0
+          ],
+          "quarter_turn": true,
+          "digest": "7dd1f7ce23a656d40344c9b6437e86b75722655056f2444471810b3db842dd69",
+          "registration": "docs/tideward-scene-repaint/masters/registration/sleeves-1--inner-relay-inner_relay-right.png",
+          "resource": "",
+          "sha256_original": "9b5215338d169886f56dca8a19315f70dfddaee35c8689f61baadaaa2a7fff0f"
+        },
+        {
+          "id": "forest-village-right",
+          "size": [
+            176,
+            512
+          ],
+          "atlas": "res://assets/generated/tideward/map_kit/fogfir_prototype_v01/S02-forest-v01-sleeve.png",
+          "rect": [
+            768.0,
+            0.0,
+            176.0,
+            512.0
+          ],
+          "quarter_turn": true,
+          "digest": "59c3d40dbaddff5c19fa20c2848fb29e43df856035381ff3c6f616d8b762fd12",
+          "registration": "docs/tideward-scene-repaint/masters/registration/sleeves-1--forest-village-right.png",
+          "resource": "",
+          "sha256_original": "24acc0a934bbf36c83c52cfcb0f42c4074ac9a36c89f3b4cd547416ed9a5741b"
+        },
+        {
+          "id": "forest-forest-left",
+          "size": [
+            176,
+            512
+          ],
+          "atlas": "res://assets/generated/tideward/map_kit/fogfir_prototype_v01/S02-forest-v01-sleeve.png",
+          "rect": [
+            -176.0,
+            0.0,
+            176.0,
+            512.0
+          ],
+          "quarter_turn": true,
+          "digest": "0b45c5c25a48cb27465ed5b1ba221e662fe5d9f102a8e277c52df3a5a54c0888",
+          "registration": "docs/tideward-scene-repaint/masters/registration/sleeves-1--forest-forest-left.png",
+          "resource": "",
+          "sha256_original": "d6d7c75af529e60360028b82c6b505725ac379d78cfcf5efa527d6f726b3401e"
+        },
+        {
+          "id": "forest-forest-right",
+          "size": [
+            176,
+            512
+          ],
+          "atlas": "res://assets/generated/tideward/map_kit/fogfir_prototype_v01/S07-forest-v01-sleeve.png",
+          "rect": [
+            768.0,
+            0.0,
+            176.0,
+            512.0
+          ],
+          "quarter_turn": true,
+          "digest": "efa5a3ee434aa5d309e07397898bfc0c163813e7607e5f5789d887919986cfec",
+          "registration": "docs/tideward-scene-repaint/masters/registration/sleeves-1--forest-forest-right.png",
+          "resource": "",
+          "sha256_original": "f148733002f187a282cb672055c23644add7a8238a6e649fc5e335e7369f5659"
+        },
+        {
+          "id": "forest-relay-left",
+          "size": [
+            176,
+            512
+          ],
+          "atlas": "res://assets/generated/tideward/map_kit/fogfir_prototype_v01/S07-forest-v01-sleeve.png",
+          "rect": [
+            -176.0,
+            0.0,
+            176.0,
+            512.0
+          ],
+          "quarter_turn": true,
+          "digest": "7bb197cf70cb3f1660bb44f212c8caaec8172f0d0407f3bdd88b6718c8a3cdab",
+          "registration": "docs/tideward-scene-repaint/masters/registration/sleeves-1--forest-relay-left.png",
+          "resource": "",
+          "sha256_original": "553d3e5e6883a119d1bcb593b76dd05ba21193f303c996ccdad88b9ab8c70fcb"
+        }
+      ],
+      "guide": "docs/tideward-scene-repaint/masters/guides/sleeves-1.png",
+      "master": "docs/tideward-scene-repaint/masters/sleeves-1.png",
+      "sha256": "ea8d090ce3c01d0a3b99d787081c0f4a75d015d4dcbd39091e223f8b3389c054",
+      "prompt": "Use case: style-transfer. Repaint reference image 1 as an EXACT 2-column by 4-row atlas, EIGHT separate wide edge-to-edge panels in row-major order, without any gutters, margin, text, legends, or UI. These eight are highly specific already-playable transition ground textures of a pixel RPG, in their exact in-engine cropped geometry. For EACH small panel, copy the location of every road and its full width, water/ground outlines, edges, direction, bare areas and border alignment. All centered vertical paths stay at the original x. Reference 2 is the unified outdoor warm key and cool coloured occlusion quality; reference 3 specifies stone, roughness, reflection and careful pixel placement. Repaint every original material with compact pixel clusters, small clumps of grass, worn ruts, particulate soil and scuffed flat basalt. Coast foam remains attached to the exact original shoreline with damp sand and aquamarine reflections; for western office stone use fine planar slate detail. Make this both richer and more legible at 1x, quiet in path centers, nuanced contrast, bright narrow edge highlights on pebbles and subdued shadow in tiny ground fissures. The plates have been turned on a texture board for packing; preserve the lighting angles already suggested in reference 1 and the exact framing of every cell. Ground only. No tall trees or actual buildings, signposts, fences, logs or people. All eight cropped independent images should fill exactly their designated equal grid cells with no frame or gaps.",
+      "transparent": false
+    },
+    "sleeves-2": {
+      "kind": "sleeve",
+      "columns": 2,
+      "rows": 4,
+      "items": [
+        {
+          "id": "village-forest-up",
+          "size": [
+            768,
+            176
+          ],
+          "atlas": "res://assets/generated/tideward/map_kit/fogfir_prototype_v01/S03-forest-v01-sleeve.png",
+          "rect": [
+            0.0,
+            -176.0,
+            768.0,
+            176.0
+          ],
+          "quarter_turn": false,
+          "digest": "70ae2cd31d7937a50d9408b567dd2f4907286150135a4db3ca587c958e6f99fe",
+          "registration": "docs/tideward-scene-repaint/masters/registration/sleeves-2--village-forest-up.png",
+          "resource": "",
+          "sha256_original": "5df8bea35e8f07a4b247c810839ad924c29bbfe0fe135c61fd5e5f0b1a10cca6"
+        },
+        {
+          "id": "village-desert-down",
+          "size": [
+            768,
+            176
+          ],
+          "atlas": "res://assets/generated/tideward/map_kit/fogfir_prototype_v01/S03-forest-v01-sleeve.png",
+          "rect": [
+            0.0,
+            512.0,
+            768.0,
+            176.0
+          ],
+          "quarter_turn": false,
+          "digest": "3043afb80dfab23be52cae962e96be46d98391c6f6a3e379c9b91e262bd3ba56",
+          "registration": "docs/tideward-scene-repaint/masters/registration/sleeves-2--village-desert-down.png",
+          "resource": "",
+          "sha256_original": "a0c6f8ceee08b3e539910ad7d730149d4c66623d0e903ba4954ac40e063fbac1"
+        },
+        {
+          "id": "coast-desert-right",
+          "size": [
+            176,
+            512
+          ],
+          "atlas": "",
+          "rect": [
+            768.0,
+            0.0,
+            176.0,
+            512.0
+          ],
+          "quarter_turn": true,
+          "digest": "a4e9414ce51a48fd254a918f50bc7ad73bfef3c8e866de65c6aa229052264058",
+          "registration": "docs/tideward-scene-repaint/masters/registration/sleeves-2--coast-desert-right.png",
+          "resource": "",
+          "sha256_original": "90b415843ae229efff2db0d9f022ef4c7359ebd97c2341cf1e5269c49237bb67"
+        },
+        {
+          "id": "coast-coast-left",
+          "size": [
+            176,
+            512
+          ],
+          "atlas": "",
+          "rect": [
+            -176.0,
+            0.0,
+            176.0,
+            512.0
+          ],
+          "quarter_turn": true,
+          "digest": "5a1b8ce5463a666ebf38ce5ae6db585bfbe3799c346026ebc110637e18c64c23",
+          "registration": "docs/tideward-scene-repaint/masters/registration/sleeves-2--coast-coast-left.png",
+          "resource": "",
+          "sha256_original": "bc9310da3d760b1cd095e5bbb59f7c45d66651fe06ce8e772d182c064e30184a"
+        },
+        {
+          "id": "coast-coast-right",
+          "size": [
+            176,
+            512
+          ],
+          "atlas": "",
+          "rect": [
+            768.0,
+            0.0,
+            176.0,
+            512.0
+          ],
+          "quarter_turn": true,
+          "digest": "678154c5134b3dade1dd70858acdc321bfab9aacc55a95e3ce036589100d32bf",
+          "registration": "docs/tideward-scene-repaint/masters/registration/sleeves-2--coast-coast-right.png",
+          "resource": "",
+          "sha256_original": "e7a0520ef757f9224080a8951deedaff426b8899e6355034eae0d4252e758e25"
+        },
+        {
+          "id": "coast-mine-left",
+          "size": [
+            176,
+            512
+          ],
+          "atlas": "",
+          "rect": [
+            -176.0,
+            0.0,
+            176.0,
+            512.0
+          ],
+          "quarter_turn": true,
+          "digest": "955c339c1fefb6492f6913f03ea1a538466a1a3b2d2881cc7a55527dd4171b70",
+          "registration": "docs/tideward-scene-repaint/masters/registration/sleeves-2--coast-mine-left.png",
+          "resource": "",
+          "sha256_original": "0e75cd5a8200c5653d586d553bded63717dd7e08711db3862f8faf71477938f5"
+        },
+        {
+          "id": "office-village-down",
+          "size": [
+            768,
+            176
+          ],
+          "atlas": "res://assets/generated/tideward/map_kit/outdoor_village_edges_r07i/south-village-archive-opaque.png",
+          "rect": [
+            0.0,
+            512.0,
+            768.0,
+            176.0
+          ],
+          "quarter_turn": false,
+          "digest": "a3c88d2e752080d2684848dcef34aab54d2a90e8d01086ab2a8a1aaebada292d",
+          "registration": "docs/tideward-scene-repaint/masters/registration/sleeves-2--office-village-down.png",
+          "resource": "",
+          "sha256_original": "490be273529ec994e491417cbe5e6decc69717646abf0d323211ea09339946fb"
+        },
+        {
+          "id": "office-village-right",
+          "size": [
+            176,
+            512
+          ],
+          "atlas": "res://assets/generated/tideward/map_kit/outdoor_village_edges_r07i/east-village-fogfir-opaque.png",
+          "rect": [
+            768.0,
+            0.0,
+            176.0,
+            512.0
+          ],
+          "quarter_turn": true,
+          "digest": "37e6ded9f582b85b18b37f536e6c895b4f3bdd44802cab9641b8eb03f7ff635b",
+          "registration": "docs/tideward-scene-repaint/masters/registration/sleeves-2--office-village-right.png",
+          "resource": "",
+          "sha256_original": "cfe4fe00f9bfeeef3682233aa526235d67ce2e5678a9e716af4b48df32fe67c6"
+        }
+      ],
+      "guide": "docs/tideward-scene-repaint/masters/guides/sleeves-2.png",
+      "master": "docs/tideward-scene-repaint/masters/sleeves-2.png",
+      "sha256": "bab4cec3e8b9587170564101539667bd4952d532106f0ed28b84b925d76afec0",
+      "prompt": "Use case: style-transfer. Repaint reference image 1 as an EXACT 2-column by 4-row atlas, EIGHT separate wide edge-to-edge panels in row-major order, without any gutters, margin, text, legends, or UI. These eight are highly specific already-playable transition ground textures of a pixel RPG, in their exact in-engine cropped geometry. For EACH small panel, copy the location of every road and its full width, water/ground outlines, edges, direction, bare areas and border alignment. All centered vertical paths stay at the original x. Reference 2 is the unified outdoor warm key and cool coloured occlusion quality; reference 3 specifies stone, roughness, reflection and careful pixel placement. Repaint every original material with compact pixel clusters, small clumps of grass, worn ruts, particulate soil and scuffed flat basalt. Coast foam remains attached to the exact original shoreline with damp sand and aquamarine reflections; for western office stone use fine planar slate detail. Make this both richer and more legible at 1x, quiet in path centers, nuanced contrast, bright narrow edge highlights on pebbles and subdued shadow in tiny ground fissures. The plates have been turned on a texture board for packing; preserve the lighting angles already suggested in reference 1 and the exact framing of every cell. Ground only. No tall trees or actual buildings, signposts, fences, logs or people. All eight cropped independent images should fill exactly their designated equal grid cells with no frame or gaps.",
+      "transparent": false
+    },
+    "coast-live-sleeves": {
+      "kind": "sleeve",
+      "columns": 2,
+      "rows": 1,
+      "items": [
+        {
+          "id": "b01-live-coast-west",
+          "size": [
+            176,
+            512
+          ],
+          "atlas": "",
+          "rect": [
+            -176.0,
+            0.0,
+            176.0,
+            512.0
+          ],
+          "quarter_turn": false,
+          "digest": "b6305268f9dd42207720b7010181d1c0b04f7e9ed0561adce126c0a9b5b5ac67",
+          "registration": "docs/tideward-scene-repaint/masters/registration/coast-live-sleeves--b01-live-coast-west.png",
+          "resource": "",
+          "sha256_original": "e2846ecc0d0efb112d8d4a04df3b6baa2b4779f6be5de74731b6f08d70a1e062"
+        },
+        {
+          "id": "b01-live-coast-east",
+          "size": [
+            176,
+            512
+          ],
+          "atlas": "",
+          "rect": [
+            768.0,
+            0.0,
+            176.0,
+            512.0
+          ],
+          "quarter_turn": false,
+          "digest": "163402fb45516c0e13fa3aed54f35c3e11f09b9172d5549bfd3f83c6adedd21b",
+          "registration": "docs/tideward-scene-repaint/masters/registration/coast-live-sleeves--b01-live-coast-east.png",
+          "resource": "",
+          "sha256_original": "4f3f18f69fbbb4078ca376f5f89d7b26f8f489b19b129c47763432e9242b3f67"
+        }
+      ],
+      "guide": "docs/tideward-scene-repaint/masters/guides/coast-live-sleeves.png",
+      "master": "docs/tideward-scene-repaint/masters/coast-live-sleeves.png",
+      "sha256": "b427cd50bd171aab3019c2573786db62520cc3e4c51d4c36fecbfdbc94d54d5f",
+      "prompt": "Use case: asset. Repaint a two-column one-row terrain atlas for a real RPG. Portrait canvas, each of the TWO equal narrow vertical panels spans full height. Image 1 is the exact reconstructed live B01 2D shoreline: two separated vertical beach strips, horizontal golden sand causeway at about 55 percent height, sheltered loops of jade seawater above and below, slightly darker cliffs at the far outside edges. Keep that framing, preserve the path at its exact y and the land-water divisions precisely. Each strip has its own local geometry so do not join their designs across the central cut. References 2/3 for beautifully restrained native pixels, warm left-front sun on the beach, layered teal scattering in shallow water, small quiet natural foam along the actual shore, sand grains in shaded tide grooves and ambient occlusion at the foot of fixed rock. PLAYABLE FLAT GROUND ONLY. No buildings or boulders placed on the walkway, no bridge, people, boats, extra objects, no titles, borders, grids, gutters or vignettes. Finish to the reference village and full office artwork material detail. Edge-to-edge 2 panels.",
+      "transparent": false
+    },
+    "mine-ground": {
+      "kind": "ground",
+      "rows": 1,
+      "columns": 1,
+      "guide": "docs/tideward-scene-repaint/masters/guides/mine-ground.png",
+      "items": [
+        {
+          "id": "mine",
+          "size": [
+            768,
+            512
+          ],
+          "registration": "assets/generated/tideward/map_kit/painted/ground/mine.png",
+          "resource": "res://assets/generated/tideward/map_kit/painted/ground/mine.png",
+          "sha256_original": "43073c98735fb5a35a7ba53c647c0d9a61e7bfea8adc74c4142bfffd5a1ac080"
+        }
+      ],
+      "master": "docs/tideward-scene-repaint/masters/mine-ground.png",
+      "sha256": "d6def79e8c191fcfc19faa73443dcc5f2efda20e8a9b8243f0bfa8b3ae627d5b",
+      "prompt": "Use case: style-transfer. Production bottom layer ONLY for a top-down 3/4 orthographic 2D RPG, terrain engraving and painterly pixel-art as seen at 1x. Image 1 is the geometry and framing to edit; image 2 is the reference for sunlit organic stone, image 3 for material roughness, light falloff and shadow detail. Paint a new native 3:2 landscape, 1536 by 1024, filling the canvas edge to edge. World feet and camera are fixed. A weathered iron-mine yard. Preserve precisely the horizontal west-east warm compacted gritted haul road, its larger right-hand loading apron and the slender southern branch in image 1. Paint physically believable cleaved blue slate, damp granular graphite, flecks of rust-bearing iron, worn ochre wheel-rutted central dirt, small weakly reflective wet seams tucked into recesses. Main light from upper/left, with warm soft light falling across ridges and cooler reflected sky in rock shadows. Beautifully grouped rock planes. No huge purple crystals and no free-standing props. Retain the full extent and exact shape of all different floor zones and exits (including where they meet each edge). Use compact native pixel clusters with a few warm highlights and low-saturation blue-grey bounce in cracks, believable damp contact occlusion under fixed stone lips. The invisible prop layer will supply object shadows. No occupants, no room walls or roofs, no loose freestanding objects, no boundary frame, no text, no legend, no logos. This is the actual game texture, no presentation elements.",
+      "transparent": false
+    },
+    "press-ground": {
+      "kind": "ground",
+      "rows": 1,
+      "columns": 1,
+      "guide": "docs/tideward-scene-repaint/masters/guides/press-ground.png",
+      "items": [
+        {
+          "id": "press",
+          "size": [
+            768,
+            512
+          ],
+          "registration": "assets/generated/tideward/map_kit/painted/ground/press.png",
+          "resource": "res://assets/generated/tideward/map_kit/painted/ground/press.png",
+          "sha256_original": "b3d1d7a8cf875b38a512f492afdf52db7085e4557f5ae7cd104492581ddc107c"
+        }
+      ],
+      "master": "docs/tideward-scene-repaint/masters/press-ground.png",
+      "sha256": "f9d87721f2903197c49825d0bb9fdbba754c2ae2cb1da520facfe5bdce25182c",
+      "prompt": "Use case: style-transfer. Production bottom layer ONLY for a top-down 3/4 orthographic 2D RPG, terrain engraving and painterly pixel-art as seen at 1x. Image 1 is the geometry and framing to edit; image 2 is the reference for sunlit organic stone, image 3 for material roughness, light falloff and shadow detail. Paint a new native 3:2 landscape, 1536 by 1024, filling the canvas edge to edge. World feet and camera are fixed. An open-air printing works on wet dark basalt. Keep the broad warm grey rectangular yard of worn grey iron-edged slate paving in the middle and the thin winding blue-green drainage channel at the bottom EXACTLY on the original pixels. Iron-grey outdoor industrial materials with tiny rust at seams, quieter reflectance on worn stone and subtle reflected sky on wet stone. Directional left-front daylight grazing the edges, separate narrow warm reflected accents on the central pavement. Keep the rest of the level's black stone broad and restful. No machinery/buildings, those are in a separate object layer. No loose railways or bridges. Retain the full extent and exact shape of all different floor zones and exits (including where they meet each edge). Use compact native pixel clusters with a few warm highlights and low-saturation blue-grey bounce in cracks, believable damp contact occlusion under fixed stone lips. The invisible prop layer will supply object shadows. No occupants, no room walls or roofs, no loose freestanding objects, no boundary frame, no text, no legend, no logos. This is the actual game texture, no presentation elements.",
+      "transparent": false
+    }
+  }
+}

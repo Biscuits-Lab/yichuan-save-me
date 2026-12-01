@@ -1,0 +1,1388 @@
+[
+  {
+    "id": "archive",
+    "group": "outdoor-a",
+    "cell": 0,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/registered/painted/ground/archive.png",
+    "size": [
+      768,
+      512
+    ],
+    "sha256": "f6510ec84a47985cc0a9a4e5e1d3efe312e6822941594acc2b4cccf48e5d2d9c"
+  },
+  {
+    "id": "forest",
+    "group": "outdoor-a",
+    "cell": 1,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/registered/fogfir_g1_r02/forest-ground-r02.png",
+    "size": [
+      768,
+      512
+    ],
+    "sha256": "4c4a8e0777736eddea6f4b0b72e1732066dd54d955a008ae82ad1061f0e6858d"
+  },
+  {
+    "id": "relay",
+    "group": "outdoor-a",
+    "cell": 2,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/registered/ground/relay.png",
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "f44ea82943771c0ae0dbb7dd9b8795fbf514703d0a1dbf2e1f44e429b80aeb51"
+  },
+  {
+    "id": "desert",
+    "group": "outdoor-a",
+    "cell": 3,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/registered/ground/desert.png",
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "35f559f5d76f3eddcee9481b4aea1f984f6dc5461ec2ef8f85f5f6f33d2f0cde"
+  },
+  {
+    "id": "coast",
+    "group": "outdoor-b",
+    "cell": 0,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/registered/ground/coast.png",
+    "size": [
+      768,
+      512
+    ],
+    "sha256": "432272df7b27431c285d3358524f9adadeeacde8d3a4e2c09813d5b32132666a"
+  },
+  {
+    "id": "inner_archive",
+    "group": "outdoor-b",
+    "cell": 1,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/registered/painted/ground/inner_archive.png",
+    "size": [
+      768,
+      512
+    ],
+    "sha256": "cbe3898d51a771df5efe00b4a706c61cf52e3a1856a23d808bf65289a569ceb4"
+  },
+  {
+    "id": "inner_relay",
+    "group": "outdoor-b",
+    "cell": 2,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/registered/ground/inner_relay.png",
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "f4b7ea112e8d9a9c1d91876afa640627481b13962cdf8835f545788a6566ef33"
+  },
+  {
+    "id": "inner_press",
+    "group": "outdoor-b",
+    "cell": 3,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/registered/painted/ground/inner_press.png",
+    "size": [
+      768,
+      512
+    ],
+    "sha256": "441601c0705d922293efe1773d352695eab794d27033263feff9bf67e0225180"
+  },
+  {
+    "id": "forest_daily",
+    "group": "daily-geometry",
+    "cell": 0,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/daily/painted/ground/forest.png",
+    "size": [
+      768,
+      512
+    ],
+    "sha256": "e08b75c003f36599e28e232f7028e150c7df36398cdc318e056da874c8d87382"
+  },
+  {
+    "id": "relay_daily",
+    "group": "daily-geometry",
+    "cell": 1,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/daily/painted/ground/relay.png",
+    "size": [
+      768,
+      512
+    ],
+    "sha256": "39dc1e82cf67d1d8f0ab2957515a897fbf1ec5cf5a01a4b764d2b60f60d3db65"
+  },
+  {
+    "id": "desert_daily",
+    "group": "daily-geometry",
+    "cell": 2,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/daily/painted/ground/desert.png",
+    "size": [
+      768,
+      512
+    ],
+    "sha256": "36159b90327b75a0442d6b816440524286b48983eb1151a6f68425f9423a5d77"
+  },
+  {
+    "id": "coast_daily",
+    "group": "daily-geometry",
+    "cell": 3,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/daily/painted/ground/coast.png",
+    "size": [
+      768,
+      512
+    ],
+    "sha256": "91caaa43b85b37932a4189eb030259208dad974d1d80181675dd17a5a5b736c8"
+  },
+  {
+    "id": "general_store",
+    "group": "room-a",
+    "cell": 0,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/registered/ground/general_store.png",
+    "size": [
+      768,
+      512
+    ],
+    "sha256": "3eb795ee9d67bbd46799f080cbc4d87e45fc66e31ddcab1f49c9c9377a28d2ac"
+  },
+  {
+    "id": "inn_room",
+    "group": "room-a",
+    "cell": 1,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/registered/ground/inn_room.png",
+    "size": [
+      768,
+      512
+    ],
+    "sha256": "840a33a2233b9801db5bfe747786427e9bf7a3d987c401e1d6879bc3bfb8184f"
+  },
+  {
+    "id": "archive_hall",
+    "group": "room-a",
+    "cell": 2,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/registered/ground/archive_hall.png",
+    "size": [
+      768,
+      512
+    ],
+    "sha256": "200ce28d97a06b9142ee5fad851b2796d2f20f60183c4bf685f0419d4035a846"
+  },
+  {
+    "id": "chart_store",
+    "group": "room-a",
+    "cell": 3,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/registered/ground/chart_store.png",
+    "size": [
+      768,
+      512
+    ],
+    "sha256": "6463863203a29d22f82aa9a33400ab3c54d6c046aafbd55d4af110b0a233ea80"
+  },
+  {
+    "id": "forest_hut",
+    "group": "room-b",
+    "cell": 0,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/registered/ground/forest_hut.png",
+    "size": [
+      768,
+      512
+    ],
+    "sha256": "84ba6dac04675a3b7483046c6ff7c8b11cae5c6c46f9277b441fb724df93bf24"
+  },
+  {
+    "id": "relay_room",
+    "group": "room-b",
+    "cell": 1,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/registered/ground/relay_room.png",
+    "size": [
+      768,
+      512
+    ],
+    "sha256": "4bf8dd7427c5d309e6c9cedb2fa041be9ac765836558f634bca7c7f67db46bb5"
+  },
+  {
+    "id": "desert_tent",
+    "group": "room-b",
+    "cell": 2,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/registered/ground/desert_tent.png",
+    "size": [
+      768,
+      512
+    ],
+    "sha256": "ac670cfb41e436859cd8e105ab58270994faf188dc329a391715517ff7bf6ee5"
+  },
+  {
+    "id": "lighthouse_room",
+    "group": "room-b",
+    "cell": 3,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/registered/ground/lighthouse_room.png",
+    "size": [
+      768,
+      512
+    ],
+    "sha256": "a29588cdca24b10200d040624e2fba1c165c68d3fe72a5616df9de81a1bc241a"
+  },
+  {
+    "id": "mine_watch",
+    "group": "room-c",
+    "cell": 0,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/registered/ground/mine_watch.png",
+    "size": [
+      768,
+      512
+    ],
+    "sha256": "b146f18c41d15af5b1eadd866acfe0452dfec08458ea82610c392ff51391a312"
+  },
+  {
+    "id": "archive_hall_daily",
+    "group": "room-c",
+    "cell": 1,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/daily/ground/archive_hall_daily.png",
+    "size": [
+      768,
+      512
+    ],
+    "sha256": "9839fa089200b03b16847762cd3c0c555e2c7b4b1ee67d5d472e3f32702f8c31"
+  },
+  {
+    "id": "inner_relay_daily",
+    "group": "room-c",
+    "cell": 2,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/daily/painted/ground/inner_relay.png",
+    "size": [
+      768,
+      512
+    ],
+    "sha256": "7210816ac87a860ed3dbb103992fa26e8d027604a606ab1071f678210512dc5d"
+  },
+  {
+    "id": "coop",
+    "group": "room-c",
+    "cell": 3,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/registered/ground/coop.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "786fd20136059701b18daf042663d324837f7eecb7410524e89443b66573e5b0"
+  },
+  {
+    "id": "village-forest",
+    "group": "road-a",
+    "cell": 0,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/roads/village-forest.png",
+    "size": [
+      352,
+      640
+    ],
+    "sha256": "08bce165edd8ee15f651bc881ca37dd949b90b245aacd638e93d88ba5f530c1a"
+  },
+  {
+    "id": "village-archive",
+    "group": "road-a",
+    "cell": 1,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/roads/village-archive.png",
+    "size": [
+      832,
+      352
+    ],
+    "sha256": "8ded0bef625d70b98be1ad29aa6412c0a0e56600185e3a4e0cd5a2a4ce9f988d"
+  },
+  {
+    "id": "forest-desert",
+    "group": "road-a",
+    "cell": 2,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/roads/forest-desert.png",
+    "size": [
+      832,
+      352
+    ],
+    "sha256": "a619d33bdaa7b6357a2bf320c41dcca84cd62ff684effd6db90f61a29e0d5330"
+  },
+  {
+    "id": "forest-relay",
+    "group": "road-a",
+    "cell": 3,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/roads/forest-relay.png",
+    "size": [
+      352,
+      640
+    ],
+    "sha256": "7f623a2f555443bb4ad4c3da23a42d4aefa0353e820ae3190b1b21441a4779f1"
+  },
+  {
+    "id": "desert-coast",
+    "group": "road-a",
+    "cell": 4,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/roads/desert-coast.png",
+    "size": [
+      352,
+      640
+    ],
+    "sha256": "d75504a185b751d46d7ae478d3be5e139b093d38835ba6e472055341b42b3df7"
+  },
+  {
+    "id": "coast-mine",
+    "group": "road-a",
+    "cell": 5,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/roads/coast-mine.png",
+    "size": [
+      352,
+      640
+    ],
+    "sha256": "74db0fd551e32a2f856f8464c2d701132646f58f910a9f2e8084822400f8d42d"
+  },
+  {
+    "id": "mine-press",
+    "group": "road-b",
+    "cell": 0,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/roads/mine-press.png",
+    "size": [
+      352,
+      640
+    ],
+    "sha256": "6a981633f0db1bdeca1f43eb959c55aef2d294ab2b6548befd484afa86c71796"
+  },
+  {
+    "id": "inner-archive-relay",
+    "group": "road-b",
+    "cell": 1,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/roads/inner-archive-relay.png",
+    "size": [
+      352,
+      640
+    ],
+    "sha256": "0dddfe8da898ddb3d4b7fbf6c7c01f9237e5a58d2fecc99c10e6a3f65b770504"
+  },
+  {
+    "id": "inner-relay-press",
+    "group": "road-b",
+    "cell": 2,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/roads/inner-relay-press.png",
+    "size": [
+      352,
+      640
+    ],
+    "sha256": "d97a687dce8902d41780032fbbd72326e90d3503d5d8489adc5592c9849323e3"
+  },
+  {
+    "id": "studio-village",
+    "group": "road-b",
+    "cell": 3,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/roads/studio-village.png",
+    "size": [
+      352,
+      640
+    ],
+    "sha256": "2912125935ca9a08a0fcf24553b62e219fff5d144f87eee6b440122f4806254f"
+  },
+  {
+    "id": "maple",
+    "group": "vegetation",
+    "cell": 0,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/maple.png",
+    "size": [
+      160,
+      153
+    ],
+    "sha256": "ace38fbea172230c269d7db9f65cd91411155b12cacaa1fa5bf1b31cd0b33951"
+  },
+  {
+    "id": "orange_tree",
+    "group": "vegetation",
+    "cell": 1,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/orange_tree.png",
+    "size": [
+      160,
+      156
+    ],
+    "sha256": "d84000a5c56a4ee2ac336a7211ae58c02801603c5d846e0e8ce931ce3f4c64bf"
+  },
+  {
+    "id": "cypress",
+    "group": "vegetation",
+    "cell": 2,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/cypress.png",
+    "size": [
+      56,
+      160
+    ],
+    "sha256": "62047ede2ebd84a07363a08dce148ce09a4dcfc27a593501e7fd1c31ff9ad330"
+  },
+  {
+    "id": "palm",
+    "group": "vegetation",
+    "cell": 3,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/palm.png",
+    "size": [
+      137,
+      160
+    ],
+    "sha256": "5579a750d2e31113268d18c0fe1a39c131ed8c09746e62f80c4a76563d60890f"
+  },
+  {
+    "id": "ferns",
+    "group": "vegetation",
+    "cell": 4,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/ferns.png",
+    "size": [
+      160,
+      99
+    ],
+    "sha256": "332430b54787b7073197bb06025f7c73f48920c9ea21de6e92f89eab4093058b"
+  },
+  {
+    "id": "flowers",
+    "group": "vegetation",
+    "cell": 5,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/flowers.png",
+    "size": [
+      160,
+      96
+    ],
+    "sha256": "fa500ff5505c868819900920c66b6d96d6b3366f7ea19c89ecdf857b76f3e6aa"
+  },
+  {
+    "id": "moss_rock",
+    "group": "geology",
+    "cell": 0,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/moss_rock.png",
+    "size": [
+      160,
+      112
+    ],
+    "sha256": "28e65f6b9de76895f947399a1e16456b87929582c9d939cbcc023e25f3daa253"
+  },
+  {
+    "id": "beach_rock",
+    "group": "geology",
+    "cell": 1,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/beach_rock.png",
+    "size": [
+      160,
+      124
+    ],
+    "sha256": "3f866179c410ab1d847bbf55ac52d1f23932153a5643aa4d730affc95afe0f19"
+  },
+  {
+    "id": "crystal_rock",
+    "group": "geology",
+    "cell": 2,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/crystal_rock.png",
+    "size": [
+      160,
+      150
+    ],
+    "sha256": "4098021b891fb61832160f1e36842ac84c39633cfb4256220b17cf42520df9a3"
+  },
+  {
+    "id": "sandstone",
+    "group": "geology",
+    "cell": 3,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/sandstone.png",
+    "size": [
+      160,
+      137
+    ],
+    "sha256": "a00b01f52474d54958564a108569088639e8deeba1cc01f4679d6af1918d5915"
+  },
+  {
+    "id": "moss_cliff",
+    "group": "geology",
+    "cell": 4,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/moss_cliff.png",
+    "size": [
+      160,
+      107
+    ],
+    "sha256": "788b17a720ee5b22f42514f37980a305628388c6b02796c3de23f211149783da"
+  },
+  {
+    "id": "moss_wall",
+    "group": "geology",
+    "cell": 5,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/moss_wall.png",
+    "size": [
+      160,
+      78
+    ],
+    "sha256": "5d9da291334d633623673d50d05b9be14ef03f258834bb962f626a8b58c2b251"
+  },
+  {
+    "id": "archive_hall",
+    "group": "buildings",
+    "cell": 0,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/archive_hall.png",
+    "size": [
+      149,
+      160
+    ],
+    "sha256": "753c35f9f28cb18e4e416f898b55f4fea10ace44ba0673356272ba96eab1e72f"
+  },
+  {
+    "id": "ranger_hut",
+    "group": "buildings",
+    "cell": 1,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/ranger_hut.png",
+    "size": [
+      160,
+      158
+    ],
+    "sha256": "d303b6dc6030ada0a540c4c6d3fb77158d13ce804613854a866a1c6f7257928a"
+  },
+  {
+    "id": "relay_hut",
+    "group": "buildings",
+    "cell": 2,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/relay_hut.png",
+    "size": [
+      160,
+      143
+    ],
+    "sha256": "e93c6435ed65efb3d447d658a56bd98029066933887ce3da273936721c37c3b0"
+  },
+  {
+    "id": "shop",
+    "group": "buildings",
+    "cell": 3,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/shop.png",
+    "size": [
+      160,
+      131
+    ],
+    "sha256": "cb4841fcc51b4a05c04eb31b5e1986eab71736a593e92b91cd33ee1f245fa05e"
+  },
+  {
+    "id": "seaside_house",
+    "group": "buildings",
+    "cell": 4,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/seaside_house.png",
+    "size": [
+      160,
+      151
+    ],
+    "sha256": "feccf938acc36915320b386752f32278f64e8dcc1f41707e95412c76a65fc469"
+  },
+  {
+    "id": "lighthouse",
+    "group": "buildings",
+    "cell": 5,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/lighthouse.png",
+    "size": [
+      70,
+      160
+    ],
+    "sha256": "a07f810c99f7430a8ed706fde1194d2b626ee16df12b7f98523bc6b9a3ad2e08"
+  },
+  {
+    "id": "press",
+    "group": "facilities",
+    "cell": 0,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/press.png",
+    "size": [
+      151,
+      160
+    ],
+    "sha256": "20763280e785dd2112d660718b41ac98ad2d7636c7b0e85559e0dffd90b35f16"
+  },
+  {
+    "id": "radio_tower",
+    "group": "facilities",
+    "cell": 1,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/radio_tower.png",
+    "size": [
+      78,
+      160
+    ],
+    "sha256": "d65b6a32d1ef08ccb076a207392df7275c1c8384425907b7c7e4130b86d4c0ac"
+  },
+  {
+    "id": "water_pump",
+    "group": "facilities",
+    "cell": 2,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/water_pump.png",
+    "size": [
+      141,
+      160
+    ],
+    "sha256": "c9ee1be6d3acf388fdd5d6ffb943078dead0151570f84365a0ef3cc599aa04ba"
+  },
+  {
+    "id": "hoist",
+    "group": "facilities",
+    "cell": 3,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/hoist.png",
+    "size": [
+      131,
+      160
+    ],
+    "sha256": "1897b4ac4322bb4c331692aebf1bfd87b6b961d378f9a2f09ea59ec9dc98209d"
+  },
+  {
+    "id": "servers",
+    "group": "facilities",
+    "cell": 4,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/servers.png",
+    "size": [
+      160,
+      159
+    ],
+    "sha256": "0e9e4eb9873b416cfd1332b5c0afb6cd7022289aee8efd27c3fb3eee0ca323bf"
+  },
+  {
+    "id": "tent",
+    "group": "facilities",
+    "cell": 5,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/tent.png",
+    "size": [
+      160,
+      135
+    ],
+    "sha256": "e742c1452ea0ccc52ea2987005b6a1269cd1dbeaea05d38ffff0119f95861c2c"
+  },
+  {
+    "id": "forest_arch",
+    "group": "passages",
+    "cell": 0,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/forest_arch.png",
+    "size": [
+      160,
+      148
+    ],
+    "sha256": "6c5b7a68b7e2fb6fd76ef89e490555bfa46d59c1031140889bdeb2926f67e31c"
+  },
+  {
+    "id": "desert_arch",
+    "group": "passages",
+    "cell": 1,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/desert_arch.png",
+    "size": [
+      160,
+      135
+    ],
+    "sha256": "267b9ad2ae54a750f48846dab5ce62ee6543d42b00bae312304342207f5882b0"
+  },
+  {
+    "id": "mine_arch",
+    "group": "passages",
+    "cell": 2,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/mine_arch.png",
+    "size": [
+      160,
+      138
+    ],
+    "sha256": "44950a603a36c09da01943feb227ef7abd4bf5ff036fc177ca76bd9f771b41b5"
+  },
+  {
+    "id": "bridge_deck",
+    "group": "passages",
+    "cell": 3,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/bridge_deck.png",
+    "size": [
+      98,
+      160
+    ],
+    "sha256": "a4019946f22deb761de513f0781ae6f24a59494851579c30a5dedb08a1572fab"
+  },
+  {
+    "id": "bridge_rail",
+    "group": "passages",
+    "cell": 4,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/bridge_rail.png",
+    "size": [
+      31,
+      160
+    ],
+    "sha256": "97a4db8aa360c627311372689904b0825b39715f169a502b11a72aee9a869d21"
+  },
+  {
+    "id": "boardwalk",
+    "group": "passages",
+    "cell": 5,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/boardwalk.png",
+    "size": [
+      160,
+      89
+    ],
+    "sha256": "4fb879e95f1e730ed5a57fc45b2913ada02af33633a038d756bda66da3141372"
+  },
+  {
+    "id": "counter",
+    "group": "furniture",
+    "cell": 0,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/counter.png",
+    "size": [
+      160,
+      117
+    ],
+    "sha256": "9fee96f7d3df4632899a9d768be33b9b993b495a2c806cc48f9ccc17052b1243"
+  },
+  {
+    "id": "book_desk",
+    "group": "furniture",
+    "cell": 1,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/book_desk.png",
+    "size": [
+      160,
+      118
+    ],
+    "sha256": "86a536cebf4d7f828727da9964de1f5c70a09b68882046ce0710179fdb95b1ce"
+  },
+  {
+    "id": "bookshelf",
+    "group": "furniture",
+    "cell": 2,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/bookshelf.png",
+    "size": [
+      151,
+      160
+    ],
+    "sha256": "3a255dc462ad1ae084680cf6f413ebf1b4b123fdeae125ecb253bf75ff6c9f2f"
+  },
+  {
+    "id": "lectern",
+    "group": "furniture",
+    "cell": 3,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/lectern.png",
+    "size": [
+      127,
+      160
+    ],
+    "sha256": "bbe20a85c7d6eb99a8a3c1b851c064c4a671c7c06e440f38edee42464bbcbbe3"
+  },
+  {
+    "id": "beds",
+    "group": "furniture",
+    "cell": 4,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/beds.png",
+    "size": [
+      160,
+      122
+    ],
+    "sha256": "e44c4a28e863bbb974e08f48e5fbba6a1040778605a37a73a851e0191216d33b"
+  },
+  {
+    "id": "lens",
+    "group": "furniture",
+    "cell": 5,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/lens.png",
+    "size": [
+      128,
+      160
+    ],
+    "sha256": "6568c0b172376888be0cbe68ff5286ae3870793c58b7e46eeaf53a017553b901"
+  },
+  {
+    "id": "crates",
+    "group": "supplies",
+    "cell": 0,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/crates.png",
+    "size": [
+      160,
+      130
+    ],
+    "sha256": "33d929c32e36149718ef2f2ab640a07abebb1ee2e87757b5a104c867eff057cc"
+  },
+  {
+    "id": "stall",
+    "group": "supplies",
+    "cell": 1,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/stall.png",
+    "size": [
+      160,
+      124
+    ],
+    "sha256": "f4aae9e5dd6814fa964d14bc8266c5c16960d827c7b750ee04bcfa78db76c241"
+  },
+  {
+    "id": "lantern",
+    "group": "supplies",
+    "cell": 2,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/lantern.png",
+    "size": [
+      51,
+      160
+    ],
+    "sha256": "a9ec83b8b153e093424782a42f909098febde2493e048e16a996b7c59b39e1c3"
+  },
+  {
+    "id": "mirror",
+    "group": "supplies",
+    "cell": 3,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/mirror.png",
+    "size": [
+      160,
+      156
+    ],
+    "sha256": "3606e77a547155bce451adcf2423490162e9b4a24f767742e9ad6133efc5f5c0"
+  },
+  {
+    "id": "patrol_desk",
+    "group": "supplies",
+    "cell": 4,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/patrol_desk.png",
+    "size": [
+      171,
+      101
+    ],
+    "sha256": "619428537641cf7d5d38a3f00431c9e5c58e583569c3f46f79c9a72712278f63"
+  },
+  {
+    "id": "tool_rack",
+    "group": "supplies",
+    "cell": 5,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/tool_rack.png",
+    "size": [
+      227,
+      115
+    ],
+    "sha256": "dd9682786fbb669d8e7e45ad0224febaa892859d3efd2105b67c6f1e84f2c14e"
+  },
+  {
+    "id": "wall_wood",
+    "group": "finish",
+    "cell": 0,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/wall_wood.png",
+    "size": [
+      64,
+      26
+    ],
+    "sha256": "80d619b5175da6b87ec2a434b85b2f1d3955fe4c55877b5852824011e0ac1af6"
+  },
+  {
+    "id": "wall_stone",
+    "group": "finish",
+    "cell": 1,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/wall_stone.png",
+    "size": [
+      64,
+      26
+    ],
+    "sha256": "e2eae59b2b6a8efe959ca982c7563499d92e0cc58302f5902a792374ab722e7b"
+  },
+  {
+    "id": "wall_cave",
+    "group": "finish",
+    "cell": 2,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/wall_cave.png",
+    "size": [
+      64,
+      26
+    ],
+    "sha256": "15ef372def98509cee87a432eb45aba05f771ef1c1ac7597294bce9442f9c50d"
+  },
+  {
+    "id": "supply_crates",
+    "group": "finish",
+    "cell": 3,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/supply_crates.png",
+    "size": [
+      55,
+      55
+    ],
+    "sha256": "997e6f6aef965747f15e306b4dc268706fed437750a78f4213d2f57a3c3948d2"
+  },
+  {
+    "id": "south_timber_open_frame",
+    "group": "finish",
+    "cell": 4,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/south_timber_open_frame.png",
+    "size": [
+      146,
+      67
+    ],
+    "sha256": "9b38106d6dbbe77c8d9936070d5ecbfb28532ec62c17261dddf82cda7f86ae51"
+  },
+  {
+    "id": "nest",
+    "group": "finish",
+    "cell": 5,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/nest.png",
+    "size": [
+      1536,
+      1024
+    ],
+    "sha256": "b05418f38adbc8f13eb191a41291ed66aa835c785d9182b1d9dcee21e8fe2f11"
+  },
+  {
+    "id": "archive-hall-original-east-columns",
+    "group": "special-architecture",
+    "cell": 0,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/archive-hall-original-east-columns.png",
+    "size": [
+      168,
+      160
+    ],
+    "sha256": "6a56dc506038e050510c0bc19bc3e6d900f7bd27b03f4aa493b9ecd14ed82b79"
+  },
+  {
+    "id": "archive-stall-original-no-foreign-column",
+    "group": "special-architecture",
+    "cell": 1,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/archive-stall-original-no-foreign-column.png",
+    "size": [
+      160,
+      124
+    ],
+    "sha256": "9e98680011c9347a22b2121ab155e8d27a714a1f2d03ad821aa4647d0531284e"
+  },
+  {
+    "id": "desert-oasis-tent",
+    "group": "special-architecture",
+    "cell": 2,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/desert-oasis-tent.png",
+    "size": [
+      130,
+      92
+    ],
+    "sha256": "4c772be728f6836dd12da13c03df6f5a8eb8341073265272b2379cd9b0708780"
+  },
+  {
+    "id": "desert-water-pump",
+    "group": "special-architecture",
+    "cell": 3,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/desert-water-pump.png",
+    "size": [
+      118,
+      132
+    ],
+    "sha256": "4e46c230e5443b9b0bcf7f30005ebd527720c09e436045bee4d860fb420dd637"
+  },
+  {
+    "id": "reading_table",
+    "group": "special-architecture",
+    "cell": 4,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/reading_table.png",
+    "size": [
+      243,
+      101
+    ],
+    "sha256": "62fa4c0a484057b25ccb8e9eb7169700074b177171eb3a1782ba16537e04be8d"
+  },
+  {
+    "id": "book_shelf_left",
+    "group": "special-architecture",
+    "cell": 5,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/book_shelf_left.png",
+    "size": [
+      128,
+      112
+    ],
+    "sha256": "797a2723c03d09190879f98fafab874a5e42703cd5c69c635947ac9233ac3d24"
+  },
+  {
+    "id": "current-arch",
+    "group": "special-landforms",
+    "cell": 0,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/current-arch.png",
+    "size": [
+      160,
+      148
+    ],
+    "sha256": "d783abb8473d88d5e797f994323b15ffd2673b8ae1c7293c9bb63e0fb3dcf8e4"
+  },
+  {
+    "id": "current-rock",
+    "group": "special-landforms",
+    "cell": 1,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/current-rock.png",
+    "size": [
+      160,
+      112
+    ],
+    "sha256": "9962c1a1dbea455bad832005caad6d1ff9cc117c622e377faa32083cfeb85d05"
+  },
+  {
+    "id": "east-rock-drain",
+    "group": "special-landforms",
+    "cell": 2,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/east-rock-drain.png",
+    "size": [
+      70,
+      45
+    ],
+    "sha256": "e8f846cf45cf76ef60a6170d28ab2cfdd45a74745db9b30dd3bf0cf9d3400b18"
+  },
+  {
+    "id": "desert-central-sandstone",
+    "group": "special-landforms",
+    "cell": 3,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/desert-central-sandstone.png",
+    "size": [
+      184,
+      168
+    ],
+    "sha256": "0e2d04584f83230e09c90fe26dec6eeb4b49d8532fe04198b2b705ec51bbeff7"
+  },
+  {
+    "id": "desert-east-palm",
+    "group": "special-landforms",
+    "cell": 4,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/desert-east-palm.png",
+    "size": [
+      124,
+      154
+    ],
+    "sha256": "4b2402a89d515e410245049406666ebeda8922899bcfb5c7ecbdac6d4fe8fd14"
+  },
+  {
+    "id": "book_shelf_right",
+    "group": "special-landforms",
+    "cell": 5,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/book_shelf_right.png",
+    "size": [
+      137,
+      113
+    ],
+    "sha256": "da785ea1f67b27ff68521cdf4c85c7d4175d8213ba3805b91ed73492763bf326"
+  },
+  {
+    "id": "iron-vein",
+    "group": "mine-relief",
+    "cell": 0,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/iron-vein.png",
+    "size": [
+      160,
+      150
+    ],
+    "sha256": "b5a86673dbea77b267d0a26903016732afadd15498f8e80caadff059f2e917e0"
+  },
+  {
+    "id": "quartz-fan",
+    "group": "mine-relief",
+    "cell": 1,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/quartz-fan.png",
+    "size": [
+      160,
+      150
+    ],
+    "sha256": "1fb055eb24c10fb55b606e5faa1c0a49a8dd6c2f41a79104f2bdcfa824e450eb"
+  },
+  {
+    "id": "slate-shelf",
+    "group": "mine-relief",
+    "cell": 2,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/slate-shelf.png",
+    "size": [
+      160,
+      150
+    ],
+    "sha256": "f2aff01feee2d21d8fb1b3358d109fa08bd381eeff191eefba72e4977d0e4e16"
+  },
+  {
+    "id": "damp-cleft",
+    "group": "mine-relief",
+    "cell": 3,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/damp-cleft.png",
+    "size": [
+      160,
+      107
+    ],
+    "sha256": "fb16c5d1971be7ce5bf626a0f66f36090003bd6032ad13ee018fbeaf3863dcce"
+  },
+  {
+    "id": "lichen-ledge",
+    "group": "mine-relief",
+    "cell": 4,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/lichen-ledge.png",
+    "size": [
+      160,
+      107
+    ],
+    "sha256": "01938a7a40aa87dbb8e633a76da19a4b553b885e5032271d0944b987fea2fee0"
+  },
+  {
+    "id": "rust-seam",
+    "group": "mine-relief",
+    "cell": 5,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/rust-seam.png",
+    "size": [
+      160,
+      107
+    ],
+    "sha256": "76ae9e0091a79dc6d5da320e2d9cc7487c6141ac10ec7a2ccacac01378ebd808"
+  },
+  {
+    "id": "needle",
+    "group": "forest-canopies",
+    "cell": 0,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/needle.png",
+    "size": [
+      56,
+      160
+    ],
+    "sha256": "7bf7c0fe4e50e31e6be62b839153cd804a38f1276b3249392e31f359676948b3"
+  },
+  {
+    "id": "needle-mirror",
+    "group": "forest-canopies",
+    "cell": 1,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/needle-mirror.png",
+    "size": [
+      56,
+      160
+    ],
+    "sha256": "6c4462cc918ae067e41f2013f15c4c5f8303efb085438a81c7bea08c119ed41e"
+  },
+  {
+    "id": "maple-ink",
+    "group": "forest-canopies",
+    "cell": 2,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/maple-ink.png",
+    "size": [
+      160,
+      153
+    ],
+    "sha256": "56e4b666eed430085917ac5d701f04a24ecd0d051c4f91b9d926c5e2a8c98b35"
+  },
+  {
+    "id": "maple-ink-mirror",
+    "group": "forest-canopies",
+    "cell": 3,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/maple-ink-mirror.png",
+    "size": [
+      160,
+      153
+    ],
+    "sha256": "1c4065586c82b9946e2a9e9daa0c9000f1ba12b8f47d1fdb7553bd04174ce884"
+  },
+  {
+    "id": "spring-rim-side",
+    "group": "forest-canopies",
+    "cell": 4,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/spring-rim-side.png",
+    "size": [
+      27,
+      18
+    ],
+    "sha256": "8db05b858220c88cd1a0ad3e9adcc028c7c369a288b8c8eb36cfbc3e3f910b47"
+  },
+  {
+    "id": "wet-low-fern-med",
+    "group": "forest-canopies",
+    "cell": 5,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/objects/wet-low-fern-med.png",
+    "size": [
+      52,
+      37
+    ],
+    "sha256": "7439e8bddddc2f0893b361a86d7505f0e100f80f83cb1b1e02a5933b22f46a3b"
+  },
+  {
+    "id": "office-office-right",
+    "group": "sleeves-1",
+    "cell": 0,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/roads/registered/office-office-right.png",
+    "size": [
+      176,
+      512
+    ],
+    "sha256": "bf0492da7c4305dcd97a09b172dd1173a677bf37dbfdf4f8f53edace73070569"
+  },
+  {
+    "id": "office-village-left",
+    "group": "sleeves-1",
+    "cell": 1,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/roads/registered/office-village-left.png",
+    "size": [
+      352,
+      1024
+    ],
+    "sha256": "bb54a565bba4f47d56d581f3c5c30e7c15c7d03df7e79d47ab168364bc307b6c"
+  },
+  {
+    "id": "inner-relay-inner_relay-left",
+    "group": "sleeves-1",
+    "cell": 2,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/roads/registered/inner-relay-inner_relay-left.png",
+    "size": [
+      352,
+      1024
+    ],
+    "sha256": "19f03a07212bc787d21e54727dacca890da51515dff1024acde06520d850176f"
+  },
+  {
+    "id": "inner-relay-inner_relay-right",
+    "group": "sleeves-1",
+    "cell": 3,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/roads/registered/inner-relay-inner_relay-right.png",
+    "size": [
+      352,
+      1024
+    ],
+    "sha256": "54ba7ce215bd122c88de54f73bd523c93f0396555c8fa111932b6a0ab1042e1d"
+  },
+  {
+    "id": "forest-village-right",
+    "group": "sleeves-1",
+    "cell": 4,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/roads/registered/forest-village-right.png",
+    "size": [
+      176,
+      512
+    ],
+    "sha256": "ae1fd3b8ba68254e836818b7d3d1ece10ed124db74714db3831427b45f2ee038"
+  },
+  {
+    "id": "forest-forest-left",
+    "group": "sleeves-1",
+    "cell": 5,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/roads/registered/forest-forest-left.png",
+    "size": [
+      176,
+      512
+    ],
+    "sha256": "873fcac13112805c20b8e0c8a715673ea3c1877fd97dc9850e167aab2a8258f6"
+  },
+  {
+    "id": "forest-forest-right",
+    "group": "sleeves-1",
+    "cell": 6,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/roads/registered/forest-forest-right.png",
+    "size": [
+      176,
+      512
+    ],
+    "sha256": "aacced4c869812649cbbf4fdf1d2945c2cd94459d1ed34c28b27b8b5e498d7a2"
+  },
+  {
+    "id": "forest-relay-left",
+    "group": "sleeves-1",
+    "cell": 7,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/roads/registered/forest-relay-left.png",
+    "size": [
+      176,
+      512
+    ],
+    "sha256": "57ef1b1c9fa6895b84ba0f204dc1e9bb0e711e8204967dd970dcc83d75b54647"
+  },
+  {
+    "id": "village-forest-up",
+    "group": "sleeves-2",
+    "cell": 0,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/roads/registered/village-forest-up.png",
+    "size": [
+      768,
+      176
+    ],
+    "sha256": "2524980951f8ae90ff83cb38dad562a99d24532dcfbb520cc84e6f4ffc8a9a0c"
+  },
+  {
+    "id": "village-desert-down",
+    "group": "sleeves-2",
+    "cell": 1,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/roads/registered/village-desert-down.png",
+    "size": [
+      768,
+      176
+    ],
+    "sha256": "1879ec90b417a6500cbf6307d9f74e08ef630c8e38ff4fd88fa8f344c2352f42"
+  },
+  {
+    "id": "coast-desert-right",
+    "group": "sleeves-2",
+    "cell": 2,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/roads/registered/coast-desert-right.png",
+    "size": [
+      176,
+      512
+    ],
+    "sha256": "65bcdb77309317a49ac20c72ae5b4aa5f28cfbdf793c925878387f0d371e98bb"
+  },
+  {
+    "id": "coast-coast-left",
+    "group": "sleeves-2",
+    "cell": 3,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/roads/registered/coast-coast-left.png",
+    "size": [
+      176,
+      512
+    ],
+    "sha256": "ca279e7b3e26543ff2a25013697753587f792b183be10065072fac74ef4e2f5a"
+  },
+  {
+    "id": "coast-coast-right",
+    "group": "sleeves-2",
+    "cell": 4,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/roads/registered/coast-coast-right.png",
+    "size": [
+      176,
+      512
+    ],
+    "sha256": "aa9fae690d3315e1e0862e051102825b8fbf1c63e746ac2e6344b80b903db105"
+  },
+  {
+    "id": "coast-mine-left",
+    "group": "sleeves-2",
+    "cell": 5,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/roads/registered/coast-mine-left.png",
+    "size": [
+      176,
+      512
+    ],
+    "sha256": "cda62771beb6dddc4bf788ef2a8893eab95bb968249b139c9e3978fe1bc0aa5a"
+  },
+  {
+    "id": "office-village-down",
+    "group": "sleeves-2",
+    "cell": 6,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/roads/registered/office-village-down.png",
+    "size": [
+      768,
+      176
+    ],
+    "sha256": "5754ced80d22349f07c6b34e218f290fce27f0d9c5b685ffe638f246886b84c4"
+  },
+  {
+    "id": "office-village-right",
+    "group": "sleeves-2",
+    "cell": 7,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/roads/registered/office-village-right.png",
+    "size": [
+      176,
+      512
+    ],
+    "sha256": "ff3126c843f5deedb9edf8bac11a5265913ebd8a82ea101659757b9ddda92bd8"
+  },
+  {
+    "id": "b01-live-coast-west",
+    "group": "coast-live-sleeves",
+    "cell": 0,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/roads/registered/b01-live-coast-west.png",
+    "size": [
+      176,
+      512
+    ],
+    "sha256": "2bde0f71fb01f63da5f01181c0efa3b1d9a0c0dfdb416ef73eb446827f130f92"
+  },
+  {
+    "id": "b01-live-coast-east",
+    "group": "coast-live-sleeves",
+    "cell": 1,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/roads/registered/b01-live-coast-east.png",
+    "size": [
+      176,
+      512
+    ],
+    "sha256": "f59abf4bf75fedc76b56d20cf6289e3209a7c4fd69f67c325fb12bab3cbe0a2a"
+  },
+  {
+    "id": "mine",
+    "group": "mine-ground",
+    "cell": 0,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/registered/painted/ground/mine.png",
+    "size": [
+      768,
+      512
+    ],
+    "sha256": "e6424e7deab3fa4315a66c2c0bd6e065e7c84849f625ff15954a0c78f1763b5c"
+  },
+  {
+    "id": "press",
+    "group": "press-ground",
+    "cell": 0,
+    "resource": "res://assets/generated/tideward/map_kit/lighting_repaint/registered/painted/ground/press.png",
+    "size": [
+      768,
+      512
+    ],
+    "sha256": "18d7104b737ab82a8a5f9a685c63cc1bde3e44d44d6322022be45a99cba6b234"
+  }
+]

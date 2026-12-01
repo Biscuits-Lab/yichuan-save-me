@@ -71,11 +71,12 @@ func dungeon_checks() -> void:
 	await tap(JOY_BUTTON_B)
 	check(game.state == "title", "Gamepad back returns to the dungeon title")
 	await screenshot("title")
-	await tap(JOY_BUTTON_DPAD_UP)
-	await tap(JOY_BUTTON_DPAD_LEFT)
+	for step in range(3):
+		await tap(JOY_BUTTON_DPAD_LEFT)
 	await tap(JOY_BUTTON_A)
 	check(game.difficulty == 0 and game.state == "title", "D-pad focus and confirm select difficulty")
-	await tap(JOY_BUTTON_DPAD_DOWN)
+	for step in range(3):
+		await tap(JOY_BUTTON_DPAD_RIGHT)
 	await tap(JOY_BUTTON_A)
 	check(game.state == "dialogue", "Confirm starts a dungeon run from the focused button")
 	await tap(JOY_BUTTON_A)

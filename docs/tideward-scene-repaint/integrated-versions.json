@@ -1,0 +1,77 @@
+{
+  "maps": {
+    "office": {
+      "version": "V18c",
+      "source": "project-office-a03-full-replica-v18c-astra",
+      "source_scene_sha256": "857ae790f3976054037dabeade70923d5f81b0e0edbf7ffd66616d7ba965298c",
+      "source_ground": "assets/generated/tideward/map_kit/office_a03_clean_sources_v18/a03-ground-no-legacy-props.png"
+    },
+    "forest": {
+      "version": "V04",
+      "source": "project",
+      "source_scene_sha256": "1f70a057baf498f00a5095563c6534b8f996576d0d152b6d8abeb68f40a4403c",
+      "source_ground": "assets/generated/tideward/map_kit/fogfir_g1_r02/forest-ground-r02.png"
+    },
+    "coast": {
+      "version": "B01 / P22",
+      "source": "coast-b01",
+      "source_scene_sha256": "1142c717190e4fb50875fc3f259fddc96f887f9f2a0ae3d5a4d62390c4dcacc0",
+      "source_ground": "assets/generated/tideward/coast_b01_authored/a02-floor.bin",
+      "crop": [
+        176,
+        0,
+        768,
+        512
+      ],
+      "ground_rgba_sha256": "19b89ae0638c4467b0749f933b09bb70d79be6557228dd92e6c2cf4b79bac80c"
+    },
+    "archive": {
+      "version": "V04b 试景",
+      "source": "qa-orange07-reversible",
+      "source_scene_sha256": "a050e0224a87b02e9ea8f72e371d55f56c8ed607ef4d095b385d42e94e0d99da",
+      "source_ground": "assets/generated/tideward/map_kit/painted/ground/archive.png"
+    },
+    "relay": {
+      "version": "A02 / R05",
+      "source": "project-relay-A02-implementation-r05",
+      "source_scene_sha256": "ee7cbdfa35e22767145990f2dee865bce3e755ac777918da4cd8e9eeb1df4e4c",
+      "source_ground": "assets/generated/tideward/map_kit/relay_approved_a02_r03/relay-core-ground.png"
+    },
+    "desert": {
+      "version": "R05",
+      "source": "village-stage1",
+      "source_scene_sha256": "133c50c6dc690d42e2ee3e6af91bbf86adc30b96d94dfe10afac12d069a8967a",
+      "source_ground": "assets/generated/tideward/map_kit/outdoor_concept_r05/desert-ground.png"
+    },
+    "inner_relay": {
+      "version": "B07",
+      "source": "project-v04-relay14-b07",
+      "source_scene_sha256": "0874106e4431f91a99b368284cf2de707f48eee7b795cac20560f3c4950bb53d",
+      "source_ground": "assets/generated/tideward/map_kit/inner_relay_b01/wet-grit.png"
+    },
+    "archive_hall": {
+      "version": "室内 R03",
+      "source": "indoor-r03-bqa",
+      "source_scene_sha256": "937a69d2f16b8656055f57e6220148640eaac1538d89156dc903c0804af65423",
+      "source_ground": "assets/generated/tideward/map_kit/indoor_r01/archive_hall/ground.png"
+    },
+    "village": {
+      "version": "Stage 1 / B01",
+      "source": "village-stage1",
+      "source_scene_sha256": "317b3f8b017256416fa1eb40f01ced08d4f4eb645bc97409cc3c99331cbbc45b",
+      "source_ground": "assets/generated/tideward/map_kit/outdoor_village_edges_r07i/village-ground-no-fade.png"
+    },
+    "forest_hut": {
+      "version": "室内 R03",
+      "source": "indoor-r03-bqa",
+      "source_scene_sha256": "692f1e8c7a26468c1e14d3c7460e44fc5a7a68bf28494c302898ba477f093ad6",
+      "source_ground": "assets/generated/tideward/map_kit/indoor_r01/forest_hut/ground.png"
+    }
+  },
+  "joins": "joins.json",
+  "scene_repaint_prompts": "imagegen.json",
+  "asset_prompt_files": [
+    "source-prompts/fogfir_g2_clean_v01-bankcypress-imagegen-prompt.txt"
+  ],
+  "provenance": "回声海湾桥面、桥脚角色遮挡图和阴影由 B01/P22 的原始注册结果无损导出。接道使用 joins.json 中登记的两侧原画按世界坐标拼合。"
+}

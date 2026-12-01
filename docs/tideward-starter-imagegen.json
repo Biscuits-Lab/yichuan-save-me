@@ -1,0 +1,56 @@
+{
+  "generator": "Codex built-in imagegen",
+  "layout": {
+    "columns": 4,
+    "rows": 3,
+    "cell_width": 112,
+    "cell_height": 88,
+    "foot_x": 59,
+    "foot_y": 75,
+    "default_facing": "left",
+    "frames": [
+      [
+        "idle",
+        "blink",
+        "step_a",
+        "step_b"
+      ],
+      [
+        "physical_windup_a",
+        "physical_windup_b",
+        "physical_release",
+        "physical_recovery"
+      ],
+      [
+        "elemental_charge_a",
+        "elemental_charge_b",
+        "elemental_release",
+        "elemental_recovery"
+      ]
+    ],
+    "processing": "Trim the low-opacity matte, crop each pose with its effects, then scale every pose of each species consistently onto the game foot anchor."
+  },
+  "assets": [
+    {
+      "id": "moss",
+      "name": "糯糯龟",
+      "path": "assets/generated/tideward/starters/nuonuo-turtle.png",
+      "transparent_background": true,
+      "prompt": "Use case: illustration-story. Create one production sprite atlas for an original cute starter pet in the office-fantasy RPG 未刊之路. The atlas must be landscape 3:2 and contain an exact 4-column × 3-row regular grid of twelve separate full-body frames of the SAME character. Read frames left to right in each row. Keep each frame within its quarter-width and third-height cell. Keep generous transparent gutters, at least 12% of each cell clear on every edge. Each animal is centered in its cell and on the same foot baseline in its row. Side-view three-quarter pose with eyes, nose and body facing SCREEN LEFT in all twelve cells, a compact chunky silhouette and stable colors and proportions. Small movements of feet, tail, eyes or wings should animate the same character. A crisp late handheld RPG pixel-art sprite rendered with clearly stepped pixels, soft warm limited palette, clean dark warm outline, readable even at 50 pixels tall. No labels, grid lines, borders, floor, cast shadows, vignettes, glow beyond the pose or opaque backgrounds. Empty canvas is TRUE TRANSPARENT alpha. All props or small skill effects are fully contained in the corresponding cell.\nCharacter: 糯糯龟, a baby turtle as soft and round as a rice dumpling. Four tiny cream paws underneath a low oval ivory body, a short round tail, simple smiling mouth, dark brown bead eyes, and pale peach cheeks. Its mint green shell looks like a little rounded folded paper parcel, with a cream folded corner and one tiny warmer-green paper tab beside the top seam. Low quadruped silhouette, compact and friendly. The shell is smooth and round; big head just peeks out of it. No weapons or backpack.\nRow 1: (1) quietly smiling with front feet planted, (2) blink with closed eyes and a tiny breath, (3) slow step with near forepaw raised, (4) other step with near hindpaw raised. \nRow 2: physical shell bump (5) tucks chin slightly, (6) bends all paws and leans backward in anticipation, (7) pushes shell forward to the left with lowered head, (8) plants the left forepaw and finishes the bump. \nRow 3: paper skill (9) looks up and the paper tab flicks up slightly, (10) folded shell corner lifts with one tiny folded cream sheet beside the head, (11) a small folded paper glider shoots screen-left from the shell as it peeks out, (12) paper has gone and the turtle relaxes with a tiny smile. Make the twelve poses distinguishable at small size. No other creature or character."
+    },
+    {
+      "id": "ember",
+      "name": "绒绒蛾",
+      "path": "assets/generated/tideward/starters/rongrong-moth.png",
+      "transparent_background": true,
+      "prompt": "Use case: illustration-story. Create one production sprite atlas for an original cute starter pet in the office-fantasy RPG 未刊之路. The atlas must be landscape 3:2 and contain an exact 4-column × 3-row regular grid of twelve separate full-body frames of the SAME character. Read frames left to right in each row. Keep each frame within its quarter-width and third-height cell. Keep generous transparent gutters, at least 12% of each cell clear on every edge. Each animal is centered in its cell and on the same foot baseline in its row. Side-view three-quarter pose with eyes, nose and body facing SCREEN LEFT in all twelve cells, a compact chunky silhouette and stable colors and proportions. Small movements of feet, tail, eyes or wings should animate the same character. A crisp late handheld RPG pixel-art sprite rendered with clearly stepped pixels, soft warm limited palette, clean dark warm outline, readable even at 50 pixels tall. No labels, grid lines, borders, floor, cast shadows, vignettes, glow beyond the pose or opaque backgrounds. Empty canvas is TRUE TRANSPARENT alpha. All props or small skill effects are fully contained in the corresponding cell.\nCharacter: 绒绒蛾, a tiny, shy, plush baby moth. It has a pom-pom cream chest and rounded apricot body, two short dark curved antennae with soft tiny orange tips, a clearly visible small smiling face with black button eyes and pink cheeks. Two wide round peach-orange wings with golden inner crescents and three small peach flecks per visible wing, folded like a pair of soft night-lights. Distinct rounded silhouette, little plum-colored feet. Eyes and cheeks must read as cute. Flutter just over the baseline, keep its little feet near it when grounded. No human outfit.\nRow 1: (1) wings calmly spread a little and eyes open, (2) blink while wings settle lower, (3) flutter with wings up and near foot lifted, (4) flutter with wings down and other foot lifted. \nRow 2: wing bump (5) settles and leans backward, (6) crouches with wings gently folded, (7) thrusts its fluffy head toward screen left while spreading both wings, (8) bobs back up with wings swept backward. \nRow 3: ember pulse (9) cups its wings while a tiny honey-colored spark forms at its chest, (10) opens wings around a slightly brighter amber dot, (11) pushes a short rounded orange pulse toward screen left with tiny warm pixels, (12) lets wings droop with a dangling little ember below them. Distinguish the twelve poses while keeping the same face and body. No other creature or character."
+    },
+    {
+      "id": "tide",
+      "name": "泡泡鲵",
+      "path": "assets/generated/tideward/starters/paopao-newt.png",
+      "transparent_background": true,
+      "prompt": "Use case: illustration-story. Create one production sprite atlas for an original cute starter pet in the office-fantasy RPG 未刊之路. The atlas must be landscape 3:2 and contain an exact 4-column × 3-row regular grid of twelve separate full-body frames of the SAME character. Read frames left to right in each row. Keep each frame within its quarter-width and third-height cell. Keep generous transparent gutters, at least 12% of each cell clear on every edge. Each animal is centered in its cell and on the same foot baseline in its row. Side-view three-quarter pose with eyes, nose and body facing SCREEN LEFT in all twelve cells, a compact chunky silhouette and stable colors and proportions. Small movements of feet, tail, eyes or wings should animate the same character. A crisp late handheld RPG pixel-art sprite rendered with clearly stepped pixels, soft warm limited palette, clean dark warm outline, readable even at 50 pixels tall. No labels, grid lines, borders, floor, cast shadows, vignettes, glow beyond the pose or opaque backgrounds. Empty canvas is TRUE TRANSPARENT alpha. All props or small skill effects are fully contained in the corresponding cell.\nCharacter: 泡泡鲵, a small sleepy, rounded pale sky-blue salamander with a water-droplet snout, white creamy belly, short four paws, black bead eyes and pale blue cheek dots. Three short little off-white cheek fins with blue tips, a plump slightly curled aqua tail and one tiny glossy bead of water near the top of that tail. Soft pebble-shaped body, clean cyan edge and tiny mint accents. Short and low to the ground, looks friendly and original.\nRow 1: (1) alert gentle smile with paws flat, (2) blink as the tip of its curled tail bobs, (3) walking with front foot raised, (4) second walking step with rear foot raised. \nRow 2: head bump (5) lowers its chin, (6) bends its front legs and coils its tail tightly in anticipation, (7) stretches its curved head forward left to bump, (8) plants front paws wide and returns to its squishy round shape. \nRow 3: cooling bubble skill (9) tilts face up with a tiny blue bubble at the nose, (10) cheeks puff while the bubble swells, (11) releases a small aqua bubble and two short ice droplets toward screen left, (12) settles down with slightly raised tail and pleased eyes. Keep the face identical across poses; in skill poses its look and shape are recognizable. No other creature or character."
+    }
+  ]
+}

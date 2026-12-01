@@ -1,0 +1,225 @@
+{
+  "rooms": {
+    "general_store": {
+      "scene": "village",
+      "bounds": [
+        -48,
+        -24,
+        864,
+        568
+      ],
+      "door": 384,
+      "slab": [
+        80,
+        135,
+        680,
+        460
+      ],
+      "step": [
+        322,
+        457,
+        448,
+        484
+      ]
+    },
+    "inn_room": {
+      "scene": "village",
+      "bounds": [
+        -64,
+        -40,
+        1152,
+        600
+      ],
+      "door": 384,
+      "slab": [
+        71,
+        114,
+        706,
+        454
+      ],
+      "step": [
+        323,
+        447,
+        445,
+        482
+      ],
+      "wing": [
+        "east",
+        256,
+        640
+      ]
+    },
+    "archive_hall": {
+      "scene": "archive",
+      "bounds": [
+        -320,
+        -52,
+        1120,
+        608
+      ],
+      "door": 384,
+      "slab": [
+        74,
+        49,
+        692,
+        448
+      ],
+      "step": [
+        340,
+        438,
+        426,
+        463
+      ],
+      "wing": [
+        "west",
+        256,
+        138
+      ]
+    },
+    "chart_store": {
+      "scene": "archive",
+      "bounds": [
+        -44,
+        -32,
+        1040,
+        584
+      ],
+      "door": 384,
+      "slab": [
+        61,
+        94,
+        677,
+        458
+      ],
+      "step": [
+        327,
+        450,
+        442,
+        483
+      ],
+      "wing": [
+        "east",
+        192,
+        628
+      ]
+    },
+    "forest_hut": {
+      "scene": "forest",
+      "bounds": [
+        -20,
+        0,
+        808,
+        548
+      ],
+      "door": 384,
+      "slab": [
+        76,
+        104,
+        694,
+        449
+      ],
+      "step": [
+        327,
+        430,
+        444,
+        464
+      ]
+    },
+    "relay_room": {
+      "scene": "relay",
+      "bounds": [
+        -38,
+        -16,
+        856,
+        568
+      ],
+      "door": 384,
+      "slab": [
+        104,
+        151,
+        697,
+        467
+      ],
+      "step": [
+        325,
+        459,
+        443,
+        481
+      ]
+    },
+    "desert_tent": {
+      "scene": "desert",
+      "bounds": [
+        8,
+        14,
+        752,
+        520
+      ],
+      "door": 384,
+      "shell": [
+          137,
+          234,
+          631,
+        470
+      ]
+    },
+    "lighthouse_room": {
+      "scene": "coast",
+      "bounds": [
+        -32,
+        -12,
+        824,
+        572
+      ],
+      "door": 380,
+      "shell": [
+        42,
+        70,
+        718,
+        478
+      ]
+    },
+    "mine_watch": {
+      "scene": "mine",
+      "bounds": [
+        -32,
+        -12,
+        832,
+        564
+      ],
+      "door": 384,
+      "shell": [
+        47,
+        71,
+        721,
+        470
+      ]
+    }
+  },
+  "furniture_rows": [
+    [
+      "produce",
+      "parcels",
+      "settee",
+      "breakfast"
+    ],
+    [
+      "reading_desk",
+      "map_drawers",
+      "chart_cart",
+      "boot_bench"
+    ],
+    [
+      "relay_bench",
+      "water_jars",
+      "rope_bench",
+      "mining_bench"
+    ],
+    [
+      "planters",
+      "book_cart",
+      "washstand",
+      "firewood"
+    ]
+  ]
+}

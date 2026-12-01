@@ -1,0 +1,130 @@
+{
+  "date": "2026-11-30",
+  "scope": "归档村阿渡、菈雅和巡林工棚 Sekiro 的逐字对白实景",
+  "village": {
+    "version": "Stage1 B01，使用 R07i 地表与村环境动画交付",
+    "source": "C:\\Users\\zhangyichuan.tirc\\Tideward-Integration-Stage1\\evidence\\release-manifest.json",
+    "sceneSha256": "317b3f8b017256416fa1eb40f01ced08d4f4eb645bc97409cc3c99331cbbc45b",
+    "sourceImagePixels": [
+      1536,
+      1024
+    ],
+    "worldSize": [
+      768,
+      512
+    ],
+    "sourceArtwork": "C:\\Users\\zhangyichuan.tirc\\ccstar-outdoor-first2-20261128\\R04-HANDOFF-ZH.md",
+    "r06InnOriginalImagegenPrompt": "Correct only the red-roof inn isolated from the reference crop. It is a single existing game building, game \"Tideward\" Autumn Archive Village visual patch, NOT a redesign. True RGBA transparent PNG (transparent all the way outside the silhouette), one complete front-and-slight-right 3/4 orthographic sprite (north overhead enough to see the roof deck, no yaw-perspective camera), red terracotta tiled roof with a straight horizontal ridge, one consistent horizontal front eave course, two small matching dormer windows, the same stone chimney on its left, main gabled porch and centered normal broad timber round top door, two flower-window boxes, light stone base and two short stone steps. Main effect: make the vertical masonry edges and porch support posts vertical and parallel, make the eave course straight across the front wall (don't make the building a warped trapezoid, gently sloping tile edges natural); seat the near edge of stairs visibly flat on one ground plane. Keep the distinctive Autumn warm red ochre, cream plaster, dark wood, amber windows, structural contact dark at bottom. Match hand-clustered early-2000s 32-bit pixel art of the input, apparent final roughly 300 native-by-300-native sprite; not vector, glossy, cute toy cubes, smoothing or photo. Retain the small blank mounted inn sign with carved bed pictogram as part of building, attached. Do not render any grass, trees, open-ended scenery, ground patch, illustration vignette, added storytelling object, NPC, HUD, giant ambient glow, artwork caption, type or checkerboard. No shadow outside silhouette (engine owns ground shadows). Keep eaves and ends fully within border, square centered artifact, same width to height and original entry under the front center in the bottom 6%.",
+    "r06PromptSource": "C:\\Users\\zhangyichuan.tirc\\ccstar-village-left-r06-20261128\\R06-ART-HANDOFF-ZH.md",
+    "r07iEdges": "C:\\Users\\zhangyichuan.tirc\\ccstar-village-edges-r07-20261128\\proof-delivery-r07i\\R07I-verified-manifest.json",
+    "b01Shadows": "C:\\Users\\zhangyichuan.tirc\\Tideward-B01-Village\\manifest.json",
+    "animatedTreesAndLeaves": {
+      "leaf": {
+        "copied_sha256": "ff8a7e0328c7dddb7d7eaa08cbf76916bf6306cf0e10e9d6b4b467497ea77860"
+      },
+      "leaf-drift": {
+        "copied_sha256": "44ec4525bcb0f0ed67766bf275af1ddc7ff5da8c7d9e08414eebf64ac4faa760"
+      },
+      "maple": {
+        "copied_sha256": "e341f11eca3c042b40f1f825810f5f3f60c370fe7741885d2f2e277b2f73b03f"
+      },
+      "cypress": {
+        "copied_sha256": "4db84e92a6a54bc6d70f34284d9c5d3b0c38039a8f144850dcd0246fa359959e"
+      },
+      "east-maple": {
+        "source": "assets\\generated\\tideward\\map_kit\\outdoor_concept_r04\\village-east-maple.png",
+        "source_sha256": "2004dcd1efdb59b2d681e3babd541fa56563474a72a160f10211a1a7ec87e775",
+        "atlas_sha256": "9b223f0c5198f9a3dcdb1f1ff2f7eb8cd04f9228c984807e404aacee378e49cb",
+        "frame": [
+          272,
+          238
+        ],
+        "count": 8
+      },
+      "honey": {
+        "source": "assets\\generated\\tideward\\map_kit\\pilot_fogfir_light_r07\\maple-honey.png",
+        "source_sha256": "f49d9c3573a615876fa546605a4dacf988e067803f4d42855901a9ac74d487cc",
+        "atlas_sha256": "51426d0fd3bc0ed5aac71306b5f01de004393ca4ea358141ec766f9d3359d08f",
+        "frame": [
+          160,
+          153
+        ],
+        "count": 8
+      },
+      "olive": {
+        "source": "assets\\generated\\tideward\\map_kit\\pilot_fogfir_light_r07\\maple-olive-edge.png",
+        "source_sha256": "eac6ff8f4096e99126e6fb34e9320ca1df7f523244c542528b594e264e887709",
+        "atlas_sha256": "dab460dc8cc826d9eb2b81cb24f44842bebc6171412f95c8aee31e2080d848d8",
+        "frame": [
+          160,
+          153
+        ],
+        "count": 8
+      }
+    },
+    "mapTextures": {
+      "assets/generated/tideward/map_kit/b01_village_shadow/eave-receiver.png": "4e8baae6ab4dbd322f2cd9884eed4f40ad925f53c81ab0f48e34a16d785834b5",
+      "assets/generated/tideward/map_kit/b01_village_shadow/ground-cast.png": "814328695c018975bf190dfe827770616da7d241f1136da078fac547e858c028",
+      "assets/generated/tideward/map_kit/b01_village_shadow/ground-contact.png": "822e4e3239b870a2cc2b873a468523f8f14d380a635f2625b73687ef01798c13",
+      "assets/generated/tideward/map_kit/outdoor_concept_r04/village-blue-store.png": "c484734112280ee0bc00d983f9d5a061c0e70e2780710f235e41a5f0319b1a0f",
+      "assets/generated/tideward/map_kit/outdoor_concept_r04/village-east-maple.png": "2004dcd1efdb59b2d681e3babd541fa56563474a72a160f10211a1a7ec87e775",
+      "assets/generated/tideward/map_kit/outdoor_concept_r04/village-east-market.png": "c31f5f86674d2a8058995d3402700a526f8e0a7bc33287c9088cbc2f3d35902d",
+      "assets/generated/tideward/map_kit/outdoor_concept_r04/village-far-blue-cottage.png": "39d5896eaf0820b9bd8f5e40fa8dd06ec8cdca0a1925a07ddde5d52ee1f3222e",
+      "assets/generated/tideward/map_kit/outdoor_concept_r04/village-square-well.png": "1a1b44831f2e023c696df57435feaa2f85dde517e0d65ccb8c0083ec250bc9d5",
+      "assets/generated/tideward/map_kit/outdoor_village_edges_r07i/east-village-fogfir-opaque.png": "643a1d8e7533dde90667f1c993517888cc0b51e82eab7d10f18c3e6b45502578",
+      "assets/generated/tideward/map_kit/outdoor_village_edges_r07i/south-village-archive-opaque.png": "afa435f23ba90793a53426ff2d9b23872f49f63cb2257f67f591565319661f52",
+      "assets/generated/tideward/map_kit/outdoor_village_edges_r07i/village-ground-no-fade.png": "29d45d792fe6f4c4cdc30384e6a790e4c53f963ffe9815dfc1fac1b4fec9f96c",
+      "assets/generated/tideward/map_kit/outdoor_village_edges_r07i/west-village-exterior-sleeve.png": "c6b5ff535426a66646cb29728183d04b6072c260f90d058e392a4bbf2dc2528c",
+      "assets/generated/tideward/map_kit/outdoor_village_r06/archive-inn.png": "11b3aa3a7a6e483aa3bd618663f080834920ec2b211c390b7a95de39e650bc2a",
+      "assets/generated/tideward/map_kit/outdoor_village_r06/inn-barrel.png": "b9f7ff14bb377e4b02575198d67dad2caaa06b836d0bbb73216124d353bed4a7",
+      "assets/generated/tideward/map_kit/outdoor_village_r06/inn-pot.png": "b8b2b5e97e2b4dd6def967a65f6aeb7b0fc6253281dd5981e0d6fd5c22653b59",
+      "assets/generated/tideward/map_kit/outdoor_village_r06/west-low-shed.png": "39427f003920e7a32528745e6991c0aa2e87ede4baafcf4a3788ed7435951db3",
+      "assets/generated/tideward/map_kit/outdoor_village_r06/west-market-stall.png": "614a3eb11bc2c110261c9f3f7a95d6bcf0b5517968bce47724225ea42804b3dd",
+      "assets/generated/tideward/map_kit/outdoor_village_r06/west-moss-support.png": "adeb5f911205149da0ec8b06be4421e391f87425de8339f32a90d5a838272a26",
+      "assets/generated/tideward/map_kit/outdoor_village_r06/west-stone-post.png": "b075b0bfc2a6519449690f34e4024e07d613f7fcba78fed7c2f779e9248d5e6c",
+      "assets/generated/tideward/map_kit/pilot_fogfir_light_r07/maple-honey.png": "f49d9c3573a615876fa546605a4dacf988e067803f4d42855901a9ac74d487cc",
+      "assets/generated/tideward/map_kit/pilot_fogfir_light_r07/maple-olive-edge.png": "eac6ff8f4096e99126e6fb34e9320ca1df7f523244c542528b594e264e887709"
+    },
+    "artReference": "美术已确认图⑧中段地坪方向。交接的石板、土路与草边试片仅覆盖局部区域，全村裸底仍待验收。"
+  },
+  "forestHut": {
+    "version": "V8 / R03 巡林工棚",
+    "source": "C:\\Users\\zhangyichuan.tirc\\ccstar-indoor-build-20261128\\handoff-r03-local\\MANIFEST.json",
+    "approvedSourcePlate": "C:\\Users\\zhangyichuan.tirc\\ccstar-indoor-build-20261128\\source\\forest-hut-approved.png",
+    "sourcePlateSha256": "977d42b67f9754f31eb5d767e4dad2a7589eadefbbf33dcb0760c34be2dfff6f",
+    "baselineSceneSha256": "224edc4262e82bd8ae688a1cfabba41c30d5b24237d384f5b3e7191f2ec82491",
+    "sceneSha256": "692f1e8c7a26468c1e14d3c7460e44fc5a7a68bf28494c302898ba477f093ad6",
+    "mapTextures": {
+      "assets/generated/tideward/map_kit/indoor_r01/forest_hut/ground.png": "c91e3e7bb9320431a131d44909e8e0a569eb4bf44059f8d82978e2d717ac7316",
+      "assets/generated/tideward/map_kit/indoor_r01/forest_hut/patrol_desk.png": "9b16718848c9717f4f773dddfff7013daf52cdb9e3f56ba3d15fc3b79f228c79",
+      "assets/generated/tideward/map_kit/indoor_r01/forest_hut/south_east_fascia.png": "bdd1a09bac163c58ccefecf2b8000d91d0b8ca97cefeba7739ecd0704424e22e",
+      "assets/generated/tideward/map_kit/indoor_r01/forest_hut/south_timber_open_frame.png": "7ed28370ca60954510c459c3ce94648fc36e3f329573204f1eb8885a651809eb",
+      "assets/generated/tideward/map_kit/indoor_r01/forest_hut/south_timber_recessed_lintel.png": "a1fd5792e28fb4e224295e48abf5de618ae741b2686d1edf244900ad15fc1e25",
+      "assets/generated/tideward/map_kit/indoor_r01/forest_hut/south_west_fascia.png": "8dc3ed9fd639bba517c1cb97aa0058257f26aee2079e7bb5c38bc5f8418bcc91",
+      "assets/generated/tideward/map_kit/indoor_r01/forest_hut/supply_crates.png": "5f1308212fc9d91a52b3de3f50b37d2dc57cc23828b2fa99ee4d0388cd407e70",
+      "assets/generated/tideward/map_kit/indoor_r01/forest_hut/tool_rack.png": "1f13dee3fc53d869a68d023681affcd7a34988f1dd78fd8a5463db137fba9d39"
+    },
+    "registration": "巡林桌、工具架、补给箱与南门按 R03 原脚点分层，既有交互及碰撞沿用该场景原节点。"
+  },
+  "characters": {
+    "阿渡": {
+      "atlas": "assets/generated/dungeon/cast.png",
+      "frame": 0,
+      "sha256": "5dbd3ec08085d545f27b3d44b67238a4ac025a0dfbc32336ad099746d7d0957b"
+    },
+    "菈雅、Sekiro": {
+      "atlas": "assets/generated/tideward/npcs/work-order-cast.png",
+      "frames": [
+        4,
+        6
+      ],
+      "sha256": "c3502db0e131aed6fd62630ab72ec573f34c1f41ccf30617b695ce2622bcbbc6"
+    },
+    "rayaReview": "E:/ccstar-tideward-opsx-20261129/g02-c04-raya-beacon-triage-v01-production/C04-菈雅与海德原画定向排查-保留.md"
+  },
+  "dialogue": {
+    "basis": "FX06 原生逐字对话与 UI 组对阿渡长句的三窗核对",
+    "motionSource": "E:/ccstar-tideward-opsx-20261129/g07-ui-motion-execution-v01/native-fx06-thin-v01/FX06-native-scope.md",
+    "uiHandoff": "docs/tideward-art-teams/回传/UI-阿渡对话与任务提示.md"
+  }
+}

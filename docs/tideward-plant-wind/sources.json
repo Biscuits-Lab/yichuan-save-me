@@ -1,0 +1,925 @@
+{
+  "technique": "Per-source ImageGen key drawings registered to the scene-team native first frame; discrete pixel-art inbetweens. Each wind direction has 16 frames for breeze and 16 for gust.",
+  "frame_count": 16,
+  "padding": [
+    24,
+    20,
+    24,
+    16
+  ],
+  "plants": {
+    "maple": {
+      "native": "assets/generated/tideward/map_kit/lighting_repaint/objects/maple.png",
+      "static_sha256": "ace38fbea172230c269d7db9f65cd91411155b12cacaa1fa5bf1b31cd0b33951",
+      "size": [
+        160,
+        153
+      ],
+      "group": "vegetation",
+      "cell": 0,
+      "master": "docs/tideward-scene-repaint/masters/vegetation.png",
+      "master_sha256": "4679a9fac853cd45f47db1320af87ff192f5eb084857d75ea0628e7f709de983",
+      "painted_keys": "keys/maple.png",
+      "prompt": "Use case: precise-object-edit. Create authored wind-animation key drawings for the 2D hand-painted pixel RPG The Unprinted Road. Reference 1 is the EXACT approved static sprite, with its in-game proportions, color, orientation and silhouette. Reference 2 is the same original scene-team painting at higher detail. Produce ONE square 2 by 2 RGBA sprite sheet: four complete, separate views of that same individual plant; one centered in each equal quadrant, an entire isolated plant from highest leaf to lowest root, with at least 10 percent transparent breathing room ALL AROUND every pose. Each quadrant has the same scale, camera and root coordinate; no framing, labels, text, arrow, ground plate, cast shadow, backdrop or neighboring plant. Keep the existing upper-left/front light and painted leaf detail; only redraw bending branches, leaf group overlaps, negative spaces and leaf tips. Never rotate, stretch, mirror, translate or recolor the entire plant. Upper left = accurate relaxed drawing. Upper right = wind onset, a few leading fine branches respond. Lower left = fully developed breeze towards screen RIGHT, canopy tip about 7–9 percent of plant height right, followers catching up. Lower right = fully drawn opposing rebound towards screen LEFT, substantial enough to use as the opposite wind key, with a subtle different delay in each cluster. Draw distinct articulated silhouettes and the underside newly revealed at the tips. Keep the same hard, single-pixel-like detail at the strongest bends. The static trunk/foot and ground contact stay precisely registered across the four cells.\nSpecific movement for this source: A wide flame-orange maple, Y-shaped low fork, open holes above that fork, flat left-hand shelves of bright palmate leaves and a darker rust-red right edge. The longest left shelf lifts first; the central golden spray and heavier right bough sweep right a moment later. Flex at fine forks while leaving every crossing of the lower trunk in place.",
+      "breeze_period": 4.25,
+      "gust_duration": 3.12,
+      "locked_below": 0.73,
+      "breeze_strength": 0.48,
+      "branches": [
+        [
+          0.14,
+          0.33,
+          8,
+          -3,
+          -0.06
+        ],
+        [
+          0.32,
+          0.17,
+          9,
+          -2,
+          -0.044
+        ],
+        [
+          0.59,
+          0.13,
+          7,
+          1,
+          0.002
+        ],
+        [
+          0.82,
+          0.31,
+          9,
+          3,
+          0.039
+        ],
+        [
+          0.39,
+          0.49,
+          5,
+          1,
+          -0.016
+        ],
+        [
+          0.84,
+          0.58,
+          7,
+          3,
+          0.07
+        ]
+      ],
+      "stiff_regions": [
+        [
+          0.5,
+          0.61,
+          0.16,
+          0.13,
+          0.62
+        ]
+      ],
+      "key_times": [
+        0.18,
+        0.41,
+        0.73
+      ],
+      "keys_sha256": "067d546da7515b3dc4c86296b3b49b6b93992e69d447c995efac59373abb8164",
+      "name_zh": "秋枫",
+      "category": "tree"
+    },
+    "orange_tree": {
+      "native": "assets/generated/tideward/map_kit/lighting_repaint/objects/orange_tree.png",
+      "static_sha256": "d84000a5c56a4ee2ac336a7211ae58c02801603c5d846e0e8ce931ce3f4c64bf",
+      "size": [
+        160,
+        156
+      ],
+      "group": "vegetation",
+      "cell": 1,
+      "master": "docs/tideward-scene-repaint/masters/vegetation.png",
+      "master_sha256": "4679a9fac853cd45f47db1320af87ff192f5eb084857d75ea0628e7f709de983",
+      "painted_keys": "keys/orange_tree.png",
+      "prompt": "Use case: precise-object-edit. Create authored wind-animation key drawings for the 2D hand-painted pixel RPG The Unprinted Road. Reference 1 is the EXACT approved static sprite, with its in-game proportions, color, orientation and silhouette. Reference 2 is the same original scene-team painting at higher detail. Produce ONE square 2 by 2 RGBA sprite sheet: four complete, separate views of that same individual plant; one centered in each equal quadrant, an entire isolated plant from highest leaf to lowest root, with at least 10 percent transparent breathing room ALL AROUND every pose. Each quadrant has the same scale, camera and root coordinate; no framing, labels, text, arrow, ground plate, cast shadow, backdrop or neighboring plant. Keep the existing upper-left/front light and painted leaf detail; only redraw bending branches, leaf group overlaps, negative spaces and leaf tips. Never rotate, stretch, mirror, translate or recolor the entire plant. Upper left = accurate relaxed drawing. Upper right = wind onset, a few leading fine branches respond. Lower left = fully developed breeze towards screen RIGHT, canopy tip about 7–9 percent of plant height right, followers catching up. Lower right = fully drawn opposing rebound towards screen LEFT, substantial enough to use as the opposite wind key, with a subtle different delay in each cluster. Draw distinct articulated silhouettes and the underside newly revealed at the tips. Keep the same hard, single-pixel-like detail at the strongest bends. The static trunk/foot and ground contact stay precisely registered across the four cells.\nSpecific movement for this source: This individual copper-orange hardwood has a dense, round-to-triangular crown, a prominent central vertical trunk and several tiered horizontal lower branch fans. Move upper-left small sprays first, then let the large warm middle sheaf lean right with weight; the low right shelf follows later and by about half as much. Preserve the dense fine russet leaves and interior holes. This specimen has no visible fruit; paint its actual foliage.",
+      "breeze_period": 5.08,
+      "gust_duration": 3.81,
+      "locked_below": 0.72,
+      "breeze_strength": 0.43,
+      "branches": [
+        [
+          0.19,
+          0.23,
+          7,
+          -3,
+          -0.06
+        ],
+        [
+          0.47,
+          0.085,
+          7,
+          -1,
+          -0.02
+        ],
+        [
+          0.56,
+          0.33,
+          6,
+          1,
+          0.023
+        ],
+        [
+          0.81,
+          0.37,
+          8,
+          3,
+          0.044
+        ],
+        [
+          0.83,
+          0.65,
+          4,
+          2,
+          0.092
+        ],
+        [
+          0.23,
+          0.57,
+          4,
+          -1,
+          0.015
+        ]
+      ],
+      "stiff_regions": [
+        [
+          0.5,
+          0.6,
+          0.15,
+          0.15,
+          0.65
+        ]
+      ],
+      "key_times": [
+        0.21,
+        0.47,
+        0.78
+      ],
+      "keys_sha256": "e7bc278e2868f78b48fc7355c68cacfc549c351f9f61dcc4573379a68261ecbe",
+      "name_zh": "橙叶树",
+      "category": "tree"
+    },
+    "cypress": {
+      "native": "assets/generated/tideward/map_kit/lighting_repaint/objects/cypress.png",
+      "static_sha256": "62047ede2ebd84a07363a08dce148ce09a4dcfc27a593501e7fd1c31ff9ad330",
+      "size": [
+        56,
+        160
+      ],
+      "group": "vegetation",
+      "cell": 2,
+      "master": "docs/tideward-scene-repaint/masters/vegetation.png",
+      "master_sha256": "4679a9fac853cd45f47db1320af87ff192f5eb084857d75ea0628e7f709de983",
+      "painted_keys": "keys/cypress.png",
+      "prompt": "Use case: precise-object-edit. Create authored wind-animation key drawings for the 2D hand-painted pixel RPG The Unprinted Road. Reference 1 is the EXACT approved static sprite, with its in-game proportions, color, orientation and silhouette. Reference 2 is the same original scene-team painting at higher detail. Produce ONE square 2 by 2 RGBA sprite sheet: four complete, separate views of that same individual plant; one centered in each equal quadrant, an entire isolated plant from highest leaf to lowest root, with at least 10 percent transparent breathing room ALL AROUND every pose. Each quadrant has the same scale, camera and root coordinate; no framing, labels, text, arrow, ground plate, cast shadow, backdrop or neighboring plant. Keep the existing upper-left/front light and painted leaf detail; only redraw bending branches, leaf group overlaps, negative spaces and leaf tips. Never rotate, stretch, mirror, translate or recolor the entire plant. Upper left = accurate relaxed drawing. Upper right = wind onset, a few leading fine branches respond. Lower left = fully developed breeze towards screen RIGHT, canopy tip about 7–9 percent of plant height right, followers catching up. Lower right = fully drawn opposing rebound towards screen LEFT, substantial enough to use as the opposite wind key, with a subtle different delay in each cluster. Draw distinct articulated silhouettes and the underside newly revealed at the tips. Keep the same hard, single-pixel-like detail at the strongest bends. The static trunk/foot and ground contact stay precisely registered across the four cells.\nSpecific movement for this source: This narrow, one-tipped, compact golden-green cypress has a strongly tapered column, overlapping scale sprays, and short exposed roots. Curve only the slender top third as a shallow bow. The left-facing tips flick separately from the darker right-facing tips; the lower column barely responds. Preserve its one apex and vertical shape.",
+      "breeze_period": 3.62,
+      "gust_duration": 2.42,
+      "locked_below": 0.79,
+      "breeze_strength": 0.5,
+      "branches": [
+        [
+          0.5,
+          0.08,
+          8,
+          -1,
+          -0.048
+        ],
+        [
+          0.31,
+          0.27,
+          5,
+          -1,
+          -0.025
+        ],
+        [
+          0.68,
+          0.35,
+          4,
+          2,
+          0.048
+        ],
+        [
+          0.36,
+          0.52,
+          3,
+          0,
+          0.026
+        ],
+        [
+          0.57,
+          0.66,
+          1,
+          1,
+          0.066
+        ]
+      ],
+      "stiff_regions": [
+        [
+          0.5,
+          0.64,
+          0.2,
+          0.14,
+          0.62
+        ]
+      ],
+      "key_times": [
+        0.15,
+        0.37,
+        0.68
+      ],
+      "keys_sha256": "8dcefb46b07eb538a051ccdfe20b23e06ca2053cdb0cc718a05c2b30ec85c7d7",
+      "name_zh": "柏树",
+      "category": "tree"
+    },
+    "palm": {
+      "native": "assets/generated/tideward/map_kit/lighting_repaint/objects/palm.png",
+      "static_sha256": "5579a750d2e31113268d18c0fe1a39c131ed8c09746e62f80c4a76563d60890f",
+      "size": [
+        137,
+        160
+      ],
+      "group": "vegetation",
+      "cell": 3,
+      "master": "docs/tideward-scene-repaint/masters/vegetation.png",
+      "master_sha256": "4679a9fac853cd45f47db1320af87ff192f5eb084857d75ea0628e7f709de983",
+      "painted_keys": "keys/palm.png",
+      "prompt": "Use case: precise-object-edit. Create authored wind-animation key drawings for the 2D hand-painted pixel RPG The Unprinted Road. Reference 1 is the EXACT approved static sprite, with its in-game proportions, color, orientation and silhouette. Reference 2 is the same original scene-team painting at higher detail. Produce ONE square 2 by 2 RGBA sprite sheet: four complete, separate views of that same individual plant; one centered in each equal quadrant, an entire isolated plant from highest leaf to lowest root, with at least 10 percent transparent breathing room ALL AROUND every pose. Each quadrant has the same scale, camera and root coordinate; no framing, labels, text, arrow, ground plate, cast shadow, backdrop or neighboring plant. Keep the existing upper-left/front light and painted leaf detail; only redraw bending branches, leaf group overlaps, negative spaces and leaf tips. Never rotate, stretch, mirror, translate or recolor the entire plant. Upper left = accurate relaxed drawing. Upper right = wind onset, a few leading fine branches respond. Lower left = fully developed breeze towards screen RIGHT, canopy tip about 7–9 percent of plant height right, followers catching up. Lower right = fully drawn opposing rebound towards screen LEFT, substantial enough to use as the opposite wind key, with a subtle different delay in each cluster. Draw distinct articulated silhouettes and the underside newly revealed at the tips. Keep the same hard, single-pixel-like detail at the strongest bends. The static trunk/foot and ground contact stay precisely registered across the four cells.\nSpecific movement for this source: This green date palm has a squat patterned brown trunk, long divided fronds and heavy orange date bunches on both sides beneath the crown. Bend the LEFT outer flying frond through its ribs first, then fan the upper leaflets right; the two longest right drooping tips stream an instant later. The heavy dates lag by a much smaller distance. Keep all fruit attached and the diamond trunk rooted.",
+      "breeze_period": 3.06,
+      "gust_duration": 2.32,
+      "locked_below": 0.7,
+      "breeze_strength": 0.54,
+      "branches": [
+        [
+          0.12,
+          0.33,
+          11,
+          -5,
+          -0.059
+        ],
+        [
+          0.29,
+          0.14,
+          8,
+          -4,
+          -0.028
+        ],
+        [
+          0.54,
+          0.08,
+          6,
+          -2,
+          0.003
+        ],
+        [
+          0.78,
+          0.18,
+          9,
+          3,
+          0.029
+        ],
+        [
+          0.89,
+          0.43,
+          12,
+          6,
+          0.07
+        ],
+        [
+          0.32,
+          0.59,
+          3,
+          1,
+          0.081
+        ]
+      ],
+      "stiff_regions": [
+        [
+          0.52,
+          0.52,
+          0.2,
+          0.16,
+          0.74
+        ]
+      ],
+      "key_times": [
+        0.18,
+        0.43,
+        0.76
+      ],
+      "keys_sha256": "b5827deed517d7892c6bc6c93cf8b732f4177205693a38c5d406ab265621577e",
+      "name_zh": "枣椰",
+      "category": "tree"
+    },
+    "desert-east-palm": {
+      "native": "assets/generated/tideward/map_kit/lighting_repaint/objects/desert-east-palm.png",
+      "static_sha256": "4b2402a89d515e410245049406666ebeda8922899bcfb5c7ecbdac6d4fe8fd14",
+      "size": [
+        124,
+        154
+      ],
+      "group": "special-landforms",
+      "cell": 4,
+      "master": "docs/tideward-scene-repaint/masters/special-landforms.png",
+      "master_sha256": "2ecdb1226c8574a494e0761aa59076b56f777da3b3574cf4d2a81c2b168ed9b0",
+      "painted_keys": "keys/desert-east-palm.png",
+      "prompt": "Use case: precise-object-edit. Create authored wind-animation key drawings for the 2D hand-painted pixel RPG The Unprinted Road. Reference 1 is the EXACT approved static sprite, with its in-game proportions, color, orientation and silhouette. Produce ONE square 2 by 2 RGBA sprite sheet: four complete, separate views of that same individual plant; one centered in each equal quadrant, an entire isolated plant from highest leaf to lowest root, with at least 10 percent transparent breathing room ALL AROUND every pose. Each quadrant has the same scale, camera and root coordinate; no framing, labels, text, arrow, ground plate, cast shadow, backdrop or neighboring plant. Keep the existing upper-left/front light and painted leaf detail; only redraw bending branches, leaf group overlaps, negative spaces and leaf tips. Never rotate, stretch, mirror, translate or recolor the entire plant. Upper left = accurate relaxed drawing. Upper right = wind onset, a few leading fine branches respond. Lower left = fully developed breeze towards screen RIGHT, canopy tip about 7–9 percent of plant height right, followers catching up. Lower right = fully drawn opposing rebound towards screen LEFT, substantial enough to use as the opposite wind key, with a subtle different delay in each cluster. Draw distinct articulated silhouettes and the underside newly revealed at the tips. Keep the same hard, single-pixel-like detail at the strongest bends. The static trunk/foot and ground contact stay precisely registered across the four cells.\nSpecific movement for this source: This separate eastern oasis palm has golden olive, broader and more drooping leaves, a thick column with large diamond scales and compact orange clusters. Make the long low-left frond lift from its midrib while the crown apex barely turns; let two right fronds drape downwind at different angles. The shorter date bunches make a tiny delayed pendulum. Match its gold illumination and its own smaller crown. Correction to the transparency of this asset: the background must be entirely empty right up to the jagged palm edges. No white halo, glow, haze, vignette, gradient, drop shadow, cast shadow, diffuse radiance, matte or background color of any kind. Keep the top-down golden leaf paint inside the silhouette only. Raster game cutout with binary-like alpha and no aura; every isolated object is surrounded by genuinely zero-alpha pixels. All four palm tree tips, fronds, bunches, trunk and base fit in each quadrant.",
+      "breeze_period": 2.66,
+      "gust_duration": 2.07,
+      "locked_below": 0.71,
+      "breeze_strength": 0.57,
+      "branches": [
+        [
+          0.1,
+          0.42,
+          10,
+          -6,
+          -0.066
+        ],
+        [
+          0.31,
+          0.2,
+          7,
+          -3,
+          -0.028
+        ],
+        [
+          0.52,
+          0.1,
+          4,
+          -1,
+          0.005
+        ],
+        [
+          0.75,
+          0.2,
+          8,
+          3,
+          0.035
+        ],
+        [
+          0.87,
+          0.49,
+          11,
+          7,
+          0.076
+        ],
+        [
+          0.36,
+          0.57,
+          3,
+          2,
+          0.092
+        ]
+      ],
+      "stiff_regions": [
+        [
+          0.52,
+          0.49,
+          0.18,
+          0.15,
+          0.76
+        ]
+      ],
+      "key_times": [
+        0.16,
+        0.38,
+        0.72
+      ],
+      "keys_sha256": "7b2b8d23b13357a0e4e6f41f58bf4e0b26d66c71022b57454821eb1751da67b0",
+      "name_zh": "沙海东棕榈",
+      "category": "tree"
+    },
+    "needle": {
+      "native": "assets/generated/tideward/map_kit/lighting_repaint/objects/needle.png",
+      "static_sha256": "7bf7c0fe4e50e31e6be62b839153cd804a38f1276b3249392e31f359676948b3",
+      "size": [
+        56,
+        160
+      ],
+      "group": "forest-canopies",
+      "cell": 0,
+      "master": "docs/tideward-scene-repaint/masters/forest-canopies.png",
+      "master_sha256": "2fa9befad68eb3136857e5dea7cef749b712a3fbee9f349922298869ab2bc327",
+      "painted_keys": "keys/needle.png",
+      "prompt": "Use case: precise-object-edit. Create authored wind-animation key drawings for the 2D hand-painted pixel RPG The Unprinted Road. Reference 1 is the EXACT approved static sprite, with its in-game proportions, color, orientation and silhouette. Reference 2 is the same original scene-team painting at higher detail. Produce ONE square 2 by 2 RGBA sprite sheet: four complete, separate views of that same individual plant; one centered in each equal quadrant, an entire isolated plant from highest leaf to lowest root, with at least 10 percent transparent breathing room ALL AROUND every pose. Each quadrant has the same scale, camera and root coordinate; no framing, labels, text, arrow, ground plate, cast shadow, backdrop or neighboring plant. Keep the existing upper-left/front light and painted leaf detail; only redraw bending branches, leaf group overlaps, negative spaces and leaf tips. Never rotate, stretch, mirror, translate or recolor the entire plant. Upper left = accurate relaxed drawing. Upper right = wind onset, a few leading fine branches respond. Lower left = fully developed breeze towards screen RIGHT, canopy tip about 7–9 percent of plant height right, followers catching up. Lower right = fully drawn opposing rebound towards screen LEFT, substantial enough to use as the opposite wind key, with a subtle different delay in each cluster. Draw distinct articulated silhouettes and the underside newly revealed at the tips. Keep the same hard, single-pixel-like detail at the strongest bends. The static trunk/foot and ground contact stay precisely registered across the four cells.\nSpecific movement for this source: This dark forest conifer has a softly tapered, slightly irregular SINGLE leader and a low dense rounded left flank. Let its sunlit upper shoots bow in an oblique sweep while small dark side fans shiver afterwards. Lower half retains its stout, weighted outline and original low fork; preserve the exact top profile.",
+      "breeze_period": 4.48,
+      "gust_duration": 2.91,
+      "locked_below": 0.78,
+      "breeze_strength": 0.46,
+      "branches": [
+        [
+          0.54,
+          0.1,
+          7,
+          -1,
+          -0.052
+        ],
+        [
+          0.35,
+          0.26,
+          5,
+          -2,
+          -0.012
+        ],
+        [
+          0.7,
+          0.39,
+          4,
+          2,
+          0.052
+        ],
+        [
+          0.29,
+          0.53,
+          4,
+          -1,
+          0.007
+        ],
+        [
+          0.6,
+          0.62,
+          2,
+          1,
+          0.069
+        ]
+      ],
+      "stiff_regions": [
+        [
+          0.51,
+          0.66,
+          0.2,
+          0.12,
+          0.59
+        ]
+      ],
+      "key_times": [
+        0.18,
+        0.4,
+        0.69
+      ],
+      "keys_sha256": "2b408d815eed922518b54ae28e11ec9cf7e6a149240dba66bb7c717dcab6a4ae",
+      "name_zh": "针叶树",
+      "category": "tree"
+    },
+    "needle-mirror": {
+      "native": "assets/generated/tideward/map_kit/lighting_repaint/objects/needle-mirror.png",
+      "static_sha256": "6c4462cc918ae067e41f2013f15c4c5f8303efb085438a81c7bea08c119ed41e",
+      "size": [
+        56,
+        160
+      ],
+      "group": "forest-canopies",
+      "cell": 1,
+      "master": "docs/tideward-scene-repaint/masters/forest-canopies.png",
+      "master_sha256": "2fa9befad68eb3136857e5dea7cef749b712a3fbee9f349922298869ab2bc327",
+      "painted_keys": "keys/needle-mirror.png",
+      "prompt": "Use case: precise-object-edit. Create authored wind-animation key drawings for the 2D hand-painted pixel RPG The Unprinted Road. Reference 1 is the EXACT approved static sprite, with its in-game proportions, color, orientation and silhouette. Reference 2 is the same original scene-team painting at higher detail. Produce ONE square 2 by 2 RGBA sprite sheet: four complete, separate views of that same individual plant; one centered in each equal quadrant, an entire isolated plant from highest leaf to lowest root, with at least 10 percent transparent breathing room ALL AROUND every pose. Each quadrant has the same scale, camera and root coordinate; no framing, labels, text, arrow, ground plate, cast shadow, backdrop or neighboring plant. Keep the existing upper-left/front light and painted leaf detail; only redraw bending branches, leaf group overlaps, negative spaces and leaf tips. Never rotate, stretch, mirror, translate or recolor the entire plant. Upper left = accurate relaxed drawing. Upper right = wind onset, a few leading fine branches respond. Lower left = fully developed breeze towards screen RIGHT, canopy tip about 7–9 percent of plant height right, followers catching up. Lower right = fully drawn opposing rebound towards screen LEFT, substantial enough to use as the opposite wind key, with a subtle different delay in each cluster. Draw distinct articulated silhouettes and the underside newly revealed at the tips. Keep the same hard, single-pixel-like detail at the strongest bends. The static trunk/foot and ground contact stay precisely registered across the four cells.\nSpecific movement for this source: A distinct asymmetric two-leader conifer: tall narrow left spike, separate shorter right spike, pronounced low right arm and slim visible stem. The tall spike bends first, the second holds then gives, and the overhanging side arm droops and recovers last. Keep the gap separating the two tops and the low arm visible throughout; preserve this orientation and left-front fixed light.",
+      "breeze_period": 3.83,
+      "gust_duration": 2.7,
+      "locked_below": 0.76,
+      "breeze_strength": 0.52,
+      "branches": [
+        [
+          0.31,
+          0.1,
+          8,
+          -2,
+          -0.073
+        ],
+        [
+          0.65,
+          0.17,
+          6,
+          0,
+          0.033
+        ],
+        [
+          0.29,
+          0.35,
+          5,
+          -1,
+          -0.026
+        ],
+        [
+          0.58,
+          0.39,
+          4,
+          1,
+          0.055
+        ],
+        [
+          0.83,
+          0.63,
+          7,
+          4,
+          0.093
+        ]
+      ],
+      "stiff_regions": [
+        [
+          0.47,
+          0.68,
+          0.12,
+          0.13,
+          0.67
+        ]
+      ],
+      "key_times": [
+        0.14,
+        0.36,
+        0.74
+      ],
+      "keys_sha256": "f2fdb0f959df61e44527d068ffa5b1ad0ced491d7c4b27465e94a8e6aeb94c47",
+      "name_zh": "双梢针叶树",
+      "category": "tree"
+    },
+    "maple-ink": {
+      "native": "assets/generated/tideward/map_kit/lighting_repaint/objects/maple-ink.png",
+      "static_sha256": "56e4b666eed430085917ac5d701f04a24ecd0d051c4f91b9d926c5e2a8c98b35",
+      "size": [
+        160,
+        153
+      ],
+      "group": "forest-canopies",
+      "cell": 2,
+      "master": "docs/tideward-scene-repaint/masters/forest-canopies.png",
+      "master_sha256": "2fa9befad68eb3136857e5dea7cef749b712a3fbee9f349922298869ab2bc327",
+      "painted_keys": "keys/maple-ink.png",
+      "prompt": "Use case: precise-object-edit. Create authored wind-animation key drawings for the 2D hand-painted pixel RPG The Unprinted Road. Reference 1 is the EXACT approved static sprite, with its in-game proportions, color, orientation and silhouette. Reference 2 is the same original scene-team painting at higher detail. Produce ONE square 2 by 2 RGBA sprite sheet: four complete, separate views of that same individual plant; one centered in each equal quadrant, an entire isolated plant from highest leaf to lowest root, with at least 10 percent transparent breathing room ALL AROUND every pose. Each quadrant has the same scale, camera and root coordinate; no framing, labels, text, arrow, ground plate, cast shadow, backdrop or neighboring plant. Keep the existing upper-left/front light and painted leaf detail; only redraw bending branches, leaf group overlaps, negative spaces and leaf tips. Never rotate, stretch, mirror, translate or recolor the entire plant. Upper left = accurate relaxed drawing. Upper right = wind onset, a few leading fine branches respond. Lower left = fully developed breeze towards screen RIGHT, canopy tip about 7–9 percent of plant height right, followers catching up. Lower right = fully drawn opposing rebound towards screen LEFT, substantial enough to use as the opposite wind key, with a subtle different delay in each cluster. Draw distinct articulated silhouettes and the underside newly revealed at the tips. Keep the same hard, single-pixel-like detail at the strongest bends. The static trunk/foot and ground contact stay precisely registered across the four cells.\nSpecific movement for this source: A deep olive woodland maple with a stout solid central trunk, broad dense canopy, yellow-green left-front outward sprays and a heavier dark right bough. The exposed front-left leaf fingers lift at gust onset; the high and wide right edge bends later while the mid-crown gives gently, opening small gaps between boughs. Keep that weight and knotty trunk.",
+      "breeze_period": 5.35,
+      "gust_duration": 3.57,
+      "locked_below": 0.72,
+      "breeze_strength": 0.44,
+      "branches": [
+        [
+          0.16,
+          0.35,
+          7,
+          -3,
+          -0.059
+        ],
+        [
+          0.38,
+          0.19,
+          6,
+          -2,
+          -0.027
+        ],
+        [
+          0.59,
+          0.13,
+          6,
+          0,
+          0.016
+        ],
+        [
+          0.79,
+          0.35,
+          8,
+          3,
+          0.053
+        ],
+        [
+          0.85,
+          0.56,
+          6,
+          3,
+          0.081
+        ],
+        [
+          0.29,
+          0.54,
+          4,
+          -1,
+          0.007
+        ]
+      ],
+      "stiff_regions": [
+        [
+          0.5,
+          0.61,
+          0.17,
+          0.15,
+          0.7
+        ]
+      ],
+      "key_times": [
+        0.21,
+        0.46,
+        0.78
+      ],
+      "keys_sha256": "27f6a2bde1deb35e5d00229c0d93d99b44d172d8d4b22c05c1e55686a40073a1",
+      "name_zh": "墨色枫",
+      "category": "tree"
+    },
+    "maple-ink-mirror": {
+      "native": "assets/generated/tideward/map_kit/lighting_repaint/objects/maple-ink-mirror.png",
+      "static_sha256": "1c4065586c82b9946e2a9e9daa0c9000f1ba12b8f47d1fdb7553bd04174ce884",
+      "size": [
+        160,
+        153
+      ],
+      "group": "forest-canopies",
+      "cell": 3,
+      "master": "docs/tideward-scene-repaint/masters/forest-canopies.png",
+      "master_sha256": "2fa9befad68eb3136857e5dea7cef749b712a3fbee9f349922298869ab2bc327",
+      "painted_keys": "keys/maple-ink-mirror.png",
+      "prompt": "Use case: precise-object-edit. Create authored wind-animation key drawings for the 2D hand-painted pixel RPG The Unprinted Road. Reference 1 is the EXACT approved static sprite, with its in-game proportions, color, orientation and silhouette. Reference 2 is the same original scene-team painting at higher detail. Produce ONE square 2 by 2 RGBA sprite sheet: four complete, separate views of that same individual plant; one centered in each equal quadrant, an entire isolated plant from highest leaf to lowest root, with at least 10 percent transparent breathing room ALL AROUND every pose. Each quadrant has the same scale, camera and root coordinate; no framing, labels, text, arrow, ground plate, cast shadow, backdrop or neighboring plant. Keep the existing upper-left/front light and painted leaf detail; only redraw bending branches, leaf group overlaps, negative spaces and leaf tips. Never rotate, stretch, mirror, translate or recolor the entire plant. Upper left = accurate relaxed drawing. Upper right = wind onset, a few leading fine branches respond. Lower left = fully developed breeze towards screen RIGHT, canopy tip about 7–9 percent of plant height right, followers catching up. Lower right = fully drawn opposing rebound towards screen LEFT, substantial enough to use as the opposite wind key, with a subtle different delay in each cluster. Draw distinct articulated silhouettes and the underside newly revealed at the tips. Keep the same hard, single-pixel-like detail at the strongest bends. The static trunk/foot and ground contact stay precisely registered across the four cells.\nSpecific movement for this source: This exact muted green maple has prominent separated twin main branches creating a large central diamond of negative space, a forked crown and a lower left skirt of leaves. Loaded left and right boughs should compress and expand independently, with the small top crest following the left bough and outer-right skirt catching up late. Preserve the open see-through arch under the crown in all poses, not a filled-in silhouette.",
+      "breeze_period": 4.71,
+      "gust_duration": 3.32,
+      "locked_below": 0.72,
+      "breeze_strength": 0.49,
+      "branches": [
+        [
+          0.13,
+          0.43,
+          7,
+          -3,
+          -0.041
+        ],
+        [
+          0.32,
+          0.23,
+          8,
+          -2,
+          -0.061
+        ],
+        [
+          0.52,
+          0.12,
+          7,
+          -1,
+          0.012
+        ],
+        [
+          0.72,
+          0.22,
+          7,
+          2,
+          0.046
+        ],
+        [
+          0.86,
+          0.48,
+          9,
+          3,
+          0.086
+        ],
+        [
+          0.64,
+          0.55,
+          4,
+          2,
+          0.07
+        ]
+      ],
+      "stiff_regions": [
+        [
+          0.52,
+          0.64,
+          0.19,
+          0.1,
+          0.69
+        ]
+      ],
+      "key_times": [
+        0.17,
+        0.42,
+        0.76
+      ],
+      "keys_sha256": "7690bfe2ac422d7ca9b2a53787ac6c8c0c2d070a24d25932a0dd9df465430eb3",
+      "name_zh": "双枝墨枫",
+      "category": "tree"
+    },
+    "ferns": {
+      "native": "assets/generated/tideward/map_kit/lighting_repaint/objects/ferns.png",
+      "static_sha256": "332430b54787b7073197bb06025f7c73f48920c9ea21de6e92f89eab4093058b",
+      "size": [
+        160,
+        99
+      ],
+      "group": "vegetation",
+      "cell": 4,
+      "master": "docs/tideward-scene-repaint/masters/vegetation.png",
+      "master_sha256": "4679a9fac853cd45f47db1320af87ff192f5eb084857d75ea0628e7f709de983",
+      "painted_keys": "keys/ferns.png",
+      "prompt": "Use case: precise-object-edit. Create authored wind-animation key drawings for the 2D hand-painted pixel RPG The Unprinted Road. Reference 1 is the EXACT approved static sprite, with its in-game proportions, color, orientation and silhouette. Reference 2 is the same original scene-team painting at higher detail. Produce ONE square 2 by 2 RGBA sprite sheet: four complete, separate views of that same individual plant; one centered in each equal quadrant, an entire isolated plant from highest leaf to lowest root, with at least 10 percent transparent breathing room ALL AROUND every pose. Each quadrant has the same scale, camera and root coordinate; no framing, labels, text, arrow, ground plate, cast shadow, backdrop or neighboring plant. Keep the existing upper-left/front light and painted leaf detail; only redraw bending branches, leaf group overlaps, negative spaces and leaf tips. Never rotate, stretch, mirror, translate or recolor the entire plant. Upper left = accurate relaxed drawing. Upper right = wind onset, a few leading fine branches respond. Lower left = fully developed breeze towards screen RIGHT, canopy tip about 7–9 percent of plant height right, followers catching up. Lower right = fully drawn opposing rebound towards screen LEFT, substantial enough to use as the opposite wind key, with a subtle different delay in each cluster. Draw distinct articulated silhouettes and the underside newly revealed at the tips. Keep the same hard, single-pixel-like detail at the strongest bends. The static trunk/foot and ground contact stay precisely registered across the four cells.\nSpecific movement for this source: A low mixed patch: long left-hand fern ribs with fine opposed leaflets, darker rear stems, broad low curled leaves, bright red berry spray on the right. Each rachis arcs, leaflets lag; rear stems move less and the berries barely bob. Keep the full outline including the outermost fern tips, every berry attached, the uneven soil-line fixed.",
+      "breeze_period": 2.48,
+      "gust_duration": 1.77,
+      "locked_below": 0.86,
+      "breeze_strength": 0.49,
+      "branches": [
+        [
+          0.14,
+          0.56,
+          7,
+          -4,
+          -0.078
+        ],
+        [
+          0.29,
+          0.43,
+          6,
+          -3,
+          -0.034
+        ],
+        [
+          0.44,
+          0.23,
+          5,
+          -2,
+          0.006
+        ],
+        [
+          0.66,
+          0.2,
+          3,
+          1,
+          0.039
+        ],
+        [
+          0.8,
+          0.4,
+          3,
+          2,
+          0.067
+        ],
+        [
+          0.57,
+          0.65,
+          3,
+          1,
+          0.049
+        ]
+      ],
+      "stiff_regions": [
+        [
+          0.76,
+          0.5,
+          0.19,
+          0.15,
+          0.7
+        ]
+      ],
+      "key_times": [
+        0.13,
+        0.35,
+        0.71
+      ],
+      "keys_sha256": "f78c9d4ad5f0d0446609e5858b5d95d7a399c328024bd9cf38ec1152a2f9aa28",
+      "name_zh": "浆果蕨丛",
+      "category": "herb"
+    },
+    "flowers": {
+      "native": "assets/generated/tideward/map_kit/lighting_repaint/objects/flowers.png",
+      "static_sha256": "fa500ff5505c868819900920c66b6d96d6b3366f7ea19c89ecdf857b76f3e6aa",
+      "size": [
+        160,
+        96
+      ],
+      "group": "vegetation",
+      "cell": 5,
+      "master": "docs/tideward-scene-repaint/masters/vegetation.png",
+      "master_sha256": "4679a9fac853cd45f47db1320af87ff192f5eb084857d75ea0628e7f709de983",
+      "painted_keys": "keys/flowers.png",
+      "prompt": "Use case: precise-object-edit. Create authored wind-animation key drawings for the 2D hand-painted pixel RPG The Unprinted Road. Reference 1 is the EXACT approved static sprite, with its in-game proportions, color, orientation and silhouette. Reference 2 is the same original scene-team painting at higher detail. Produce ONE square 2 by 2 RGBA sprite sheet: four complete, separate views of that same individual plant; one centered in each equal quadrant, an entire isolated plant from highest leaf to lowest root, with at least 10 percent transparent breathing room ALL AROUND every pose. Each quadrant has the same scale, camera and root coordinate; no framing, labels, text, arrow, ground plate, cast shadow, backdrop or neighboring plant. Keep the existing upper-left/front light and painted leaf detail; only redraw bending branches, leaf group overlaps, negative spaces and leaf tips. Never rotate, stretch, mirror, translate or recolor the entire plant. Upper left = accurate relaxed drawing. Upper right = wind onset, a few leading fine branches respond. Lower left = fully developed breeze towards screen RIGHT, canopy tip about 7–9 percent of plant height right, followers catching up. Lower right = fully drawn opposing rebound towards screen LEFT, substantial enough to use as the opposite wind key, with a subtle different delay in each cluster. Draw distinct articulated silhouettes and the underside newly revealed at the tips. Keep the same hard, single-pixel-like detail at the strongest bends. The static trunk/foot and ground contact stay precisely registered across the four cells.\nSpecific movement for this source: A low wildflower clump with bright yellow daisy heads, tall slim brown seed grasses at the left and a separate right seed plume. Bend each stem at its own rate, let the tallest golden blossom nod after its stalk and the fine tan plume whip a little further. Low basal blades stay grounded; keep flower count, palette and seed-head silhouettes recognizable.",
+      "breeze_period": 3.15,
+      "gust_duration": 2.14,
+      "locked_below": 0.87,
+      "breeze_strength": 0.55,
+      "branches": [
+        [
+          0.16,
+          0.24,
+          8,
+          -3,
+          -0.066
+        ],
+        [
+          0.32,
+          0.39,
+          6,
+          -2,
+          -0.032
+        ],
+        [
+          0.53,
+          0.23,
+          6,
+          0,
+          0.02
+        ],
+        [
+          0.66,
+          0.3,
+          7,
+          2,
+          0.054
+        ],
+        [
+          0.86,
+          0.45,
+          8,
+          3,
+          0.086
+        ],
+        [
+          0.39,
+          0.68,
+          3,
+          1,
+          0.029
+        ]
+      ],
+      "stiff_regions": [],
+      "key_times": [
+        0.17,
+        0.41,
+        0.78
+      ],
+      "keys_sha256": "0eee92ee60e5d3ec39fa543f199d5a3848b9c91e054a199cc811e30def3e8db5",
+      "name_zh": "野花与穗草",
+      "category": "herb"
+    },
+    "wet-low-fern-med": {
+      "native": "assets/generated/tideward/map_kit/lighting_repaint/objects/wet-low-fern-med.png",
+      "static_sha256": "7439e8bddddc2f0893b361a86d7505f0e100f80f83cb1b1e02a5933b22f46a3b",
+      "size": [
+        52,
+        37
+      ],
+      "group": "forest-canopies",
+      "cell": 5,
+      "master": "docs/tideward-scene-repaint/masters/forest-canopies.png",
+      "master_sha256": "2fa9befad68eb3136857e5dea7cef749b712a3fbee9f349922298869ab2bc327",
+      "painted_keys": "keys/wet-low-fern-med.png",
+      "prompt": "Use case: precise-object-edit. Create authored wind-animation key drawings for the 2D hand-painted pixel RPG The Unprinted Road. Reference 1 is the EXACT approved static sprite, with its in-game proportions, color, orientation and silhouette. Reference 2 is the same original scene-team painting at higher detail. Produce ONE square 2 by 2 RGBA sprite sheet: four complete, separate views of that same individual plant; one centered in each equal quadrant, an entire isolated plant from highest leaf to lowest root, with at least 10 percent transparent breathing room ALL AROUND every pose. Each quadrant has the same scale, camera and root coordinate; no framing, labels, text, arrow, ground plate, cast shadow, backdrop or neighboring plant. Keep the existing upper-left/front light and painted leaf detail; only redraw bending branches, leaf group overlaps, negative spaces and leaf tips. Never rotate, stretch, mirror, translate or recolor the entire plant. Upper left = accurate relaxed drawing. Upper right = wind onset, a few leading fine branches respond. Lower left = fully developed breeze towards screen RIGHT, canopy tip about 7–9 percent of plant height right, followers catching up. Lower right = fully drawn opposing rebound towards screen LEFT, substantial enough to use as the opposite wind key, with a subtle different delay in each cluster. Draw distinct articulated silhouettes and the underside newly revealed at the tips. Keep the same hard, single-pixel-like detail at the strongest bends. The static trunk/foot and ground contact stay precisely registered across the four cells.\nSpecific movement for this source: An especially small damp, triangular olive fern patch with two taller curved outer fronds, short dense leaves and a few white star blossoms low right. Use very small arcs, two leader fronds moving at distinct times; only a tiny nod on the white flowers. Its tangled base and dark ground-facing lower edge remain fixed. Preserve sparse white accents at game scale.",
+      "breeze_period": 1.94,
+      "gust_duration": 1.42,
+      "locked_below": 0.8,
+      "breeze_strength": 0.52,
+      "branches": [
+        [
+          0.11,
+          0.56,
+          2.5,
+          -1.8,
+          -0.071
+        ],
+        [
+          0.4,
+          0.37,
+          3,
+          -1,
+          -0.036
+        ],
+        [
+          0.61,
+          0.16,
+          3.5,
+          0,
+          0.013
+        ],
+        [
+          0.83,
+          0.42,
+          2.6,
+          1.1,
+          0.067
+        ],
+        [
+          0.68,
+          0.65,
+          1.5,
+          0.6,
+          0.082
+        ]
+      ],
+      "stiff_regions": [
+        [
+          0.68,
+          0.55,
+          0.15,
+          0.13,
+          0.4
+        ]
+      ],
+      "key_times": [
+        0.12,
+        0.34,
+        0.68
+      ],
+      "keys_sha256": "bb26a18fc1b44d2353338a8609db0e1d6a231e4f764710d98737b6e4e838a77e",
+      "name_zh": "湿岸矮蕨",
+      "category": "herb"
+    }
+  },
+  "generation_tool": "OpenAI ImageGen (built-in)"
+}

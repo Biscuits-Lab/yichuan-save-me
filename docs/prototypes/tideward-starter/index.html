@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>未刊之路 · 外测搭档原型</title>
+  <link rel="stylesheet" href="prototype.css">
+  <script src="prototype.js" defer></script>
+</head>
+<body>
+  <main class="preview">
+    <nav class="preview-nav" aria-label="原型布局">
+      <span class="preview-name">未刊之路 <span>／ 搭档选择原型</span></span>
+      <div class="layouts">
+        <button type="button" data-layout-option="wide" aria-pressed="true">横屏 · 场景对话</button>
+        <button type="button" data-layout-option="handset" aria-pressed="false">竖屏 · 名单</button>
+      </div>
+    </nav>
+
+    <section id="stage" class="stage" tabindex="-1" data-layout="wide" data-screen="choose" data-starter="moss" data-details="false" aria-label="外测搭档选择">
+      <div class="scene" aria-hidden="true">
+        <img src="../../../assets/generated/tideward/studio-stage.png" alt="" class="office">
+        <div class="actor"><span class="shadow"></span><span class="sprite"></span></div>
+      </div>
+
+      <header class="stage-title"><i aria-hidden="true"></i><h1>选一位外测搭档</h1></header>
+
+      <div class="browse" data-show="choose" aria-label="切换搭档">
+        <button type="button" class="carousel arrow-left" data-action="prev" aria-label="上一只"></button>
+        <button type="button" class="carousel arrow-right" data-action="next" aria-label="下一只"></button>
+        <span class="position" aria-hidden="true"><b id="page-number">1</b> / 3</span>
+      </div>
+
+      <div class="dialogue">
+        <div class="dialogue-copy" aria-live="polite" aria-atomic="true">
+          <div class="name-line"><h2 id="subject">糯糯龟</h2><span id="attribute">纸属性</span></div>
+          <p id="description">薄荷纸壳厚实，缩身像糯团。</p>
+        </div>
+
+        <div class="handset-options" data-show="choose" aria-label="候选搭档">
+          <button type="button" data-index="0" aria-pressed="true"><span class="candidate-name">糯糯龟</span><span class="candidate-type paper">纸</span></button>
+          <button type="button" data-index="1" aria-pressed="false"><span class="candidate-name">绒绒蛾</span><span class="candidate-type heat">热</span></button>
+          <button type="button" data-index="2" aria-pressed="false"><span class="candidate-name">泡泡鲵</span><span class="candidate-type cool">冷</span></button>
+        </div>
+
+        <div class="actions" data-show="choose">
+          <button type="button" class="action action-quiet" data-action="detail" aria-pressed="false">详情</button>
+          <button type="button" class="action action-main" data-action="choose">选为搭档</button>
+          <button type="button" class="action action-quiet" data-action="back">返回</button>
+        </div>
+
+        <div class="actions confirm-actions" data-show="confirm" hidden>
+          <button type="button" class="action action-main" data-action="accept" data-current="true">结伴出发</button>
+          <button type="button" class="action action-quiet" data-action="cancel" data-current="false">再看看</button>
+        </div>
+
+        <div class="actions" data-show="picked back" hidden>
+          <button type="button" class="action action-main" data-action="return">重新选择</button>
+        </div>
+      </div>
+    </section>
+
+    <p class="controls" id="controls">← / → 或 4 / 6 切换　·　Enter / 5 确定　·　Esc 返回　·　X 详情</p>
+  </main>
+</body>
+</html>

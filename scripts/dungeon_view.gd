@@ -23,6 +23,14 @@ var item_slots: Array[Dictionary] = []
 var inventory_focus: Dictionary = {}
 var item_context: Dictionary = {}
 var pointer_position := Vector2(-1000, -1000)
+const TITLE_PAPER = preload("res://scripts/tideward_ui.gd")
+const TIDEWARD_DATA = preload("res://scripts/tideward_data.gd")
+const TITLE_VILLAGE = preload("res://assets/generated/tideward/village-title.png")
+const TITLE_PARTNERS := [
+	preload("res://assets/generated/tideward/naiwa.png"),
+	preload("res://assets/generated/tideward/monsters/snow-king.png"),
+	preload("res://assets/generated/tideward/monsters/luo-xiaohei.png"),
+]
 const BG := Color("101922")
 const PANEL := Color("182630")
 const LINE := Color("34464f")
@@ -96,7 +104,10 @@ func _draw() -> void:
 	if game.pad.active and game.state not in ["playing", "ruoyu_unseal"]:
 		var focus: Dictionary = game.pad.focused(menu_entries(), menu_context())
 		if not focus.is_empty():
-			draw_rect(focus.rect.grow(3), GOLD, false, 2.0)
+			if game.state == "title":
+				TITLE_PAPER.paint_focus(self, focus.rect)
+			else:
+				draw_rect(focus.rect.grow(3), GOLD, false, 2.0)
 			if game.state not in ["title", "dialogue", "inventory"]:
 				var hint: String = "方向键选择 · {A} 确认"
 				if game.state not in ["skill", "dead", "won"]:
@@ -686,49 +697,85 @@ func cover_art(rect: Rect2, broken: bool = false) -> void:
 		draw_texture_rect_region(atlas.texture, piece, source, Color.WHITE.lerp(Color("a49b88"), damage * 0.2))
 
 func title_screen() -> void:
-	micro("YICHUAN / PRINCESS RESCUE", Vector2(68, 55), MINT, 9)
-	micro("V " + str(ProjectSettings.get_setting("application/config/version")), Vector2(1138, 55), MUTED, 9)
-	box(Rect2(68, 105, 180, 30), Color("223a36"), Color("45675b"), 15)
-	text("双模式 · 地牢 / 沙盒", Vector2(82, 126), 16, MINT)
-	text("毅川救我", Vector2(63, 222), 74, WHITE, true)
-	text("公主抢救计划", Vector2(68, 273), 35, MINT, true)
-	text("从杨梓亮手里，救回 ChatGPT 公主。", Vector2(70, 324), 22, MUTED)
-	text("七大主题关卡 · 挑战牛来与相扑横纲山田", Vector2(70, 364), 19, GOLD)
-	text("01 选择初始武器", Vector2(70, 418), 18, GOLD, true)
+	var paper = TITLE_PAPER
+	draw_rect(Rect2(0, 0, 1280, 720), paper.BG)
+	draw_line(Vector2(28, 22), Vector2(1252, 22), paper.LINE)
+	draw_line(Vector2(28, 84), Vector2(1252, 84), paper.LINE)
+	paper.paint_panel(self, Rect2(28, 41, 15, 22), paper.INSET, paper.MINT)
+	draw_rect(Rect2(31, 44, 3, 16), paper.MINT)
+	text("毅川救我", Vector2(56, 64), 29, paper.TEXT, true)
+	draw_line(Vector2(193, 41), Vector2(193, 65), paper.LINE)
+	text("主菜单", Vector2(211, 59), 17, paper.MUTED)
+	title_button(Rect2(1082, 34, 170, 39), "游玩指南", "guide", 0, false, game.pad.key("LB", "F1"))
+	var setup := Rect2(28, 100, 380, 544)
+	paper.paint_panel(self, setup, paper.PANEL, paper.LINE)
+	paper.paint_panel(self, setup.grow(-7), paper.PANEL, paper.INSET)
+	text("毅川救我", Vector2(57, 209), 65, paper.TEXT, true)
+	text("选择游戏模式", Vector2(59, 247), 21, paper.MUTED)
+	draw_line(Vector2(57, 384), Vector2(379, 384), paper.LINE)
+	text("地牢出发准备", Vector2(57, 415), 22, paper.TEXT, true)
+	text("初始武器", Vector2(57, 450), 15, paper.MUTED)
 	for i in range(4):
-		var selected: bool = game.selected_weapon == i
-		var rect := Rect2(68 + i * 126, 437, 115, 92)
-		box(rect, Color("253e3c") if selected else PANEL, MINT if selected else LINE, 10)
-		item_icon(game.Data.WEAPONS[i].id, rect.position + Vector2(57, 33), 0.85)
-		center(game.Data.WEAPONS[i].name, rect.position + Vector2(57, 76), 16, MINT if selected else WHITE)
-		buttons.append({"rect":rect, "action":"weapon", "index":i, "state":game.state})
-	for i in range(3):
-		var rect := Rect2(68 + i * 105, 547, 96, 35)
-		box(rect, Color("35433e") if game.difficulty == i else PANEL, GOLD if game.difficulty == i else LINE, 6)
-		center(game.Data.DIFFICULTIES[i].name, rect.get_center() + Vector2(0, 6), 16, GOLD if game.difficulty == i else MUTED)
-		buttons.append({"rect":rect, "action":"difficulty", "index":i, "state":game.state})
-	button(Rect2(68, 602, 316, 58), "来了，去救公主  →", "start", 0, true)
-	button(Rect2(399, 602, 174, 58), "游玩指南 · " + game.pad.key("LB", "F1"), "guide")
-	# A staged illustration communicates the new perspective before the run.
-	box(Rect2(630, 111, 580, 494), Color("1b2b31"), Color("41574e"), 28)
-	tiles(Rect2(648, 130, 544, 456), 0, 128)
-	sprite(game.environment_atlas, 4, Vector2(718, 246), 88)
-	sprite(game.environment_atlas, 5, Vector2(1122, 520), 85)
-	stamp(6, Vector2(885, 386), Vector2.ONE * 274, 0, Color(1, 1, 1, 0.22))
-	hero(Vector2(869, 418), 2.45, Vector2.RIGHT)
-	item_icon("blade", Vector2(1000, 390), 1.8, -0.5 + sin(game.clock) * 0.1)
-	item_icon("pistol", Vector2(735, 390), 1.5, -0.3)
-	item_icon("wand", Vector2(920, 500), 1.4, sin(game.clock) * 0.1)
-	princess(Vector2(1100, 242), 0.8)
-	box(Rect2(1018, 134, 166, 28), Color("2c403b"), MINT, 14)
-	center("救回 ChatGPT 公主", Vector2(1101, 154), 14, MINT)
-	for i in range(3):
-		stamp(7, Vector2(744 + i * 124, 536), Vector2.ONE * 13)
-	micro("MOVE. AUTO ATTACK. FUSE. RESCUE.", Vector2(667, 577), MUTED, 8)
-	button(Rect2(648, 611, 544, 49), "像素旷野 · 2D 沙盒生存  →  " + game.pad.key("Y", "B"), "sandbox")
-	draw_line(Vector2(68, 685), Vector2(1210, 685), LINE)
-	text(game.pad.text("WASD 移动 / 自动攻击 / 空格冲刺", "方向键或左摇杆选择 · {A} 确认"), Vector2(68, 708), 14, MUTED)
-	text("最高累计字节 %d  ·  通关层数 %d / %d" % [game.best_score, game.best_floor, game.Data.FLOOR_COUNT], Vector2(884, 708), 14, MUTED)
+		var weapon: Dictionary = game.Data.WEAPONS[i]
+		var rect := Rect2(57 + i * 81, 459, 76, 77)
+		title_button(rect, "", "weapon", i, false, "", game.selected_weapon == i)
+		item_icon(weapon.id, rect.position + Vector2(38, 29), 0.55)
+		center(weapon.name, rect.position + Vector2(38, 62), 14, paper.TEXT, game.selected_weapon == i)
+	text("难度", Vector2(57, 564), 15, paper.MUTED)
+	for i in range(game.Data.DIFFICULTIES.size()):
+		title_button(Rect2(57 + i * 115, 577, 103, 43), game.Data.DIFFICULTIES[i].name, "difficulty", i, false, "", game.difficulty == i)
+	title_mode(Rect2(426, 551, 407, 93), "动作地牢", "公主抢救计划", "开始地牢", "start", "" if game.pad.active else "Enter")
+	title_mode(Rect2(845, 551, 407, 93), "开放沙盒", "像素旷野", "进入沙盒", "sandbox", game.pad.key("Y", "B"))
+	title_rpg_feature()
+	draw_line(Vector2(28, 657), Vector2(1252, 657), paper.LINE)
+	text(game.pad.text("← → 选择地牢武器   ·   Enter 开始地牢   ·   C 进入 RPG   ·   B 进入沙盒", "方向键或摇杆选择   ·   {A} 确认   ·   {X} 进入 RPG   ·   {Y} 进入沙盒"), Vector2(28, 689), 14, paper.MUTED)
+	var version := "v" + str(ProjectSettings.get_setting("application/config/version"))
+	draw_string(game.font, Vector2(28, 689), version, HORIZONTAL_ALIGNMENT_RIGHT, 1224, 14, paper.MUTED)
+
+func title_rpg_feature() -> void:
+	var paper = TITLE_PAPER
+	var rect := Rect2(426, 100, 826, 438)
+	draw_texture_rect_region(TITLE_VILLAGE, rect, Rect2(0, 56, 768, rect.size.y * 768.0 / rect.size.x))
+	for i in range(31):
+		var opacity := lerpf(0.85, 0.0, smoothstep(0.0, 1.0, i / 30.0))
+		draw_rect(Rect2(rect.position.x + i * 22, rect.position.y, 22, rect.size.y), Color(0.12, 0.16, 0.13, opacity))
+	paper.trim_art(self, rect, paper.BG)
+	text("伙伴收集 RPG", Vector2(459, 163), 19, Color("e8ebc9"), true)
+	text(TIDEWARD_DATA.MODE_NAME, Vector2(455, 232), 55, paper.BRIGHT, true)
+	text("从归档村出发，追查外测断线，找回最早的路图。", Vector2(459, 270), 19, paper.BRIGHT)
+	var button_rect := Rect2(460, 306, 203, 49)
+	title_button(button_rect, "选择存档", "tideward", 0, true, game.pad.key("X", "C"))
+	var frame := int(game.clock * 2.3) % 2
+	for i in range(TITLE_PARTNERS.size()):
+		var width := [136.0, 210.0, 136.0][i] as float
+		var foot := Vector2([922, 1056, 1195][i], 506)
+		var dest := Rect2(foot - Vector2(width * 0.53, width * 0.68), Vector2(width, width * 88 / 112))
+		draw_texture_rect_region(TITLE_PARTNERS[i], dest, Rect2(frame * 112, 0, 112, 88))
+
+func title_mode(rect: Rect2, kind: String, name: String, label: String, action: String, shortcut: String) -> void:
+	var paper = TITLE_PAPER
+	paper.paint_panel(self, rect, paper.PANEL, paper.LINE)
+	text(kind, rect.position + Vector2(16, 31), 13, paper.MUTED, true)
+	text(name, rect.position + Vector2(16, 62), 21, paper.TEXT, true)
+	title_button(Rect2(rect.end.x - 164, rect.position.y + 25, 147, 42), label, action, 0, false, shortcut)
+
+func title_button(rect: Rect2, label: String, action: String, index: int, primary: bool, shortcut: String, selected: bool = false) -> void:
+	var paper = TITLE_PAPER
+	var hover: bool = not game.pad.active and rect.has_point(get_global_mouse_position())
+	var fill: Color = paper.MINT if primary else (paper.INSET if hover or selected else paper.PANEL)
+	paper.paint_panel(self, rect, fill, paper.MINT if primary or selected or hover else paper.LINE)
+	draw_line(rect.end - Vector2(rect.size.x - 5, 2), rect.end - Vector2(5, 2), Color(paper.TEXT, 0.17), 2)
+	if not label.is_empty():
+		var color: Color = paper.BRIGHT if primary else paper.TEXT
+		var width: float = game.bold.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x
+		var cap: float = (maxf(23, game.font.get_string_size(shortcut, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x + 10) + 9) if not shortcut.is_empty() else 0.0
+		var midpoint := rect.get_center()
+		center(label, midpoint + Vector2(-cap / 2, 6), 16, color, true)
+		if cap > 0:
+			var key := Rect2(midpoint.x + (width - cap) / 2 + 9, midpoint.y - 11, cap - 9, 22)
+			paper.paint_panel(self, key, fill, color)
+			center(shortcut, key.get_center() + Vector2(0, 4), 12, color)
+	buttons.append({"rect": rect, "action": action, "index": index, "state": game.state, "primary": action == "start"})
 
 func arena() -> void:
 	var player_p: Vector2 = game.render_position(game.player, game.previous_player)
@@ -1431,6 +1478,7 @@ func click(p: Vector2) -> void:
 			continue
 		match entry.action:
 			"sandbox": game.start_sandbox()
+			"tideward": game.start_tideward()
 			"weapon": game.selected_weapon = entry.index
 			"difficulty": game.difficulty = entry.index
 			"start", "restart": game.start_run()

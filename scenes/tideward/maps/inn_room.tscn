@@ -1,0 +1,686 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/indoor_grounds/inn_room.png" id="ground"]
+[ext_resource type="Script" path="res://scripts/tideward_map_element.gd" id="element"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/props/counter.png" id="art_counter"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/props/beds.png" id="art_beds"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/props/bookshelf.png" id="art_bookshelf"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/props/lens.png" id="art_lens"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/props/wall_wood.png" id="art_wall_wood"]
+
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/indoor_grounds/doorways/inn_door.png" id="building_door"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/indoor_grounds/furniture/settee.png" id="furn_settee"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/indoor_grounds/furniture/breakfast.png" id="furn_breakfast"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/indoor_grounds/furniture/washstand.png" id="furn_washstand"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/indoor_grounds/furniture/planters.png" id="furn_planters"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/indoor_grounds/furniture/guest_screen.png" id="furn_guest_screen"]
+
+[node name="InnRoom" type="Node2D"]
+texture_filter = 1
+
+[node name="Ground" type="Sprite2D" parent="."]
+z_index = -4
+position = Vector2(-64, -40)
+texture = ExtResource("ground")
+centered = false
+
+[node name="Walkable" type="Node2D" parent="."]
+visible = false
+z_index = 4
+
+[node name="Floor1" type="Polygon2D" parent="Walkable"]
+color = Color(0.25, 0.89, 0.44, 0.36)
+polygon = PackedVector2Array(88, 184, 944, 184, 944, 438, 88, 438)
+
+[node name="Exit" type="Polygon2D" parent="Walkable"]
+color = Color(0.25, 0.89, 0.44, 0.36)
+polygon = PackedVector2Array(339, 394, 429, 394, 429, 468, 339, 468)
+
+[node name="Elements" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="InnCounter" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(211, 219)
+scale = Vector2(0.75625, 0.35043)
+texture = ExtResource("art_counter")
+centered = false
+offset = Vector2(-80, -117)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-70.4, -37.097309, 70.4, -37.097309, 70.4, 2.853639, -70.4, 2.853639)])
+
+[node name="Beds" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(529, 220)
+scale = Vector2(0.5875, 0.479357)
+texture = ExtResource("art_beds")
+centered = false
+offset = Vector2(-80, -122)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-76.8, -81.358916, 76.8, -81.358916, 76.8, 2.086126, -76.8, 2.086126)])
+
+[node name="InnShelf" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(393, 174)
+scale = Vector2(0.433336, 0.35625)
+texture = ExtResource("art_bookshelf")
+centered = false
+offset = Vector2(-75.5, -160)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-65.999639, -39.298246, 65.999639, -39.298246, 65.999639, 2.807018, -65.999639, 2.807018)])
+
+[node name="BrassHearth" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(674, 209)
+scale = Vector2(0.273434, 0.3375)
+texture = ExtResource("art_lens")
+centered = false
+offset = Vector2(-64, -160)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-56.320721, -32.592593, 56.320721, -32.592593, 56.320721, 2.962963, -56.320721, 2.962963)])
+
+[node name="NorthWall1" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(95, 114)
+scale = Vector2(1, 1.73077)
+texture = ExtResource("art_wall_wood")
+centered = false
+offset = Vector2(-32, -26)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -4.62222, 32, -4.62222, 32, 1.15556, -32, 1.15556)])
+
+[node name="NorthWall2" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(159, 114)
+scale = Vector2(1, 1.73077)
+texture = ExtResource("art_wall_wood")
+centered = false
+offset = Vector2(-32, -26)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -4.62222, 32, -4.62222, 32, 1.15556, -32, 1.15556)])
+
+[node name="NorthWall3" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(223, 114)
+scale = Vector2(1, 1.73077)
+texture = ExtResource("art_wall_wood")
+centered = false
+offset = Vector2(-32, -26)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -4.62222, 32, -4.62222, 32, 1.15556, -32, 1.15556)])
+
+[node name="NorthWall4" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(287, 114)
+scale = Vector2(1, 1.73077)
+texture = ExtResource("art_wall_wood")
+centered = false
+offset = Vector2(-32, -26)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -4.62222, 32, -4.62222, 32, 1.15556, -32, 1.15556)])
+
+[node name="NorthWall5" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(351, 114)
+scale = Vector2(1, 1.73077)
+texture = ExtResource("art_wall_wood")
+centered = false
+offset = Vector2(-32, -26)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -4.62222, 32, -4.62222, 32, 1.15556, -32, 1.15556)])
+
+[node name="NorthWall6" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(415, 114)
+scale = Vector2(1, 1.73077)
+texture = ExtResource("art_wall_wood")
+centered = false
+offset = Vector2(-32, -26)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -4.62222, 32, -4.62222, 32, 1.15556, -32, 1.15556)])
+
+[node name="NorthWall7" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(479, 114)
+scale = Vector2(1, 1.73077)
+texture = ExtResource("art_wall_wood")
+centered = false
+offset = Vector2(-32, -26)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -4.62222, 32, -4.62222, 32, 1.15556, -32, 1.15556)])
+
+[node name="NorthWall8" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(543, 114)
+scale = Vector2(1, 1.73077)
+texture = ExtResource("art_wall_wood")
+centered = false
+offset = Vector2(-32, -26)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -4.62222, 32, -4.62222, 32, 1.15556, -32, 1.15556)])
+
+[node name="NorthWall9" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(607, 114)
+scale = Vector2(1, 1.73077)
+texture = ExtResource("art_wall_wood")
+centered = false
+offset = Vector2(-32, -26)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -4.62222, 32, -4.62222, 32, 1.15556, -32, 1.15556)])
+
+[node name="NorthWall10" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(671, 114)
+scale = Vector2(1, 1.73077)
+texture = ExtResource("art_wall_wood")
+centered = false
+offset = Vector2(-32, -26)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -4.62222, 32, -4.62222, 32, 1.15556, -32, 1.15556)])
+
+[node name="NorthWall11" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(708, 114)
+scale = Vector2(1, 1.73077)
+texture = ExtResource("art_wall_wood")
+centered = false
+offset = Vector2(-5, -26)
+region_enabled = true
+region_rect = Rect2(0, 0, 10, 26)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-5, -4.62222, 5, -4.62222, 5, 1.15556, -5, 1.15556)])
+
+[node name="WestWall1" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(63, 140)
+scale = Vector2(1, 0.96154)
+rotation = 1.5708
+texture = ExtResource("art_wall_wood")
+centered = false
+offset = Vector2(-32, -26)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -8.32, 32, -8.32, 32, 2.08, -32, 2.08)])
+
+[node name="WestWall2" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(63, 204)
+scale = Vector2(1, 0.96154)
+rotation = 1.5708
+texture = ExtResource("art_wall_wood")
+centered = false
+offset = Vector2(-32, -26)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -8.32, 32, -8.32, 32, 2.08, -32, 2.08)])
+
+[node name="WestWall3" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(63, 268)
+scale = Vector2(1, 0.96154)
+rotation = 1.5708
+texture = ExtResource("art_wall_wood")
+centered = false
+offset = Vector2(-32, -26)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -8.32, 32, -8.32, 32, 2.08, -32, 2.08)])
+
+[node name="WestWall4" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(63, 332)
+scale = Vector2(1, 0.96154)
+rotation = 1.5708
+texture = ExtResource("art_wall_wood")
+centered = false
+offset = Vector2(-32, -26)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -8.32, 32, -8.32, 32, 2.08, -32, 2.08)])
+
+[node name="WestWall5" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(63, 396)
+scale = Vector2(1, 0.96154)
+rotation = 1.5708
+texture = ExtResource("art_wall_wood")
+centered = false
+offset = Vector2(-32, -26)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -8.32, 32, -8.32, 32, 2.08, -32, 2.08)])
+
+[node name="WestWall6" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(63, 439)
+scale = Vector2(1, 0.96154)
+rotation = 1.5708
+texture = ExtResource("art_wall_wood")
+centered = false
+offset = Vector2(-11, -26)
+region_enabled = true
+region_rect = Rect2(0, 0, 22, 26)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-11, -8.32, 11, -8.32, 11, 2.08, -11, 2.08)])
+
+[node name="EastWall1" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(969, 418)
+scale = Vector2(1, 0.96154)
+rotation = -1.5708
+texture = ExtResource("art_wall_wood")
+centered = false
+offset = Vector2(-32, -26)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -8.32, 32, -8.32, 32, 2.08, -32, 2.08)])
+
+[node name="EastWall2" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(969, 354)
+scale = Vector2(1, 0.96154)
+rotation = -1.5708
+texture = ExtResource("art_wall_wood")
+centered = false
+offset = Vector2(-32, -26)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -8.32, 32, -8.32, 32, 2.08, -32, 2.08)])
+
+[node name="EastWall3" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(969, 290)
+scale = Vector2(1, 0.96154)
+rotation = -1.5708
+texture = ExtResource("art_wall_wood")
+centered = false
+offset = Vector2(-32, -26)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -8.32, 32, -8.32, 32, 2.08, -32, 2.08)])
+
+[node name="EastWall4" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(969, 226)
+scale = Vector2(1, 0.96154)
+rotation = -1.5708
+texture = ExtResource("art_wall_wood")
+centered = false
+offset = Vector2(-32, -26)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -8.32, 32, -8.32, 32, 2.08, -32, 2.08)])
+
+[node name="EastWall5" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(969, 162)
+scale = Vector2(1, 0.96154)
+rotation = -1.5708
+texture = ExtResource("art_wall_wood")
+centered = false
+offset = Vector2(-32, -26)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -8.32, 32, -8.32, 32, 2.08, -32, 2.08)])
+
+[node name="EastWall6" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(969, 119)
+scale = Vector2(1, 0.96154)
+rotation = -1.5708
+texture = ExtResource("art_wall_wood")
+centered = false
+offset = Vector2(-11, -26)
+region_enabled = true
+region_rect = Rect2(0, 0, 22, 26)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-11, -8.32, 11, -8.32, 11, 2.08, -11, 2.08)])
+
+[node name="SouthWestWall1" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(95, 446)
+scale = Vector2(1, 0.96154)
+texture = ExtResource("art_wall_wood")
+centered = false
+offset = Vector2(-32, -26)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -8.32, 32, -8.32, 32, 2.08, -32, 2.08)])
+
+[node name="SouthWestWall2" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(159, 446)
+scale = Vector2(1, 0.96154)
+texture = ExtResource("art_wall_wood")
+centered = false
+offset = Vector2(-32, -26)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -8.32, 32, -8.32, 32, 2.08, -32, 2.08)])
+
+[node name="SouthWestWall3" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(223, 446)
+scale = Vector2(1, 0.96154)
+texture = ExtResource("art_wall_wood")
+centered = false
+offset = Vector2(-32, -26)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -8.32, 32, -8.32, 32, 2.08, -32, 2.08)])
+
+[node name="SouthWestWall4" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(287, 446)
+scale = Vector2(1, 0.96154)
+texture = ExtResource("art_wall_wood")
+centered = false
+offset = Vector2(-32, -26)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -8.32, 32, -8.32, 32, 2.08, -32, 2.08)])
+
+[node name="SouthWestWall5" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(329, 446)
+scale = Vector2(1, 0.96154)
+texture = ExtResource("art_wall_wood")
+centered = false
+offset = Vector2(-10, -26)
+region_enabled = true
+region_rect = Rect2(0, 0, 20, 26)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-10, -8.32, 10, -8.32, 10, 2.08, -10, 2.08)])
+
+[node name="SouthEastWall1" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(461, 446)
+scale = Vector2(1, 0.96154)
+texture = ExtResource("art_wall_wood")
+centered = false
+offset = Vector2(-32, -26)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -8.32, 32, -8.32, 32, 2.08, -32, 2.08)])
+
+[node name="SouthEastWall2" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(525, 446)
+scale = Vector2(1, 0.96154)
+texture = ExtResource("art_wall_wood")
+centered = false
+offset = Vector2(-32, -26)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -8.32, 32, -8.32, 32, 2.08, -32, 2.08)])
+
+[node name="SouthEastWall3" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(589, 446)
+scale = Vector2(1, 0.96154)
+texture = ExtResource("art_wall_wood")
+centered = false
+offset = Vector2(-32, -26)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -8.32, 32, -8.32, 32, 2.08, -32, 2.08)])
+
+[node name="SouthEastWall4" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(653, 446)
+scale = Vector2(1, 0.96154)
+texture = ExtResource("art_wall_wood")
+centered = false
+offset = Vector2(-32, -26)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -8.32, 32, -8.32, 32, 2.08, -32, 2.08)])
+
+[node name="SouthEastWall5" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(699, 446)
+scale = Vector2(1, 0.96154)
+texture = ExtResource("art_wall_wood")
+centered = false
+offset = Vector2(-14, -26)
+region_enabled = true
+region_rect = Rect2(0, 0, 28, 26)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-14, -8.32, 14, -8.32, 14, 2.08, -14, 2.08)])
+
+[node name="ExitFrame" type="Sprite2D" parent="Elements"]
+z_index = 2
+position = Vector2(384, 467)
+scale = Vector2(0.592, 0.749999)
+texture = ExtResource("building_door")
+centered = false
+offset = Vector2(-125, -113)
+script = ExtResource("element")
+draw_order = 2
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-116, -10, -77, -10, -77, 1, -116, 1), PackedVector2Array(77, -10, 116, -10, 116, 1, 77, 1)])
+
+[node name="EastWingNorth1" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(745, 114)
+scale = Vector2(1, 1.73077)
+texture = ExtResource("art_wall_wood")
+centered = false
+offset = Vector2(-32, -26)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -4.62222, 32, -4.62222, 32, 1.15556, -32, 1.15556)])
+
+[node name="EastWingNorth2" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(809, 114)
+scale = Vector2(1, 1.73077)
+texture = ExtResource("art_wall_wood")
+centered = false
+offset = Vector2(-32, -26)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -4.62222, 32, -4.62222, 32, 1.15556, -32, 1.15556)])
+
+[node name="EastWingNorth3" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(873, 114)
+scale = Vector2(1, 1.73077)
+texture = ExtResource("art_wall_wood")
+centered = false
+offset = Vector2(-32, -26)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -4.62222, 32, -4.62222, 32, 1.15556, -32, 1.15556)])
+
+[node name="EastWingNorth4" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(937, 114)
+scale = Vector2(1, 1.73077)
+texture = ExtResource("art_wall_wood")
+centered = false
+offset = Vector2(-32, -26)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -4.62222, 32, -4.62222, 32, 1.15556, -32, 1.15556)])
+
+[node name="EastWingSouth1" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(745, 446)
+scale = Vector2(1, 0.96154)
+texture = ExtResource("art_wall_wood")
+centered = false
+offset = Vector2(-32, -26)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -8.32, 32, -8.32, 32, 2.08, -32, 2.08)])
+
+[node name="EastWingSouth2" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(809, 446)
+scale = Vector2(1, 0.96154)
+texture = ExtResource("art_wall_wood")
+centered = false
+offset = Vector2(-32, -26)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -8.32, 32, -8.32, 32, 2.08, -32, 2.08)])
+
+[node name="EastWingSouth3" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(873, 446)
+scale = Vector2(1, 0.96154)
+texture = ExtResource("art_wall_wood")
+centered = false
+offset = Vector2(-32, -26)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -8.32, 32, -8.32, 32, 2.08, -32, 2.08)])
+
+[node name="EastWingSouth4" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(937, 446)
+scale = Vector2(1, 0.96154)
+texture = ExtResource("art_wall_wood")
+centered = false
+offset = Vector2(-32, -26)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -8.32, 32, -8.32, 32, 2.08, -32, 2.08)])
+
+[node name="EastGuestBeds" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(770, 222)
+scale = Vector2(0.5875, 0.479357)
+texture = ExtResource("art_beds")
+centered = false
+offset = Vector2(-80, -122)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-76.8, -81.358916, 76.8, -81.358916, 76.8, 2.086126, -76.8, 2.086126)])
+
+[node name="ReadingSettee" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(125, 304)
+scale = Vector2(0.34375, 0.246575)
+texture = ExtResource("furn_settee")
+centered = false
+offset = Vector2(-96, -140.89)
+script = ExtResource("element")
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-84.48, -60.8333, 84.48, -60.8333, 84.48, 4.055553, -84.48, 4.055553)])
+draw_order = 1
+
+[node name="BreakfastTable" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(231, 351)
+scale = Vector2(0.317708, 0.225806)
+texture = ExtResource("furn_breakfast")
+centered = false
+offset = Vector2(-96, -149.575)
+script = ExtResource("element")
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-84.48, -84.142839, 84.48, -84.142839, 84.48, 4.42857, -84.48, 4.42857)])
+draw_order = 1
+
+[node name="GuestWashstand" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(859, 219)
+scale = Vector2(0.251462, 0.197916)
+texture = ExtResource("furn_washstand")
+centered = false
+offset = Vector2(-85.5, -185.28)
+script = ExtResource("element")
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-75.239934, -60.63164, 75.239934, -60.63164, 75.239934, 5.052637, -75.239934, 5.052637)])
+draw_order = 1
+
+[node name="WelcomeFlowers" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(478, 428)
+scale = Vector2(0.223958, 0.189189)
+texture = ExtResource("furn_planters")
+centered = false
+offset = Vector2(-96, -142.82)
+script = ExtResource("element")
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-84.48, -52.857111, 84.48, -52.857111, 84.48, 5.285711, -84.48, 5.285711)])
+draw_order = 1
+
+[node name="GuestScreen" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(732, 283)
+scale = Vector2(0.473958, 0.477777)
+texture = ExtResource("furn_guest_screen")
+centered = false
+offset = Vector2(-96, -86.85)
+script = ExtResource("element")
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-84.48, -16.744198, 84.48, -16.744198, 84.48, 2.093025, -84.48, 2.093025)])
+draw_order = 1

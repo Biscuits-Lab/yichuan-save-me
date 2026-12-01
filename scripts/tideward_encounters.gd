@@ -1,0 +1,66 @@
+extends RefCounted
+
+const Data = preload("res://scripts/tideward_data.gd")
+const World = preload("res://scripts/tideward_world.gd")
+
+const RARITIES := ["常见", "稀有", "史诗", "传说"]
+const PHASES := [
+	{"chapter": World.Chapter.COMPLETE, "name": "表世界通关", "weights": [58, 27, 12, 3]},
+	{"chapter": World.Chapter.MINE, "name": "航标已点亮", "weights": [66, 25, 8, 1]},
+	{"chapter": World.Chapter.OASIS, "name": "林间通路已恢复", "weights": [74, 22, 4, 0]},
+	{"chapter": World.Chapter.BRIEFING, "name": "外测初期", "weights": [84, 16, 0, 0]},
+]
+
+static func phase(chapter: int) -> Dictionary:
+	for milestone in PHASES:
+		if chapter >= milestone.chapter:
+			return milestone
+	return PHASES.back()
+
+static func levels(zone: String, chapter: int) -> Vector2i:
+	var span: Vector2i = World.WILD[zone].levels
+	if chapter == World.Chapter.FOREST:
+		span.y = mini(span.y, 3)
+	return span
+
+static func table(zone: String, chapter: int, inner_step: int) -> Array[Dictionary]:
+	var rows: Array[Dictionary] = []
+	if zone not in World.WILD or not World.map_open(zone, chapter, inner_step):
+		return rows
+	var habitat: Dictionary = World.WILD[zone]
+	var weights: Array = phase(chapter).weights.duplicate()
+	var local_weights: Dictionary = habitat.get("weights", {})
+	var groups := [[], [], [], []]
+	for id in habitat.pets:
+		groups[RARITIES.find(Data.rarity(id))].append(id)
+	# If a habitat has no species in a rarity, its share goes to the next lower rarity.
+	for tier in range(RARITIES.size() - 1, 0, -1):
+		if groups[tier].is_empty():
+			weights[tier - 1] += weights[tier]
+			weights[tier] = 0
+	for tier in range(RARITIES.size()):
+		if weights[tier] <= 0:
+			continue
+		var total := 0
+		for id in groups[tier]:
+			total += int(local_weights.get(id, 1))
+		for id in groups[tier]:
+			var weight: int = local_weights.get(id, 1)
+			rows.append({"id": id, "rarity": RARITIES[tier], "percent": float(weights[tier] * weight) / total})
+	return rows
+
+static func choose(rows: Array[Dictionary], rng: RandomNumberGenerator) -> String:
+	var ticket := rng.randf() * 100.0
+	for row in rows:
+		ticket -= row.percent
+		if ticket < 0.0:
+			return row.id
+	return "" if rows.is_empty() else rows.back().id
+
+static func rarity_shares(rows: Array[Dictionary]) -> Dictionary:
+	var shares := {}
+	for rarity in RARITIES:
+		shares[rarity] = 0.0
+	for row in rows:
+		shares[row.rarity] += row.percent
+	return shares

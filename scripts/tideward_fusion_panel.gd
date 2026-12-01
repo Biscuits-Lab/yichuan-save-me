@@ -1,0 +1,67 @@
+extends RefCounted
+
+const UI = preload("res://scripts/tideward_ui.gd")
+const Data = preload("res://scripts/tideward_data.gd")
+const SHEET := Rect2(234, 139, 812, 442)
+const PORTRAIT := Rect2(258, 245, 220, 268)
+const PROMOTION := Rect2(495, 245, 527, 125)
+const RESERVES := Rect2(495, 385, 527, 128)
+
+var ui: Node2D
+var game: Node
+
+func _init(surface: Node2D) -> void:
+	ui = surface
+	game = ui.game
+
+func draw() -> void:
+	ui.paper_sheet(SHEET)
+	ui.write("升星觉醒", Vector2(257, 155), 30, UI.TEXT, true)
+	ui.close_button(Rect2(907, 158, 115, 35), "返回")
+	ui.write("融合一只同种、同星的后备伙伴，最高可升至 %d 星。" % Data.MAX_STARS, Vector2(258, 203), 16, UI.MUTED)
+	ui.draw_line(Vector2(258, 231), Vector2(1022, 231), UI.LINE)
+	var id: String = game.fusion_id
+	var member: Dictionary = game.party[game.member_index(id)]
+	draw_portrait(member)
+	draw_promotion(member)
+	draw_reserves(id, member.stars)
+	var line: String = game.fusion_line
+	ui.write("砸开鸡窝产出的奶蛋，可获得重复伙伴作为后备。" if line.is_empty() else line, Vector2(258, 536), 15, UI.MUTED if line.is_empty() else UI.GOLD)
+
+func draw_portrait(member: Dictionary) -> void:
+	var spec := Data.creature(member.id)
+	ui.panel(PORTRAIT, UI.PANEL, UI.LINE)
+	var stage := Rect2(267, 254, 202, 139)
+	ui.draw_rect(stage, UI.TYPE_PAPER[spec.type])
+	var frame := int(game.clock * 2.8) % 2
+	ui.sprite(ui.creature_atlas(member.id), frame, stage.get_center() + Vector2(0, 44), 1.65)
+	ui.write(spec.name, Vector2(270, 403), 21, UI.TEXT, true)
+	ui.rarity_tag(member.id, Rect2(409, 406, 57, 24))
+	var stars := int(member.stars)
+	ui.write("★".repeat(stars) + "☆".repeat(Data.MAX_STARS - stars), Vector2(271, 438), 23, UI.GOLD, true)
+	ui.write("Lv.%d · 强化 +%d" % [member.level, member.rank], Vector2(271, 476), 14, UI.MUTED)
+
+func draw_promotion(member: Dictionary) -> void:
+	ui.panel(PROMOTION, UI.INSET, UI.LINE)
+	var stars: int = member.stars
+	var maxed := stars >= Data.MAX_STARS
+	var blocker: String = game.promote_blocker()
+	var hp := Data.max_hp(member)
+	var power := Data.power(member)
+	var stats := "体力上限 %d  ·  攻击 %d" % [hp, power] if maxed else "体力上限 %d → %d  ·  攻击 %d → %d" % [hp, hp + Data.STAR_HP, power, power + Data.STAR_POWER]
+	ui.write("伙伴升星", Vector2(512, 257), 20, UI.TEXT, true)
+	ui.write(stats, Vector2(512, 294), 16, UI.GOLD)
+	ui.write("消耗一只同种 %d 星后备" % stars if blocker.is_empty() else blocker, Vector2(512, 335), 14, UI.MUTED)
+	ui.button(Rect2(854, 271, 151, 40), "已满星" if maxed else "升至 %d 星" % (stars + 1), "fuse_partner", 0, true, "", blocker.is_empty())
+
+func draw_reserves(id: String, stars: int) -> void:
+	ui.panel(RESERVES, UI.PANEL, UI.LINE)
+	ui.write("同种后备伙伴", Vector2(512, 397), 20, UI.TEXT, true)
+	for i in range(Data.MAX_STARS - 1):
+		var rank := i + 1
+		var badge := Rect2(512 + 123 * i, 435, 111, 28)
+		ui.panel(badge, UI.INSET)
+		ui.centered("%d 星  × %d" % [rank, game.reserve_count(id, rank)], badge, 15, UI.GOLD if stars == rank else UI.MUTED, stars == rank)
+	var blocker: String = game.reserve_fuse_blocker()
+	ui.write("两只 1 星后备融合为一只 2 星后备" if blocker.is_empty() else blocker, Vector2(512, 477), 14, UI.MUTED)
+	ui.button(Rect2(854, 425, 151, 40), "融合 2 星后备", "fuse_reserves", 0, not game.promote_blocker().is_empty(), "", blocker.is_empty())

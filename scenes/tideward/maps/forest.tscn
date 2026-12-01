@@ -1,0 +1,3961 @@
+[gd_scene load_steps=190 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_g1_r02/forest-ground-r02.png" id="ground"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/lighting_repaint/joins/to_village_west.png" id="join_to_village_west"]
+
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/lighting_repaint/joins/to_relay.png" id="join_to_relay"]
+
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/lighting_repaint/joins/to_desert.png" id="join_to_desert"]
+
+[ext_resource type="Script" path="res://scripts/tideward_map_element.gd" id="element"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/props/crates.png" id="art_crates"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/props/lantern.png" id="art_lantern"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/props/flowers.png" id="art_flowers"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/props/moss_cliff.png" id="art_moss_cliff"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/props/ferns.png" id="art_ferns"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/waypoint.png" id="art_waypoint"]
+
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_g2_clean_v01/bend-fall-clean.png" id="r08_bend_sill"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/inner/contact_shadow.png" id="r08_contact"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/pilot_fogfir_painted_r08/current-rock.png" id="r08_current_rock"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_g2_clean_v01/west-fall-clean.png" id="r08_west_sill"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/pilot_fogfir_painted_r08/wet-spring-shelf.png" id="r08_wet_spring_shelf"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/pilot_fogfir_light_r07/cast-broad.png" id="rl7_cast_broad"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/pilot_fogfir_light_r07/cast-needle.png" id="rl7_cast_needle"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/pilot_fogfir_light_r07/maple-ink.png" id="rl7_maple_ink"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/pilot_fogfir_light_r07/maple-ink-mirror.png" id="rl7_maple_ink_mirror"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/pilot_fogfir_light_r07/needle.png" id="rl7_needle"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/pilot_fogfir_light_r07/needle-mirror.png" id="rl7_needle_mirror"]
+
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/pilot_fogfir_light_r07/maple-olive-edge-mirror.png" id="rl7_maple_olive_edge_mirror"]
+
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/pilot_fogfir_painted_r08/spring-rim-shelf.png" id="r08_spring_rim_shelf"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/pilot_fogfir_painted_r08/spring-rim-side.png" id="r08_spring_rim_side"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/pilot_fogfir_painted_r08/spring-rim-scree.png" id="r08_spring_rim_scree"]
+
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/pilot_fogfir_painted_r08/east-natural-stone-lip.png" id="r08_east_natural_lip"]
+
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/sunlit-low-fern-small.png" id="v01_sunlit-low-fern-small"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/wet-low-fern-med.png" id="v01_wet-low-fern-med"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/dark-fringe-rasp-leaf.png" id="v01_dark-fringe-rasp-leaf"]
+
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_bankcypress.png" id="b04_light_bankcypress"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_borderscenery02.png" id="b04_light_borderscenery02"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_borderscenery03.png" id="b04_light_borderscenery03"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_borderscenery04.png" id="b04_light_borderscenery04"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_borderscenery05.png" id="b04_light_borderscenery05"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_borderscenery07.png" id="b04_light_borderscenery07"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_borderscenery09.png" id="b04_light_borderscenery09"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_borderscenery10.png" id="b04_light_borderscenery10"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_borderscenery14.png" id="b04_light_borderscenery14"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_borderscenery15.png" id="b04_light_borderscenery15"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_borderscenery16.png" id="b04_light_borderscenery16"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_borderscenery17.png" id="b04_light_borderscenery17"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_borderscenery19.png" id="b04_light_borderscenery19"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_borderscenery20.png" id="b04_light_borderscenery20"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_borderscenery22.png" id="b04_light_borderscenery22"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_borderscenery23.png" id="b04_light_borderscenery23"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_borderscenery24.png" id="b04_light_borderscenery24"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_borderscenery26.png" id="b04_light_borderscenery26"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_borderscenery28.png" id="b04_light_borderscenery28"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_borderscenery31.png" id="b04_light_borderscenery31"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_borderscenery32.png" id="b04_light_borderscenery32"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_borderscenery37.png" id="b04_light_borderscenery37"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_borderscenery40.png" id="b04_light_borderscenery40"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_borderscenery41.png" id="b04_light_borderscenery41"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_borderscenery42.png" id="b04_light_borderscenery42"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_g2_clean_v01/borderscenery43-complete.png" id="b04_light_borderscenery43"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_borderscenery44.png" id="b04_light_borderscenery44"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_borderscenery45.png" id="b04_light_borderscenery45"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_borderscenery46.png" id="b04_light_borderscenery46"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_borderscenery47.png" id="b04_light_borderscenery47"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_borderscenery49.png" id="b04_light_borderscenery49"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_borderscenery50.png" id="b04_light_borderscenery50"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_borderscenery51.png" id="b04_light_borderscenery51"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_borderscenery52.png" id="b04_light_borderscenery52"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_borderscenery54.png" id="b04_light_borderscenery54"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_borderscenery56.png" id="b04_light_borderscenery56"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_borderscenery57.png" id="b04_light_borderscenery57"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_borderscenery58.png" id="b04_light_borderscenery58"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_borderscenery61.png" id="b04_light_borderscenery61"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_borderscenery62.png" id="b04_light_borderscenery62"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_bridgesiderock.png" id="b04_light_bridgesiderock"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_maplebywesttrail.png" id="b04_light_maplebywesttrail"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_meadowrock.png" id="b04_light_meadowrock"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_mosscliff1.png" id="b04_light_mosscliff1"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_mosscliff10.png" id="b04_light_mosscliff10"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_mosscliff3.png" id="b04_light_mosscliff3"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_mosscliff4.png" id="b04_light_mosscliff4"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_mosscliff5.png" id="b04_light_mosscliff5"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_mosscliff6.png" id="b04_light_mosscliff6"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_g2_clean_v01/mosscliff7-complete.png" id="b04_light_mosscliff7"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_mosscliff8.png" id="b04_light_mosscliff8"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_mosscliff9.png" id="b04_light_mosscliff9"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_r08crownclusters_eastbridgebrushbelt.png" id="b04_light_r08crownclusters_eastbridgebrushbelt"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_r08crownclusters_westbridgeinterlockedcrowns.png" id="b04_light_r08crownclusters_westbridgeinterlockedcrowns"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_r08crownclusters_westlayeredsedgegrove.png" id="b04_light_r08crownclusters_westlayeredsedgegrove"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_r08crownclusters_westlittoralshelter.png" id="b04_light_r08crownclusters_westlittoralshelter"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_r08crownclusters_westridgehighcanopy.png" id="b04_light_r08crownclusters_westridgehighcanopy"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_r08hydrology_draineastsillfoot.png" id="b04_light_r08hydrology_draineastsillfoot"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_r08hydrology_drainnorthraisedbank.png" id="b04_light_r08hydrology_drainnorthraisedbank"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_r08hydrology_drainwestablationstones.png" id="b04_light_r08hydrology_drainwestablationstones"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_r08mossandstoneshoulders_bridgewestpebble.png" id="b04_light_r08mossandstoneshoulders_bridgewestpebble"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_r08mossandstoneshoulders_eastdrainbrokenshoulder.png" id="b04_light_r08mossandstoneshoulders_eastdrainbrokenshoulder"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_r08mossandstoneshoulders_s02_westmoss.png" id="b04_light_r08mossandstoneshoulders_s02_westmoss"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_trailarch.png" id="b04_light_trailarch"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_trailtree13.png" id="b04_light_trailtree13"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_trailtree15.png" id="b04_light_trailtree15"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_trailtree2.png" id="b04_light_trailtree2"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_trailtree3.png" id="b04_light_trailtree3"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_trailtree5.png" id="b04_light_trailtree5"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_trailtree6.png" id="b04_light_trailtree6"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_v01canopycomposition_depthhighwest.png" id="b04_light_v01canopycomposition_depthhighwest"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_v01canopycomposition_depthnorthledge.png" id="b04_light_v01canopycomposition_depthnorthledge"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_v01forestdepth1.png" id="b04_light_v01forestdepth1"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_v01forestdepth2.png" id="b04_light_v01forestdepth2"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_g3_v04_leaf_edges/west-depth3.png" id="b04_light_v01forestdepth3"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_v01forestdepth4.png" id="b04_light_v01forestdepth4"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_v01structure_v01_east_bay_low_shoulder.png" id="b04_light_v01structure_v01_east_bay_low_shoulder"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_v01structure_v01_east_go_round_hut.png" id="b04_light_v01structure_v01_east_go_round_hut"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_v01structure_v01_south_east_crescent.png" id="b04_light_v01structure_v01_south_east_crescent"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_g3_v04_leaf_edges/west-southwest-crescent.png" id="b04_light_v01structure_v01_south_west_crescent"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_v01structure_v01_wall_east_inner.png" id="b04_light_v01structure_v01_wall_east_inner"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b04_light_v01structure_v01_wall_west_inner.png" id="b04_light_v01structure_v01_wall_west_inner"]
+
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/fogfir-cast-se.png" id="fogfir-cast-se"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/fogfir-contact-ao.png" id="fogfir-contact-ao"]
+
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b07_lit_westruin.png" id="b07_lit_westruin"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b07_lit_westruinturn.png" id="b07_lit_westruinturn"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b07_lit_eastruin.png" id="b07_lit_eastruin"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b07_broad_bankcypress.png" id="b07_broad_bankcypress"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b07_lit_eastgardenwall.png" id="b07_lit_eastgardenwall"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b07_lit_bridgedeck.png" id="b07_lit_bridgedeck"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b07_lit_bridgewestrail.png" id="b07_lit_bridgewestrail"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b07_lit_bridgeeastrail.png" id="b07_lit_bridgeeastrail"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b07_broad_trailtree2.png" id="b07_broad_trailtree2"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b07_broad_trailtree3.png" id="b07_broad_trailtree3"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b07_broad_trailtree13.png" id="b07_broad_trailtree13"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b07_broad_trailtree15.png" id="b07_broad_trailtree15"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b07_lit_borderscenery11.png" id="b07_lit_borderscenery11"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b07_lit_borderscenery12.png" id="b07_lit_borderscenery12"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b07_lit_borderscenery13.png" id="b07_lit_borderscenery13"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b07_lit_borderscenery21.png" id="b07_lit_borderscenery21"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b07_broad_borderscenery25.png" id="b07_broad_borderscenery25"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b07_lit_borderscenery25.png" id="b07_lit_borderscenery25"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b07_broad_borderscenery26.png" id="b07_broad_borderscenery26"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b07_lit_borderscenery30.png" id="b07_lit_borderscenery30"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b07_broad_borderscenery37.png" id="b07_broad_borderscenery37"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_g3_v04_leaf_edges/east-broad54-edge.png" id="b07_broad_borderscenery54"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b07_lit_borderscenery55.png" id="b07_lit_borderscenery55"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b07_lit_borderscenery60.png" id="b07_lit_borderscenery60"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b07_lit_roadsidetovillagewest_scenery05.png" id="b07_lit_roadsidetovillagewest_scenery05"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b07_lit_r08mossandstoneshoulders_s02_loosestone.png" id="b07_lit_r08mossandstoneshoulders_s02_loosestone"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b07_lit_r08mossandstoneshoulders_bridgewestunderstory.png" id="b07_lit_r08mossandstoneshoulders_bridgewestunderstory"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b07_lit_r08mossandstoneshoulders_bridgeeastreeds1.png" id="b07_lit_r08mossandstoneshoulders_bridgeeastreeds1"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b07_lit_r08mossandstoneshoulders_bridgeeastreeds2.png" id="b07_lit_r08mossandstoneshoulders_bridgeeastreeds2"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b07_lit_r08treegrounding_bankcypress_cast.png" id="b07_lit_r08treegrounding_bankcypress_cast"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b07_lit_r08treegrounding_trailtree2_cast.png" id="b07_lit_r08treegrounding_trailtree2_cast"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b07_lit_r08treegrounding_trailtree3_cast.png" id="b07_lit_r08treegrounding_trailtree3_cast"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b07_lit_r08treegrounding_trailtree5_cast.png" id="b07_lit_r08treegrounding_trailtree5_cast"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b07_lit_r08treegrounding_trailtree6_cast.png" id="b07_lit_r08treegrounding_trailtree6_cast"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b07_lit_r08treegrounding_trailtree13_cast.png" id="b07_lit_r08treegrounding_trailtree13_cast"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b07_lit_roadsidetovillagewest_r08treegrounding_scenery05_cast.png" id="b07_lit_roadsidetovillagewest_r08treegrounding_scenery05_cast"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/b07_lit_v01canopycomposition_bridgefootfringeeast.png" id="b07_lit_v01canopycomposition_bridgefootfringeeast"]
+
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_prototype_v01/patrol-hut-self-shadow.png" id="patrol_hut_self_shadow"]
+
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/depth_pilot_local/canopy_local_cast.png" id="canopy_local_cast"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/depth_pilot_local/canopy_local_ao.png" id="canopy_local_ao"]
+
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/depth_pilot_cal/cal_ridge_canopy_far.png" id="cal_ridge_canopy_far"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/depth_pilot_cal/cal_canopy_middle.png" id="cal_canopy_middle"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/depth_pilot_cal/cal_bank_ferns_front.png" id="cal_bank_ferns_front"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/depth_pilot_cal/cal_moss_slate_ridge.png" id="cal_moss_slate_ridge"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/depth_pilot_cal/cal_bank_ferns_far.png" id="cal_bank_ferns_far"]
+
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/depth_pilot_v5/v5_highmid_bankcypress.png" id="v5_highmid_bankcypress"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/depth_pilot_v5/v5_highmid_trailtree11.png" id="v5_highmid_trailtree11"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/depth_pilot_v5/v5_highmid_trailtree12.png" id="v5_highmid_trailtree12"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/depth_pilot_v5/v5_groveback_unchanged_far.png" id="v5_groveback_unchanged_far"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/depth_pilot_v5/v5_groveback_bankcypress.png" id="v5_groveback_bankcypress"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/depth_pilot_v5/v5_groveback_trailtree11.png" id="v5_groveback_trailtree11"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/depth_pilot_v5/v5_groveback_trailtree12.png" id="v5_groveback_trailtree12"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/depth_pilot_v5/v5_shorelow_unchanged_far.png" id="v5_shorelow_unchanged_far"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/depth_pilot_v5/v5_shorelow_bankcypress.png" id="v5_shorelow_bankcypress"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/depth_pilot_v5/v5_shorelow_trailtree11.png" id="v5_shorelow_trailtree11"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/depth_pilot_v5/v5_shorelow_trailtree12.png" id="v5_shorelow_trailtree12"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/depth_pilot_v5/v5_full_trailtree11.png" id="v5_full_trailtree11"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/depth_pilot_v5/v5_full_trailtree12.png" id="v5_full_trailtree12"]
+
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/depth_pilot_v8/v8_fringe_back.png" id="v8_fringe_back"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/depth_pilot_v8/v8_leaf_over_root.png" id="v8_leaf_over_root"]
+
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/depth_pilot_v9/v9_bark_01_trailtree1.png" id="v9_bark_01"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/depth_pilot_v9/v9_bark_02_westmaplefrontart.png" id="v9_bark_02"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/depth_pilot_v9/v9_bark_03_borderscenery27.png" id="v9_bark_03"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/depth_pilot_v9/v9_bark_04_borderscenery35.png" id="v9_bark_04"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/depth_pilot_v9/v9_bark_07_trailtree4.png" id="v9_bark_07"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/depth_pilot_v9/v9_bark_08_maplebynorthtrail.png" id="v9_bark_08"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/depth_pilot_v9/v9_bark_09_depthnortheast.png" id="v9_bark_09"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/depth_pilot_v9/v9_bark_10_trailtree7.png" id="v9_bark_10"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/depth_pilot_v9/v9_bark_11_trailtree8.png" id="v9_bark_11"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/depth_pilot_v9/v9_bark_12_trailtree9.png" id="v9_bark_12"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/depth_pilot_v9/v9_bark_13_trailtree10.png" id="v9_bark_13"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/depth_pilot_v9/v9_bark_14_borderscenery48.png" id="v9_bark_14"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_g2_clean_v01/trailtree14-complete.png" id="v9_bark_15"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_g2_clean_v01/borderscenery53-complete.png" id="v9_bark_16"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/depth_pilot_v9/v9_bark_17_trailtree16.png" id="v9_bark_17"]
+
+[node name="Forest" type="Node2D"]
+texture_filter = 1
+
+[node name="Ground" type="Sprite2D" parent="."]
+z_index = -4
+texture = ExtResource("ground")
+centered = false
+
+[node name="Roads" type="Node2D" parent="."]
+z_index = -4
+
+[node name="Road1" type="Sprite2D" parent="Roads"]
+position = Vector2(-176, 0)
+texture = ExtResource("join_to_village_west")
+centered = false
+
+[node name="Road2" type="Sprite2D" parent="Roads"]
+position = Vector2(0, -176)
+texture = ExtResource("join_to_desert")
+centered = false
+
+[node name="Road3" type="Sprite2D" parent="Roads"]
+position = Vector2(768, 0)
+texture = ExtResource("join_to_relay")
+centered = false
+
+[node name="Walkable" type="Node2D" parent="."]
+visible = false
+z_index = 4
+
+[node name="Floor1" type="Polygon2D" parent="Walkable"]
+color = Color(0.25, 0.89, 0.44, 0.36)
+polygon = PackedVector2Array(0, 244, 44, 244, 82, 257, 113, 262, 141, 245, 169, 238, 199, 235, 221, 219, 233, 196, 242, 177, 255, 160, 275, 151, 300, 132, 321, 121, 349, 112, 354, 91, 365, 66, 369, 0, 397, 0, 396, 52, 402, 84, 409, 108, 432, 116, 462, 123, 490, 112, 510, 108, 555, 106, 579, 117, 628, 119, 706, 125, 732, 144, 742, 173, 754, 211, 754, 232, 768, 243, 768, 284, 740, 281, 708, 284, 678, 298, 651, 310, 626, 326, 579, 330, 538, 342, 508, 357, 503, 371, 479, 370, 474, 353, 465, 326, 445, 306, 415, 287, 384, 278, 351, 280, 320, 290, 284, 306, 265, 321, 233, 321, 204, 310, 169, 307, 140, 303, 102, 301, 73, 290, 48, 280, 0, 273)
+
+[node name="Floor2" type="Polygon2D" parent="Walkable"]
+color = Color(0.25, 0.89, 0.44, 0.36)
+polygon = PackedVector2Array(479, 410, 512, 407, 547, 402, 572, 405, 598, 396, 637, 390, 671, 394, 703, 386, 708, 400, 710, 440, 699, 466, 668, 483, 633, 492, 583, 489, 533, 482, 489, 472, 447, 469, 420, 476, 406, 488, 396, 512, 365, 512, 359, 487, 369, 465, 400, 447, 438, 433, 466, 424)
+
+[node name="Floor3" type="Polygon2D" parent="Walkable"]
+color = Color(0.25, 0.89, 0.44, 0.36)
+polygon = PackedVector2Array(350, 113, 395, 113, 395, 148, 350, 148)
+
+[node name="Floor4" type="Polygon2D" parent="Walkable"]
+color = Color(0.25, 0.89, 0.44, 0.36)
+polygon = PackedVector2Array(479, 351, 508, 351, 508, 369, 479, 369)
+
+[node name="Elements" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="TrailArch" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(332, 193)
+scale = Vector2(0.39375, 0.42568)
+texture = ExtResource("b04_light_trailarch")
+centered = false
+offset = Vector2(-80, -148)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-78.73016, -35.2381, -40.63492, -35.2381, -40.63492, 0, -78.73016, 0), PackedVector2Array(33.01587, -35.2381, 76.19048, -35.2381, 76.19048, 0, 33.01587, 0)])
+
+[node name="WestRuin" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(285, 226)
+scale = Vector2(0.325, 0.4359)
+texture = ExtResource("b07_lit_westruin")
+centered = false
+offset = Vector2(-80, -78)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-70.76923, -25.23529, 70.76923, -25.23529, 70.76923, 2.29412, -70.76923, 2.29412)])
+
+[node name="WestRuinTurn" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(284, 199)
+scale = Vector2(0.23125, 0.30769)
+texture = ExtResource("b07_lit_westruinturn")
+centered = false
+offset = Vector2(-80, -78)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-73.51351, -29.25, 51.89189, -29.25, 51.89189, 6.5, -73.51351, 6.5)])
+
+[node name="EastRuin" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(384, 199)
+scale = Vector2(0.3, 0.35897)
+texture = ExtResource("b07_lit_eastruin")
+centered = false
+offset = Vector2(-80, -78)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-73.33333, -33.42857, 73.33333, -33.42857, 73.33333, 2.78571, -73.33333, 2.78571)])
+
+[node name="OldStone" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(423, 221)
+scale = Vector2(0.2625, 0.24107)
+texture = ExtResource("r08_current_rock")
+centered = false
+offset = Vector2(-80, -112)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-60.95238, -53.92593, 64.7619, -53.92593, 64.7619, 0, -60.95238, 0)])
+site_id = "trail_sign"
+site_offset = Vector2(0, -33.18519)
+
+[node name="MapleByNorthTrail" type="Sprite2D" parent="Elements"]
+self_modulate = Color(0.79, 0.91, 0.80, 1)
+z_index = 1
+position = Vector2(455, 155)
+scale = Vector2(0.6, 0.59615)
+texture = ExtResource("v9_bark_08")
+centered = false
+offset = Vector2(-80, -156)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-11.66667, -20.12903, 15, -20.12903, 15, 8.3871, -11.66667, 8.3871)])
+
+[node name="MapleByWestTrail" type="Sprite2D" parent="Elements"]
+self_modulate = Color(1, 1, 1, 0)
+z_index = 1
+position = Vector2(174, 257)
+scale = Vector2(0.525, 0.5098)
+texture = ExtResource("b04_light_maplebywesttrail")
+centered = false
+offset = Vector2(-80, -153)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-11.42857, -23.53846, 13.33333, -23.53846, 13.33333, 1.96154, -11.42857, 1.96154)])
+
+[node name="BankCypress" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(326, 331)
+scale = Vector2(0.55357, 0.55625)
+texture = ExtResource("b04_light_bankcypress")
+centered = false
+offset = Vector2(-28, -160)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-10.83871, -21.57303, 12.64516, -21.57303, 12.64516, 5.39326, -10.83871, 5.39326)])
+
+[node name="BridgeSideRock" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(522, 326)
+scale = Vector2(0.225, 0.19643)
+texture = ExtResource("b04_light_bridgesiderock")
+centered = false
+offset = Vector2(-80, -112)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-71.11111, -71.27273, 62.22222, -71.27273, 62.22222, 10.18182, -71.11111, 10.18182)])
+
+[node name="PatrolHut" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(663, 191)
+scale = Vector2(0.76875, 0.60759)
+texture = ExtResource("patrol_hut_self_shadow")
+centered = false
+offset = Vector2(-80, -158)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-72.84553, -27.97917, -31.21951, -27.97917, -31.21951, 1.64583, -72.84553, 1.64583), PackedVector2Array(32.52033, -27.97917, 70.2439, -27.97917, 70.2439, 1.64583, 32.52033, 1.64583)])
+site_id = "forest_hut"
+site_offset = Vector2(0, -29.625)
+
+[node name="RelaySupplyCrate" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(614, 205)
+scale = Vector2(0.21875, 0.19231)
+texture = ExtResource("art_crates")
+centered = false
+offset = Vector2(-80, -130)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-64, -62.4, 64, -62.4, 64, 5.2, -64, 5.2)])
+site_id = "cache"
+site_offset = Vector2(0, -5.2)
+
+[node name="HutLamp" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(589, 182)
+scale = Vector2(0.23529, 0.24375)
+texture = ExtResource("art_lantern")
+centered = false
+offset = Vector2(-25.5, -160)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-17, -24.61538, 17, -24.61538, 17, 8.20513, -17, 8.20513)])
+
+[node name="EastGardenWall" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(697, 230)
+scale = Vector2(0.3, 0.30769)
+texture = ExtResource("b07_lit_eastgardenwall")
+centered = false
+offset = Vector2(-80, -78)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-73.33333, -19.5, 73.33333, -19.5, 73.33333, 6.5, -73.33333, 6.5)])
+
+[node name="BridgeDeck" type="Sprite2D" parent="Elements"]
+z_index = 0
+position = Vector2(493, 422)
+scale = Vector2(0.27551, 0.38125)
+texture = ExtResource("b07_lit_bridgedeck")
+centered = false
+offset = Vector2(-49, -160)
+script = ExtResource("element")
+passage = 1
+draw_order = 0
+footprints = Array[PackedVector2Array]([PackedVector2Array(-50.81481, -170.4918, 54.44444, -170.4918, 54.44444, 10.4918, -50.81481, 10.4918)])
+
+[node name="BridgeWestRail" type="Sprite2D" parent="Elements"]
+z_index = 2
+position = Vector2(476, 421)
+scale = Vector2(0.25806, 0.38125)
+texture = ExtResource("b07_lit_bridgewestrail")
+centered = false
+offset = Vector2(-15.5, -160)
+script = ExtResource("element")
+passage = 2
+draw_order = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-15.5, -146.88525, 15.5, -146.88525, 15.5, 2.62295, -15.5, 2.62295)])
+
+[node name="BridgeEastRail" type="Sprite2D" parent="Elements"]
+z_index = 2
+position = Vector2(511, 421)
+scale = Vector2(0.29032, 0.38125)
+texture = ExtResource("b07_lit_bridgeeastrail")
+centered = false
+offset = Vector2(-15.5, -160)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-17.22222, -146.88525, 17.22222, -146.88525, 17.22222, 2.62295, -17.22222, 2.62295)])
+
+[node name="MeadowRock" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(685, 440)
+scale = Vector2(0.16875, 0.15179)
+texture = ExtResource("b04_light_meadowrock")
+centered = false
+offset = Vector2(-80, -112)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-59.25926, -65.88235, 59.25926, -65.88235, 59.25926, 0, -59.25926, 0)])
+
+[node name="MeadowFlowers1" type="Sprite2D" parent="Elements"]
+z_index = 0
+position = Vector2(538, 443)
+scale = Vector2(0.13125, 0.13125)
+texture = ExtResource("art_flowers")
+centered = false
+offset = Vector2(-80, -96)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="MeadowFlowers2" type="Sprite2D" parent="Elements"]
+z_index = 0
+position = Vector2(594, 425)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("art_flowers")
+centered = false
+offset = Vector2(-80, -96)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="MeadowFlowers3" type="Sprite2D" parent="Elements"]
+z_index = 0
+position = Vector2(632, 445)
+scale = Vector2(0.16875, 0.16875)
+texture = ExtResource("art_flowers")
+centered = false
+offset = Vector2(-80, -96)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="MeadowFlowers4" type="Sprite2D" parent="Elements"]
+z_index = 0
+position = Vector2(565, 449)
+scale = Vector2(0.1125, 0.1125)
+texture = ExtResource("art_flowers")
+centered = false
+offset = Vector2(-80, -96)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="MeadowFlowers5" type="Sprite2D" parent="Elements"]
+z_index = 0
+position = Vector2(642, 414)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("art_flowers")
+centered = false
+offset = Vector2(-80, -96)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="MeadowFlowers6" type="Sprite2D" parent="Elements"]
+z_index = 0
+position = Vector2(649, 468)
+scale = Vector2(0.09375, 0.09375)
+texture = ExtResource("art_flowers")
+centered = false
+offset = Vector2(-80, -96)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="MeadowFlowers7" type="Sprite2D" parent="Elements"]
+z_index = 0
+position = Vector2(515, 415)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("art_flowers")
+centered = false
+offset = Vector2(-80, -96)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="MeadowFlowers8" type="Sprite2D" parent="Elements"]
+z_index = 0
+position = Vector2(609, 468)
+scale = Vector2(0.1375, 0.1375)
+texture = ExtResource("art_flowers")
+centered = false
+offset = Vector2(-80, -96)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="MeadowFlowers9" type="Sprite2D" parent="Elements"]
+z_index = 0
+position = Vector2(546, 458)
+scale = Vector2(0.11875, 0.11875)
+texture = ExtResource("art_flowers")
+centered = false
+offset = Vector2(-80, -96)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="MossCliff1" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(48, 169)
+scale = Vector2(0.60625, 0.4986)
+texture = ExtResource("b04_light_mosscliff1")
+centered = false
+offset = Vector2(-80, -107)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -18.19, 68.8, -18.19, 68.8, 3.21, -68.8, 3.21)])
+
+[node name="MossCliff2" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(140, 189)
+scale = Vector2(0.8125, 0.66822)
+texture = ExtResource("cal_moss_slate_ridge")
+centered = false
+offset = Vector2(-80, -107)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -18.19, 68.8, -18.19, 68.8, 3.21, -68.8, 3.21)])
+
+[node name="MossCliff3" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(203, 182)
+scale = Vector2(0.5625, 0.46262)
+texture = ExtResource("b04_light_mosscliff3")
+centered = false
+offset = Vector2(-80, -107)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -18.19, 68.8, -18.19, 68.8, 3.21, -68.8, 3.21)])
+
+[node name="MossCliff4" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(663, 106)
+scale = Vector2(0.55625, 0.45748)
+texture = ExtResource("b04_light_mosscliff4")
+centered = false
+offset = Vector2(-80, -107)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -18.19, 68.8, -18.19, 68.8, 3.21, -68.8, 3.21)])
+
+[node name="MossCliff5" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(731, 172)
+scale = Vector2(0.55, 0.45234)
+texture = ExtResource("b04_light_mosscliff5")
+centered = false
+offset = Vector2(-80, -107)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -18.19, 68.8, -18.19, 68.8, 3.21, -68.8, 3.21)])
+
+[node name="MossCliff6" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(192, 455)
+scale = Vector2(0.5375, 0.44206)
+texture = ExtResource("b04_light_mosscliff6")
+centered = false
+offset = Vector2(-80, -107)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -18.19, 68.8, -18.19, 68.8, 3.21, -68.8, 3.21)])
+
+[node name="MossCliff7" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(244, 433)
+scale = Vector2(0.64375, 0.52944)
+texture = ExtResource("b04_light_mosscliff7")
+centered = false
+offset = Vector2(-80, -107)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -18.19, 68.8, -18.19, 68.8, 3.21, -68.8, 3.21)])
+
+[node name="MossCliff8" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(724, 445)
+scale = Vector2(0.5875, 0.48318)
+texture = ExtResource("b04_light_mosscliff8")
+centered = false
+offset = Vector2(-80, -107)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -18.19, 68.8, -18.19, 68.8, 3.21, -68.8, 3.21)])
+
+[node name="MossCliff9" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(78, 472)
+scale = Vector2(0.65625, 0.53972)
+texture = ExtResource("b04_light_mosscliff9")
+centered = false
+offset = Vector2(-80, -107)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -18.19, 68.8, -18.19, 68.8, 3.21, -68.8, 3.21)])
+
+[node name="MossCliff10" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(555, 513)
+scale = Vector2(0.54375, 0.4472)
+texture = ExtResource("b04_light_mosscliff10")
+centered = false
+offset = Vector2(-80, -107)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -18.19, 68.8, -18.19, 68.8, 3.21, -68.8, 3.21)])
+
+[node name="TrailTree1" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(115, 239)
+scale = Vector2(0.7375, 0.7375)
+texture = ExtResource("v9_bark_01")
+centered = false
+offset = Vector2(-80, -156)
+script = ExtResource("element")
+passage = 0
+draw_order = 1
+
+[node name="TrailTree2" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(212, 227)
+scale = Vector2(0.60714, 0.60714)
+texture = ExtResource("b04_light_trailtree2")
+centered = false
+offset = Vector2(-28, -160)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-9.88235, -13.17647, 9.88235, -13.17647, 9.88235, 3.29412, -9.88235, 3.29412)])
+
+[node name="TrailTree3" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(240, 206)
+scale = Vector2(0.67857, 0.67857)
+texture = ExtResource("b04_light_trailtree3")
+centered = false
+offset = Vector2(-28, -160)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-8.84211, -11.78947, 8.84211, -11.78947, 8.84211, 2.94737, -8.84211, 2.94737)])
+
+[node name="TrailTree4" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(283, 125)
+scale = Vector2(0.81875, 0.81875)
+texture = ExtResource("v9_bark_07")
+centered = false
+offset = Vector2(-80, -153)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-14.4, -9.77099, 14.4, -9.77099, 14.4, 2.44275, -14.4, 2.44275)])
+
+[node name="TrailTree5" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(347, 108)
+scale = Vector2(0.69643, 0.69643)
+texture = ExtResource("b04_light_trailtree5")
+centered = false
+offset = Vector2(-28, -160)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-8.61538, -11.48718, 8.61538, -11.48718, 8.61538, 2.87179, -8.61538, 2.87179)])
+
+[node name="TrailTree6" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(473, 89)
+scale = Vector2(0.58929, 0.58929)
+texture = ExtResource("b04_light_trailtree6")
+centered = false
+offset = Vector2(-28, -160)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-10.18182, -13.57576, 10.18182, -13.57576, 10.18182, 3.39394, -10.18182, 3.39394)])
+
+[node name="TrailTree7" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(518, 126)
+scale = Vector2(0.66071, 0.66071)
+texture = ExtResource("v9_bark_10")
+centered = false
+offset = Vector2(-28, -160)
+script = ExtResource("element")
+passage = 0
+draw_order = 1
+
+[node name="TrailTree8" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(611, 113)
+scale = Vector2(0.725, 0.725)
+texture = ExtResource("v9_bark_11")
+centered = false
+offset = Vector2(-80, -156)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-14.4, -11.03448, 14.4, -11.03448, 14.4, 2.75862, -14.4, 2.75862)])
+
+[node name="TrailTree9" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(574, 96)
+scale = Vector2(0.55625, 0.55625)
+texture = ExtResource("v9_bark_12")
+centered = false
+offset = Vector2(-80, -153)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-14.4, -14.38202, 14.4, -14.38202, 14.4, 3.59551, -14.4, 3.59551)])
+
+[node name="TrailTree10" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(754, 240)
+scale = Vector2(0.71875, 0.71875)
+texture = ExtResource("v9_bark_13")
+centered = false
+offset = Vector2(-80, -153)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-14.4, -11.13043, 14.4, -11.13043, 14.4, 2.78261, -14.4, 2.78261)])
+
+[node name="TrailTree11" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(397, 348)
+scale = Vector2(0.70625, 0.70625)
+texture = ExtResource("v5_full_trailtree11")
+centered = false
+offset = Vector2(-80, -156)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-14.4, -11.32743, 14.4, -11.32743, 14.4, 2.83186, -14.4, 2.83186)])
+
+[node name="TrailTree12" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(447, 354)
+scale = Vector2(0.5875, 0.5875)
+texture = ExtResource("v5_full_trailtree12")
+centered = false
+offset = Vector2(-80, -153)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-14.4, -13.61702, 14.4, -13.61702, 14.4, 3.40426, -14.4, 3.40426)])
+
+[node name="TrailTree13" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(742, 342)
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("b04_light_trailtree13")
+centered = false
+offset = Vector2(-28, -160)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-9.6, -12.8, 9.6, -12.8, 9.6, 3.2, -9.6, 3.2)])
+
+[node name="TrailTree14" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(277, 501)
+scale = Vector2(0.7375, 0.7375)
+texture = ExtResource("v9_bark_15")
+centered = false
+offset = Vector2(-80, -156)
+script = ExtResource("element")
+passage = 0
+draw_order = 1
+
+[node name="TrailTree15" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(511, 506)
+scale = Vector2(0.67857, 0.67857)
+texture = ExtResource("b04_light_trailtree15")
+centered = false
+offset = Vector2(-28, -160)
+script = ExtResource("element")
+passage = 0
+draw_order = 1
+
+[node name="TrailTree16" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(745, 510)
+scale = Vector2(0.64375, 0.64375)
+texture = ExtResource("v9_bark_17")
+centered = false
+offset = Vector2(-80, -156)
+script = ExtResource("element")
+passage = 0
+draw_order = 1
+
+[node name="BorderScenery01" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(14, 32)
+scale = Vector2(0.21875, 0.21875)
+texture = ExtResource("art_ferns")
+centered = false
+offset = Vector2(-80, -99)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -16.83, 68.8, -16.83, 68.8, 2.97, -68.8, 2.97)])
+
+[node name="BorderScenery02" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(90, 31)
+scale = Vector2(0.46875, 0.46875)
+texture = ExtResource("b04_light_borderscenery02")
+centered = false
+offset = Vector2(-80, -156)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -26.52, 68.8, -26.52, 68.8, 4.68, -68.8, 4.68)])
+
+[node name="BorderScenery03" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(121, 26)
+scale = Vector2(0.71429, 0.71429)
+texture = ExtResource("b04_light_borderscenery03")
+centered = false
+offset = Vector2(-28, -160)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-24.08, -18.2, 24.08, -18.2, 24.08, 4.2, -24.08, 4.2)])
+
+[node name="BorderScenery04" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(174, 41)
+scale = Vector2(0.55625, 0.55625)
+texture = ExtResource("b04_light_borderscenery04")
+centered = false
+offset = Vector2(-80, -156)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -23.37079, 68.8, -23.37079, 68.8, 5.39326, -68.8, 5.39326)])
+
+[node name="BorderScenery05" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(253, 49)
+scale = Vector2(0.13125, 0.13125)
+texture = ExtResource("b04_light_borderscenery05")
+centered = false
+offset = Vector2(-80, -112)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -19.04, 68.8, -19.04, 68.8, 3.36, -68.8, 3.36)])
+
+[node name="BorderScenery06" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(312, 51)
+scale = Vector2(0.23125, 0.23125)
+texture = ExtResource("art_ferns")
+centered = false
+offset = Vector2(-80, -99)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -16.83, 68.8, -16.83, 68.8, 2.97, -68.8, 2.97)])
+
+[node name="BorderScenery07" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(473, 49)
+scale = Vector2(0.60714, 0.60714)
+texture = ExtResource("b04_light_borderscenery07")
+centered = false
+offset = Vector2(-28, -160)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-24.08, -21.41176, 24.08, -21.41176, 24.08, 4.94118, -24.08, 4.94118)])
+
+[node name="BorderScenery08" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(503, 38)
+scale = Vector2(0.19375, 0.19375)
+texture = ExtResource("art_ferns")
+centered = false
+offset = Vector2(-80, -99)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -16.83, 68.8, -16.83, 68.8, 2.97, -68.8, 2.97)])
+
+[node name="BorderScenery09" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(584, 41)
+scale = Vector2(0.4375, 0.4375)
+texture = ExtResource("b04_light_borderscenery09")
+centered = false
+offset = Vector2(-80, -153)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -26.01, 68.8, -26.01, 68.8, 4.59, -68.8, 4.59)])
+
+[node name="BorderScenery10" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(608, 44)
+scale = Vector2(0.57143, 0.57143)
+texture = ExtResource("b04_light_borderscenery10")
+centered = false
+offset = Vector2(-28, -160)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-24.08, -22.75, 24.08, -22.75, 24.08, 5.25, -24.08, 5.25)])
+
+[node name="BorderScenery11" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(660, 43)
+scale = Vector2(0.73214, 0.73214)
+texture = ExtResource("b07_lit_borderscenery11")
+centered = false
+offset = Vector2(-28, -160)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-24.08, -17.7561, 24.08, -17.7561, 24.08, 4.09756, -24.08, 4.09756)])
+
+[node name="BorderScenery12" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(733, 42)
+scale = Vector2(0.58929, 0.58929)
+texture = ExtResource("b07_lit_borderscenery12")
+centered = false
+offset = Vector2(-28, -160)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-24.08, -22.06061, 24.08, -22.06061, 24.08, 5.09091, -24.08, 5.09091)])
+
+[node name="BorderScenery13" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(24, 94)
+scale = Vector2(0.51786, 0.51786)
+texture = ExtResource("b07_lit_borderscenery13")
+centered = false
+offset = Vector2(-28, -160)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-24.08, -25.10345, 24.08, -25.10345, 24.08, 5.7931, -24.08, 5.7931)])
+
+[node name="BorderScenery14" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(66, 85)
+scale = Vector2(0.4875, 0.4875)
+texture = ExtResource("b04_light_borderscenery14")
+centered = false
+offset = Vector2(-80, -153)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -26.01, 68.8, -26.01, 68.8, 4.59, -68.8, 4.59)])
+
+[node name="BorderScenery15" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(115, 80)
+scale = Vector2(0.46429, 0.46429)
+texture = ExtResource("b04_light_borderscenery15")
+centered = false
+offset = Vector2(-28, -160)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-24.08, -27.2, 24.08, -27.2, 24.08, 4.8, -24.08, 4.8)])
+
+[node name="BorderScenery16" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(206, 82)
+scale = Vector2(0.63125, 0.63125)
+texture = ExtResource("b04_light_borderscenery16")
+centered = false
+offset = Vector2(-80, -153)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -20.59406, 68.8, -20.59406, 68.8, 4.75248, -68.8, 4.75248)])
+
+[node name="BorderScenery17" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(249, 98)
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("b04_light_borderscenery17")
+centered = false
+offset = Vector2(-80, -156)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -20, 68.8, -20, 68.8, 4.61538, -68.8, 4.61538)])
+
+[node name="BorderScenery18" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(463, 98)
+scale = Vector2(0.35625, 0.35625)
+texture = ExtResource("art_ferns")
+centered = false
+offset = Vector2(-80, -99)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -16.83, 68.8, -16.83, 68.8, 2.97, -68.8, 2.97)])
+
+[node name="BorderScenery19" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(715, 80)
+scale = Vector2(0.13125, 0.13125)
+texture = ExtResource("b04_light_borderscenery19")
+centered = false
+offset = Vector2(-80, -112)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -19.04, 68.8, -19.04, 68.8, 3.36, -68.8, 3.36)])
+
+[node name="BorderScenery20" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(93, 152)
+scale = Vector2(0.55625, 0.55625)
+texture = ExtResource("b04_light_borderscenery20")
+centered = false
+offset = Vector2(-80, -156)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -23.37079, 68.8, -23.37079, 68.8, 5.39326, -68.8, 5.39326)])
+
+[node name="BorderScenery21" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(119, 146)
+scale = Vector2(0.51786, 0.51786)
+texture = ExtResource("b07_lit_borderscenery21")
+centered = false
+offset = Vector2(-28, -160)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-24.08, -25.10345, 24.08, -25.10345, 24.08, 5.7931, -24.08, 5.7931)])
+
+[node name="BorderScenery22" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(192, 148)
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("b04_light_borderscenery22")
+centered = false
+offset = Vector2(-80, -153)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -23.11111, 68.8, -23.11111, 68.8, 5.33333, -68.8, 5.33333)])
+
+[node name="BorderScenery23" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(242, 137)
+scale = Vector2(0.2625, 0.2625)
+texture = ExtResource("b04_light_borderscenery23")
+centered = false
+offset = Vector2(-80, -112)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -19.04, 68.8, -19.04, 68.8, 3.36, -68.8, 3.36)])
+
+[node name="BorderScenery24" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(28, 206)
+scale = Vector2(0.16875, 0.16875)
+texture = ExtResource("b04_light_borderscenery24")
+centered = false
+offset = Vector2(-80, -112)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -19.04, 68.8, -19.04, 68.8, 3.36, -68.8, 3.36)])
+
+[node name="BorderScenery25" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(74, 213)
+scale = Vector2(0.53571, 0.53571)
+texture = ExtResource("b07_lit_borderscenery25")
+centered = false
+offset = Vector2(-28, -160)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-24.08, -24.26667, 24.08, -24.26667, 24.08, 5.6, -24.08, 5.6)])
+
+[node name="BorderScenery26" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(15, 311)
+scale = Vector2(0.76786, 0.76786)
+texture = ExtResource("b04_light_borderscenery26")
+centered = false
+offset = Vector2(-28, -160)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-24.08, -16.93023, 24.08, -16.93023, 24.08, 3.90698, -24.08, 3.90698)])
+
+[node name="BorderScenery27" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(176, 323)
+scale = Vector2(0.45625, 0.45625)
+texture = ExtResource("v9_bark_03")
+centered = false
+offset = Vector2(-80, -156)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -26.52, 68.8, -26.52, 68.8, 4.68, -68.8, 4.68)])
+
+[node name="BorderScenery28" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(349, 322)
+scale = Vector2(0.4625, 0.4625)
+texture = ExtResource("b04_light_borderscenery28")
+centered = false
+offset = Vector2(-80, -156)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -26.52, 68.8, -26.52, 68.8, 4.68, -68.8, 4.68)])
+
+[node name="BorderScenery29" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(411, 311)
+scale = Vector2(0.2875, 0.2875)
+texture = ExtResource("art_ferns")
+centered = false
+offset = Vector2(-80, -99)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -16.83, 68.8, -16.83, 68.8, 2.97, -68.8, 2.97)])
+
+[node name="BorderScenery30" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(755, 308)
+scale = Vector2(0.76786, 0.76786)
+texture = ExtResource("b07_lit_borderscenery30")
+centered = false
+offset = Vector2(-28, -160)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-24.08, -16.93023, 24.08, -16.93023, 24.08, 3.90698, -24.08, 3.90698)])
+
+[node name="BorderScenery31" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(34, 356)
+scale = Vector2(0.16875, 0.16875)
+texture = ExtResource("b04_light_borderscenery31")
+centered = false
+offset = Vector2(-80, -112)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -19.04, 68.8, -19.04, 68.8, 3.36, -68.8, 3.36)])
+
+[node name="BorderScenery32" type="Sprite2D" parent="Elements"]
+self_modulate = Color(1, 1, 1, 0)
+z_index = 1
+position = Vector2(81, 362)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("b04_light_borderscenery32")
+centered = false
+offset = Vector2(-28, -160)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-24.08, -17.33333, 24.08, -17.33333, 24.08, 4, -24.08, 4)])
+
+[node name="BorderScenery33" type="Sprite2D" parent="Elements"]
+self_modulate = Color(1, 1, 1, 0)
+z_index = 1
+position = Vector2(137, 367)
+scale = Vector2(0.175, 0.175)
+texture = ExtResource("art_ferns")
+centered = false
+offset = Vector2(-80, -99)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -16.83, 68.8, -16.83, 68.8, 2.97, -68.8, 2.97)])
+
+[node name="BorderScenery34" type="Sprite2D" parent="Elements"]
+self_modulate = Color(1, 1, 1, 0)
+z_index = 1
+position = Vector2(171, 375)
+scale = Vector2(0.55357, 0.55357)
+texture = ExtResource("rl7_needle")
+centered = false
+offset = Vector2(-28, -160)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-24.08, -23.48387, 24.08, -23.48387, 24.08, 5.41935, -24.08, 5.41935)])
+
+[node name="BorderScenery35" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(235, 369)
+scale = Vector2(0.66875, 0.66875)
+texture = ExtResource("v9_bark_04")
+centered = false
+offset = Vector2(-80, -153)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -19.43925, 68.8, -19.43925, 68.8, 4.48598, -68.8, 4.48598)])
+
+[node name="BorderScenery36" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(298, 376)
+scale = Vector2(0.38125, 0.38125)
+texture = ExtResource("art_ferns")
+centered = false
+offset = Vector2(-80, -99)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -16.83, 68.8, -16.83, 68.8, 2.97, -68.8, 2.97)])
+
+[node name="BorderScenery37" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(345, 358)
+scale = Vector2(0.76786, 0.76786)
+texture = ExtResource("b04_light_borderscenery37")
+centered = false
+offset = Vector2(-28, -160)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-24.08, -16.93023, 24.08, -16.93023, 24.08, 3.90698, -24.08, 3.90698)])
+
+[node name="BorderScenery38" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(551, 332)
+scale = Vector2(0.2875, 0.2875)
+texture = ExtResource("art_ferns")
+centered = false
+offset = Vector2(-80, -99)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -16.83, 68.8, -16.83, 68.8, 2.97, -68.8, 2.97)])
+
+[node name="BorderScenery39" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(605, 351)
+scale = Vector2(0.3875, 0.3875)
+texture = ExtResource("art_ferns")
+centered = false
+offset = Vector2(-80, -99)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -16.83, 68.8, -16.83, 68.8, 2.97, -68.8, 2.97)])
+
+[node name="BorderScenery40" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(732, 374)
+scale = Vector2(0.6625, 0.6625)
+texture = ExtResource("b04_light_borderscenery40")
+centered = false
+offset = Vector2(-80, -153)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -19.62264, 68.8, -19.62264, 68.8, 4.5283, -68.8, 4.5283)])
+
+[node name="BorderScenery41" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(31, 432)
+scale = Vector2(0.50625, 0.50625)
+texture = ExtResource("b04_light_borderscenery41")
+centered = false
+offset = Vector2(-80, -153)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -25.67901, 68.8, -25.67901, 68.8, 4.92099, -68.8, 4.92099)])
+
+[node name="BorderScenery42" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(82, 421)
+scale = Vector2(0.46429, 0.46429)
+texture = ExtResource("b04_light_borderscenery42")
+centered = false
+offset = Vector2(-28, -160)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-24.08, -27.2, 24.08, -27.2, 24.08, 4.8, -24.08, 4.8)])
+
+[node name="BorderScenery43" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(127, 429)
+scale = Vector2(0.65625, 0.65625)
+texture = ExtResource("b04_light_borderscenery43")
+centered = false
+offset = Vector2(-80, -153)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -19.80952, 68.8, -19.80952, 68.8, 4.57143, -68.8, 4.57143)])
+
+[node name="BorderScenery44" type="Sprite2D" parent="Elements"]
+self_modulate = Color(1, 1, 1, 0)
+z_index = 1
+position = Vector2(206, 420)
+scale = Vector2(0.73214, 0.73214)
+texture = ExtResource("b04_light_borderscenery44")
+centered = false
+offset = Vector2(-28, -160)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-24.08, -17.7561, 24.08, -17.7561, 24.08, 4.09756, -24.08, 4.09756)])
+
+[node name="BorderScenery45" type="Sprite2D" parent="Elements"]
+self_modulate = Color(1, 1, 1, 0)
+z_index = 1
+position = Vector2(308, 418)
+scale = Vector2(0.68125, 0.68125)
+texture = ExtResource("b04_light_borderscenery45")
+centered = false
+offset = Vector2(-80, -153)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -19.08257, 68.8, -19.08257, 68.8, 4.40367, -68.8, 4.40367)])
+
+[node name="BorderScenery46" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(353, 411)
+scale = Vector2(0.23125, 0.23125)
+texture = ExtResource("b04_light_borderscenery46")
+centered = false
+offset = Vector2(-80, -112)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -19.04, 68.8, -19.04, 68.8, 3.36, -68.8, 3.36)])
+
+[node name="BorderScenery47" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(394, 420)
+scale = Vector2(0.15625, 0.15625)
+texture = ExtResource("b04_light_borderscenery47")
+centered = false
+offset = Vector2(-80, -112)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -19.04, 68.8, -19.04, 68.8, 3.36, -68.8, 3.36)])
+
+[node name="BorderScenery48" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(742, 409)
+scale = Vector2(0.5875, 0.5875)
+texture = ExtResource("v9_bark_14")
+centered = false
+offset = Vector2(-80, -156)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -22.12766, 68.8, -22.12766, 68.8, 5.10638, -68.8, 5.10638)])
+
+[node name="BorderScenery49" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(37, 485)
+scale = Vector2(0.56875, 0.56875)
+texture = ExtResource("b04_light_borderscenery49")
+centered = false
+offset = Vector2(-80, -153)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -22.85714, 68.8, -22.85714, 68.8, 5.27473, -68.8, 5.27473)])
+
+[node name="BorderScenery50" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(137, 464)
+scale = Vector2(0.38125, 0.38125)
+texture = ExtResource("b04_light_borderscenery50")
+centered = false
+offset = Vector2(-80, -153)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -26.01, 68.8, -26.01, 68.8, 4.59, -68.8, 4.59)])
+
+[node name="BorderScenery51" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(240, 481)
+scale = Vector2(0.57143, 0.57143)
+texture = ExtResource("b04_light_borderscenery51")
+centered = false
+offset = Vector2(-28, -160)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-24.08, -22.75, 24.08, -22.75, 24.08, 5.25, -24.08, 5.25)])
+
+[node name="BorderScenery52" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(309, 468)
+scale = Vector2(0.48214, 0.48214)
+texture = ExtResource("b04_light_borderscenery52")
+centered = false
+offset = Vector2(-28, -160)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-24.08, -26.96296, 24.08, -26.96296, 24.08, 5.03704, -24.08, 5.03704)])
+
+[node name="BorderScenery53" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(331, 483)
+scale = Vector2(0.60625, 0.60625)
+texture = ExtResource("v9_bark_16")
+centered = false
+offset = Vector2(-80, -156)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -21.4433, 68.8, -21.4433, 68.8, 4.94845, -68.8, 4.94845)])
+
+[node name="BorderScenery54" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(720, 479)
+scale = Vector2(0.67857, 0.67857)
+texture = ExtResource("b04_light_borderscenery54")
+centered = false
+offset = Vector2(-28, -160)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-24.08, -19.15789, 24.08, -19.15789, 24.08, 4.42105, -24.08, 4.42105)])
+
+[node name="BorderScenery55" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(6, 511)
+scale = Vector2(0.44643, 0.44643)
+texture = ExtResource("b07_lit_borderscenery55")
+centered = false
+offset = Vector2(-28, -160)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-24.08, -27.2, 24.08, -27.2, 24.08, 4.8, -24.08, 4.8)])
+
+[node name="BorderScenery56" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(56, 511)
+scale = Vector2(0.59375, 0.59375)
+texture = ExtResource("b04_light_borderscenery56")
+centered = false
+offset = Vector2(-80, -156)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -21.89474, 68.8, -21.89474, 68.8, 5.05263, -68.8, 5.05263)])
+
+[node name="BorderScenery57" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(145, 511)
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("b04_light_borderscenery57")
+centered = false
+offset = Vector2(-80, -156)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -26.52, 68.8, -26.52, 68.8, 4.68, -68.8, 4.68)])
+
+[node name="BorderScenery58" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(182, 511)
+scale = Vector2(0.41071, 0.41071)
+texture = ExtResource("b04_light_borderscenery58")
+centered = false
+offset = Vector2(-28, -160)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-24.08, -27.2, 24.08, -27.2, 24.08, 4.8, -24.08, 4.8)])
+
+[node name="BorderScenery59" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(244, 511)
+scale = Vector2(0.33125, 0.33125)
+texture = ExtResource("art_ferns")
+centered = false
+offset = Vector2(-80, -99)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -16.83, 68.8, -16.83, 68.8, 2.97, -68.8, 2.97)])
+
+[node name="BorderScenery60" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(338, 511)
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("b07_lit_borderscenery60")
+centered = false
+offset = Vector2(-28, -160)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-24.08, -20.8, 24.08, -20.8, 24.08, 4.8, -24.08, 4.8)])
+
+[node name="BorderScenery61" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(419, 511)
+scale = Vector2(0.64375, 0.64375)
+texture = ExtResource("b04_light_borderscenery61")
+centered = false
+offset = Vector2(-80, -153)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -20.19417, 68.8, -20.19417, 68.8, 4.66019, -68.8, 4.66019)])
+
+[node name="BorderScenery62" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(474, 511)
+scale = Vector2(0.1625, 0.1625)
+texture = ExtResource("b04_light_borderscenery62")
+centered = false
+offset = Vector2(-80, -112)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -19.04, 68.8, -19.04, 68.8, 3.36, -68.8, 3.36)])
+
+[node name="BorderScenery63" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(610, 511)
+scale = Vector2(0.21875, 0.21875)
+texture = ExtResource("art_ferns")
+centered = false
+offset = Vector2(-80, -99)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -16.83, 68.8, -16.83, 68.8, 2.97, -68.8, 2.97)])
+
+[node name="BorderScenery64" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(692, 511)
+scale = Vector2(0.375, 0.375)
+texture = ExtResource("art_ferns")
+centered = false
+offset = Vector2(-80, -99)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-68.8, -16.83, 68.8, -16.83, 68.8, 2.97, -68.8, 2.97)])
+
+[node name="Waypoint" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(292, 236)
+scale = Vector2(0.875, 0.875)
+texture = ExtResource("art_waypoint")
+centered = false
+offset = Vector2(-25, -64)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-14.85714, -10.28571, 14.85714, -10.28571, 14.85714, 2.28571, -14.85714, 2.28571)])
+site_id = "waypoint"
+site_offset = Vector2(0, 0)
+
+[node name="RoadsideToVillageWest" type="Node2D" parent="Elements"]
+position = Vector2(0.00000, 257.00000)
+y_sort_enabled = true
+
+[node name="Scenery01" type="Sprite2D" parent="Elements/RoadsideToVillageWest"]
+z_index = 1
+position = Vector2(-29.00000, -67.00000)
+scale = Vector2(0.21875, 0.21875)
+texture = ExtResource("art_ferns")
+centered = false
+offset = Vector2(-80.00000, -99.00000)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-67.2000, -24.7500, 67.2000, -24.7500, 67.2000, 0, -67.2000, 0)])
+
+[node name="Scenery02" type="Sprite2D" parent="Elements/RoadsideToVillageWest"]
+z_index = 1
+position = Vector2(-76.00000, -96.00000)
+scale = Vector2(0.33125, 0.33125)
+texture = ExtResource("art_ferns")
+centered = false
+offset = Vector2(-80.00000, -99.00000)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-67.2000, -24.7500, 67.2000, -24.7500, 67.2000, 0, -67.2000, 0)])
+
+[node name="Scenery03" type="Sprite2D" parent="Elements/RoadsideToVillageWest"]
+z_index = 1
+position = Vector2(-122.00000, -63.00000)
+scale = Vector2(0.61875, 0.61875)
+texture = ExtResource("rl7_maple_ink")
+centered = false
+offset = Vector2(-80.00000, -153.00000)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-12.9293, -14.5455, 12.9293, -14.5455, 12.9293, 0, -12.9293, 0)])
+
+[node name="Scenery04" type="Sprite2D" parent="Elements/RoadsideToVillageWest"]
+z_index = 1
+position = Vector2(-150.00000, -130.00000)
+scale = Vector2(0.57143, 0.57143)
+texture = ExtResource("rl7_needle")
+centered = false
+offset = Vector2(-28.00000, -160.00000)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-14.0000, -15.7500, 14.0000, -15.7500, 14.0000, 0, -14.0000, 0)])
+
+[node name="Scenery05" type="Sprite2D" parent="Elements/RoadsideToVillageWest"]
+z_index = 1
+position = Vector2(-27.00000, 63.00000)
+scale = Vector2(0.71429, 0.71429)
+texture = ExtResource("b07_lit_roadsidetovillagewest_scenery05")
+centered = false
+offset = Vector2(-28.00000, -160.00000)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-11.2000, -12.6000, 11.2000, -12.6000, 11.2000, 0, -11.2000, 0)])
+
+[node name="Scenery06" type="Sprite2D" parent="Elements/RoadsideToVillageWest"]
+z_index = 1
+position = Vector2(-67.00000, 112.00000)
+scale = Vector2(0.26875, 0.26875)
+texture = ExtResource("art_ferns")
+centered = false
+offset = Vector2(-80.00000, -99.00000)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-67.2000, -24.7500, 67.2000, -24.7500, 67.2000, 0, -67.2000, 0)])
+
+[node name="Scenery07" type="Sprite2D" parent="Elements/RoadsideToVillageWest"]
+z_index = 1
+position = Vector2(-114.00000, 68.00000)
+scale = Vector2(0.61875, 0.61875)
+texture = ExtResource("rl7_maple_olive_edge_mirror")
+centered = false
+offset = Vector2(-80.00000, -153.00000)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-12.9293, -14.5455, 12.9293, -14.5455, 12.9293, 0, -12.9293, 0)])
+
+[node name="Scenery08" type="Sprite2D" parent="Elements/RoadsideToVillageWest"]
+z_index = 1
+position = Vector2(-157.00000, 122.00000)
+scale = Vector2(0.27500, 0.27500)
+texture = ExtResource("art_ferns")
+centered = false
+offset = Vector2(-80.00000, -99.00000)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-67.2000, -24.7500, 67.2000, -24.7500, 67.2000, 0, -67.2000, 0)])
+
+[node name="Scenery09" type="Sprite2D" parent="Elements/RoadsideToVillageWest"]
+z_index = 1
+position = Vector2(-115.00000, -187.00000)
+scale = Vector2(0.50625, 0.50625)
+texture = ExtResource("art_moss_cliff")
+centered = false
+offset = Vector2(-80.00000, -107.00000)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-49.3827, -25.6790, 49.3827, -25.6790, 49.3827, 0, -49.3827, 0)])
+
+[node name="Scenery10" type="Sprite2D" parent="Elements/RoadsideToVillageWest"]
+z_index = 1
+position = Vector2(-61.00000, 184.00000)
+scale = Vector2(0.66071, 0.66071)
+texture = ExtResource("rl7_needle")
+centered = false
+offset = Vector2(-28.00000, -160.00000)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-12.1081, -13.6216, 12.1081, -13.6216, 12.1081, 0, -12.1081, 0)])
+
+[node name="RoadsideToDesert" type="Node2D" parent="Elements"]
+position = Vector2(384.00000, 0.00000)
+y_sort_enabled = true
+
+[node name="Scenery01" type="Sprite2D" parent="Elements/RoadsideToDesert"]
+z_index = 1
+position = Vector2(67.00000, -29.00000)
+scale = Vector2(0.57143, 0.57143)
+texture = ExtResource("rl7_needle")
+centered = false
+offset = Vector2(-28.00000, -160.00000)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-14.0000, -15.7500, 14.0000, -15.7500, 14.0000, 0, -14.0000, 0)])
+
+[node name="Scenery02" type="Sprite2D" parent="Elements/RoadsideToDesert"]
+z_index = 1
+position = Vector2(96.00000, -76.00000)
+scale = Vector2(0.44375, 0.44375)
+texture = ExtResource("art_moss_cliff")
+centered = false
+offset = Vector2(-80.00000, -107.00000)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-56.3380, -26.7500, 56.3380, -26.7500, 56.3380, 0, -56.3380, 0)])
+
+[node name="Scenery03" type="Sprite2D" parent="Elements/RoadsideToDesert"]
+z_index = 1
+position = Vector2(63.00000, -122.00000)
+scale = Vector2(0.60000, 0.60000)
+texture = ExtResource("rl7_maple_ink_mirror")
+centered = false
+offset = Vector2(-80.00000, -153.00000)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-13.3333, -15.0000, 13.3333, -15.0000, 13.3333, 0, -13.3333, 0)])
+
+[node name="Scenery04" type="Sprite2D" parent="Elements/RoadsideToDesert"]
+z_index = 1
+position = Vector2(130.00000, -150.00000)
+scale = Vector2(0.27500, 0.27500)
+texture = ExtResource("art_ferns")
+centered = false
+offset = Vector2(-80.00000, -99.00000)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-67.2000, -24.7500, 67.2000, -24.7500, 67.2000, 0, -67.2000, 0)])
+
+[node name="Scenery05" type="Sprite2D" parent="Elements/RoadsideToDesert"]
+z_index = 1
+position = Vector2(-63.00000, -27.00000)
+scale = Vector2(0.73214, 0.73214)
+texture = ExtResource("rl7_needle_mirror")
+centered = false
+offset = Vector2(-28.00000, -160.00000)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-10.9268, -12.2927, 10.9268, -12.2927, 10.9268, 0, -10.9268, 0)])
+
+[node name="Scenery06" type="Sprite2D" parent="Elements/RoadsideToDesert"]
+z_index = 1
+position = Vector2(-112.00000, -67.00000)
+scale = Vector2(0.57143, 0.57143)
+texture = ExtResource("rl7_needle_mirror")
+centered = false
+offset = Vector2(-28.00000, -160.00000)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-14.0000, -15.7500, 14.0000, -15.7500, 14.0000, 0, -14.0000, 0)])
+
+[node name="Scenery07" type="Sprite2D" parent="Elements/RoadsideToDesert"]
+z_index = 1
+position = Vector2(-68.00000, -114.00000)
+scale = Vector2(0.45625, 0.45625)
+texture = ExtResource("art_moss_cliff")
+centered = false
+offset = Vector2(-80.00000, -107.00000)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-54.7945, -26.7500, 54.7945, -26.7500, 54.7945, 0, -54.7945, 0)])
+
+[node name="Scenery08" type="Sprite2D" parent="Elements/RoadsideToDesert"]
+z_index = 1
+position = Vector2(-122.00000, -157.00000)
+scale = Vector2(0.60625, 0.60625)
+texture = ExtResource("rl7_maple_ink_mirror")
+centered = false
+offset = Vector2(-80.00000, -153.00000)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-13.1959, -14.8454, 13.1959, -14.8454, 13.1959, 0, -13.1959, 0)])
+
+[node name="Scenery09" type="Sprite2D" parent="Elements/RoadsideToDesert"]
+z_index = 1
+position = Vector2(187.00000, -115.00000)
+scale = Vector2(0.60625, 0.60625)
+texture = ExtResource("rl7_maple_ink_mirror")
+centered = false
+offset = Vector2(-80.00000, -153.00000)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-13.1959, -14.8454, 13.1959, -14.8454, 13.1959, 0, -13.1959, 0)])
+
+[node name="Scenery10" type="Sprite2D" parent="Elements/RoadsideToDesert"]
+z_index = 1
+position = Vector2(-184.00000, -61.00000)
+scale = Vector2(0.75000, 0.75000)
+texture = ExtResource("rl7_needle")
+centered = false
+offset = Vector2(-28.00000, -160.00000)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-10.6667, -12.0000, 10.6667, -12.0000, 10.6667, 0, -10.6667, 0)])
+
+[node name="RoadsideToRelay" type="Node2D" parent="Elements"]
+position = Vector2(768.00000, 263.00000)
+y_sort_enabled = true
+
+[node name="Scenery01" type="Sprite2D" parent="Elements/RoadsideToRelay"]
+z_index = 1
+position = Vector2(29.00000, 67.00000)
+scale = Vector2(0.32500, 0.32500)
+texture = ExtResource("art_ferns")
+centered = false
+offset = Vector2(-80.00000, -99.00000)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-67.2000, -24.7500, 67.2000, -24.7500, 67.2000, 0, -67.2000, 0)])
+
+[node name="Scenery02" type="Sprite2D" parent="Elements/RoadsideToRelay"]
+z_index = 1
+position = Vector2(76.00000, 96.00000)
+scale = Vector2(0.44375, 0.44375)
+texture = ExtResource("art_moss_cliff")
+centered = false
+offset = Vector2(-80.00000, -107.00000)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-56.3380, -26.7500, 56.3380, -26.7500, 56.3380, 0, -56.3380, 0)])
+
+[node name="Scenery03" type="Sprite2D" parent="Elements/RoadsideToRelay"]
+z_index = 1
+position = Vector2(122.00000, 63.00000)
+scale = Vector2(0.28125, 0.28125)
+texture = ExtResource("art_ferns")
+centered = false
+offset = Vector2(-80.00000, -99.00000)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-67.2000, -24.7500, 67.2000, -24.7500, 67.2000, 0, -67.2000, 0)])
+
+[node name="Scenery04" type="Sprite2D" parent="Elements/RoadsideToRelay"]
+z_index = 1
+position = Vector2(150.00000, 130.00000)
+scale = Vector2(0.76786, 0.76786)
+texture = ExtResource("rl7_needle_mirror")
+centered = false
+offset = Vector2(-28.00000, -160.00000)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-10.4186, -11.7209, 10.4186, -11.7209, 10.4186, 0, -10.4186, 0)])
+
+[node name="Scenery05" type="Sprite2D" parent="Elements/RoadsideToRelay"]
+z_index = 1
+position = Vector2(27.00000, -63.00000)
+scale = Vector2(0.25000, 0.25000)
+texture = ExtResource("art_ferns")
+centered = false
+offset = Vector2(-80.00000, -99.00000)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-67.2000, -24.7500, 67.2000, -24.7500, 67.2000, 0, -67.2000, 0)])
+
+[node name="Scenery06" type="Sprite2D" parent="Elements/RoadsideToRelay"]
+z_index = 1
+position = Vector2(67.00000, -112.00000)
+scale = Vector2(0.30625, 0.30625)
+texture = ExtResource("art_ferns")
+centered = false
+offset = Vector2(-80.00000, -99.00000)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-67.2000, -24.7500, 67.2000, -24.7500, 67.2000, 0, -67.2000, 0)])
+
+[node name="Scenery07" type="Sprite2D" parent="Elements/RoadsideToRelay"]
+z_index = 1
+position = Vector2(114.00000, -68.00000)
+scale = Vector2(0.60000, 0.60000)
+texture = ExtResource("art_moss_cliff")
+centered = false
+offset = Vector2(-80.00000, -107.00000)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-41.6667, -21.6667, 41.6667, -21.6667, 41.6667, 0, -41.6667, 0)])
+
+[node name="Scenery08" type="Sprite2D" parent="Elements/RoadsideToRelay"]
+z_index = 1
+position = Vector2(157.00000, -122.00000)
+scale = Vector2(0.61250, 0.61250)
+texture = ExtResource("rl7_maple_ink")
+centered = false
+offset = Vector2(-80.00000, -153.00000)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-13.0612, -14.6939, 13.0612, -14.6939, 13.0612, 0, -13.0612, 0)])
+
+[node name="Scenery09" type="Sprite2D" parent="Elements/RoadsideToRelay"]
+z_index = 1
+position = Vector2(115.00000, 187.00000)
+scale = Vector2(0.66071, 0.66071)
+texture = ExtResource("rl7_needle_mirror")
+centered = false
+offset = Vector2(-28.00000, -160.00000)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-12.1081, -13.6216, 12.1081, -13.6216, 12.1081, 0, -12.1081, 0)])
+
+[node name="Scenery10" type="Sprite2D" parent="Elements/RoadsideToRelay"]
+z_index = 1
+position = Vector2(61.00000, -184.00000)
+scale = Vector2(0.71429, 0.71429)
+texture = ExtResource("rl7_needle_mirror")
+centered = false
+offset = Vector2(-28.00000, -160.00000)
+flip_h = true
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-11.2000, -12.6000, 11.2000, -12.6000, 11.2000, 0, -11.2000, 0)])
+
+[node name="R08Hydrology" type="Node2D" parent="Elements"]
+
+[node name="WestSpringRock" type="Sprite2D" parent="Elements/R08Hydrology"]
+z_index = 0
+position = Vector2(34, 317)
+scale = Vector2(1.0000, 1.0000)
+texture = ExtResource("r08_wet_spring_shelf")
+centered = false
+offset = Vector2(-27, -39)
+self_modulate = Color(1,1,1,1)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="WestTerracedFlow" type="Sprite2D" parent="Elements/R08Hydrology"]
+z_index = 0
+position = Vector2(56, 340)
+scale = Vector2(1.0000, 1.0000)
+texture = ExtResource("r08_west_sill")
+centered = false
+offset = Vector2(-46, -68)
+self_modulate = Color(1,1,1,1)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="BendTerracedFlow" type="Sprite2D" parent="Elements/R08Hydrology"]
+z_index = 0
+position = Vector2(370, 421)
+scale = Vector2(1.0000, 1.0000)
+texture = ExtResource("r08_bend_sill")
+centered = false
+offset = Vector2(-42, -58)
+self_modulate = Color(1,1,1,1)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="EastDrainRidge" type="Sprite2D" parent="Elements/R08Hydrology"]
+z_index = 0
+position = Vector2(683, 375)
+scale = Vector2(1.0000, 1.0000)
+texture = ExtResource("r08_east_natural_lip")
+centered = false
+offset = Vector2(-57, -23)
+self_modulate = Color(1,1,1,1)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="DrainWestAblationStones" type="Sprite2D" parent="Elements/R08Hydrology"]
+z_index = 0
+position = Vector2(674, 363)
+scale = Vector2(0.16, 0.15)
+texture = ExtResource("b04_light_r08hydrology_drainwestablationstones")
+centered = false
+offset = Vector2(-80, -88)
+self_modulate = Color(0.78, 0.86, 0.74, 0.96)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="DrainNorthRaisedBank" type="Sprite2D" parent="Elements/R08Hydrology"]
+z_index = 0
+position = Vector2(699, 350)
+scale = Vector2(0.18, 0.16)
+texture = ExtResource("b04_light_r08hydrology_drainnorthraisedbank")
+centered = false
+offset = Vector2(-80, -88)
+self_modulate = Color(0.88, 0.89, 0.79, 0.96)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="DrainEastSillFoot" type="Sprite2D" parent="Elements/R08Hydrology"]
+z_index = 0
+position = Vector2(719, 382)
+scale = Vector2(0.15, 0.14)
+texture = ExtResource("b04_light_r08hydrology_draineastsillfoot")
+centered = false
+offset = Vector2(-80, -88)
+self_modulate = Color(0.57, 0.73, 0.63, 0.96)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="SpringWestLichenWall" type="Sprite2D" parent="Elements/R08Hydrology"]
+z_index = 0
+position = Vector2(21, 315)
+texture = ExtResource("r08_spring_rim_shelf")
+centered = false
+offset = Vector2(-13, -14)
+self_modulate = Color(0.88,0.93,0.87,1)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="SpringNorthOverhang" type="Sprite2D" parent="Elements/R08Hydrology"]
+z_index = 0
+position = Vector2(40, 299)
+texture = ExtResource("r08_spring_rim_shelf")
+centered = false
+offset = Vector2(-15, -15)
+self_modulate = Color(0.91,0.94,0.88,1)
+flip_h = true
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="SpringRightWetStone" type="Sprite2D" parent="Elements/R08Hydrology"]
+z_index = 0
+position = Vector2(60, 316)
+texture = ExtResource("r08_spring_rim_side")
+centered = false
+offset = Vector2(-8, -13)
+self_modulate = Color(0.82,0.92,0.86,1)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="SpringNorthLowCobble" type="Sprite2D" parent="Elements/R08Hydrology"]
+z_index = 0
+position = Vector2(54, 303)
+texture = ExtResource("r08_spring_rim_scree")
+centered = false
+offset = Vector2(-9, -9)
+self_modulate = Color(0.85,0.90,0.82,0.96)
+flip_h = true
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="SpringWestLowPebble" type="Sprite2D" parent="Elements/R08Hydrology"]
+z_index = 0
+position = Vector2(33, 326)
+texture = ExtResource("r08_spring_rim_scree")
+centered = false
+offset = Vector2(-14, -8)
+self_modulate = Color(0.67,0.82,0.80,0.96)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="DrainRimWestWetCheek" type="Sprite2D" parent="Elements/R08Hydrology"]
+z_index = 0
+position = Vector2(658, 375)
+scale = Vector2(0.56, 0.76)
+texture = ExtResource("r08_spring_rim_scree")
+centered = false
+offset = Vector2(-9, -9)
+self_modulate = Color(0.71,0.80,0.76,1)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="DrainRimEastWetCheek" type="Sprite2D" parent="Elements/R08Hydrology"]
+z_index = 0
+position = Vector2(680, 375)
+scale = Vector2(0.45, 0.61)
+texture = ExtResource("r08_spring_rim_side")
+centered = false
+offset = Vector2(-6, -13)
+self_modulate = Color(0.61,0.73,0.71,1)
+flip_h = true
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="DrainRearDryStrata" type="Sprite2D" parent="Elements/R08Hydrology"]
+z_index = 0
+position = Vector2(706, 354)
+scale = Vector2(1.05, 1.03)
+texture = ExtResource("r08_spring_rim_shelf")
+centered = false
+offset = Vector2(-15, -12)
+self_modulate = Color(0.90,0.92,0.83,1)
+flip_h = true
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="R08MossAndStoneShoulders" type="Node2D" parent="Elements"]
+
+[node name="S02_GrassToTrack" type="Sprite2D" parent="Elements/R08MossAndStoneShoulders"]
+z_index = 0
+position = Vector2(-57, 233)
+scale = Vector2(0.1800, 0.1700)
+texture = ExtResource("art_ferns")
+centered = false
+offset = Vector2(-80, -85.14)
+self_modulate = Color(0.78,0.84,0.72,0.66)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="S02_LooseStone" type="Sprite2D" parent="Elements/R08MossAndStoneShoulders"]
+z_index = 0
+position = Vector2(-32, 285)
+scale = Vector2(0.0970, 0.0980)
+texture = ExtResource("b07_lit_r08mossandstoneshoulders_s02_loosestone")
+centered = false
+offset = Vector2(-80, -96.32)
+self_modulate = Color(0.88,0.89,0.79,0.78)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="S02_SpillwayGrass" type="Sprite2D" parent="Elements/R08MossAndStoneShoulders"]
+z_index = 0
+position = Vector2(62, 300)
+scale = Vector2(0.2100, 0.1900)
+texture = ExtResource("art_ferns")
+centered = false
+offset = Vector2(-80, -85.14)
+self_modulate = Color(0.75,0.88,0.76,0.68)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="S02_WestMoss" type="Sprite2D" parent="Elements/R08MossAndStoneShoulders"]
+z_index = 0
+position = Vector2(-3, 291)
+scale = Vector2(0.1180, 0.1140)
+texture = ExtResource("b04_light_r08mossandstoneshoulders_s02_westmoss")
+centered = false
+offset = Vector2(-80, -96.32)
+self_modulate = Color(0.85,0.89,0.86,0.77)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="BridgeWestUnderstory" type="Sprite2D" parent="Elements/R08MossAndStoneShoulders"]
+z_index = 0
+position = Vector2(418, 362)
+scale = Vector2(0.2300, 0.2200)
+texture = ExtResource("b07_lit_r08mossandstoneshoulders_bridgewestunderstory")
+centered = false
+offset = Vector2(-80, -85.14)
+self_modulate = Color(0.65,0.80,0.67,0.83)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="BridgeWestPebble" type="Sprite2D" parent="Elements/R08MossAndStoneShoulders"]
+z_index = 0
+position = Vector2(455, 357)
+scale = Vector2(0.1020, 0.1000)
+texture = ExtResource("b04_light_r08mossandstoneshoulders_bridgewestpebble")
+centered = false
+offset = Vector2(-80, -96.32)
+self_modulate = Color(0.68,0.76,0.71,0.78)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="BridgeEastReeds1" type="Sprite2D" parent="Elements/R08MossAndStoneShoulders"]
+z_index = 0
+position = Vector2(566, 338)
+scale = Vector2(0.1900, 0.1800)
+texture = ExtResource("b07_lit_r08mossandstoneshoulders_bridgeeastreeds1")
+centered = false
+offset = Vector2(-80, -85.14)
+self_modulate = Color(0.79,0.85,0.66,0.75)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="BridgeEastReeds2" type="Sprite2D" parent="Elements/R08MossAndStoneShoulders"]
+z_index = 0
+position = Vector2(620, 337)
+scale = Vector2(0.1600, 0.1700)
+texture = ExtResource("b07_lit_r08mossandstoneshoulders_bridgeeastreeds2")
+centered = false
+offset = Vector2(-80, -85.14)
+self_modulate = Color(0.73,0.88,0.68,0.80)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="EastDrainBrokenShoulder" type="Sprite2D" parent="Elements/R08MossAndStoneShoulders"]
+z_index = 0
+position = Vector2(731, 350)
+scale = Vector2(0.2200, 0.1600)
+texture = ExtResource("b04_light_r08mossandstoneshoulders_eastdrainbrokenshoulder")
+centered = false
+offset = Vector2(-80, -96.32)
+self_modulate = Color(0.76,0.86,0.72,0.83)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="R08TreeGrounding" type="Node2D" parent="Elements"]
+
+[node name="MapleByNorthTrail_cast" type="Sprite2D" parent="Elements/R08TreeGrounding"]
+z_index = 0
+position = Vector2(455, 155)
+scale = Vector2(0.7380, 0.7380)
+texture = ExtResource("rl7_cast_broad")
+centered = false
+offset = Vector2(-27, -14)
+self_modulate = Color(1,1,1,0.83)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="MapleByNorthTrail_foot" type="Sprite2D" parent="Elements/R08TreeGrounding"]
+z_index = 0
+position = Vector2(455.35, 155.35)
+scale = Vector2(0.4560, 0.4560)
+texture = ExtResource("r08_contact")
+centered = false
+offset = Vector2(-16, -6)
+self_modulate = Color(0.19,0.28,0.23,0.72)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="MapleByWestTrail_cast" type="Sprite2D" parent="Elements/R08TreeGrounding"]
+z_index = 0
+position = Vector2(174, 257)
+scale = Vector2(0.6458, 0.6458)
+texture = ExtResource("rl7_cast_broad")
+centered = false
+offset = Vector2(-27, -14)
+self_modulate = Color(1,1,1,0.83)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="MapleByWestTrail_foot" type="Sprite2D" parent="Elements/R08TreeGrounding"]
+z_index = 0
+position = Vector2(174.35, 257.35)
+scale = Vector2(0.3990, 0.3990)
+texture = ExtResource("r08_contact")
+centered = false
+offset = Vector2(-16, -6)
+self_modulate = Color(0.19,0.28,0.23,0.72)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="BankCypress_cast" type="Sprite2D" parent="Elements/R08TreeGrounding"]
+z_index = 0
+position = Vector2(326, 331)
+scale = Vector2(0.6089, 0.6089)
+texture = ExtResource("b07_lit_r08treegrounding_bankcypress_cast")
+centered = false
+offset = Vector2(-27, -14)
+self_modulate = Color(1,1,1,0.83)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="BankCypress_foot" type="Sprite2D" parent="Elements/R08TreeGrounding"]
+z_index = 0
+position = Vector2(326.35, 331.35)
+scale = Vector2(0.4207, 0.4207)
+texture = ExtResource("r08_contact")
+centered = false
+offset = Vector2(-16, -6)
+self_modulate = Color(0.19,0.28,0.23,0.72)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="TrailTree1_cast" type="Sprite2D" parent="Elements/R08TreeGrounding"]
+z_index = 0
+position = Vector2(115, 239)
+scale = Vector2(0.9071, 0.9071)
+texture = ExtResource("rl7_cast_broad")
+centered = false
+offset = Vector2(-27, -14)
+self_modulate = Color(1,1,1,0.83)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="TrailTree1_foot" type="Sprite2D" parent="Elements/R08TreeGrounding"]
+z_index = 0
+position = Vector2(115.35, 239.35)
+scale = Vector2(0.5605, 0.5605)
+texture = ExtResource("r08_contact")
+centered = false
+offset = Vector2(-16, -6)
+self_modulate = Color(0.19,0.28,0.23,0.72)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="TrailTree2_cast" type="Sprite2D" parent="Elements/R08TreeGrounding"]
+z_index = 0
+position = Vector2(212, 227)
+scale = Vector2(0.6679, 0.6679)
+texture = ExtResource("b07_lit_r08treegrounding_trailtree2_cast")
+centered = false
+offset = Vector2(-27, -14)
+self_modulate = Color(1,1,1,0.83)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="TrailTree2_foot" type="Sprite2D" parent="Elements/R08TreeGrounding"]
+z_index = 0
+position = Vector2(212.35, 227.35)
+scale = Vector2(0.4614, 0.4614)
+texture = ExtResource("r08_contact")
+centered = false
+offset = Vector2(-16, -6)
+self_modulate = Color(0.19,0.28,0.23,0.72)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="TrailTree3_cast" type="Sprite2D" parent="Elements/R08TreeGrounding"]
+z_index = 0
+position = Vector2(240, 206)
+scale = Vector2(0.7464, 0.7464)
+texture = ExtResource("b07_lit_r08treegrounding_trailtree3_cast")
+centered = false
+offset = Vector2(-27, -14)
+self_modulate = Color(1,1,1,0.83)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="TrailTree3_foot" type="Sprite2D" parent="Elements/R08TreeGrounding"]
+z_index = 0
+position = Vector2(240.35, 206.35)
+scale = Vector2(0.5157, 0.5157)
+texture = ExtResource("r08_contact")
+centered = false
+offset = Vector2(-16, -6)
+self_modulate = Color(0.19,0.28,0.23,0.72)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="TrailTree4_cast" type="Sprite2D" parent="Elements/R08TreeGrounding"]
+z_index = 0
+position = Vector2(283, 125)
+scale = Vector2(1.0071, 1.0071)
+texture = ExtResource("rl7_cast_broad")
+centered = false
+offset = Vector2(-27, -14)
+self_modulate = Color(1,1,1,0.83)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="TrailTree4_foot" type="Sprite2D" parent="Elements/R08TreeGrounding"]
+z_index = 0
+position = Vector2(283.35, 125.35)
+scale = Vector2(0.6000, 0.5900)
+texture = ExtResource("r08_contact")
+centered = false
+offset = Vector2(-16, -6)
+self_modulate = Color(0.19,0.28,0.23,0.72)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="TrailTree5_cast" type="Sprite2D" parent="Elements/R08TreeGrounding"]
+z_index = 0
+position = Vector2(347, 108)
+scale = Vector2(0.7661, 0.7661)
+texture = ExtResource("b07_lit_r08treegrounding_trailtree5_cast")
+centered = false
+offset = Vector2(-27, -14)
+self_modulate = Color(1,1,1,0.83)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="TrailTree5_foot" type="Sprite2D" parent="Elements/R08TreeGrounding"]
+z_index = 0
+position = Vector2(347.35, 108.35)
+scale = Vector2(0.5293, 0.5293)
+texture = ExtResource("r08_contact")
+centered = false
+offset = Vector2(-16, -6)
+self_modulate = Color(0.19,0.28,0.23,0.72)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="TrailTree6_cast" type="Sprite2D" parent="Elements/R08TreeGrounding"]
+z_index = 0
+position = Vector2(473, 89)
+scale = Vector2(0.6482, 0.6482)
+texture = ExtResource("b07_lit_r08treegrounding_trailtree6_cast")
+centered = false
+offset = Vector2(-27, -14)
+self_modulate = Color(1,1,1,0.83)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="TrailTree6_foot" type="Sprite2D" parent="Elements/R08TreeGrounding"]
+z_index = 0
+position = Vector2(473.35, 89.35)
+scale = Vector2(0.4479, 0.4479)
+texture = ExtResource("r08_contact")
+centered = false
+offset = Vector2(-16, -6)
+self_modulate = Color(0.19,0.28,0.23,0.72)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="TrailTree8_cast" type="Sprite2D" parent="Elements/R08TreeGrounding"]
+z_index = 0
+position = Vector2(611, 113)
+scale = Vector2(0.8917, 0.8917)
+texture = ExtResource("rl7_cast_broad")
+centered = false
+offset = Vector2(-27, -14)
+self_modulate = Color(1,1,1,0.83)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="TrailTree8_foot" type="Sprite2D" parent="Elements/R08TreeGrounding"]
+z_index = 0
+position = Vector2(611.35, 113.35)
+scale = Vector2(0.5510, 0.5510)
+texture = ExtResource("r08_contact")
+centered = false
+offset = Vector2(-16, -6)
+self_modulate = Color(0.19,0.28,0.23,0.72)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="TrailTree9_cast" type="Sprite2D" parent="Elements/R08TreeGrounding"]
+z_index = 0
+position = Vector2(574, 96)
+scale = Vector2(0.6842, 0.6842)
+texture = ExtResource("rl7_cast_broad")
+centered = false
+offset = Vector2(-27, -14)
+self_modulate = Color(1,1,1,0.83)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="TrailTree9_foot" type="Sprite2D" parent="Elements/R08TreeGrounding"]
+z_index = 0
+position = Vector2(574.35, 96.35)
+scale = Vector2(0.4228, 0.4228)
+texture = ExtResource("r08_contact")
+centered = false
+offset = Vector2(-16, -6)
+self_modulate = Color(0.19,0.28,0.23,0.72)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="TrailTree11_cast" type="Sprite2D" parent="Elements/R08TreeGrounding"]
+z_index = 0
+position = Vector2(397, 348)
+scale = Vector2(0.8687, 0.8687)
+texture = ExtResource("rl7_cast_broad")
+centered = false
+offset = Vector2(-27, -14)
+self_modulate = Color(1,1,1,0.83)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="TrailTree11_foot" type="Sprite2D" parent="Elements/R08TreeGrounding"]
+z_index = 0
+position = Vector2(397.35, 348.35)
+scale = Vector2(0.5368, 0.5368)
+texture = ExtResource("r08_contact")
+centered = false
+offset = Vector2(-16, -6)
+self_modulate = Color(0.19,0.28,0.23,0.72)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="TrailTree12_cast" type="Sprite2D" parent="Elements/R08TreeGrounding"]
+z_index = 0
+position = Vector2(447, 354)
+scale = Vector2(0.7226, 0.7226)
+texture = ExtResource("rl7_cast_broad")
+centered = false
+offset = Vector2(-27, -14)
+self_modulate = Color(1,1,1,0.83)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="TrailTree12_foot" type="Sprite2D" parent="Elements/R08TreeGrounding"]
+z_index = 0
+position = Vector2(447.35, 354.35)
+scale = Vector2(0.4465, 0.4465)
+texture = ExtResource("r08_contact")
+centered = false
+offset = Vector2(-16, -6)
+self_modulate = Color(0.19,0.28,0.23,0.72)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="TrailTree13_cast" type="Sprite2D" parent="Elements/R08TreeGrounding"]
+z_index = 0
+position = Vector2(742, 342)
+scale = Vector2(0.6875, 0.6875)
+texture = ExtResource("b07_lit_r08treegrounding_trailtree13_cast")
+centered = false
+offset = Vector2(-27, -14)
+self_modulate = Color(1,1,1,0.83)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="TrailTree13_foot" type="Sprite2D" parent="Elements/R08TreeGrounding"]
+z_index = 0
+position = Vector2(742.35, 342.35)
+scale = Vector2(0.4750, 0.4750)
+texture = ExtResource("r08_contact")
+centered = false
+offset = Vector2(-16, -6)
+self_modulate = Color(0.19,0.28,0.23,0.72)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="BorderScenery14_cast" type="Sprite2D" parent="Elements/R08TreeGrounding"]
+z_index = 0
+position = Vector2(66, 85)
+scale = Vector2(0.5996, 0.5996)
+texture = ExtResource("rl7_cast_broad")
+centered = false
+offset = Vector2(-27, -14)
+self_modulate = Color(1,1,1,0.83)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="BorderScenery14_foot" type="Sprite2D" parent="Elements/R08TreeGrounding"]
+z_index = 0
+position = Vector2(66.35, 85.35)
+scale = Vector2(0.3705, 0.3705)
+texture = ExtResource("r08_contact")
+centered = false
+offset = Vector2(-16, -6)
+self_modulate = Color(0.19,0.28,0.23,0.72)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="BorderScenery16_cast" type="Sprite2D" parent="Elements/R08TreeGrounding"]
+z_index = 0
+position = Vector2(206, 82)
+scale = Vector2(0.7764, 0.7764)
+texture = ExtResource("rl7_cast_broad")
+centered = false
+offset = Vector2(-27, -14)
+self_modulate = Color(1,1,1,0.83)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="BorderScenery16_foot" type="Sprite2D" parent="Elements/R08TreeGrounding"]
+z_index = 0
+position = Vector2(206.35, 82.35)
+scale = Vector2(0.4798, 0.4798)
+texture = ExtResource("r08_contact")
+centered = false
+offset = Vector2(-16, -6)
+self_modulate = Color(0.19,0.28,0.23,0.72)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="BorderScenery17_cast" type="Sprite2D" parent="Elements/R08TreeGrounding"]
+z_index = 0
+position = Vector2(249, 98)
+scale = Vector2(0.7995, 0.7995)
+texture = ExtResource("rl7_cast_broad")
+centered = false
+offset = Vector2(-27, -14)
+self_modulate = Color(1,1,1,0.83)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="BorderScenery17_foot" type="Sprite2D" parent="Elements/R08TreeGrounding"]
+z_index = 0
+position = Vector2(249.35, 98.35)
+scale = Vector2(0.4940, 0.4940)
+texture = ExtResource("r08_contact")
+centered = false
+offset = Vector2(-16, -6)
+self_modulate = Color(0.19,0.28,0.23,0.72)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="BorderScenery20_cast" type="Sprite2D" parent="Elements/R08TreeGrounding"]
+z_index = 0
+position = Vector2(93, 152)
+scale = Vector2(0.6842, 0.6842)
+texture = ExtResource("rl7_cast_broad")
+centered = false
+offset = Vector2(-27, -14)
+self_modulate = Color(1,1,1,0.83)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="BorderScenery20_foot" type="Sprite2D" parent="Elements/R08TreeGrounding"]
+z_index = 0
+position = Vector2(93.35, 152.35)
+scale = Vector2(0.4228, 0.4228)
+texture = ExtResource("r08_contact")
+centered = false
+offset = Vector2(-16, -6)
+self_modulate = Color(0.19,0.28,0.23,0.72)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="BorderScenery22_cast" type="Sprite2D" parent="Elements/R08TreeGrounding"]
+z_index = 0
+position = Vector2(192, 148)
+scale = Vector2(0.6919, 0.6919)
+texture = ExtResource("rl7_cast_broad")
+centered = false
+offset = Vector2(-27, -14)
+self_modulate = Color(1,1,1,0.83)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="BorderScenery22_foot" type="Sprite2D" parent="Elements/R08TreeGrounding"]
+z_index = 0
+position = Vector2(192.35, 148.35)
+scale = Vector2(0.4275, 0.4275)
+texture = ExtResource("r08_contact")
+centered = false
+offset = Vector2(-16, -6)
+self_modulate = Color(0.19,0.28,0.23,0.72)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="BorderScenery27_cast" type="Sprite2D" parent="Elements/R08TreeGrounding"]
+z_index = 0
+position = Vector2(176, 323)
+scale = Vector2(0.5612, 0.5612)
+texture = ExtResource("rl7_cast_broad")
+centered = false
+offset = Vector2(-27, -14)
+self_modulate = Color(1,1,1,0.83)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="BorderScenery27_foot" type="Sprite2D" parent="Elements/R08TreeGrounding"]
+z_index = 0
+position = Vector2(176.35, 323.35)
+scale = Vector2(0.3468, 0.3468)
+texture = ExtResource("r08_contact")
+centered = false
+offset = Vector2(-16, -6)
+self_modulate = Color(0.19,0.28,0.23,0.72)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="BorderScenery28_cast" type="Sprite2D" parent="Elements/R08TreeGrounding"]
+z_index = 0
+position = Vector2(349, 322)
+scale = Vector2(0.5689, 0.5689)
+texture = ExtResource("rl7_cast_broad")
+centered = false
+offset = Vector2(-27, -14)
+self_modulate = Color(1,1,1,0.83)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="BorderScenery28_foot" type="Sprite2D" parent="Elements/R08TreeGrounding"]
+z_index = 0
+position = Vector2(349.35, 322.35)
+scale = Vector2(0.3515, 0.3515)
+texture = ExtResource("r08_contact")
+centered = false
+offset = Vector2(-16, -6)
+self_modulate = Color(0.19,0.28,0.23,0.72)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="BorderScenery35_cast" type="Sprite2D" parent="Elements/R08TreeGrounding"]
+z_index = 0
+position = Vector2(235, 369)
+scale = Vector2(0.8226, 0.8226)
+texture = ExtResource("rl7_cast_broad")
+centered = false
+offset = Vector2(-27, -14)
+self_modulate = Color(1,1,1,0.83)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="BorderScenery35_foot" type="Sprite2D" parent="Elements/R08TreeGrounding"]
+z_index = 0
+position = Vector2(235.35, 369.35)
+scale = Vector2(0.5082, 0.5082)
+texture = ExtResource("r08_contact")
+centered = false
+offset = Vector2(-16, -6)
+self_modulate = Color(0.19,0.28,0.23,0.72)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="BorderScenery40_cast" type="Sprite2D" parent="Elements/R08TreeGrounding"]
+z_index = 0
+position = Vector2(732, 374)
+scale = Vector2(0.8149, 0.8149)
+texture = ExtResource("rl7_cast_broad")
+centered = false
+offset = Vector2(-27, -14)
+self_modulate = Color(1,1,1,0.83)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="BorderScenery40_foot" type="Sprite2D" parent="Elements/R08TreeGrounding"]
+z_index = 0
+position = Vector2(732.35, 374.35)
+scale = Vector2(0.5035, 0.5035)
+texture = ExtResource("r08_contact")
+centered = false
+offset = Vector2(-16, -6)
+self_modulate = Color(0.19,0.28,0.23,0.72)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="BorderScenery41_cast" type="Sprite2D" parent="Elements/R08TreeGrounding"]
+z_index = 0
+position = Vector2(31, 432)
+scale = Vector2(0.6227, 0.6227)
+texture = ExtResource("rl7_cast_broad")
+centered = false
+offset = Vector2(-27, -14)
+self_modulate = Color(1,1,1,0.83)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="BorderScenery41_foot" type="Sprite2D" parent="Elements/R08TreeGrounding"]
+z_index = 0
+position = Vector2(31.35, 432.35)
+scale = Vector2(0.3847, 0.3847)
+texture = ExtResource("r08_contact")
+centered = false
+offset = Vector2(-16, -6)
+self_modulate = Color(0.19,0.28,0.23,0.72)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="BorderScenery43_cast" type="Sprite2D" parent="Elements/R08TreeGrounding"]
+z_index = 0
+position = Vector2(127, 429)
+scale = Vector2(0.8072, 0.8072)
+texture = ExtResource("rl7_cast_broad")
+centered = false
+offset = Vector2(-27, -14)
+self_modulate = Color(1,1,1,0.83)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="BorderScenery43_foot" type="Sprite2D" parent="Elements/R08TreeGrounding"]
+z_index = 0
+position = Vector2(127.35, 429.35)
+scale = Vector2(0.4988, 0.4988)
+texture = ExtResource("r08_contact")
+centered = false
+offset = Vector2(-16, -6)
+self_modulate = Color(0.19,0.28,0.23,0.72)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="BorderScenery45_cast" type="Sprite2D" parent="Elements/R08TreeGrounding"]
+self_modulate = Color(1, 1, 1, 0)
+z_index = 0
+position = Vector2(308, 418)
+scale = Vector2(0.8379, 0.8379)
+texture = ExtResource("rl7_cast_broad")
+centered = false
+offset = Vector2(-27, -14)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="BorderScenery45_foot" type="Sprite2D" parent="Elements/R08TreeGrounding"]
+self_modulate = Color(1, 1, 1, 0)
+z_index = 0
+position = Vector2(308.35, 418.35)
+scale = Vector2(0.5178, 0.5178)
+texture = ExtResource("r08_contact")
+centered = false
+offset = Vector2(-16, -6)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="BorderScenery48_cast" type="Sprite2D" parent="Elements/R08TreeGrounding"]
+z_index = 0
+position = Vector2(742, 409)
+scale = Vector2(0.7226, 0.7226)
+texture = ExtResource("rl7_cast_broad")
+centered = false
+offset = Vector2(-27, -14)
+self_modulate = Color(1,1,1,0.83)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="BorderScenery48_foot" type="Sprite2D" parent="Elements/R08TreeGrounding"]
+z_index = 0
+position = Vector2(742.35, 409.35)
+scale = Vector2(0.4465, 0.4465)
+texture = ExtResource("r08_contact")
+centered = false
+offset = Vector2(-16, -6)
+self_modulate = Color(0.19,0.28,0.23,0.72)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="BorderScenery49_cast" type="Sprite2D" parent="Elements/R08TreeGrounding"]
+z_index = 0
+position = Vector2(37, 485)
+scale = Vector2(0.6996, 0.6996)
+texture = ExtResource("rl7_cast_broad")
+centered = false
+offset = Vector2(-27, -14)
+self_modulate = Color(1,1,1,0.83)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="BorderScenery49_foot" type="Sprite2D" parent="Elements/R08TreeGrounding"]
+z_index = 0
+position = Vector2(37.35, 485.35)
+scale = Vector2(0.4322, 0.4322)
+texture = ExtResource("r08_contact")
+centered = false
+offset = Vector2(-16, -6)
+self_modulate = Color(0.19,0.28,0.23,0.72)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="BorderScenery50_cast" type="Sprite2D" parent="Elements/R08TreeGrounding"]
+z_index = 0
+position = Vector2(137, 464)
+scale = Vector2(0.5200, 0.5200)
+texture = ExtResource("rl7_cast_broad")
+centered = false
+offset = Vector2(-27, -14)
+self_modulate = Color(1,1,1,0.83)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="BorderScenery50_foot" type="Sprite2D" parent="Elements/R08TreeGrounding"]
+z_index = 0
+position = Vector2(137.35, 464.35)
+scale = Vector2(0.2898, 0.3400)
+texture = ExtResource("r08_contact")
+centered = false
+offset = Vector2(-16, -6)
+self_modulate = Color(0.19,0.28,0.23,0.72)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="BorderScenery53_cast" type="Sprite2D" parent="Elements/R08TreeGrounding"]
+z_index = 0
+position = Vector2(331, 483)
+scale = Vector2(0.7457, 0.7457)
+texture = ExtResource("rl7_cast_broad")
+centered = false
+offset = Vector2(-27, -14)
+self_modulate = Color(1,1,1,0.83)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="BorderScenery53_foot" type="Sprite2D" parent="Elements/R08TreeGrounding"]
+z_index = 0
+position = Vector2(331.35, 483.35)
+scale = Vector2(0.4607, 0.4607)
+texture = ExtResource("r08_contact")
+centered = false
+offset = Vector2(-16, -6)
+self_modulate = Color(0.19,0.28,0.23,0.72)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="R08TreeGrounding" type="Node2D" parent="Elements/RoadsideToVillageWest"]
+
+[node name="Scenery03_cast" type="Sprite2D" parent="Elements/RoadsideToVillageWest/R08TreeGrounding"]
+z_index = 0
+position = Vector2(-122, -63)
+scale = Vector2(0.7611, 0.7611)
+texture = ExtResource("rl7_cast_broad")
+centered = false
+offset = Vector2(-27, -14)
+self_modulate = Color(1,1,1,0.52)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="Scenery03_foot" type="Sprite2D" parent="Elements/RoadsideToVillageWest/R08TreeGrounding"]
+z_index = 0
+position = Vector2(-121.65, -62.65)
+scale = Vector2(0.4703, 0.4703)
+texture = ExtResource("r08_contact")
+centered = false
+offset = Vector2(-16, -6)
+self_modulate = Color(0.19,0.28,0.23,0.72)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="Scenery04_cast" type="Sprite2D" parent="Elements/RoadsideToVillageWest/R08TreeGrounding"]
+z_index = 0
+position = Vector2(-150, -130)
+scale = Vector2(0.6286, 0.6286)
+texture = ExtResource("rl7_cast_needle")
+centered = false
+offset = Vector2(-27, -14)
+self_modulate = Color(1,1,1,0.52)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="Scenery04_foot" type="Sprite2D" parent="Elements/RoadsideToVillageWest/R08TreeGrounding"]
+z_index = 0
+position = Vector2(-149.65, -129.65)
+scale = Vector2(0.4343, 0.4343)
+texture = ExtResource("r08_contact")
+centered = false
+offset = Vector2(-16, -6)
+self_modulate = Color(0.19,0.28,0.23,0.72)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="Scenery05_cast" type="Sprite2D" parent="Elements/RoadsideToVillageWest/R08TreeGrounding"]
+z_index = 0
+position = Vector2(-27, 63)
+scale = Vector2(0.7857, 0.7857)
+texture = ExtResource("b07_lit_roadsidetovillagewest_r08treegrounding_scenery05_cast")
+centered = false
+offset = Vector2(-27, -14)
+self_modulate = Color(1,1,1,0.52)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="Scenery05_foot" type="Sprite2D" parent="Elements/RoadsideToVillageWest/R08TreeGrounding"]
+z_index = 0
+position = Vector2(-26.65, 63.35)
+scale = Vector2(0.5429, 0.5429)
+texture = ExtResource("r08_contact")
+centered = false
+offset = Vector2(-16, -6)
+self_modulate = Color(0.19,0.28,0.23,0.72)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="Scenery07_cast" type="Sprite2D" parent="Elements/RoadsideToVillageWest/R08TreeGrounding"]
+z_index = 0
+position = Vector2(-114, 68)
+scale = Vector2(0.7611, 0.7611)
+texture = ExtResource("rl7_cast_broad")
+centered = false
+offset = Vector2(-27, -14)
+self_modulate = Color(1,1,1,0.52)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="Scenery07_foot" type="Sprite2D" parent="Elements/RoadsideToVillageWest/R08TreeGrounding"]
+z_index = 0
+position = Vector2(-113.65, 68.35)
+scale = Vector2(0.4703, 0.4703)
+texture = ExtResource("r08_contact")
+centered = false
+offset = Vector2(-16, -6)
+self_modulate = Color(0.19,0.28,0.23,0.72)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="Scenery10_cast" type="Sprite2D" parent="Elements/RoadsideToVillageWest/R08TreeGrounding"]
+z_index = 0
+position = Vector2(-61, 184)
+scale = Vector2(0.7268, 0.7268)
+texture = ExtResource("rl7_cast_needle")
+centered = false
+offset = Vector2(-27, -14)
+self_modulate = Color(1,1,1,0.52)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="Scenery10_foot" type="Sprite2D" parent="Elements/RoadsideToVillageWest/R08TreeGrounding"]
+z_index = 0
+position = Vector2(-60.65, 184.35)
+scale = Vector2(0.5021, 0.5021)
+texture = ExtResource("r08_contact")
+centered = false
+offset = Vector2(-16, -6)
+self_modulate = Color(0.19,0.28,0.23,0.72)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="R08TreeGrounding" type="Node2D" parent="Elements/RoadsideToDesert"]
+
+[node name="Scenery01_cast" type="Sprite2D" parent="Elements/RoadsideToDesert/R08TreeGrounding"]
+z_index = 0
+position = Vector2(67, -29)
+scale = Vector2(0.6286, 0.6286)
+texture = ExtResource("rl7_cast_needle")
+centered = false
+offset = Vector2(-27, -14)
+self_modulate = Color(1,1,1,0.52)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="Scenery01_foot" type="Sprite2D" parent="Elements/RoadsideToDesert/R08TreeGrounding"]
+z_index = 0
+position = Vector2(67.35, -28.65)
+scale = Vector2(0.4343, 0.4343)
+texture = ExtResource("r08_contact")
+centered = false
+offset = Vector2(-16, -6)
+self_modulate = Color(0.19,0.28,0.23,0.72)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="Scenery03_cast" type="Sprite2D" parent="Elements/RoadsideToDesert/R08TreeGrounding"]
+z_index = 0
+position = Vector2(63, -122)
+scale = Vector2(0.7380, 0.7380)
+texture = ExtResource("rl7_cast_broad")
+centered = false
+offset = Vector2(-27, -14)
+self_modulate = Color(1,1,1,0.52)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="Scenery03_foot" type="Sprite2D" parent="Elements/RoadsideToDesert/R08TreeGrounding"]
+z_index = 0
+position = Vector2(63.35, -121.65)
+scale = Vector2(0.4560, 0.4560)
+texture = ExtResource("r08_contact")
+centered = false
+offset = Vector2(-16, -6)
+self_modulate = Color(0.19,0.28,0.23,0.72)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="Scenery05_cast" type="Sprite2D" parent="Elements/RoadsideToDesert/R08TreeGrounding"]
+z_index = 0
+position = Vector2(-63, -27)
+scale = Vector2(0.8054, 0.8054)
+texture = ExtResource("rl7_cast_needle")
+centered = false
+offset = Vector2(-27, -14)
+self_modulate = Color(1,1,1,0.52)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="Scenery05_foot" type="Sprite2D" parent="Elements/RoadsideToDesert/R08TreeGrounding"]
+z_index = 0
+position = Vector2(-62.65, -26.65)
+scale = Vector2(0.5564, 0.5564)
+texture = ExtResource("r08_contact")
+centered = false
+offset = Vector2(-16, -6)
+self_modulate = Color(0.19,0.28,0.23,0.72)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="Scenery06_cast" type="Sprite2D" parent="Elements/RoadsideToDesert/R08TreeGrounding"]
+z_index = 0
+position = Vector2(-112, -67)
+scale = Vector2(0.6286, 0.6286)
+texture = ExtResource("rl7_cast_needle")
+centered = false
+offset = Vector2(-27, -14)
+self_modulate = Color(1,1,1,0.52)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="Scenery06_foot" type="Sprite2D" parent="Elements/RoadsideToDesert/R08TreeGrounding"]
+z_index = 0
+position = Vector2(-111.65, -66.65)
+scale = Vector2(0.4343, 0.4343)
+texture = ExtResource("r08_contact")
+centered = false
+offset = Vector2(-16, -6)
+self_modulate = Color(0.19,0.28,0.23,0.72)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="Scenery08_cast" type="Sprite2D" parent="Elements/RoadsideToDesert/R08TreeGrounding"]
+z_index = 0
+position = Vector2(-122, -157)
+scale = Vector2(0.7457, 0.7457)
+texture = ExtResource("rl7_cast_broad")
+centered = false
+offset = Vector2(-27, -14)
+self_modulate = Color(1,1,1,0.52)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="Scenery08_foot" type="Sprite2D" parent="Elements/RoadsideToDesert/R08TreeGrounding"]
+z_index = 0
+position = Vector2(-121.65, -156.65)
+scale = Vector2(0.4607, 0.4607)
+texture = ExtResource("r08_contact")
+centered = false
+offset = Vector2(-16, -6)
+self_modulate = Color(0.19,0.28,0.23,0.72)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="Scenery09_cast" type="Sprite2D" parent="Elements/RoadsideToDesert/R08TreeGrounding"]
+z_index = 0
+position = Vector2(187, -115)
+scale = Vector2(0.7457, 0.7457)
+texture = ExtResource("rl7_cast_broad")
+centered = false
+offset = Vector2(-27, -14)
+self_modulate = Color(1,1,1,0.52)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="Scenery09_foot" type="Sprite2D" parent="Elements/RoadsideToDesert/R08TreeGrounding"]
+z_index = 0
+position = Vector2(187.35, -114.65)
+scale = Vector2(0.4607, 0.4607)
+texture = ExtResource("r08_contact")
+centered = false
+offset = Vector2(-16, -6)
+self_modulate = Color(0.19,0.28,0.23,0.72)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="Scenery10_cast" type="Sprite2D" parent="Elements/RoadsideToDesert/R08TreeGrounding"]
+z_index = 0
+position = Vector2(-184, -61)
+scale = Vector2(0.8250, 0.8250)
+texture = ExtResource("rl7_cast_needle")
+centered = false
+offset = Vector2(-27, -14)
+self_modulate = Color(1,1,1,0.52)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="Scenery10_foot" type="Sprite2D" parent="Elements/RoadsideToDesert/R08TreeGrounding"]
+z_index = 0
+position = Vector2(-183.65, -60.65)
+scale = Vector2(0.5700, 0.5700)
+texture = ExtResource("r08_contact")
+centered = false
+offset = Vector2(-16, -6)
+self_modulate = Color(0.19,0.28,0.23,0.72)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="R08TreeGrounding" type="Node2D" parent="Elements/RoadsideToRelay"]
+
+[node name="Scenery04_cast" type="Sprite2D" parent="Elements/RoadsideToRelay/R08TreeGrounding"]
+z_index = 0
+position = Vector2(150, 130)
+scale = Vector2(0.8446, 0.8446)
+texture = ExtResource("rl7_cast_needle")
+centered = false
+offset = Vector2(-27, -14)
+self_modulate = Color(1,1,1,0.52)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="Scenery04_foot" type="Sprite2D" parent="Elements/RoadsideToRelay/R08TreeGrounding"]
+z_index = 0
+position = Vector2(150.35, 130.35)
+scale = Vector2(0.5836, 0.5836)
+texture = ExtResource("r08_contact")
+centered = false
+offset = Vector2(-16, -6)
+self_modulate = Color(0.19,0.28,0.23,0.72)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="Scenery08_cast" type="Sprite2D" parent="Elements/RoadsideToRelay/R08TreeGrounding"]
+z_index = 0
+position = Vector2(157, -122)
+scale = Vector2(0.7534, 0.7534)
+texture = ExtResource("rl7_cast_broad")
+centered = false
+offset = Vector2(-27, -14)
+self_modulate = Color(1,1,1,0.52)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="Scenery08_foot" type="Sprite2D" parent="Elements/RoadsideToRelay/R08TreeGrounding"]
+z_index = 0
+position = Vector2(157.35, -121.65)
+scale = Vector2(0.4655, 0.4655)
+texture = ExtResource("r08_contact")
+centered = false
+offset = Vector2(-16, -6)
+self_modulate = Color(0.19,0.28,0.23,0.72)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="Scenery09_cast" type="Sprite2D" parent="Elements/RoadsideToRelay/R08TreeGrounding"]
+z_index = 0
+position = Vector2(115, 187)
+scale = Vector2(0.7268, 0.7268)
+texture = ExtResource("rl7_cast_needle")
+centered = false
+offset = Vector2(-27, -14)
+self_modulate = Color(1,1,1,0.52)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="Scenery09_foot" type="Sprite2D" parent="Elements/RoadsideToRelay/R08TreeGrounding"]
+z_index = 0
+position = Vector2(115.35, 187.35)
+scale = Vector2(0.5021, 0.5021)
+texture = ExtResource("r08_contact")
+centered = false
+offset = Vector2(-16, -6)
+self_modulate = Color(0.19,0.28,0.23,0.72)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="Scenery10_cast" type="Sprite2D" parent="Elements/RoadsideToRelay/R08TreeGrounding"]
+z_index = 0
+position = Vector2(61, -184)
+scale = Vector2(0.7857, 0.7857)
+texture = ExtResource("rl7_cast_needle")
+centered = false
+offset = Vector2(-27, -14)
+self_modulate = Color(1,1,1,0.52)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="Scenery10_foot" type="Sprite2D" parent="Elements/RoadsideToRelay/R08TreeGrounding"]
+z_index = 0
+position = Vector2(61.35, -183.65)
+scale = Vector2(0.5429, 0.5429)
+texture = ExtResource("r08_contact")
+centered = false
+offset = Vector2(-16, -6)
+self_modulate = Color(0.19,0.28,0.23,0.72)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="R08CrownClusters" type="Node2D" parent="Elements"]
+
+[node name="WestLittoralShelter" type="Sprite2D" parent="Elements/R08CrownClusters"]
+z_index = 0
+position = Vector2(-27, 347)
+texture = ExtResource("b04_light_r08crownclusters_westlittoralshelter")
+centered = false
+offset = Vector2(-43, -54)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="WestLayeredSedgeGrove" type="Sprite2D" parent="Elements/R08CrownClusters"]
+self_modulate = Color(1, 1, 1, 0)
+z_index = 0
+position = Vector2(146, 367)
+texture = ExtResource("b04_light_r08crownclusters_westlayeredsedgegrove")
+centered = false
+offset = Vector2(-70, -66)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="WestBridgeInterlockedCrowns" type="Sprite2D" parent="Elements/R08CrownClusters"]
+self_modulate = Color(1,1,1,0)
+z_index = 0
+position = Vector2(386, 361)
+texture = ExtResource("b04_light_r08crownclusters_westbridgeinterlockedcrowns")
+centered = false
+offset = Vector2(-84, -70)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="EastBridgeBrushBelt" type="Sprite2D" parent="Elements/R08CrownClusters"]
+z_index = 0
+position = Vector2(605, 338)
+texture = ExtResource("b04_light_r08crownclusters_eastbridgebrushbelt")
+centered = false
+offset = Vector2(-53, -35)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="WestRidgeHighCanopy" type="Sprite2D" parent="Elements/R08CrownClusters"]
+z_index = 0
+position = Vector2(-33, 237)
+texture = ExtResource("b04_light_r08crownclusters_westridgehighcanopy")
+centered = false
+offset = Vector2(-73, -77)
+script = ExtResource("element")
+passage = 0
+draw_order = 0
+
+[node name="V01ForestDepth1" type="Sprite2D" parent="Elements"]
+texture_filter = 1
+position = Vector2(0, -31)
+texture = ExtResource("b04_light_v01forestdepth1")
+centered = false
+script = ExtResource("element")
+draw_order = 0
+
+[node name="V01ForestDepth2" type="Sprite2D" parent="Elements"]
+texture_filter = 1
+position = Vector2(411, -31)
+texture = ExtResource("b04_light_v01forestdepth2")
+centered = false
+script = ExtResource("element")
+draw_order = 0
+
+[node name="V01ForestDepth3" type="Sprite2D" parent="Elements"]
+texture_filter = 1
+position = Vector2(0, 409)
+texture = ExtResource("b04_light_v01forestdepth3")
+centered = false
+script = ExtResource("element")
+draw_order = 0
+
+[node name="V01ForestDepth4" type="Sprite2D" parent="Elements"]
+texture_filter = 1
+position = Vector2(655, 403)
+texture = ExtResource("b04_light_v01forestdepth4")
+centered = false
+script = ExtResource("element")
+draw_order = 0
+
+[node name="V01CanopyComposition" type="Node2D" parent="Elements"]
+
+[node name="DepthHighWest" type="Sprite2D" parent="Elements/V01CanopyComposition"]
+texture_filter = 1
+position = Vector2(-5, 186)
+offset = Vector2(-77, -230)
+texture = ExtResource("b04_light_v01canopycomposition_depthhighwest")
+centered = false
+script = ExtResource("element")
+draw_order = 0
+
+[node name="DepthNorthLedge" type="Sprite2D" parent="Elements/V01CanopyComposition"]
+texture_filter = 1
+position = Vector2(281, 98)
+offset = Vector2(-77, -99)
+texture = ExtResource("b04_light_v01canopycomposition_depthnorthledge")
+centered = false
+script = ExtResource("element")
+draw_order = 0
+
+[node name="DepthNorthEast" type="Sprite2D" parent="Elements/V01CanopyComposition"]
+texture_filter = 1
+position = Vector2(544, 104)
+offset = Vector2(-109, -130)
+texture = ExtResource("v9_bark_09")
+centered = false
+script = ExtResource("element")
+draw_order = 0
+
+[node name="DepthCentralCanopy" type="Sprite2D" parent="Elements/V01CanopyComposition"]
+self_modulate = Color(1,1,1,0)
+texture_filter = 1
+position = Vector2(407, 305)
+offset = Vector2(-116, -101)
+texture = ExtResource("cal_canopy_middle")
+centered = false
+script = ExtResource("element")
+draw_order = 0
+
+[node name="DepthSouthDim" type="Sprite2D" parent="Elements/V01CanopyComposition"]
+texture_filter = 1
+position = Vector2(391, 494)
+offset = Vector2(-70, -78)
+texture = ExtResource("v01_dark-fringe-rasp-leaf")
+centered = false
+script = ExtResource("element")
+draw_order = 0
+
+[node name="UpperWetFerns" type="Sprite2D" parent="Elements/V01CanopyComposition"]
+texture_filter = 1
+position = Vector2(110, 318)
+offset = Vector2(-25, -21)
+texture = ExtResource("cal_bank_ferns_far")
+centered = false
+script = ExtResource("element")
+draw_order = 1
+
+[node name="LowerWetFerns" type="Sprite2D" parent="Elements/V01CanopyComposition"]
+texture_filter = 1
+position = Vector2(256, 365)
+offset = Vector2(-30, -23)
+texture = ExtResource("cal_bank_ferns_front")
+centered = false
+script = ExtResource("element")
+draw_order = 1
+
+[node name="BridgeFootFringeWest" type="Sprite2D" parent="Elements/V01CanopyComposition"]
+texture_filter = 1
+position = Vector2(433, 351)
+offset = Vector2(-26, -21)
+texture = ExtResource("v8_fringe_back")
+centered = false
+script = ExtResource("element")
+draw_order = 1
+
+[node name="BridgeFootFringeEast" type="Sprite2D" parent="Elements/V01CanopyComposition"]
+texture_filter = 1
+position = Vector2(542, 343)
+offset = Vector2(-27, -23)
+texture = ExtResource("b07_lit_v01canopycomposition_bridgefootfringeeast")
+centered = false
+script = ExtResource("element")
+draw_order = 1
+
+[node name="LowerMeadowFringe" type="Sprite2D" parent="Elements/V01CanopyComposition"]
+texture_filter = 1
+position = Vector2(611, 491)
+offset = Vector2(-26, -18)
+texture = ExtResource("v01_wet-low-fern-med")
+centered = false
+script = ExtResource("element")
+draw_order = 1
+
+[node name="EastWetFringe" type="Sprite2D" parent="Elements/V01CanopyComposition"]
+texture_filter = 1
+position = Vector2(712, 402)
+offset = Vector2(-25, -21)
+texture = ExtResource("v01_wet-low-fern-med")
+centered = false
+script = ExtResource("element")
+draw_order = 1
+
+[node name="PatrolBankSedge" type="Sprite2D" parent="Elements/V01CanopyComposition"]
+texture_filter = 1
+position = Vector2(722, 316)
+offset = Vector2(-25, -22)
+texture = ExtResource("v01_sunlit-low-fern-small")
+centered = false
+script = ExtResource("element")
+draw_order = 1
+
+[node name="WestMapleFrontArt" type="Sprite2D" parent="Elements/V01CanopyComposition"]
+texture_filter = 1
+position = Vector2(174, 257)
+offset = Vector2(-61, -111)
+texture = ExtResource("v9_bark_02")
+centered = false
+script = ExtResource("element")
+draw_order = 1
+
+[node name="V01Structure" type="Node2D" parent="Elements"]
+
+[node name="v01_wall_west_inner" type="Sprite2D" parent="Elements/V01Structure"]
+texture_filter = 1
+position = Vector2(85, 6)
+texture = ExtResource("b04_light_v01structure_v01_wall_west_inner")
+centered = false
+script = ExtResource("element")
+draw_order = 0
+
+[node name="v01_wall_east_inner" type="Sprite2D" parent="Elements/V01Structure"]
+texture_filter = 1
+position = Vector2(408, 19)
+texture = ExtResource("b04_light_v01structure_v01_wall_east_inner")
+centered = false
+script = ExtResource("element")
+draw_order = 0
+
+[node name="v01_west_ridge_skirt" type="Sprite2D" parent="Elements/V01Structure"]
+texture_filter = 1
+position = Vector2(5, 90)
+texture = ExtResource("cal_ridge_canopy_far")
+centered = false
+script = ExtResource("element")
+draw_order = 0
+
+[node name="v01_island_high_crowns" type="Sprite2D" parent="Elements/V01Structure"]
+texture_filter = 1
+position = Vector2(158, 218)
+texture = ExtResource("v5_groveback_unchanged_far")
+centered = false
+script = ExtResource("element")
+draw_order = 0
+
+[node name="v01_island_low_skirt" type="Sprite2D" parent="Elements/V01Structure"]
+texture_filter = 1
+position = Vector2(208, 294)
+texture = ExtResource("v5_shorelow_unchanged_far")
+centered = false
+script = ExtResource("element")
+draw_order = 0
+
+[node name="v01_south_west_crescent" type="Sprite2D" parent="Elements/V01Structure"]
+texture_filter = 1
+position = Vector2(0, 407)
+texture = ExtResource("b04_light_v01structure_v01_south_west_crescent")
+centered = false
+script = ExtResource("element")
+draw_order = 0
+
+[node name="v01_south_east_crescent" type="Sprite2D" parent="Elements/V01Structure"]
+texture_filter = 1
+position = Vector2(564, 385)
+texture = ExtResource("b04_light_v01structure_v01_south_east_crescent")
+centered = false
+script = ExtResource("element")
+draw_order = 0
+
+[node name="v01_east_go_round_hut" type="Sprite2D" parent="Elements/V01Structure"]
+texture_filter = 1
+position = Vector2(704, 62)
+texture = ExtResource("b04_light_v01structure_v01_east_go_round_hut")
+centered = false
+script = ExtResource("element")
+draw_order = 0
+
+[node name="v01_east_bay_low_shoulder" type="Sprite2D" parent="Elements/V01Structure"]
+texture_filter = 1
+position = Vector2(683, 267)
+texture = ExtResource("b04_light_v01structure_v01_east_bay_low_shoulder")
+centered = false
+script = ExtResource("element")
+draw_order = 0
+
+[node name="fogfir-cast-se" type="Sprite2D" parent="Elements"]
+texture_filter = 1
+texture = ExtResource("fogfir-cast-se")
+centered = false
+script = ExtResource("element")
+draw_order = 0
+
+[node name="fogfir-contact-ao" type="Sprite2D" parent="Elements"]
+texture_filter = 1
+texture = ExtResource("fogfir-contact-ao")
+centered = false
+script = ExtResource("element")
+draw_order = 0
+
+[node name="B07BroadGroups" type="Node2D" parent="Elements"]
+
+[node name="b07_broad_bankcypress" type="Sprite2D" parent="Elements/B07BroadGroups"]
+texture_filter = 1
+position = Vector2(326, 331)
+offset = Vector2(-42, -41)
+texture = ExtResource("b07_broad_bankcypress")
+centered = false
+script = ExtResource("element")
+draw_order = 0
+
+[node name="b07_broad_trailtree2" type="Sprite2D" parent="Elements/B07BroadGroups"]
+texture_filter = 1
+position = Vector2(212, 227)
+offset = Vector2(-46, -51)
+texture = ExtResource("b07_broad_trailtree2")
+centered = false
+script = ExtResource("element")
+draw_order = 0
+
+[node name="b07_broad_trailtree3" type="Sprite2D" parent="Elements/B07BroadGroups"]
+texture_filter = 1
+position = Vector2(240, 206)
+offset = Vector2(-31, -40)
+texture = ExtResource("b07_broad_trailtree3")
+centered = false
+script = ExtResource("element")
+draw_order = 0
+
+[node name="b07_broad_trailtree13" type="Sprite2D" parent="Elements/B07BroadGroups"]
+texture_filter = 1
+position = Vector2(742, 342)
+offset = Vector2(-52, -55)
+texture = ExtResource("b07_broad_trailtree13")
+centered = false
+script = ExtResource("element")
+draw_order = 0
+
+[node name="b07_broad_trailtree15" type="Sprite2D" parent="Elements/B07BroadGroups"]
+texture_filter = 1
+position = Vector2(511, 506)
+offset = Vector2(-39, -34)
+texture = ExtResource("b07_broad_trailtree15")
+centered = false
+script = ExtResource("element")
+draw_order = 0
+
+[node name="b07_broad_borderscenery25" type="Sprite2D" parent="Elements/B07BroadGroups"]
+texture_filter = 1
+position = Vector2(74, 213)
+offset = Vector2(-43, -51)
+texture = ExtResource("b07_broad_borderscenery25")
+centered = false
+script = ExtResource("element")
+draw_order = 0
+
+[node name="b07_broad_borderscenery26" type="Sprite2D" parent="Elements/B07BroadGroups"]
+texture_filter = 1
+position = Vector2(15, 311)
+offset = Vector2(-40, -43)
+texture = ExtResource("b07_broad_borderscenery26")
+centered = false
+script = ExtResource("element")
+draw_order = 0
+
+[node name="b07_broad_borderscenery37" type="Sprite2D" parent="Elements/B07BroadGroups"]
+texture_filter = 1
+position = Vector2(345, 358)
+offset = Vector2(-32, -37)
+texture = ExtResource("b07_broad_borderscenery37")
+centered = false
+script = ExtResource("element")
+draw_order = 0
+
+[node name="b07_broad_borderscenery54" type="Sprite2D" parent="Elements/B07BroadGroups"]
+texture_filter = 1
+position = Vector2(720, 479)
+offset = Vector2(-41, -43)
+texture = ExtResource("b07_broad_borderscenery54")
+centered = false
+script = ExtResource("element")
+draw_order = 0
+
+[node name="canopy_local_cast" type="Sprite2D" parent="Elements"]
+texture_filter = 1
+texture = ExtResource("canopy_local_cast")
+centered = false
+script = ExtResource("element")
+draw_order = 0
+
+[node name="canopy_local_ao" type="Sprite2D" parent="Elements"]
+texture_filter = 1
+texture = ExtResource("canopy_local_ao")
+centered = false
+script = ExtResource("element")
+draw_order = 0
+
+[node name="PilotCrownOwners" type="Node2D" parent="Elements"]
+y_sort_enabled = true
+
+[node name="PilotCrown_highmid_BankCypress" type="Sprite2D" parent="Elements/PilotCrownOwners"]
+texture_filter = 1
+position = Vector2(326, 331)
+offset = Vector2(-34, -123)
+texture = ExtResource("v5_highmid_bankcypress")
+centered = false
+script = ExtResource("element")
+draw_order = 1
+
+[node name="PilotCrown_highmid_TrailTree11" type="Sprite2D" parent="Elements/PilotCrownOwners"]
+texture_filter = 1
+position = Vector2(397, 348)
+offset = Vector2(-47, -144)
+texture = ExtResource("v5_highmid_trailtree11")
+centered = false
+script = ExtResource("element")
+draw_order = 1
+
+[node name="PilotCrown_highmid_TrailTree12" type="Sprite2D" parent="Elements/PilotCrownOwners"]
+texture_filter = 1
+position = Vector2(447, 354)
+offset = Vector2(-32, -145)
+texture = ExtResource("v5_highmid_trailtree12")
+centered = false
+script = ExtResource("element")
+draw_order = 1
+
+[node name="PilotCrown_groveback_BankCypress" type="Sprite2D" parent="Elements/PilotCrownOwners"]
+texture_filter = 1
+position = Vector2(326, 331)
+offset = Vector2(-46, -108)
+texture = ExtResource("v5_groveback_bankcypress")
+centered = false
+script = ExtResource("element")
+draw_order = 1
+
+[node name="PilotCrown_groveback_TrailTree11" type="Sprite2D" parent="Elements/PilotCrownOwners"]
+texture_filter = 1
+position = Vector2(397, 348)
+offset = Vector2(-47, -125)
+texture = ExtResource("v5_groveback_trailtree11")
+centered = false
+script = ExtResource("element")
+draw_order = 1
+
+[node name="PilotCrown_groveback_TrailTree12" type="Sprite2D" parent="Elements/PilotCrownOwners"]
+texture_filter = 1
+position = Vector2(447, 354)
+offset = Vector2(-32, -106)
+texture = ExtResource("v5_groveback_trailtree12")
+centered = false
+script = ExtResource("element")
+draw_order = 1
+
+[node name="PilotCrown_shorelow_BankCypress" type="Sprite2D" parent="Elements/PilotCrownOwners"]
+texture_filter = 1
+position = Vector2(326, 331)
+offset = Vector2(-46, -37)
+texture = ExtResource("v5_shorelow_bankcypress")
+centered = false
+script = ExtResource("element")
+draw_order = 1
+
+[node name="PilotCrown_shorelow_TrailTree11" type="Sprite2D" parent="Elements/PilotCrownOwners"]
+texture_filter = 1
+position = Vector2(397, 348)
+offset = Vector2(-47, -54)
+texture = ExtResource("v5_shorelow_trailtree11")
+centered = false
+script = ExtResource("element")
+draw_order = 1
+
+[node name="PilotCrown_shorelow_TrailTree12" type="Sprite2D" parent="Elements/PilotCrownOwners"]
+texture_filter = 1
+position = Vector2(447, 354)
+offset = Vector2(-32, -60)
+texture = ExtResource("v5_shorelow_trailtree12")
+centered = false
+script = ExtResource("element")
+draw_order = 1
+
+[node name="BridgeRootNearFernV8" type="Sprite2D" parent="Elements/V01CanopyComposition"]
+texture_filter = 1
+position = Vector2(449, 360)
+offset = Vector2(-42, -30)
+texture = ExtResource("v8_leaf_over_root")
+centered = false
+script = ExtResource("element")
+draw_order = 1

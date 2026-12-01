@@ -1,0 +1,160 @@
+extends SceneTree
+
+const Run = preload("res://scripts/tideward_run.gd")
+const World = preload("res://scripts/tideward_world.gd")
+const Motion = preload("res://scripts/tideward_village_motion.gd")
+const Data = preload("res://scripts/tideward_data.gd")
+
+var game: Run
+var path := "res://.tools/village-motion-%d.save" % Time.get_ticks_usec()
+var checks := 0
+var failures := 0
+
+func _initialize() -> void:
+	call_deferred("run")
+
+func check(ok: bool, message: String) -> void:
+	checks += 1
+	if not ok:
+		failures += 1
+		push_error(message)
+
+func test_commissions() -> void:
+	var fx := game.village_fx
+	game.save_path = path.path_join("unwritable/slot")
+	game.interact_in_field("steward")
+	check(game.save_failed and fx.notices.is_empty() and fx.pending.size() == 1, "Unwritten handoff stays pending")
+	game.save_path = path
+	game.checkpoint()
+	game.checkpoint()
+	check(fx.notices.size() == 1 and fx.notices[0].mark == Motion.Mark.ACCEPT and fx.pending.is_empty(), "Retry publishes the saved handoff exactly once")
+	game.state = Run.State.PAUSE
+	game._process(4.5)
+	check(fx.notice_time == 0, "Reading time pauses outside a visible field")
+	game.state = Run.State.EXPLORE
+	var saved := game.Save.read(path)
+	game.resume_save(saved, false)
+	check(fx.notices.is_empty() and fx.pending.is_empty(), "Resume does not announce the current chapter")
+
+	game.location = "forest"
+	game.chapter = World.Chapter.FOREST
+	game.bag.supply = Data.MAX_STACK
+	game.bag.level = Data.MAX_STACK - 1
+	game.coins = Data.MAX_COINS - 4
+	game.state = Run.State.BATTLE
+	var reward := game.complete_chapter(World.QUEST[game.chapter].win)
+	game.checkpoint()
+	check(fx.notices.is_empty() and fx.pending.size() == 1, "Story victory waits for the real post-battle write")
+	game.end_battle(game.note, "", reward)
+	check(fx.notices.size() == 1 and fx.notices[0].mark == Motion.Mark.COMPLETE, "Returning to the field publishes completion")
+	check(fx.notices[0].rewards == reward and reward.contains("4 铜币") and not reward.contains("药剂") and reward.contains("升级卷轴 ×1"), "Completion prints only delivered rewards")
+	fx.tick(Motion.READ_TIME + 0.001)
+	check(fx.notices.is_empty(), "Paper retires after its reading time")
+
+	game.location = "desert"
+	game.interact_in_field("oasis")
+	check(fx.notices.size() == 1 and fx.rewrites(World.QUEST[World.Chapter.PUMP]), "Same commission changes its tracked goal")
+	check(fx.notices[0].previous == World.QUEST[World.Chapter.OASIS].goal and fx.notices[0].rewards.is_empty(), "Valve step retains the old line for strike-through")
+	game.interact_in_field("oasis")
+	check(fx.notices.size() == 1, "A repeat interaction adds no update")
+
+func test_counters() -> void:
+	var fx := game.village_fx
+	game.location = "village"
+	game.room_id = game.Rooms.STORE
+	var bounds: Rect2 = World.layout(game.location, game.room_id).elements[game.ShopCounter.ELEMENT].bounds
+	game.player = Vector2(bounds.end.x - 20, bounds.end.y + 18)
+	check(World.walkable(game.location, game.player, game.room_id) and game.interaction() == "merchant", "Shopkeeper can serve a walkable position at the customer edge")
+	game.player.y += Data.INTERACT_DISTANCE + 12
+	check(game.interaction() != "merchant", "The counter does not capture interaction beyond its physical reach")
+	game.coins = 24
+	game.bag.ball = 2
+	game.shop_site = "merchant"
+	game.state = Run.State.SHOP
+	game.open_draw()
+	check(game.state == Run.State.DRAW and not game.view.shop_counter.serving(), "Recruitment has its own screen")
+	check(game.view.recruit_folio.listed_pool(false) == game.draw_pool(), "The folio lists the live eligible pool")
+	game.cancel()
+	check(game.state == Run.State.SHOP and game.view.shop_counter.serving() and game.coins == 24, "Closing an unopened draw returns to trade without charging")
+	game.pick_item(0)
+	check(fx.receipt.from_coins == 24 and fx.receipt.coins == 19 and fx.receipt.from_count == 2 and fx.receipt.count == 3, "Receipt records both sides of the purchase")
+	check(fx.posting(game), "Numbers stay on their initial values before posting")
+	game.dialogue.reduced_motion = true
+	check(not fx.posting(game), "Reduced motion displays final entries immediately")
+	game.dialogue.reduced_motion = false
+	game.save_path = path.path_join("unwritable/slot")
+	game.pick_item(0)
+	check(fx.receipt.is_empty() and game.coins == 19 and game.bag.ball == 3 and game.save_failed, "Failed purchase removes stale receipt and refunds cost")
+	game.save_path = path
+	game.open_farm_trade()
+	game.farm.harvest[0] = 3
+	game.coins = Data.MAX_COINS - 17
+	game.sell_farm_crop(0, true)
+	check(fx.receipt.coins == Data.MAX_COINS - 1 and fx.receipt.count == 1 and fx.receipt.from_count == 3, "Bulk sale reflects only what the wallet accepted")
+	game.buy_farm_seed(0)
+	check(fx.receipt.crop == 0 and fx.receipt.count == fx.receipt.from_count + 1 and fx.receipt.coins == fx.receipt.from_coins - 3, "Seed purchase uses the same book")
+	game.save_path = path.path_join("unwritable/slot")
+	var before: int = game.farm.harvest[0]
+	game.coins = 50
+	game.sell_farm_crop(0, true)
+	check(fx.receipt.is_empty() and game.farm.harvest[0] == before and game.coins == 50, "An unwritten sale has no positive feedback")
+	game.state = Run.State.DRAW
+	game.draw_result = "moss"
+	game.award_card("happy_cat")
+	check(game.draw_result.is_empty() and game.member_index("happy_cat") == -1 and game.coins == 50, "An unwritten recruitment reveals no card")
+	game.state = Run.State.COOP
+	game.coop.eggs = 2
+	game.coop_crack()
+	check(game.coop_reward.is_empty() and game.coop.eggs == 2, "A refunded egg has no hatching effect")
+
+func test_recruit_reveal() -> void:
+	game.save_path = path
+	game.state = Run.State.DRAW
+	game.coins = 48
+	var previous_end := 0.0
+	for rarity: String in Data.DRAW_WEIGHTS:
+		var style: Dictionary = Run.RecruitReveal.STYLES[rarity]
+		check(style.end > previous_end and Run.RecruitReveal.IMPACT < style.stamp and style.stamp < style.portrait, rarity + " flips, dyes, stamps, then introduces the companion")
+		check((style.paint > style.portrait) == (style.rank >= Run.RecruitReveal.EPIC), rarity + " has the intended silhouette hold")
+		check((Run.RecruitReveal.darkness(style, 1.0) > 0.99) == (rarity == "传说"), rarity + " has the intended blackout")
+		check((Run.RecruitReveal.darkness(style, style.painted) == 1.0) == (style.rank == Run.RecruitReveal.LEGEND), rarity + " uses the intended stage when the portrait is signed")
+		check(Run.RecruitReveal.darkness(style, style.end) == 0.0, rarity + " returns to the guild folio")
+		previous_end = style.end
+	var before := game.draw_pool()
+	game.award_card("snow_king")
+	game._process(game.draw_style().portrait + 0.16)
+	game.draw_partner()
+	game.activate("draw_catalog")
+	check(game.view.recruit_folio.listed_pool(true) == before and game.coins == 36 and game.state == Run.State.DRAW, "The legendary silhouette conceals identity and rejects another purchase or catalog")
+	game.dialogue.reduced_motion = true
+	game._process(0.01)
+	game.dialogue.reduced_motion = false
+	game._process(0.25)
+	check(not game.drawing_card() and game.draw_result == "snow_king", "Turning motion back on cannot replay a paid reveal")
+	game.award_card("tom_cat")
+	game._process(1.22)
+	game.handle_key(KEY_SPACE)
+	game.draw_partner()
+	check(game.coins == 24 and game.draw_result == "tom_cat", "Skipping the ink does not buy another card")
+	game._process(0.25)
+	game.activate("draw_catalog")
+	check(game.state == Run.State.TEAM and game.catalog_selected == "tom_cat", "Skipped reveal opens the matching saved companion")
+
+func run() -> void:
+	game = load("res://scenes/tideward.tscn").instantiate()
+	game.save_path = path
+	root.add_child(game)
+	current_scene = game
+	game.set_process(false)
+	game.select_starter(0)
+	test_commissions()
+	test_counters()
+	test_recruit_reveal()
+	for suffix in ["", ".bak", ".tmp"]:
+		if FileAccess.file_exists(path + suffix):
+			DirAccess.remove_absolute(path + suffix)
+	print("TIDEWARD VILLAGE MOTION: %d checks, %d failures" % [checks, failures])
+	game.queue_free()
+	await process_frame
+	await process_frame
+	quit(1 if failures else 0)

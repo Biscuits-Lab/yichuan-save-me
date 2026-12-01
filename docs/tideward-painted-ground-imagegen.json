@@ -1,0 +1,126 @@
+{
+  "asset": "assets/generated/tideward/map_kit/painted/materials.png",
+  "generator": "imagegen builtin",
+  "source_image": "exec-02c0450b-2671-46c5-b06b-25fb937488c3.png",
+  "prompt": "Use case: stylized-concept.\nAsset type: production overhead terrain material atlas for the original Chinese pixel RPG 未刊之路, designed to build physically continuous map floors and road transitions in Godot.\nCreate ONE square RGB sheet consisting of EXACTLY FOUR columns and FOUR rows, all sixteen tiles the exact same size. Each tile fills its 25%-by-25% cell from edge to edge, like a pure full-bleed material swatch, with zero gutters, frame, grid lines, captions or outer margins. The tiles are orthographic top down with uniform subtle warm upper-left game light, fine hard pixel clusters at one consistent scale, grounded colors, enough quiet space to read small character sprites and darker props. The pattern within each cell should have low contrast and irregular distribution with no visible symmetry, repetition clusters, artificial waves, large shadows, or center vignette. Tileable across edges if possible.\nExact row-major order:\n1. mossy warm sage-green open meadow grass with very sparse small light speckles; 2. muted moss-brown fir-forest ground with small needle and orange leaf flecks; 3. warm tawny compacted earthen footpath with tiny embedded gravel; 4. weathered tan-grey village cobblestone with varied rounded hand-set stones.\n5. desaturated slate grey modern square office floor tile; 6. muted warm oak floorboards of even small spacing; 7. light amber dry desert sand with gentle fine wind marks; 8. russet-orange coarse sandstone gravel with tiny varied angular chips.\n9. pale golden wet coastal sand; 10. deep blue teal sea surface with sparse broken short horizontal ripples, even depth and no shore, diamonds or net patterns; 11. cool dark volcanic slate mine ground with small fractured planes; 12. grey-purple rain-darkened historic courtyard flagstone with tarnished flat slabs.\n13. low olive-grey rain-soaked gravel with sparse moss; 14. desaturated dark brown weathered dock planks, top-down; 15. blue-green shallow water surface with short gentle pale ripples, no foam or shoreline; 16. quiet flat indigo-black ink abyss with sparse fine pinprick blue flecks at nearly constant brightness.\nRead as a crisp handheld pixel role-playing game's terrain kit. Every cell is FLAT ground, no shorelines or paths baked into a cell, no rocks taller than a footprint, no 3D scenery, trees, walls, buildings, props, objects, creatures, humans, borders, letters, logos, antialiasing blur, or perspective view.",
+  "material_order": [
+    [
+      "meadow",
+      "forest",
+      "dirt",
+      "cobble"
+    ],
+    [
+      "office",
+      "oak",
+      "sand",
+      "gravel"
+    ],
+    [
+      "beach",
+      "sea",
+      "shale",
+      "flagstone"
+    ],
+    [
+      "moss",
+      "dock",
+      "shallows",
+      "abyss"
+    ]
+  ],
+  "preparation": [
+    "按等分 4×4 裁取材质单元，每侧收 4 px。重采样至 180×180，利用 16 px 的重叠区接成 164×164 的可重复纹理。",
+    "区域底图按定稿 Godot 场景的 Walkable 多边形铺路。沿用河流、绿洲和岸线的地理轮廓，所有可见地表像素由新材质铺设。独立元素仍取各场景的 Elements 节点。",
+    "以成对出口和道路长度确定相邻区域的绘制坐标。一条步行连接带由两区共同取用，入口外第一像素延续相邻地表。海湾连接带使用单独的岩岸和潮滩轮廓。"
+  ],
+  "runtime": {
+    "image_root": "assets/generated/tideward/map_kit/painted",
+    "ground": "ground/<scene-id>.png",
+    "scene_dir": "scenes/tideward/maps",
+    "seams": [
+      [
+        "S01",
+        "studio-village"
+      ],
+      [
+        "S02",
+        "village-forest"
+      ],
+      [
+        "S03",
+        "forest-desert"
+      ],
+      [
+        "S04",
+        "desert-coast"
+      ],
+      [
+        "S05",
+        "coast-mine"
+      ],
+      [
+        "S06",
+        "village-archive"
+      ],
+      [
+        "S07",
+        "forest-relay"
+      ],
+      [
+        "S08",
+        "mine-press"
+      ],
+      [
+        "I01",
+        "inner-archive-relay"
+      ],
+      [
+        "I02",
+        "inner-relay-press"
+      ]
+    ],
+    "seam_asset": "roads/<road-id>.png"
+  },
+  "story_prototypes": [
+    {
+      "rooms": [
+        "明日港"
+      ],
+      "files": [
+        "story/tomorrow-harbor-day.png",
+        "story/tomorrow-harbor-high-tide.png"
+      ],
+      "layout": "白班与涨潮共用西亭、两岸和收件台的坐标。涨潮版抽起中央桥面，两岸保留短平台。"
+    },
+    {
+      "rooms": [
+        "回声海湾",
+        "雨夜便道"
+      ],
+      "seams": [
+        "S09",
+        "S10"
+      ],
+      "files": [
+        "story/coast-with-night-path.png",
+        "story/rain-night-path.png"
+      ],
+      "layout": "在一张 768×1024 地表上画完整的雨夜北岸，再沿海湾北缘切成上下两图。便道在北，石阶与东岸两个接点分别靠近 x=186 和 x=656。"
+    },
+    {
+      "rooms": [
+        "无名空桥",
+        "未寄邮局"
+      ],
+      "seams": [
+        "I03"
+      ],
+      "files": [
+        "story/nameless-bridge.png",
+        "story/unsent-post-office.png"
+      ],
+      "layout": "在一张 1536×512 地表上绘制三锚桥的完成态，沿邮局西口切成左右两图。木栈连接带在当地 y=251 至 y=288。"
+    }
+  ]
+}

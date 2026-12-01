@@ -1,0 +1,104 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/indoor_grounds/desert_tent.png" id="ground"]
+[ext_resource type="Script" path="res://scripts/tideward_map_element.gd" id="element"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/props/book_desk.png" id="art_book_desk"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/props/crates.png" id="art_crates"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/props/counter.png" id="art_counter"]
+
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/indoor_grounds/desert_tent-front.png" id="cutaway_front"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/indoor_grounds/furniture/water_jars.png" id="furn_water_jars"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/indoor_grounds/furniture/parcels.png" id="furn_parcels"]
+
+[node name="DesertTent" type="Node2D"]
+texture_filter = 1
+
+[node name="Ground" type="Sprite2D" parent="."]
+z_index = -4
+position = Vector2(8, 14)
+texture = ExtResource("ground")
+centered = false
+
+[node name="Walkable" type="Node2D" parent="."]
+visible = false
+z_index = 4
+
+[node name="Floor1" type="Polygon2D" parent="Walkable"]
+color = Color(0.25, 0.89, 0.44, 0.36)
+polygon = PackedVector2Array(217.94958, 304.673797, 539.672269, 304.673797, 580.492997, 343.165775, 594.330532, 382.919786, 555.585434, 430.245989, 521.683473, 443.497326, 238.705882, 443.497326, 195.809524, 419.518717, 175.053221, 386.705882, 190.27451, 340.010695)
+
+[node name="Exit" type="Polygon2D" parent="Walkable"]
+color = Color(0.25, 0.89, 0.44, 0.36)
+polygon = PackedVector2Array(360, 412, 408, 412, 408, 460, 360, 460)
+
+[node name="Elements" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="WaterWardenDesk" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(288.521008, 305.935829)
+scale = Vector2(0.55625, 0.364407)
+texture = ExtResource("art_book_desk")
+centered = false
+offset = Vector2(-80, -118)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-70.4, -43.90694, 70.4, -43.90694, 70.4, 2.744184, -70.4, 2.744184)])
+
+[node name="SupplyStack" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(514, 315)
+scale = Vector2(0.31445, 0.307692)
+texture = ExtResource("art_crates")
+centered = false
+offset = Vector2(-80, -130)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-69.96352, -45.50011, 69.96352, -45.50011, 69.96352, 3.250008, -69.96352, 3.250008)])
+
+[node name="RolledSupplies" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(413, 314)
+scale = Vector2(0.63125, 0.333336)
+texture = ExtResource("art_counter")
+centered = false
+offset = Vector2(-80, -117)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-70.4, -44.99964, 70.4, -44.99964, 70.4, 2.999976, -70.4, 2.999976)])
+
+[node name="CutawayFront" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(384, 452)
+texture = ExtResource("cutaway_front")
+centered = false
+offset = Vector2(-247, -68)
+script = ExtResource("element")
+draw_order = 1
+
+[node name="WaterStation" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(232.478992, 383.550802)
+scale = Vector2(0.270833, 0.18421)
+texture = ExtResource("furn_water_jars")
+centered = false
+offset = Vector2(-96, -183.35)
+script = ExtResource("element")
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-84.480061, -70.571451, 84.480061, -70.571451, 84.480061, 5.428573, -84.480061, 5.428573)])
+draw_order = 1
+
+[node name="RepairBundles" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(518.915966, 382.919786)
+scale = Vector2(0.239726, 0.203125)
+texture = ExtResource("furn_parcels")
+centered = false
+offset = Vector2(-73, -185.28)
+script = ExtResource("element")
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-64.239993, -59.076982, 64.239993, -59.076982, 64.239993, 4.923082, -64.239993, 4.923082)])
+draw_order = 1
