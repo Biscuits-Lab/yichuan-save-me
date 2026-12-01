@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: windows-latest
     steps:
       - uses: actions/checkout@v6
       - uses: actions/configure-pages@v5
@@ -22,14 +22,24 @@ jobs:
         env:
           GODOT_VERSION: 4.5.2-stable
         run: |
-          editor="Godot_v${GODOT_VERSION}_linux.x86_64"
-          curl --fail --location --retry 3 \
-            "https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}/${editor}.zip" \
-            --output "$RUNNER_TEMP/godot.zip"
-          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP"
-          mv "$RUNNER_TEMP/$editor" "$RUNNER_TEMP/godot"
+          $archive = Join-Path $env:RUNNER_TEMP 'godot.zip'
+          $editorDir = Join-Path $env:RUNNER_TEMP 'godot'
+          $version = $env:GODOT_VERSION
+          $name = "Godot_v{0}_win64" -f $version
+          curl.exe --fail --location --retry 3 "https://github.com/godotengine/godot-builds/releases/download/$version/$name.exe.zip" --output $archive
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Expand-Archive -LiteralPath $archive -DestinationPath $editorDir
+          $editor = Join-Path $editorDir ($name + '_console.exe')
+          "GODOT_EDITOR=$editor" >> $env:GITHUB_ENV
       - name: Export the web game
-        run: python3 tools/build_web.py --godot "$RUNNER_TEMP/godot"
+        run: python tools/build_web.py --godot "$env:GODOT_EDITOR"
+      - name: Report Godot logs on export failure
+        if: failure()
+        run: |
+          Get-ChildItem -Path '.tools/*web-*.log' -ErrorAction SilentlyContinue | ForEach-Object {
+            Write-Output $_.Name
+            Get-Content -LiteralPath $_.FullName -Encoding UTF8 -Tail 25
+          }
       - uses: actions/upload-pages-artifact@v4
         with:
           path: build/web

@@ -110,7 +110,7 @@ def main() -> None:
     output = ROOT / "build/web"
     if not args.tideward_only:
         export_web(engine, ROOT, output, "web")
-    with tempfile.TemporaryDirectory(dir=ROOT / ".tools", prefix="tideward-web-") as staging:
+    with tempfile.TemporaryDirectory(prefix="tideward-web-") as staging:
         project = Path(staging)
         stage_tideward(project)
         export_web(engine, project, output / "tideward", "tideward-web")
