@@ -57,7 +57,7 @@ def stage_tideward(project: Path) -> str:
     tideward_scripts = (
         path.relative_to(ROOT).as_posix()
         for path in (ROOT / "scripts").glob("tideward_*")
-        if path.suffix in (".gd", ".gdshader")
+        if path.suffix in (".gd", ".gdshader", ".gdshaderinc")
     )
     for name in (*shared, *tideward_scripts):
         target = project / name
