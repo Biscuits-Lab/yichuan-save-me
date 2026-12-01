@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/relay_approved_a02_r03/relay-core-ground.png" id="ground"]
 
-[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/lighting_repaint/joins/to_forest_west.png" id="join_to_forest_west"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/lighting_repaint/joins/to_forest_west-v2.png" id="join_to_forest_west"]
 
 [ext_resource type="Script" path="res://scripts/tideward_map_element.gd" id="element"]
 

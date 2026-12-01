@@ -696,7 +696,13 @@
     "region": [],
     "road": "forest-relay",
     "road_asset": "res://assets/generated/tideward/map_kit/lighting_repaint/roads/registered/forest-forest-right.png",
-    "strip_index": 3
+    "strip_index": 3,
+    "transition": {
+      "master": "res://docs/tideward-scene-repaint/masters/forest-relay-crossing.png",
+      "bounds": [704, 0, 480, 512],
+      "core_overlap": 64,
+      "blend_depth": 16
+    }
   },
   "to_village_north": {
     "bounds": [
