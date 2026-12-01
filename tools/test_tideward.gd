@@ -48,6 +48,14 @@ func press(code: Key) -> void:
 	event.pressed = false
 	root.push_input(event)
 
+func use_bag_item(code: Key) -> void:
+	press(code)
+	if not check(game.state == game.State.ITEM_USE, "Selecting a bag item opens confirmation"):
+		return
+	game.activate("confirm_item")
+	if game.state == game.State.BAG:
+		press(KEY_ESCAPE)
+
 func click(point: Vector2) -> void:
 	var event := InputEventMouseButton.new()
 	event.pressed = true
@@ -422,7 +430,13 @@ func test_items_and_briefing() -> void:
 	check(game.state == game.State.BAG, "Keypad zero opens the field bag")
 	await snap("18-field-bag")
 	press(KEY_4)
-	check(game.active_member().level == 4 and game.bag.level == 0 and Save.read(save_path).party[0].level == 4, "The level scroll advances the leader and checkpoints")
+	press(KEY_ESCAPE)
+	var previous := Save.read(save_path)
+	check(game.state == game.State.BAG and game.bag.level == 1 and not previous.is_empty() and previous.bag.level == 1 and previous.party[previous.lead].level == 3, "Canceling the scroll keeps the item and the saved level")
+	use_bag_item(KEY_4)
+	var saved := Save.read(save_path)
+	check(game.active_member().level == 4 and game.bag.level == 0 and not saved.is_empty() and saved.party[saved.lead].level == 4 and saved.bag.level == 0, "The level scroll advances the leader and checkpoints both changes")
+	check(game.state == game.State.EXPLORE and saved.get("chapter") == World.Chapter.FOREST, "Leaving the bag resumes exploration with the forest route unlocked")
 
 func fight_story(preview: String, boost: bool = false) -> void:
 	advance()
@@ -442,7 +456,7 @@ func fight_story(preview: String, boost: bool = false) -> void:
 		check(game.state == game.State.BAG and game.bag_in_battle, "The bag shows combat consumables")
 		if preview.begins_with("20"):
 			await snap("21-battle-bag")
-		press(KEY_2)
+		use_bag_item(KEY_2)
 		advance()
 		check(game.bag.boost == count - 1 and game.turn == turn + 1 and game.attack_damage(0) == damage + Data.BOOST_POWER, "A boost consumes one turn and increases the attack preview")
 	var boosted_attacks := 0
@@ -493,7 +507,7 @@ func test_campaign() -> void:
 	if not check(game.chapter == World.Chapter.OASIS and game.bag.level == 1, "Winning against Niulai unlocks the desert and awards a scroll"):
 		return
 	press(KEY_I)
-	press(KEY_4)
+	use_bag_item(KEY_4)
 	if not walk_through("to_desert"):
 		return
 	if capture_previews:
@@ -517,7 +531,7 @@ func test_campaign() -> void:
 	var leader: Dictionary = game.active_member()
 	var before := Data.damage(leader, Data.member("ember", 4), 0)
 	press(KEY_I)
-	press(KEY_5)
+	use_bag_item(KEY_5)
 	check(leader.rank == 1 and game.bag.rank == 0 and Data.damage(leader, Data.member("ember", 4), 0) == before + 2, "The enhancement scroll permanently adds two base damage")
 	if not use_site("to_coast"):
 		return
@@ -532,7 +546,7 @@ func test_campaign() -> void:
 	if not check(game.chapter == World.Chapter.MINE and game.bag.level == 1, "The lighthouse battle advances the story"):
 		return
 	press(KEY_I)
-	press(KEY_4)
+	use_bag_item(KEY_4)
 	if not use_site("to_mine"):
 		return
 	await snap("26-mine")
@@ -588,7 +602,10 @@ func test_campaign() -> void:
 	game.enemy.hp = 1
 	press(KEY_3)
 	advance()
-	if not check(game.coop.hens == 2 and game.bag.ball == balls - 2 and game.party.size() == members and game.carried == carried, "A second wild Milk Hen can be captured and waits in the coop without duplicating the party"):
+	var captured: Dictionary = game.party.back()
+	if carried.size() < Data.CARRY_LIMIT:
+		carried.append(Data.member_key(captured))
+	if not check(game.coop.hens == 2 and game.bag.ball == balls - 2 and game.party.size() == members + 1 and game.carried == carried and captured.id == Coop.HEN and Data.member_key(captured) != Coop.HEN, "The second captured Milk Hen joins the roster as a separate individual"):
 		return
 	check(Save.read(save_path).coop.hens == 2 and game.coop.ready_at[0] == first_deadline and game.coop.ready_at[1] == 0, "Repeated captures save without resetting the active nest or starting a locked one")
 	meadow_route.reverse()
@@ -828,7 +845,7 @@ func test_food() -> void:
 	press(KEY_I)
 	press(KEY_PAGEDOWN)
 	check(game.item_rows() == Data.FOOD_ITEMS, "The field bag can open its food section")
-	press(KEY_1)
+	use_bag_item(KEY_1)
 	check(leader.hp == 4 + Data.MEAL_RECOVERY and second.hp == Data.max_hp(second) and game.bag.meal == 1, "A meal heals the whole party up to each member's cap")
 	check(Save.read(save_path).bag.meal == 1 and game.food_frame() == 0, "The meal saves the new stock and begins the eating animation")
 	game._process(0.7)
@@ -841,7 +858,7 @@ func test_food() -> void:
 	var hp: int = leader.hp
 	press(KEY_I)
 	check(game.item_rows() == Data.BATTLE_ITEMS, "The battle bag offers soda and healing, with the meal in the field bag")
-	press(KEY_3)
+	use_bag_item(KEY_3)
 	check(leader.hp == hp + Data.SODA_RECOVERY and game.bag.soda == 0 and game.food_frame() == 4, "Drinking soda heals the leader, spends one item and animates")
 	game._process(0.57)
 	await snap("36-drinking")

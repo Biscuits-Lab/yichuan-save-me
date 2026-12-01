@@ -37,6 +37,13 @@ const PROFILES := {
 		"before": ["灯芯再短一点。", "风从门缝里来。", "这盏给夜归的人。"],
 		"milestone": "complete", "after": ["交回的图也得避火。", "夜里这盏还亮。", "门边留一盏。"]
 	},
+	"priest": {
+		"row": 0, "speed": 20.0, "work": "检查提灯",
+		"stops": [Vector2.ZERO, Vector2(20, 3), Vector2(5, 18)],
+		"places": ["广场东南角", "广场东沿", "南向村路旁"],
+		"before": ["灯罩得擦干净。", "这盏够亮到天黑。", "从这里看，路口有点暗。"],
+		"milestone": "complete", "after": ["今晚多备一盏灯。", "新图夹在灯下。", "走夜路的人快回来了。"]
+	},
 	"apprentice": {
 		"row": 5, "speed": 32.0, "work": "调试终端",
 		"stops": [Vector2.ZERO, Vector2(38, 8), Vector2(-16, 26)],

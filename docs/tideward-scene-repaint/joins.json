@@ -166,7 +166,13 @@
     "region": [],
     "road": "forest-desert",
     "road_asset": "res://assets/generated/tideward/map_kit/lighting_repaint/roads/registered/village-forest-up.png",
-    "strip_index": 2
+    "strip_index": 2,
+    "transition": {
+      "master": "res://docs/tideward-scene-repaint/masters/forest-desert-crossing.png",
+      "bounds": [0, -378, 768, 404],
+      "core_overlap": 26,
+      "blend_depth": 15
+    }
   },
   "to_desert_west": {
     "bounds": [
@@ -545,7 +551,13 @@
     "region": [],
     "road": "coast-mine",
     "road_asset": "res://assets/generated/tideward/map_kit/lighting_repaint/roads/registered/b01-live-coast-east.png",
-    "strip_index": 2
+    "strip_index": 2,
+    "transition": {
+      "master": "res://docs/tideward-scene-repaint/masters/coast-mine-crossing.png",
+      "bounds": [742, 0, 404, 512],
+      "core_overlap": 26,
+      "blend_depth": 15
+    }
   },
   "to_mine_west": {
     "bounds": [

@@ -8,8 +8,8 @@ const Rooms = preload("res://scripts/tideward_rooms.gd")
 const Inner = preload("res://scripts/tideward_inner.gd")
 const Coop = preload("res://scripts/tideward_coop.gd")
 const Farm = preload("res://scripts/tideward_farm.gd")
-const VERSION := 12
-const MAX_SAVE_BYTES := 24 * 1024
+const VERSION := 14
+const MAX_SAVE_BYTES := 1024 * 1024
 const SLOT_FILES := ["tideward-v1.save", "tideward-slot-2.save", "tideward-slot-3.save"]
 
 enum SlotStatus { EMPTY, READY, RECOVERABLE, DAMAGED }
@@ -77,8 +77,10 @@ static func read(path: String) -> Dictionary:
 		var bounds := World.area_bounds(value.location, room)
 		if not bounds.has_point(value.player):
 			return {}
-		var adjusted := World.layout(value.location, room).nearest_floor(value.player, 28 if room.is_empty() else 80)
-		if not adjusted.is_finite():
+		# Older map layouts can move the floor beyond the usual outdoor correction radius.
+		var radius := 28 if room.is_empty() and value.version >= 13 else 80
+		var adjusted := World.layout(value.location, room).nearest_floor(value.player, radius)
+		if not adjusted.is_finite() or not World.walkable(value.location, adjusted, room):
 			return {}
 		value["player"] = adjusted
 	value["room"] = room
@@ -98,7 +100,7 @@ static func read(path: String) -> Dictionary:
 		return {}
 	if not value.get("party") is Array or not value.get("seen") is Array:
 		return {}
-	if value.party.size() > Data.SPECIES.size() or value.seen.size() > Data.SPECIES.size():
+	if (value.version < 13 and value.party.size() > Data.SPECIES.size()) or value.seen.size() > Data.SPECIES.size():
 		return {}
 	if not bounded_int(value.get("lead"), 0, value.party.size() - 1):
 		return {}
@@ -108,9 +110,16 @@ static func read(path: String) -> Dictionary:
 			return {}
 		observed.append(id)
 	var owned: Array[String] = []
+	var member_keys := {}
+	var hen_count := 0
 	for member in value.party:
-		if not member is Dictionary or member.get("id") not in observed or member.id in owned:
+		if not member is Dictionary or member.get("id") not in observed:
 			return {}
+		var key: Variant = member.get("uid", member.id) if value.version >= 13 else member.id
+		if not valid_member_key(key, member.id) or member_keys.has(key):
+			return {}
+		member["uid"] = key
+		member_keys[key] = true
 		if not bounded_int(member.get("level"), 2, Data.MAX_LEVEL):
 			return {}
 		member["wins"] = member.get("wins", 0) if value.version >= 6 else 0
@@ -119,6 +128,10 @@ static func read(path: String) -> Dictionary:
 			return {}
 		if member.awakened and (member.level < Data.AWAKEN_LEVEL or member.wins < Data.AWAKEN_WINS):
 			return {}
+		var prepared: Variant = member.get("evolution_prepared", false) if value.version >= 14 else false
+		if not prepared is bool or (prepared and (not member.awakened or not Data.Evolution.is_equippable(member.id))):
+			return {}
+		member["evolution_prepared"] = prepared
 		if value.version < 10:
 			member["stars"] = 1
 		if not bounded_int(member.get("stars"), 1, Data.MAX_STARS):
@@ -129,7 +142,9 @@ static func read(path: String) -> Dictionary:
 			member["rank"] = 0
 		if not bounded_int(member.get("rank"), 0, Data.MAX_RANK):
 			return {}
-		owned.append(member.id)
+		if member.id not in owned:
+			owned.append(member.id)
+		hen_count += int(member.id == Coop.HEN)
 	if value.party[value.lead].hp <= 0 or (value.qa_passed and owned.size() < 2) or (value.released and not value.qa_passed):
 		return {}
 	var has_hen := Coop.HEN in owned
@@ -146,13 +161,15 @@ static func read(path: String) -> Dictionary:
 		value.erase("nest_laid")
 	elif not valid_coop(value.get("coop"), has_hen) or not valid_fusion_stock(value.get("fusion_stock"), owned):
 		return {}
+	if value.version >= 13 and hen_count != value.coop.hens:
+		return {}
 	if value.version < 11:
 		value["farm"] = Farm.fresh()
 	elif not Farm.valid(value.get("farm"), value.chapter):
 		return {}
-	var leader: String = value.party[value.lead].id
-	var carried: Variant = value.get("carried", default_carry(owned, leader)) if value.version >= 6 else default_carry(owned, leader)
-	if not unique_subset(carried, owned, Data.CARRY_LIMIT) or leader not in carried:
+	var leader := Data.member_key(value.party[value.lead])
+	var carried: Variant = value.get("carried", default_carry(member_keys.keys(), leader)) if value.version >= 6 else default_carry(owned, leader)
+	if not unique_subset(carried, member_keys.keys(), Data.CARRY_LIMIT) or leader not in carried:
 		return {}
 	value["carried"] = carried
 	var visited: Variant = value.get("visited", inferred_visits(value)) if value.version >= 6 else inferred_visits(value)
@@ -199,9 +216,27 @@ static func read(path: String) -> Dictionary:
 			observed.append(id)
 	value["seen"] = observed
 	value["meme_cleared"] = checked
-	if previous_tent:
+	if value.version < 13 and value.coop.hens > hen_count:
+		# Older captures recorded additional hens in the coop without saving their stats.
+		for number in range(hen_count + 1, int(value.coop.hens) + 1):
+			var hen := Data.member(Coop.HEN, 3)
+			hen.uid = "%s@%d" % [Coop.HEN, number]
+			value.party.append(hen)
+		value.version = VERSION
+	elif previous_tent:
 		value.version = VERSION
 	return value
+
+static func valid_member_key(key: Variant, species: String) -> bool:
+	if not key is String:
+		return false
+	if key == species:
+		return true
+	var prefix := species + "@"
+	if not key.begins_with(prefix):
+		return false
+	var suffix: String = key.substr(prefix.length())
+	return suffix.is_valid_int() and suffix.length() <= 9 and int(suffix) >= 2 and str(int(suffix)) == suffix
 
 static func valid_coop(value: Variant, has_hen: bool) -> bool:
 	if not value is Dictionary or not bounded_int(value.get("slots"), 1, Coop.SLOT_COUNT) or not bounded_int(value.get("hens"), 0, Coop.SLOT_COUNT):
@@ -275,8 +310,9 @@ static func write(path: String, data: Dictionary) -> bool:
 	file.store_var(data)
 	file.flush()
 	var write_error := file.get_error()
+	var within_limit := file.get_length() <= MAX_SAVE_BYTES
 	file.close()
-	var saved := write_error == OK and preserve_backup(path, temp + ".bak") and DirAccess.rename_absolute(temp, path) == OK
+	var saved := write_error == OK and within_limit and preserve_backup(path, temp + ".bak") and DirAccess.rename_absolute(temp, path) == OK
 	if not saved:
 		DirAccess.remove_absolute(temp)
 	return saved

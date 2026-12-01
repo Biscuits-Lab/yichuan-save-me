@@ -2,13 +2,13 @@
 
 [ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/indoor_grounds/desert_tent.png" id="ground"]
 [ext_resource type="Script" path="res://scripts/tideward_map_element.gd" id="element"]
-[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/props/book_desk.png" id="art_book_desk"]
 [ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/props/crates.png" id="art_crates"]
-[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/props/counter.png" id="art_counter"]
 
 [ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/indoor_grounds/desert_tent-front.png" id="cutaway_front"]
-[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/indoor_grounds/furniture/water_jars.png" id="furn_water_jars"]
 [ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/indoor_grounds/furniture/parcels.png" id="furn_parcels"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/indoor_grounds/texel-scale/book_desk_89x43.png" id="texel_book_desk_89x43"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/indoor_grounds/texel-scale/supply_counter_101x39.png" id="texel_supply_counter_101x39"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/indoor_grounds/texel-scale/water_jars_52x35.png" id="texel_water_jars_52x35"]
 
 [node name="DesertTent" type="Node2D"]
 texture_filter = 1
@@ -16,6 +16,7 @@ texture_filter = 1
 [node name="Ground" type="Sprite2D" parent="."]
 z_index = -4
 position = Vector2(8, 14)
+scale = Vector2(0.5, 0.5)
 texture = ExtResource("ground")
 centered = false
 
@@ -37,14 +38,13 @@ y_sort_enabled = true
 [node name="WaterWardenDesk" type="Sprite2D" parent="Elements"]
 z_index = 1
 position = Vector2(288.521008, 305.935829)
-scale = Vector2(0.55625, 0.364407)
-texture = ExtResource("art_book_desk")
+texture = ExtResource("texel_book_desk_89x43")
 centered = false
-offset = Vector2(-80, -118)
+offset = Vector2(-44.5, -43)
 script = ExtResource("element")
 passage = 2
 draw_order = 1
-footprints = Array[PackedVector2Array]([PackedVector2Array(-70.4, -43.90694, 70.4, -43.90694, 70.4, 2.744184, -70.4, 2.744184)])
+footprints = Array[PackedVector2Array]([PackedVector2Array(-39.16, -15.9999866, 39.16, -15.9999866, 39.16, 1, -39.16, 1)])
 
 [node name="SupplyStack" type="Sprite2D" parent="Elements"]
 z_index = 1
@@ -61,14 +61,14 @@ footprints = Array[PackedVector2Array]([PackedVector2Array(-69.96352, -45.50011,
 [node name="RolledSupplies" type="Sprite2D" parent="Elements"]
 z_index = 1
 position = Vector2(413, 314)
-scale = Vector2(0.63125, 0.333336)
-texture = ExtResource("art_counter")
+scale = Vector2(1, 1.000008)
+texture = ExtResource("texel_supply_counter_101x39")
 centered = false
-offset = Vector2(-80, -117)
+offset = Vector2(-50.5, -39)
 script = ExtResource("element")
 passage = 2
 draw_order = 1
-footprints = Array[PackedVector2Array]([PackedVector2Array(-70.4, -44.99964, 70.4, -44.99964, 70.4, 2.999976, -70.4, 2.999976)])
+footprints = Array[PackedVector2Array]([PackedVector2Array(-44.44, -14.99988, 44.44, -14.99988, 44.44, 0.999992, -44.44, 0.999992)])
 
 [node name="CutawayFront" type="Sprite2D" parent="Elements"]
 z_index = 1
@@ -82,13 +82,13 @@ draw_order = 1
 [node name="WaterStation" type="Sprite2D" parent="Elements"]
 z_index = 1
 position = Vector2(232.478992, 383.550802)
-scale = Vector2(0.270833, 0.18421)
-texture = ExtResource("furn_water_jars")
+scale = Vector2(0.9999988, 0.9999971)
+texture = ExtResource("texel_water_jars_52x35")
 centered = false
-offset = Vector2(-96, -183.35)
+offset = Vector2(-26, -33.775)
 script = ExtResource("element")
 passage = 2
-footprints = Array[PackedVector2Array]([PackedVector2Array(-84.480061, -70.571451, 84.480061, -70.571451, 84.480061, 5.428573, -84.480061, 5.428573)])
+footprints = Array[PackedVector2Array]([PackedVector2Array(-22.8800165, -13.0000041, 22.8800165, -13.0000041, 22.8800165, 1, -22.8800165, 1)])
 draw_order = 1
 
 [node name="RepairBundles" type="Sprite2D" parent="Elements"]

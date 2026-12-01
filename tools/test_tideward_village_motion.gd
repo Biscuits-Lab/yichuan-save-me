@@ -63,6 +63,14 @@ func test_counters() -> void:
 	game.location = "village"
 	game.room_id = game.Rooms.STORE
 	var bounds: Rect2 = World.layout(game.location, game.room_id).elements[game.ShopCounter.ELEMENT].bounds
+	var counter = game.view.shop_counter
+	var old_blend: float = counter.blend
+	counter.blend = 0.0
+	var field_book: Rect2 = counter.ledger_rect(bounds.size.x)
+	check(is_equal_approx(field_book.size.x * bounds.size.x, 15.0), "The field ledger fits in the character's hands")
+	counter.blend = 0.5
+	check(counter.ledger_rect(bounds.size.x).is_equal_approx(counter.BOOK), "The drawn ledger matches the clickable pages when the controls appear")
+	counter.blend = old_blend
 	game.player = Vector2(bounds.end.x - 20, bounds.end.y + 18)
 	check(World.walkable(game.location, game.player, game.room_id) and game.interaction() == "merchant", "Shopkeeper can serve a walkable position at the customer edge")
 	game.player.y += Data.INTERACT_DISTANCE + 12

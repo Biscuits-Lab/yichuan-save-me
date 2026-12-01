@@ -153,14 +153,25 @@ func test_party_motion() -> void:
 	for _tick in range(45):
 		game.clock += STEP
 		game.walk(Vector2.ZERO, STEP)
-	var distances: Array[float] = []
+	var feet := {}
+	var idle_distance := {}
+	var clear_idle_steps := true
+	var layout := World.layout(game.location, game.room_id)
 	for id in pet_ids:
-		distances.append(game.followers[id].distance)
+		feet[id] = game.followers[id].point
+		idle_distance[id] = 0.0
 	for _tick in range(150):
 		game.clock += STEP
 		game.walk(Vector2.ZERO, STEP)
-	for index in range(pet_ids.size()):
-		check(game.followers[pet_ids[index]].distance > distances[index] + 3.0, "Each partner keeps moving independently when the hero stops")
+		for id in pet_ids:
+			var point: Vector2 = game.followers[id].point
+			var step: float = point.distance_to(feet[id])
+			idle_distance[id] += step
+			clear_idle_steps = clear_idle_steps and step <= game.WALK_SPEED * 1.3 * STEP + 0.001 and game.field_segment_clear(layout, feet[id], point)
+			feet[id] = point
+	for id in pet_ids:
+		check(idle_distance[id] > 3.0, "%s keeps moving independently when the hero stops" % id)
+	check(clear_idle_steps, "Every idle step stays on unobstructed ground and within walking speed")
 	check(game.player == stopped and game.gait == stopped_gait and not game.walking, "An idle hero stays on the standing frame while partners move")
 
 	game.chapter = World.Chapter.FOREST
@@ -280,6 +291,10 @@ func run() -> void:
 	game.state = game.State.EXPLORE
 	test_party_motion()
 	game.free()
+	if graphics:
+		# Give the audio mixer time to release both streams from the battle-to-field crossfade.
+		await process_frame
+		await create_timer(0.15).timeout
 	check(root.content_scale_aspect == before_aspect, "Leaving RPG restores the shared window layout")
 	for suffix in ["", ".bak", ".tmp"]:
 		DirAccess.remove_absolute(save_path + suffix)

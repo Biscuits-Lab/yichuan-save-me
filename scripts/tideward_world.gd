@@ -18,6 +18,7 @@ const ROAD_HALF_WIDTH := 20.0
 const ROAD_TAPER_DEPTH := 55.0
 const ROAD_JOIN_APPROACH := 32.0
 const ARRIVAL_DEPTH := 34.0
+const BOUNDARY_ENTRY_DEPTH := 18.0
 const DIRECTION_NAMES := {Vector2.UP: "北", Vector2.DOWN: "南", Vector2.LEFT: "西", Vector2.RIGHT: "东"}
 const VILLAGE_SPAWN := Vector2(333, 272)
 const FARM_PLOT_BEDS := [
@@ -209,7 +210,9 @@ const SITES := {
 	"village": {
 		"steward": {"name": "菈雅", "role": "外测委托", "pos": Vector2(334, 217), "color": Color("fbd69a"), "actor": true},
 		"fire_keeper": {"name": "火防", "role": "和火防说话", "pos": Vector2(265, 220), "color": Color("efbe92"), "actor": true,
-			"idle": "油灯我会替你留着。累了进左边的旅店找栖禾，她为赶路的伙伴备下了药和捕获球。"},
+			"idle": "油灯我会替你留着。累了进左边的旅店找%s，她为赶路的伙伴备下了药和捕获球。" % Rooms.INNKEEPER},
+		"priest": {"name": "神父", "role": "照看村路", "pos": Vector2(442, 302), "color": Color("f3cf8f"), "actor": true,
+			"idle": "我是神父。常有人借着我的灯看图。夜里遇上走不通的路，帮我在图上记一笔，回村再告诉我。"},
 		"apprentice": {"name": "阿渡", "role": "与阿渡交谈", "pos": Vector2(515, 263), "color": Color("fbd69a"), "actor": true,
 			"idle": "我出村沿东边土路，再过林间南边的小桥。草叶一动，多半是奶鸡在啄食。等它跑不动了，我才投球。"},
 		"nest": {"name": "鸡窝", "role": "进入鸡窝", "pos": Vector2(402, 347), "color": Color("f5d776")},
@@ -217,8 +220,8 @@ const SITES := {
 	},
 	"archive": {
 		"road_rubbing": {"name": "路碑拓片", "role": "查看拓片", "pos": Vector2(112, 312), "color": Color("a4e6dc"), "idle": "碑上有两条细线。一条遇到溪水折回，另一条在杉林绕了很远，尽头画着一座桥。"},
-		"map_reader": {"name": "余砚", "role": "翻阅野外观察簿", "pos": Vector2(168, 273), "color": Color("c5e698"), "actor": true, "observations": "forest"},
-		"rogier": {"name": "Rogier", "role": "找 Rogier 对图", "pos": Vector2(511, 281), "color": Color("b3c9e8"), "actor": true,
+		"map_reader": {"name": "希里斯", "role": "翻阅野外观察簿", "pos": Vector2(168, 273), "color": Color("c5e698"), "actor": true, "observations": "forest"},
+		"rogier": {"name": "今朝", "role": "找今朝核对路图", "pos": Vector2(511, 281), "color": Color("b3c9e8"), "actor": true,
 			"idle": "我在桥两头各走了一遍，图上还是少了一笔。去阅览室翻旧交付簿，画桥的人多半签了名。"},
 	},
 	"forest": {
@@ -229,9 +232,9 @@ const SITES := {
 	"relay": {
 		"coolant_valve": {"name": "冷却阀", "role": "检查冷却阀", "pos": Vector2(172, 192), "color": Color("a4e6dc")},
 		"telegraph": {"name": "回传塔", "role": "接通回传塔", "pos": Vector2(635, 285), "color": Color("f3cf8f")},
-		"relay_host": {"name": "苏栈", "role": "在巡线站歇脚补给", "pos": Vector2(571, 212), "color": Color("fbd69a"), "actor": true},
+		"relay_host": {"name": "七本枪", "role": "在巡线站歇脚补给", "pos": Vector2(571, 212), "color": Color("fbd69a"), "actor": true},
 		"guardian_ape": {"name": "狮子猿", "role": "问问狮子猿", "pos": Vector2(251, 294), "color": Color("e1ce92"), "actor": true,
-			"idle": "桥绳是我换的，踩稳就行。塔还烫着，先开西边岩壁下的冷却阀。累了就去苏栈那儿歇脚。"},
+			"idle": "桥绳是我换的，踩稳就行。塔还烫着，先开西边岩壁下的冷却阀。累了就去七本枪那儿歇脚。"},
 	},
 	"desert": {
 		"oasis": {"name": "绿洲营地", "role": "找备用阀", "pos": Vector2(240, 318), "color": Color("a4e6dc"), "idle": "你已带走备用阀。"},
@@ -239,10 +242,10 @@ const SITES := {
 	},
 	"coast": {
 		"beacon": {"name": "海德骑士", "role": "航标", "pos": Vector2(618, 195), "color": Color("a8c9ff"), "actor": true, "idle": "灯亮着就能看见矿洞的栈道。走的时候小心脚下。"},
-		"dock_vendor": {"name": "温澜", "role": "购买渔港补给", "pos": Vector2(129, 255), "color": Color("fbd69a"), "actor": true},
-		"tide_watcher": {"name": "闻汐", "role": "翻阅潮间带观察簿", "pos": Vector2(170, 245), "color": Color("a8c9ff"), "actor": true, "observations": "coast"},
+		"dock_vendor": {"name": "硫酸钠饼干", "role": "购买渔港补给", "pos": Vector2(129, 255), "color": Color("fbd69a"), "actor": true},
+		"tide_watcher": {"name": "菈妮", "role": "翻阅潮间带观察簿", "pos": Vector2(170, 245), "color": Color("a8c9ff"), "actor": true, "observations": "coast"},
 		"onion_knight": {"name": "洋葱骑士", "role": "和洋葱骑士打招呼", "pos": Vector2(142, 298), "color": Color("e9c69d"), "actor": true,
-			"idle": "温澜留了两份便当。船工一份，海德一份。灯在栈桥那头，亮了才看得清进矿洞的道。"},
+			"idle": "硫酸钠饼干留了两份便当。船工一份，海德一份。灯在栈桥那头，亮了才看得清进矿洞的道。"},
 	},
 	"mine": {
 		"build": {"name": "矿井构建机", "role": "恢复构建", "pos": Vector2(581, 191), "color": Color("cbb8ff"), "idle": "预发包已经重新构建。带着回传记录去归档村吧。"},
@@ -294,6 +297,9 @@ const RESIDENT_REPLIES := {
 	],
 	"fire_keeper": [
 		{"chapter": Chapter.COMPLETE, "line": "菈雅把归档后的图收好了。你哪天走夜路回来，旅店那盏灯还会亮着。"},
+	],
+	"priest": [
+		{"chapter": Chapter.COMPLETE, "line": "报告收进档案了？好。今晚我往南门多走一段，接那些照着新图回村的人。"},
 	],
 }
 
@@ -463,19 +469,40 @@ static func approach(gate: Dictionary) -> Vector2:
 	var edge: Vector2 = gate.core_edge if boundary_fade_gate(gate) else gate.edge
 	return edge - gate.dir * ARRIVAL_DEPTH
 
-static func exit_at(map_id: String, next: Vector2) -> String:
+static func exit_at(map_id: String, next: Vector2, movement: Vector2 = Vector2.ZERO) -> String:
 	for id in LOCATIONS[map_id].gates:
 		var gate: Dictionary = GATES[id]
 		var normal: Vector2 = gate.dir
-		var edge: Vector2 = gate.core_edge if boundary_fade_gate(gate) else gate.edge
-		var half_width: float = gate.core_width if boundary_fade_gate(gate) else gate.get("width", PASSAGE_HALF_WIDTH)
+		var boundary := boundary_fade_gate(gate)
+		var lead_in := 0.0
+		if boundary and not movement.is_zero_approx():
+			if movement.dot(normal) <= 0.0:
+				continue
+			lead_in = BOUNDARY_ENTRY_DEPTH
+		var edge: Vector2 = gate.core_edge if boundary else gate.edge
+		var half_width: float = gate.core_width if boundary else gate.get("width", PASSAGE_HALF_WIDTH)
 		var relative := next - edge
-		if relative.dot(normal) >= 0.0 and relative.slide(normal).length() <= half_width:
+		if relative.dot(normal) >= -lead_in and relative.slide(normal).length() <= half_width:
 			return id
 	return ""
 
 static func points(map_id: String, room_id: String = "") -> Dictionary:
 	return layout(map_id, room_id).points
+
+static func map_residents(map_id: String) -> Dictionary:
+	var areas := {"": outdoor_points[map_id]}
+	for room: Dictionary in Rooms.ROSTER.values():
+		if room.map == map_id:
+			areas[room.name] = room.points
+	var groups := {}
+	for area: String in areas:
+		var names := PackedStringArray()
+		for site: Dictionary in areas[area].values():
+			if site.get("actor", false):
+				names.append(site.name)
+		if not names.is_empty():
+			groups[area] = names
+	return groups
 
 static func town_at(map_id: String, point: Vector2) -> String:
 	var town: Dictionary = TOWNS.get(map_id, {})

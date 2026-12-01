@@ -231,7 +231,8 @@ func test_victories() -> void:
 		if not encounter(id):
 			return
 		var spec: Dictionary = Monsters.ROSTER[id]
-		check(game.enemy.hp == spec.hp + spec.level * 4 and game.can_flee(), id + " loads its battle stats and permits retreat")
+		var expected_stars := 3 if spec.tier == "首领" else (2 if spec.tier == "精英" and spec.level >= 6 else 1)
+		check(game.enemy.stars == expected_stars and game.enemy.hp == spec.hp + spec.level * 4 + (expected_stars - 1) * Data.STAR_HP and game.can_flee(), id + " loads its encounter stars and health and permits retreat")
 		var balls: int = game.bag.ball
 		if Monsters.can_capture(id):
 			check(game.recruitable_battle() and id in game.seen, id + " can be caught and discovered")
@@ -275,6 +276,8 @@ func catch_near_quarter(id: String) -> void:
 func test_repeat_wild() -> void:
 	game.lead = game.member_index("moss")
 	var lead: Dictionary = game.active_member()
+	lead.level = Data.MAX_LEVEL - 1
+	lead.hp = Data.max_hp(lead)
 	lead.xp = 0
 	if not encounter("rest_capybara"):
 		return
@@ -309,7 +312,8 @@ func test_captures() -> void:
 	game.lead = game.member_index("keycap_cat")
 	if encounter("happy_cat"):
 		press(KEY_2)
-		check(game.can_act(), "The unused skill key cannot select a missing animation row")
+		check(game.anim_move == 1 and Data.skill("keycap_cat", 1).get("technique", false), "The ordinary creature's learned guard uses its existing stance")
+		settle_turn()
 		press(KEY_1)
 		check(game.anim_side == 0 and game.anim_move == 0, "A caught ordinary creature uses its own signature attack")
 		settle_turn()

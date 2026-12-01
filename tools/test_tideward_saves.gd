@@ -80,6 +80,23 @@ func write_invalid(path: String) -> void:
 	file.close()
 
 
+func test_legacy_office_position(progress: Dictionary) -> void:
+	var legacy := progress.duplicate(true)
+	legacy.merge({
+		"version": 11, "location": "office", "room": "",
+		"player": Vector2(440, 448), "visited": ["village", "office"],
+	}, true)
+	var path := directory.path_join("legacy-office.save")
+	check(Save.write(path, legacy), "Saved a walkable office position from Windows v0.13.1")
+	var restored := Save.read(path)
+	check(restored.get("location") == "office" and World.walkable("office", restored.player), "The old office position resumes on the current office floor")
+	check(
+		restored.get("party") == legacy.party and restored.get("bag") == legacy.bag
+		and restored.get("coins") == legacy.coins and restored.get("chapter") == legacy.chapter,
+		"Adjusting the office position preserves the saved progress"
+	)
+
+
 func run() -> void:
 	DirAccess.make_dir_recursive_absolute(directory)
 	node_added.connect(isolate)
@@ -102,6 +119,7 @@ func run() -> void:
 		finish()
 		return
 	fixture.free()
+	test_legacy_office_position(legacy)
 	legacy.version = 10
 	legacy.erase("farm")
 	legacy.coins = 71

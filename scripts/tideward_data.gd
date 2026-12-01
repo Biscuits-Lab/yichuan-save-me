@@ -1,6 +1,7 @@
 extends RefCounted
 
 const Monsters = preload("res://scripts/tideward_monsters.gd")
+const Evolution = preload("res://scripts/tideward_evolution.gd")
 
 const MAX_LEVEL := 10
 const MAX_STARS := 3
@@ -27,6 +28,14 @@ const DRAW_WEIGHTS := {"常见": 52, "稀有": 28, "史诗": 16, "传说": 4}
 const RARITY_COLORS := {
 	"常见": Color("c2cdda"), "稀有": Color("98d6ff"),
 	"史诗": Color("d6b7ff"), "传说": Color("ffcf85"),
+}
+# Minimum level for slots two, three and four. Zero means the species has no fourth slot.
+const SKILL_LEVELS := {"常见": [2, 7, 0], "稀有": [2, 6, 10], "史诗": [2, 5, 9], "传说": [1, 4, 8]}
+const RARITY_GROWTH := {"常见": 0, "稀有": 1, "史诗": 2, "传说": 3}
+const FIELD_TECHNIQUES := {
+	"纸": ["折页护身", "新页修复", "叠页蓄势"],
+	"热": ["暖流护身", "余温调息", "聚热蓄势"],
+	"冷": ["凝霜护身", "冰露调息", "凝冰蓄势"],
 }
 const RETRO_RARITIES := {
 	"nailong": "史诗", "niulai": "稀有", "banana_cat": "稀有", "shiba": "稀有",
@@ -151,7 +160,7 @@ const SPAWN := Vector2(230, 296)
 const INTERACT_DISTANCE := 26.0
 const STAFF := {
 	"rhode": {"name": "罗德", "role": "工单", "pos": Vector2(222, 253), "color": Color("ffbe83"), "actor": true},
-	"jiahao": {"name": "嘉豪", "role": "补给", "pos": Vector2(141, 426), "color": Color("a6d1ff"), "actor": true},
+	"jiahao": {"name": "巡礼", "role": "补给", "pos": Vector2(141, 426), "color": Color("a6d1ff"), "actor": true},
 	"ruoyu": {"name": "Moon Presence 月之血姬", "role": "QA 签字", "pos": Vector2(381, 356), "color": Color("9aebea"), "actor": true},
 	"yang": {"name": "杨梓亮", "role": "提审", "pos": Vector2(565, 371), "color": Color("d8baff"), "actor": true, "mobile": true},
 }
@@ -200,27 +209,86 @@ static func rarity(id: String) -> String:
 	return spec.get("rarity", RETRO_RARITIES.get(id, default_rarity))
 
 static func skill(id: String, index: int) -> Dictionary:
-	var moves: Array = creature(id).moves
-	if index < 0 or index >= moves.size():
+	var spec := creature(id)
+	var moves: Array = spec.moves
+	if index < 0 or index > 3 or (index == 3 and SKILL_LEVELS[rarity(id)][2] == 0):
 		return {}
-	if id in Monsters.ROSTER:
-		return moves[index]
-	return {"name": moves[index], "kind": "hit" if index == 0 else "element"}
+	if index < moves.size():
+		if id in Monsters.ROSTER:
+			return moves[index]
+		return {"name": moves[index], "kind": "hit" if index == 0 else "element"}
+	return {"name": FIELD_TECHNIQUES[spec.type][index - 1], "kind": ["guard", "heal", "focus"][index - 1], "technique": true}
+
+static func skill_count(member: Dictionary) -> int:
+	var levels: Array = SKILL_LEVELS[rarity(member.id)]
+	var stars: int = member.get("stars", 1)
+	var count := 1
+	for slot in range(1, 4):
+		var required: int = levels[slot - 1]
+		if required == 0 or member.level < required or stars < slot:
+			break
+		count += 1
+	return count
+
+static func next_skill(member: Dictionary) -> String:
+	var slot := skill_count(member)
+	if slot >= 4 or skill(member.id, slot).is_empty():
+		return ""
+	var level: int = SKILL_LEVELS[rarity(member.id)][slot - 1]
+	return "%s · Lv.%d / %d星" % [skill(member.id, slot).name, level, slot]
+
+static func learned_skills(member: Dictionary, previous_count: int) -> String:
+	var names := PackedStringArray()
+	for index in range(previous_count, skill_count(member)):
+		names.append(skill(member.id, index).name)
+	return "" if names.is_empty() else " · 学会" + "、".join(names)
+
+static func encounter_member(id: String, level: int) -> Dictionary:
+	var result := member(id, level)
+	match creature(id).get("tier", ""):
+		"首领": result.stars = 3
+		"精英": result.stars = 2 if level >= 6 else 1
+	result.hp = max_hp(result)
+	return result
 
 static func max_hp(member: Dictionary) -> int:
 	var bonus: int = (member.get("stars", 1) - 1) * STAR_HP
-	return creature(member.id).hp + member.level * 4 + bonus + (AWAKEN_HP if member.get("awakened", false) else 0)
+	var evolved_hp := int(Evolution.rule(member.id).hp) if member.get("awakened", false) else 0
+	return creature(member.id).hp + member.level * 4 + bonus + evolved_hp
+
+static func member_name(member: Dictionary) -> String:
+	if member.get("awakened", false):
+		return Evolution.form(member.id).form
+	return creature(member.id).name
 
 static func member(id: String, level: int) -> Dictionary:
-	var creature := {"id": id, "level": level, "xp": 0, "rank": 0, "stars": 1, "wins": 0, "awakened": false}
+	var creature := {
+		"id": id, "uid": id, "level": level, "xp": 0, "rank": 0, "stars": 1,
+		"wins": 0, "awakened": false, "evolution_prepared": false,
+	}
 	creature["hp"] = max_hp(creature)
 	return creature
+
+static func member_key(member: Dictionary) -> String:
+	return member.get("uid", member.id)
+
+static func new_member_key(id: String, members: Array) -> String:
+	var used := {}
+	for pet in members:
+		if pet.id == id:
+			used[member_key(pet)] = true
+	if not used.has(id):
+		return id
+	var number := 2
+	while used.has("%s@%d" % [id, number]):
+		number += 1
+	return "%s@%d" % [id, number]
 
 static func xp_goal(level: int) -> int:
 	return 8 + level * 2
 
 static func can_awaken(member: Dictionary) -> bool:
-	return not member.get("awakened", false) and member.level >= AWAKEN_LEVEL and member.get("wins", 0) >= AWAKEN_WINS
+	return not member.get("awakened", false) and member.level >= AWAKEN_LEVEL and member.get("wins", 0) >= AWAKEN_WINS and not Evolution.form(member.id).is_empty()
 
 static func apply_xp(member: Dictionary, amount: int) -> bool:
 	var old_level: int = member.level
@@ -248,8 +316,22 @@ static func affinity(attacker: String, defender: String) -> float:
 static func power(member: Dictionary) -> int:
 	var rank_bonus: int = member.get("rank", 0) * 2
 	var star_bonus: int = (member.get("stars", 1) - 1) * STAR_POWER
-	return 2 + member.level + creature(member.id).force + rank_bonus + star_bonus + (AWAKEN_POWER if member.get("awakened", false) else 0)
+	var evolved_power := int(Evolution.rule(member.id).attack) if member.get("awakened", false) else 0
+	return 2 + member.level + creature(member.id).force + rank_bonus + star_bonus + evolved_power
+
+static func skill_grade(member: Dictionary) -> int:
+	return 1 + floori((member.level - 1) / 3.0)
+
+static func skill_power(member: Dictionary, elemental: bool = false) -> int:
+	var rarity_step: int = RARITY_GROWTH[rarity(member.id)]
+	var base := power(member) + floori((member.level - 1) * rarity_step / 8.0)
+	return base + (1 + skill_grade(member) if elemental else 0)
+
+static func heal_power(member: Dictionary) -> int:
+	return 8 + int(member.level) + 3 * (int(member.get("stars", 1)) - 1) + int(RARITY_GROWTH[rarity(member.id)])
+
+static func focus_power(member: Dictionary) -> int:
+	return skill_power(member) + 4 + skill_grade(member)
 
 static func damage(attacker: Dictionary, defender: Dictionary, move: int) -> int:
-	var attack_power := power(attacker)
-	return attack_power if move == 0 else roundi((attack_power + 2) * affinity(attacker.id, defender.id))
+	return skill_power(attacker) if move == 0 else roundi(skill_power(attacker, true) * affinity(attacker.id, defender.id))

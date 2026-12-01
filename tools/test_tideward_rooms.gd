@@ -188,7 +188,8 @@ func test_entry(id: String) -> void:
 	game.room_id = ""
 	game.reset_trail()
 	var bounds := World.area_bounds(room.map, id)
-	check(World.layout(room.map, id).texture.get_size() == bounds.size and bounds.has_point(room.exit), "The room's artwork covers its authored bounds and door: " + id)
+	var layout := World.layout(room.map, id)
+	check(layout.texture_rect.is_equal_approx(bounds) and layout.texture.get_size() == bounds.size * 2.0 and bounds.has_point(room.exit), "The room's artwork covers its authored bounds and door: " + id)
 	if not check(reach(room.front, 24) and game.interaction() == id, "Normal movement can reach the door: " + id):
 		return
 	await snap("entrance-" + id)

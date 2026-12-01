@@ -169,8 +169,8 @@ func pixel(value: String, pos: Vector2, size: int, color: Color = TEXT) -> void:
 func hovered(rect: Rect2) -> bool:
 	return not game.pad.active and rect.has_point(get_local_mouse_position())
 
-func register(rect: Rect2, action: String, index: int, primary: bool) -> void:
-	buttons.append({"rect": rect, "action": action, "index": index, "state": game.state, "primary": primary})
+func register(rect: Rect2, action: String, index: int, primary: bool, circular: bool = false) -> void:
+	buttons.append({"rect": rect, "action": action, "index": index, "state": game.state, "primary": primary, "circular": circular})
 
 func button(rect: Rect2, label: String, action: String, index: int = 0, primary: bool = false, shortcut: String = "", enabled: bool = true) -> void:
 	var hover := enabled and hovered(rect)
@@ -237,10 +237,17 @@ func type_tag(type: String, rect: Rect2) -> void:
 	centered("%s属性" % type, rect, 13, TEXT, true)
 
 func focus_context() -> String:
-	return "%d/%d/%d/%d/%d/%d" % [game.state, game.menu_origin, game.catalog_filter, game.team_page, game.item_page, int(game.atlas_inner)]
+	var context := "%d/%d/%d/%d/%d/%d" % [game.state, game.menu_origin, game.catalog_filter, game.team_page, game.item_page, int(game.atlas_inner)]
+	if game.state == game.State.WAYPOINT and game.waypoint_picker_open:
+		return "%s/%d" % [context, game.waypoint_selection]
+	return context
 
 func move_focus(direction: Vector2) -> void:
 	keyboard_focus = true
+	if game.state == game.State.WAYPOINT and (game.waypoint_picker_open or not is_zero_approx(direction.x)):
+		var step := direction.y if absf(direction.y) > absf(direction.x) else direction.x
+		game.cycle_waypoint(int(signf(step)))
+		return
 	game.pad.move_focus(buttons, focus_context(), direction)
 
 func confirm_focus() -> void:
@@ -253,6 +260,9 @@ func click(viewport_point: Vector2) -> void:
 	var point: Vector2 = get_global_transform_with_canvas().affine_inverse() * viewport_point
 	for entry in buttons:
 		if entry.state == game.state and entry.rect.has_point(point):
+			var rect: Rect2 = entry.rect
+			if entry.get("circular", false) and rect.get_center().distance_to(point) > rect.size.x * 0.5:
+				continue
 			game.activate(entry.action, entry.index)
 			return
 
@@ -261,4 +271,22 @@ func hp_bar(member: Dictionary, rect: Rect2, dark: bool = false) -> void:
 	draw_rect(rect, Color("435a51") if dark else LINE)
 	var color := Color("d57643") if fraction <= 0.25 else Color("549565")
 	draw_rect(Rect2(rect.position, Vector2(roundf(rect.size.x * fraction), rect.size.y)), color)
+
+static func health_label(member: Dictionary) -> String:
+	if member.hp == 0:
+		return "体力耗尽"
+	if member.hp >= Data.max_hp(member):
+		return "健康"
+	return "体力过低" if member.hp * 4 <= Data.max_hp(member) else "受伤"
+
+static func health_ink(member: Dictionary, dark: bool = false) -> Color:
+	match health_label(member):
+		"健康": return Color("8bcc9b") if dark else Color("34714a")
+		"体力过低", "体力耗尽": return Color("ffac81") if dark else Color("a34022")
+		_: return Color("efc477") if dark else Color("85531e")
+
+func pet_hp_bar(member: Dictionary, rect: Rect2, dark: bool = false) -> void:
+	var fraction := clampf(float(member.hp) / Data.max_hp(member), 0.0, 1.0)
+	draw_rect(rect, Color("ffffff2f") if dark else LINE)
+	draw_rect(Rect2(rect.position, Vector2(roundf(rect.size.x * fraction), rect.size.y)), health_ink(member, dark))
 

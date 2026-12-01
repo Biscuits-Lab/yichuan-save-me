@@ -4,6 +4,7 @@ const World = preload("res://scripts/tideward_world.gd")
 const Monsters = preload("res://scripts/tideward_monsters.gd")
 const Atlas = preload("res://scripts/sprite_atlas.gd")
 const Panels = preload("res://scripts/tideward_panels.gd")
+const PetPanels = preload("res://scripts/tideward_pet_panels.gd")
 const FusionPanel = preload("res://scripts/tideward_fusion_panel.gd")
 const RecruitFolio = preload("res://scripts/tideward_recruit_folio.gd")
 const Counter = preload("res://scripts/tideward_shop_counter.gd")
@@ -11,6 +12,7 @@ const CoopShed = preload("res://scripts/tideward_coop_shed.gd")
 const FarmPanel = preload("res://scripts/tideward_farm_panel.gd")
 const FarmField = preload("res://scripts/tideward_farm_field.gd")
 const MapPanel = preload("res://scripts/tideward_map_panel.gd")
+const WaypointPanel = preload("res://scripts/tideward_waypoint_panel.gd")
 const Rooms = preload("res://scripts/tideward_rooms.gd")
 const Inner = preload("res://scripts/tideward_inner.gd")
 const FogfirGrass = preload("res://scripts/tideward_fogfir_grass.gd")
@@ -28,8 +30,13 @@ const MapMotion = preload("res://scripts/tideward_map_motion.gd")
 const MapLayout = preload("res://scripts/tideward_map_layout.gd")
 var scene_repaint := preload("res://scripts/tideward_scene_repaint.gd").new()
 const FIELD_WIDTH := 700.0
+const BOUNDARY_SHADE := Color("171511")
 const FIELD_MAX_HEIGHT := 456.0
 const HERO_WALK_FRAME_DISTANCE := 14.0
+const HERO_WALK_ROWS := {
+	Vector2i.RIGHT: 0, Vector2i.UP: 1, Vector2i.LEFT: 2, Vector2i.DOWN: 3,
+	Vector2i(-1, -1): 4, Vector2i(-1, 1): 5, Vector2i(1, -1): 6, Vector2i(1, 1): 7,
+}
 const PET_WALK_FRAME_DISTANCE := 12.0
 const MINIMAP_SIZE := Vector2(174, 128)
 const MINIMAP_CELL := 8.0
@@ -50,15 +57,17 @@ const OPPONENT_FOOT_Y := {
 	Inner.RELAY: 354.0, Inner.PRESS: 361.0,
 }
 const HERO_ART = preload("res://assets/generated/dungeon/hero.png")
+const HERO_DIAGONALS = preload("res://assets/generated/tideward/hero-diagonal-walk.png")
 const CAST_ART = preload("res://assets/generated/dungeon/cast.png")
 const SERVICE_CAST = preload("res://assets/generated/tideward/interiors/service_cast.png")
 const PROFILE_CAST = preload("res://assets/generated/tideward/npcs/work-order-cast.png")
 const PROFILE_FRAMES := {
 	"rogier": 0, "beacon": 1, "rhode": 2, "rusted_coin": 3,
-	"steward": 4, "ruoyu": 5, "sekiro": 6, "ashen_worker": 7,
+	"steward": 4, "sekiro": 6, "ashen_worker": 7,
 	"fire_keeper": 8, "guardian_ape": 9, "onion_knight": 10,
 }
 const JIAHAO_ART = preload("res://assets/generated/dungeon/jiahao.png")
+const RUOYU_QA_ART = preload("res://assets/generated/tideward/npcs/ruoyu-qa.png")
 const YANG_ART = preload("res://assets/generated/tideward/npcs/yang-reviewer.png")
 const YANG_ACTIONS := {
 	"texture": preload("res://assets/generated/tideward/npcs/yang-office-actions.png"),
@@ -67,6 +76,17 @@ const YANG_ACTIONS := {
 const RESIDENT_ACTIONS := {
 	"texture": preload("res://assets/generated/tideward/npcs/resident-field-actions.png"),
 	"columns": 6, "cell": Vector2(40, 34), "anchor": Vector2(20, 33),
+}
+const RESIDENT_ACTION_OVERRIDES := {
+	"ruoyu": {
+		"texture": preload("res://assets/generated/tideward/npcs/ruoyu-qa-actions.png"),
+		"columns": 6, "cell": Vector2(40, 34), "anchor": Vector2(20, 33),
+	},
+	"yang": YANG_ACTIONS,
+	"priest": {
+		"texture": preload("res://assets/generated/tideward/npcs/priest-actions.png"),
+		"columns": 6, "cell": Vector2(40, 34), "anchor": Vector2(20, 33),
+	},
 }
 const NAIWA_SIDESTEP = preload("res://assets/generated/tideward/naiwa-sidestep.png")
 const FOOD_REACTIONS = preload("res://assets/generated/tideward/meal-reactions.png")
@@ -124,7 +144,9 @@ var field_hero_art: Dictionary
 var staff_art: Dictionary = {}
 var field_staff_art: Dictionary = {}
 var field_pet_art: Dictionary = {}
+var evolved_atlases: Dictionary = {}
 var panels: RefCounted
+var pet_panels: RefCounted
 var fusion_panel: RefCounted
 var recruit_folio: RecruitFolio
 var shop_counter: Counter
@@ -132,6 +154,7 @@ var coop_shed: RefCounted
 var farm_panel: RefCounted
 var farm_field: RefCounted
 var map_panel: RefCounted
+var waypoint_panel: WaypointPanel
 var map_motion: RefCounted
 var environment_animation := EnvironmentAnimation.new()
 var village_environment := preload("res://scripts/tideward_village_environment.gd").new()
@@ -150,6 +173,7 @@ var minimap_cache: Dictionary = {}
 func _ready() -> void:
 	super._ready()
 	panels = Panels.new(self)
+	pet_panels = PetPanels.new(self)
 	fusion_panel = FusionPanel.new(self)
 	recruit_folio = RecruitFolio.new(self)
 	shop_counter = Counter.new(self)
@@ -157,8 +181,9 @@ func _ready() -> void:
 	farm_panel = FarmPanel.new(self)
 	farm_field = FarmField.new(self)
 	map_panel = MapPanel.new(self)
+	waypoint_panel = WaypointPanel.new(self)
 	map_motion = MapMotion.new(self)
-	field_hero_art = FieldArt.hero_sprite(HERO_ART)
+	field_hero_art = FieldArt.hero_sprite(HERO_ART, HERO_DIAGONALS)
 	fogfir_grass = FogfirGrass.new(self)
 	coast_bridge = CoastBridge.new(self)
 	canopy.prepare_hero(field_hero_art)
@@ -168,7 +193,9 @@ func _ready() -> void:
 	var profile_cast := Atlas.new(PROFILE_CAST, 4, 3)
 	staff_art = {
 		"jiahao": {"atlas": Atlas.new(JIAHAO_ART, 2, 1), "frame": 0},
+		"ruoyu": {"atlas": Atlas.new(RUOYU_QA_ART, 1, 1), "frame": 0},
 		"yang": {"atlas": Atlas.new(YANG_ART, 1, 1), "frame": 0, "field_cell_width": 30},
+		"priest": {"atlas": Atlas.new(RESIDENT_ACTION_OVERRIDES.priest.texture, 6, 1), "frame": 0},
 		"apprentice": {"atlas": cast, "frame": 0},
 		"archivist": {"atlas": cast, "frame": 10},
 		"map_reader": {"atlas": cast, "frame": 2},
@@ -216,10 +243,9 @@ func _draw() -> void:
 	var boundary_cut: bool = game.is_boundary_crossing()
 	var fade: float = game.boundary_crossing_opacity() if boundary_cut else 0.0
 	if boundary_cut and fade >= 1.0:
-		# Rebase the actual custom-render projection while the screen is fully closed.
+		# Rebase the projection while the doorway shadow is opaque.
 		field_frame(World.MAP_BOUNDS, game.player)
-		# No terrain, props, crossing badge or focus cursor are drawn under full black.
-		draw_rect(get_viewport_rect(), Color.BLACK)
+		draw_rect(scene_bounds, BOUNDARY_SHADE)
 		return
 	if state == game.State.COOP:
 		coop_shed.draw()
@@ -238,7 +264,7 @@ func _draw() -> void:
 		draw_battle_scene()
 	elif state == game.State.CROSSING:
 		if boundary_cut:
-			draw_exploration(false)
+			draw_exploration(true)
 		else:
 			draw_crossing()
 	else:
@@ -246,17 +272,24 @@ func _draw() -> void:
 
 	if state in [game.State.READ_BOOK, game.State.OBSERVATIONS]:
 		draw_rect(scene_bounds, Color("100f0a32"))
-	elif state in [game.State.STARTER, game.State.SAVE_SLOTS, game.State.TEAM, game.State.CARRY, game.State.WORLD_MAP, game.State.BAG, game.State.FUSION, game.State.PAUSE, game.State.RESTART, game.State.WAYPOINT]:
+	elif state in [game.State.STARTER, game.State.SAVE_SLOTS, game.State.TEAM, game.State.CARRY, game.State.WORLD_MAP, game.State.BAG, game.State.ITEM_USE, game.State.FUSION, game.State.PAUSE, game.State.RESTART, game.State.WAYPOINT]:
 		draw_rect(scene_bounds, Color("100f0a5e"))
+	if state in [game.State.CARRY, game.State.BAG, game.State.ITEM_USE] and not game.battle_active():
+		draw_follower_list(Vector2(scene_bounds.position.x + 22, scene_bounds.end.y - 19), false)
 	match state:
 		game.State.SAVE_SLOTS: panels.save_slots()
 		game.State.OPENING: game.opening.draw_dialogue(self)
 		game.State.STARTER: panels.starters()
 		game.State.TEAM: panels.team()
-		game.State.CARRY: panels.carried_party()
+		game.State.CARRY:
+			if game.team_in_battle:
+				panels.carried_party()
+			else:
+				pet_panels.pets()
 		game.State.WORLD_MAP: map_panel.draw()
-		game.State.WAYPOINT: panels.waypoint()
-		game.State.BAG: panels.items()
+		game.State.WAYPOINT: waypoint_panel.draw()
+		game.State.BAG: pet_panels.items()
+		game.State.ITEM_USE: pet_panels.item_use()
 		game.State.SHOP: panels.shop()
 		game.State.FUSION: fusion_panel.draw()
 		game.State.FARM_TRADE: farm_panel.trade()
@@ -278,10 +311,10 @@ func _draw() -> void:
 			if game.clock < game.encounter_reveal_until:
 				draw_encounter_shutters((game.encounter_reveal_until - game.clock) / game.ENCOUNTER_REVEAL_TIME)
 		game.State.CROSSING:
+			draw_field_hud(location_name)
 			if boundary_cut:
-				draw_rect(get_viewport_rect(), Color(0.0, 0.0, 0.0, fade))
-				return
-			draw_location_card("%s → %s" % [location_name, World.LOCATIONS[game.crossing.target].name])
+				draw_boundary_shadow(fade)
+			return
 		game.State.DOORWAY:
 			var progress := clampf((game.clock - game.door_started) / game.door_duration, 0.0, 1.0)
 			var darkness := smoothstep(0.0, 1.0, 1.0 - absf(2.0 * progress - 1.0))
@@ -291,11 +324,29 @@ func _draw() -> void:
 			draw_field_hud(location_name)
 	draw_menu_focus()
 
+func draw_boundary_shadow(opacity: float) -> void:
+	var arriving: bool = game.crossing.boundary_phase == 3
+	var right_edge: bool = (game.crossing.direction.x > 0.0) != arriving
+	var falloff := sin(PI * opacity)
+	var near := Color(BOUNDARY_SHADE, minf(1.0, opacity + 0.22 * falloff))
+	var far := Color(BOUNDARY_SHADE, maxf(0.0, opacity - 0.15 * falloff))
+	var left := far if right_edge else near
+	var right := near if right_edge else far
+	var top_left := scene_bounds.position
+	var bottom_right := scene_bounds.end
+	draw_polygon(PackedVector2Array([
+		top_left, Vector2(bottom_right.x, top_left.y), bottom_right, Vector2(top_left.x, bottom_right.y),
+	]), PackedColorArray([left, right, right, left]))
+
 func draw_menu_focus() -> void:
 	if game.pad.active or keyboard_focus:
 		var focus: Dictionary = game.pad.focused(buttons, focus_context())
 		if not focus.is_empty():
-			paint_focus(self, focus.rect)
+			var rect: Rect2 = focus.rect
+			if focus.get("circular", false):
+				draw_arc(rect.get_center(), rect.size.x * 0.5 - 4.0, 0.0, TAU, 96, Color("b5eed9"), 2.0, true)
+			else:
+				paint_focus(self, rect)
 
 func sprite(atlas: Texture2D, frame: int, foot: Vector2, scale_factor: float, mirror: bool = false, tint: Color = Color.WHITE, rotation: float = 0.0, cell: Vector2 = Vector2(112, 88)) -> void:
 	@warning_ignore("integer_division")
@@ -304,16 +355,23 @@ func sprite(atlas: Texture2D, frame: int, foot: Vector2, scale_factor: float, mi
 	draw_texture_rect_region(atlas, Rect2(Vector2(-59, -75) * (cell / Vector2(112, 88)), cell), source, tint)
 	draw_set_transform(Vector2.ZERO)
 
-func creature_atlas(id: String) -> Texture2D:
+func creature_atlas(id: String, evolved: bool = false) -> Texture2D:
+	if evolved:
+		if not evolved_atlases.has(id):
+			evolved_atlases[id] = load(Data.Evolution.ATLAS_DIRECTORY.path_join(id + ".png"))
+		return evolved_atlases[id]
 	return MONSTER_SPRITES[id] if id in MONSTER_SPRITES else SPRITES[id]
 
-func creature_portrait(id: String, foot: Vector2, scale_factor: float, tint := Color.WHITE) -> void:
-	sprite(creature_atlas(id), Data.portrait_frame(id), foot, scale_factor, false, tint)
+func creature_portrait(id: String, foot: Vector2, scale_factor: float, tint := Color.WHITE, evolved := false) -> void:
+	sprite(creature_atlas(id, evolved), 0 if evolved else Data.portrait_frame(id), foot, scale_factor, false, tint)
 
-func field_pet(id: String, frame: int, foot: Vector2, scale: float, facing: bool, light: Color) -> void:
-	if id not in field_pet_art:
-		field_pet_art[id] = FieldArt.pet_sprite(creature_atlas(id))
-	FieldArt.draw(self, field_pet_art[id], frame, foot, scale, light, facing)
+func field_pet(id: String, frame: int, foot: Vector2, scale: float, facing: bool, light: Color, member_key := "") -> void:
+	var index: int = game.member_index(id if member_key.is_empty() else member_key)
+	var evolved: bool = index >= 0 and game.party[index].get("awakened", false)
+	var key := id + "/evolved" if evolved else id
+	if key not in field_pet_art:
+		field_pet_art[key] = FieldArt.pet_sprite(creature_atlas(id, evolved))
+	FieldArt.draw(self, field_pet_art[key], frame, foot, scale, light, facing)
 
 func contact(foot: Vector2, width: float, zoom: float, opacity: float = 0.51) -> void:
 	var size := Vector2(width, width * 0.33) * zoom
@@ -350,7 +408,7 @@ func staff_sprite(id: String, foot: Vector2, height: float) -> void:
 	var art: Dictionary = staff_art[id]
 	art.atlas.draw(self, art.frame, foot.round(), height)
 
-func draw_map_texture(texture: Texture2D, world_rect: Rect2, camera: Rect2, viewport: Rect2 = Rect2(), clip: Rect2 = Rect2()) -> void:
+func draw_map_texture(texture: Texture2D, world_rect: Rect2, camera: Rect2, viewport: Rect2 = Rect2(), clip: Rect2 = Rect2(), target: CanvasItem = null) -> void:
 	var visible := world_rect.intersection(camera)
 	if clip.has_area():
 		visible = visible.intersection(clip)
@@ -361,7 +419,8 @@ func draw_map_texture(texture: Texture2D, world_rect: Rect2, camera: Rect2, view
 	var surface := viewport if viewport.has_area() else scene_bounds
 	var zoom := surface.size / camera.size
 	var screen_rect := Rect2(surface.position + (visible.position - camera.position) * zoom, visible.size * zoom)
-	draw_texture_rect_region(texture, screen_rect, source)
+	var painter: CanvasItem = self if target == null else target
+	painter.draw_texture_rect_region(texture, screen_rect, source)
 
 func draw_terrain(location: String, origin: Vector2, camera: Rect2, viewport: Rect2 = Rect2(), room_id: String = "") -> Array[Dictionary]:
 	var layout := World.layout(location, room_id)
@@ -462,8 +521,9 @@ func scenery_in_view(layout: MapLayout, location: String, origin: Vector2, camer
 		scene_repaint.place(art_area, item, origin, owns_shadows or layout.elements.has(str(item.id) + "_cast"), visible)
 	return visible
 
-func draw_placement(item: Dictionary, camera: Rect2, viewport: Rect2 = Rect2()) -> void:
+func draw_placement(item: Dictionary, camera: Rect2, viewport: Rect2 = Rect2(), target: CanvasItem = null) -> void:
 	var surface := viewport if viewport.has_area() else scene_bounds
+	var painter: CanvasItem = self if target == null else target
 	var zoom := surface.size / camera.size
 	var pos := surface.position - camera.position * zoom
 	var canvas := Transform2D(Vector2(zoom.x, 0), Vector2(0, zoom.y), pos)
@@ -478,6 +538,12 @@ func draw_placement(item: Dictionary, camera: Rect2, viewport: Rect2 = Rect2()) 
 			source.position.x += village_environment.frame_offset(sheet, item.id)
 			texture = sheet
 	if viewport.has_area():
+		var bounds := pose * rect
+		if not bounds.intersects(camera):
+			return
+		if not camera.encloses(bounds) and (not is_zero_approx(pose.x.y) or not is_zero_approx(pose.y.x)):
+			draw_clipped_preview_placement(item, camera, canvas, painter)
+			return
 		var part := rect.intersection(pose.affine_inverse() * camera)
 		if not part.has_area():
 			return
@@ -490,26 +556,55 @@ func draw_placement(item: Dictionary, camera: Rect2, viewport: Rect2 = Rect2()) 
 		var foot := map_point(Vector2(bounds.get_center().x + 1, bounds.end.y))
 		var shade := Vector2(bounds.size.x * zoom.x * 1.01, 7.0 * zoom.y)
 		draw_texture_rect(CONTACT_SHADOW, Rect2(foot - shade / 2.0, shade), false, Color(0.46, 0.37, 0.29, 0.59))
-	draw_set_transform_matrix(canvas * pose)
+	painter.draw_set_transform_matrix(canvas * pose)
 	if not viewport.has_area():
 		var mirror_amount: float = item.get("relay_mirror_blue", 0.0)
 		if mirror_amount > 0.0:
-			draw_texture_rect(relay_mirror_fx.texture(), rect, false, Color(1.0, 1.0, 1.0, mirror_amount))
-	if viewport.has_area() or in_village or not environment_animation.draw_tree(self, item, rect, source):
-		draw_texture_rect_region(texture, rect, source, item.tint)
-	draw_set_transform(Vector2.ZERO)
+			painter.draw_texture_rect(relay_mirror_fx.texture(), rect, false, Color(1.0, 1.0, 1.0, mirror_amount))
+	if viewport.has_area() or in_village or not environment_animation.draw_tree(painter, item, rect, source):
+		painter.draw_texture_rect_region(texture, rect, source, item.tint)
+	painter.draw_set_transform(Vector2.ZERO)
 	if at_counter:
 		shop_counter.draw_objects(item.bounds)
 
-func draw_map_preview(location: String, viewport: Rect2, camera: Rect2 = World.MAP_BOUNDS) -> void:
+func draw_clipped_preview_placement(item: Dictionary, camera: Rect2, canvas: Transform2D, painter: CanvasItem) -> void:
+	var pose: Transform2D = item.pose
+	var rect: Rect2 = item.rect
+	var source: Rect2 = item.source
+	var texture: Texture2D = item.texture
+	while texture is AtlasTexture:
+		var atlas: AtlasTexture = texture
+		texture = atlas.atlas
+		var region := atlas.region if atlas.region.has_area() else Rect2(Vector2.ZERO, texture.get_size())
+		var visible := source.intersection(Rect2(atlas.margin.position, region.size))
+		if not visible.has_area():
+			return
+		var scale_to_rect := rect.size / source.size
+		rect = Rect2(rect.position + (visible.position - source.position) * scale_to_rect, visible.size * scale_to_rect)
+		source = Rect2(visible.position + region.position - atlas.margin.position, visible.size)
+	# A rectangle clipped in sprite space can still cross the thumbnail after rotation or shear.
+	var quad := MapLayout.transform_polygon(preview_rect_corners(rect), pose)
+	var inverse := pose.affine_inverse()
+	var texture_size := texture.get_size()
+	for polygon in Geometry2D.intersect_polygons(quad, preview_rect_corners(camera)):
+		var uv := PackedVector2Array()
+		for point in polygon:
+			var fraction := (inverse * point - rect.position) / rect.size
+			uv.append((source.position + fraction * source.size) / texture_size)
+		painter.draw_polygon(MapLayout.transform_polygon(polygon, canvas), PackedColorArray([item.tint]), uv, texture)
+
+func preview_rect_corners(rect: Rect2) -> PackedVector2Array:
+	return PackedVector2Array([rect.position, Vector2(rect.end.x, rect.position.y), rect.end, Vector2(rect.position.x, rect.end.y)])
+
+func draw_map_preview(location: String, viewport: Rect2, camera: Rect2 = World.MAP_BOUNDS, target: CanvasItem = null) -> void:
 	var layout := World.layout(location)
-	draw_map_texture(scene_repaint.ground(location, layout.texture), layout.texture_rect, camera, viewport)
+	draw_map_texture(scene_repaint.ground(location, layout.texture), layout.texture_rect, camera, viewport, Rect2(), target)
 	if location == "village":
-		farm_field.draw(Vector2.ZERO, camera, viewport)
+		farm_field.draw(Vector2.ZERO, camera, viewport, target)
 	var scenery := scenery_in_view(layout, location, Vector2.ZERO, camera)
 	scenery.sort_custom(MapLayout.draw_before)
 	for item in scenery:
-		draw_placement(item, camera, viewport)
+		draw_placement(item, camera, viewport, target)
 
 func draw_map_backdrop(location: String, viewport: Rect2, source_y: float) -> void:
 	draw_map_preview(location, viewport, backdrop_region(World.layout(location).texture, viewport, source_y))
@@ -700,8 +795,9 @@ func field_staff(id: String, foot: Vector2, scale: float, ambient: Color, focuse
 	if patrol != null and not focused:
 		var action: int = patrol.action_frame()
 		if action >= 0:
-			var atlas := YANG_ACTIONS if id == "yang" else RESIDENT_ACTIONS
-			FieldArt.draw(self, atlas, patrol.row * 6 + action, foot, scale, ambient, patrol.walking and patrol.facing_left)
+			var atlas: Dictionary = RESIDENT_ACTION_OVERRIDES.get(id, RESIDENT_ACTIONS)
+			var row: int = 0 if id in RESIDENT_ACTION_OVERRIDES else patrol.row
+			FieldArt.draw(self, atlas, row * atlas.columns + action, foot, scale, ambient, patrol.walking and patrol.facing_left)
 			return
 	var pose := FieldArt.staff_pose(id, game.clock)
 	var art: Dictionary = field_staff_art[id]
@@ -790,9 +886,13 @@ func draw_food_reaction(rect: Rect2) -> bool:
 	sprite(FOOD_REACTIONS, frame, rect.get_center() + Vector2(0, rect.size.y / 2.0 - 4.0), rect.size.y / 72.0)
 	return true
 
+static func hero_walk_frame(facing: Vector2, gait: float, moving: bool) -> int:
+	var row: int = HERO_WALK_ROWS.get(Vector2i(facing.round()), 3)
+	var step := (1 + int(gait / HERO_WALK_FRAME_DISTANCE)) % 4 if moving else 0
+	return row * 4 + step
+
 func draw_party(hero: Vector2, gait: float, moving: bool, camera: Rect2, people: Array[Dictionary] = []) -> void:
-	var row: int = (0 if game.facing.x > 0.0 else 2) if game.facing.x != 0.0 else (1 if game.facing.y < 0.0 else 3)
-	var frame := (1 + int(gait / HERO_WALK_FRAME_DISTANCE)) % 4 if moving else 0
+	var hero_frame := hero_walk_frame(game.facing, gait, moving)
 	var indoor: bool = not game.room_id.is_empty()
 	var scale := actor_scale(camera, indoor)
 	var ambient := FieldArt.light(game.location, game.room_id)
@@ -803,7 +903,6 @@ func draw_party(hero: Vector2, gait: float, moving: bool, camera: Rect2, people:
 	var actors: Array = people + game.followers.values() + [{"point": hero, "kind": "hero"}]
 	actors.sort_custom(MapLayout.draw_before)
 	var show_tree_groups: bool = game.location in ["forest", "village", "desert", "relay"] and not indoor and game.state != game.State.CROSSING
-	var hero_frame := row * 4 + frame
 	if show_tree_groups and game.state == game.State.EXPLORE:
 		# FieldArt draws from the rounded screen-space foot. Project that
 		# same point and current opaque body pixels back to tree world space.
@@ -856,7 +955,7 @@ func draw_party(hero: Vector2, gait: float, moving: bool, camera: Rect2, people:
 				var step := 2 + int(actor.distance / PET_WALK_FRAME_DISTANCE + actor.phase) % 2
 				var pet_frame := step if actor.moving else int(idle >= 1.2 and idle < 1.4)
 				var hop: float = sin(PI * idle / 0.46) * actor.rest * 3.0 if not actor.moving and idle < 0.46 else 0.0
-				field_pet(actor.id, pet_frame, foot - Vector2(0, hop * scale), scale, actor.mirror, ambient)
+				field_pet(actor.id, pet_frame, foot - Vector2(0, hop * scale), scale, actor.mirror, ambient, actor.get("member_key", actor.id))
 
 func draw_location_card(location: String, quest: Dictionary = {}) -> void:
 	const INSET_X := 13.0
@@ -895,6 +994,9 @@ func draw_field_hud(location: String) -> void:
 	var right_edge := scene_bounds.end.x - 22.0
 	var follower_list := draw_follower_list(Vector2(left, bottom))
 	draw_field_controls(Vector2(right_edge, bottom))
+	if game.state == game.State.CROSSING:
+		buttons.clear()
+		return
 	draw_notice()
 	var nearby: String = game.interaction()
 	if not nearby.is_empty():
@@ -903,7 +1005,7 @@ func draw_field_hud(location: String) -> void:
 
 func draw_field_controls(bottom_right: Vector2) -> void:
 	const WIDTHS := [83.0, 111.0, 92.0, 88.0]
-	const LABELS := ["背包", "随身队伍", "图鉴", "暂停"]
+	const LABELS := ["背包", "宠物背包", "图鉴", "暂停"]
 	const ACTIONS := ["bag", "carried", "team", "back"]
 	var keys := [game.pad.key("X", "I"), game.pad.key("Y", "P"), game.pad.key("LB", "Tab"), game.pad.key("B", "Esc")]
 	var frame := Rect2(bottom_right - Vector2(378, 38), Vector2(378, 38))
@@ -919,50 +1021,49 @@ func draw_field_controls(bottom_right: Vector2) -> void:
 		register(cell, ACTIONS[i], 0, false)
 		x += WIDTHS[i]
 
-func draw_follower_list(bottom_left: Vector2) -> Rect2:
-	const LEADER_WIDTH := 173.0
-	const SLOT_WIDTH := 44.0
-	const HEIGHT := 48.0
-	var width := LEADER_WIDTH + SLOT_WIDTH * (Data.CARRY_LIMIT - 1) + 4.0
+func draw_follower_list(bottom_left: Vector2, interactive: bool = true) -> Rect2:
+	const SLOT_WIDTH := 175.0
+	const HEIGHT := 61.0
+	const TRIM := 24.0
+	var width := SLOT_WIDTH * Data.CARRY_LIMIT + 2.0 * TRIM
 	var frame := Rect2(bottom_left - Vector2(0, HEIGHT), Vector2(width, HEIGHT))
-	hud_plate(frame)
+	pet_panels.leather_rail(frame)
 	var pets: Array[String] = game.following_order()
-	var cell := Rect2(frame.position + Vector2(2, 3), Vector2(LEADER_WIDTH, HEIGHT - 6))
+	var cell := Rect2(frame.position + Vector2(TRIM, 3), Vector2(SLOT_WIDTH, HEIGHT - 6))
 	for slot in range(Data.CARRY_LIMIT):
-		var hover := hovered(cell)
+		var hover := interactive and hovered(cell)
 		if hover:
-			panel(cell.grow(-1), frame_ink.lerp(frame_trim, 0.24), frame_trim)
+			draw_rect(cell.grow(-2), Color("fff1cf24"))
 		if slot > 0:
 			draw_rect(Rect2(cell.position + Vector2(0, 5), Vector2(1, cell.size.y - 10)), frame_trim.darkened(0.3))
 		if slot < pets.size():
 			var id := pets[slot]
 			var member: Dictionary = game.party[game.member_index(id)]
 			draw_follower_cell(cell, member, slot == 0)
-			register(cell, "inspect_follower", game.carried.find(id), false)
+			if interactive:
+				register(cell, "inspect_follower", game.carried.find(id), false)
 		else:
 			centered("+", cell, 21, BRIGHT if hover else ART_MUTED, true)
 			if hover:
 				map_label("选择宠物", Vector2(cell.get_center().x, cell.position.y - 33), frame_trim)
-			register(cell, "choose_follower", slot, false)
+			if interactive:
+				register(cell, "choose_follower", slot, false)
 		cell.position.x += cell.size.x
-		cell.size.x = SLOT_WIDTH
 	return frame
 
 func draw_follower_cell(rect: Rect2, member: Dictionary, leading: bool) -> void:
-	var name: String = Data.creature(member.id).name
+	var name: String = Data.member_name(member)
 	var level := "Lv.%d" % member.level
-	var foot := Vector2(rect.position.x + 25, rect.end.y - 5) if leading else Vector2(rect.get_center().x, rect.end.y - 9)
-	creature_portrait(member.id, foot, 0.53 if leading else 0.43)
+	creature_portrait(member.id, Vector2(rect.position.x + 24, rect.end.y - 7), 0.52, Color.WHITE, member.get("awakened", false))
 	if leading:
-		var name_width := bold.get_string_size(name, HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x
-		var size := mini(15, maxi(10, floori(15 * 77.0 / maxf(name_width, 1.0))))
-		write(name, rect.position + Vector2(49, 4), size, BRIGHT, true)
-		right(level, Vector2(rect.end.x - 10, rect.position.y + 6), 12, ART_MUTED)
-		hp_bar(member, Rect2(rect.position + Vector2(49, 29), Vector2(rect.size.x - 59, 5)), true)
-	else:
-		hp_bar(member, Rect2(rect.position + Vector2(8, 34), Vector2(rect.size.x - 16, 4)), true)
-		if hovered(rect):
-			map_label("%s · %s" % [name, level], Vector2(rect.get_center().x, rect.position.y - 33), frame_trim)
+		draw_rect(Rect2(rect.position + Vector2(3, 6), Vector2(2, rect.size.y - 12)), frame_trim)
+	var name_width := bold.get_string_size(name, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x
+	var size := mini(14, maxi(10, floori(14 * 82.0 / maxf(name_width, 1.0))))
+	write(name, rect.position + Vector2(48, 2), size, BRIGHT, true)
+	right(level, Vector2(rect.end.x - 8, rect.position.y + 4), 12, ART_MUTED)
+	write("体力 %d/%d" % [member.hp, Data.max_hp(member)], rect.position + Vector2(48, 22), 12, BRIGHT, true)
+	right(health_label(member), Vector2(rect.end.x - 8, rect.position.y + 23), 11, health_ink(member, true))
+	pet_hp_bar(member, Rect2(rect.position + Vector2(48, 43), Vector2(rect.size.x - 56, 5)), true)
 
 func visible_field_objective() -> Dictionary:
 	var quest: Dictionary = game.field_objective()
@@ -1191,7 +1292,8 @@ func draw_battle_scene() -> void:
 	var enemy_foot := scene_bounds.position + (Vector2(562, enemy_y) - arena_crop.position) * (scene_bounds.size / arena_crop.size)
 	var floor_spot := Vector2(192, 361) if Inner.contains(game.location) else Vector2(163, 381)
 	var player_foot := scene_bounds.position + (floor_spot - arena_crop.position) * (scene_bounds.size / arena_crop.size)
-	player_foot.y = minf(player_foot.y, scene_bounds.end.y - 146.0)
+	var command_height := 205.0 if Data.skill_count(player) >= 3 else 146.0
+	player_foot.y = minf(player_foot.y, scene_bounds.end.y - command_height)
 	draw_battler(opponent, enemy_foot, 1, scale_factor)
 	draw_battler(player, player_foot, 0, 3.08)
 
@@ -1237,37 +1339,40 @@ func battle_note() -> void:
 
 func draw_battler(member: Dictionary, foot: Vector2, side: int, scale_factor: float) -> void:
 	if side == 0 and member.id == "naiwa" and game.sidestep in [game.Sidestep.ARMED, game.Sidestep.DODGING]:
-		draw_sidestep(foot, scale_factor)
+		draw_sidestep(foot, scale_factor, member.get("awakened", false))
 		return
 	var frame := int(game.clock * 3.0) % 2
 	var tint := Color.WHITE
 	if game.anim_side == side:
 		var duration: float = game.STRIKE if game.striking else game.WINDUP
 		var progress := clampf(1.0 - game.timer / duration, 0.0, 1.0)
-		frame = (8 if game.anim_move == 1 else 4) + (2 if game.striking else 0) + mini(1, int(progress * 2))
+		var action: Dictionary = game.anim_action
 		var sway := sin(progress * PI)
-		var advance := (48.0 if game.anim_move == 0 else 13.0) if game.striking else -9.0
-		if member.id in MONSTER_SPRITES:
-			match Data.skill(member.id, game.anim_move).get("kind", ""):
-				"guard":
-					advance = 0.0
-				"element":
-					advance *= 0.35
-		foot.x += sway * advance * (1 if side == 0 else -1)
-		if game.striking:
-			foot.y -= sway * 7.0
+		if action.get("technique", false) and not (member.get("awakened", false) and game.anim_move == 1):
+			tint = Color.WHITE.lerp(MINT if action.kind == "heal" else GOLD, sway * 0.5)
+		else:
+			var row := 12 if action.has("evolution") else (8 if game.anim_move == 1 else 4)
+			frame = row + (2 if game.striking else 0) + mini(1, int(progress * 2))
+			var advance := (48.0 if game.anim_move == 0 else 13.0) if game.striking else -9.0
+			if member.id in MONSTER_SPRITES:
+				match action.get("kind", ""):
+					"guard": advance = 0.0
+					"element": advance *= 0.35
+			foot.x += sway * advance * (1 if side == 0 else -1)
+			if game.striking:
+				foot.y -= sway * 7.0
 	if game.hit_side == side:
 		foot.x += sin(game.timer * 44.0) * 6.0
 		tint = Color("ffc4ab")
 	if member.hp <= 0:
 		tint.a = 0.35
-	sprite(creature_atlas(member.id), frame, foot, scale_factor, side == 0, tint)
+	sprite(creature_atlas(member.id, member.get("awakened", false)), frame, foot, scale_factor, side == 0, tint)
 	if game.hit_side == side and game.hit_damage > 0:
 		var damage_pos := foot + Vector2(-12, -145 - (1.0 - game.timer / game.STRIKE) * 24.0)
 		pixel("-%d" % game.hit_damage, damage_pos + Vector2(2, 3), 18, BG)
 		pixel("-%d" % game.hit_damage, damage_pos, 18, TEXT)
 
-func draw_sidestep(foot: Vector2, scale_factor: float) -> void:
+func draw_sidestep(foot: Vector2, scale_factor: float, evolved := false) -> void:
 	var frame := 0 if game.anim_side == -1 else 1
 	if game.sidestep == game.Sidestep.DODGING:
 		var progress := clampf(1.0 - game.timer / game.STRIKE, 0.0, 1.0)
@@ -1277,22 +1382,24 @@ func draw_sidestep(foot: Vector2, scale_factor: float) -> void:
 		var label := foot + Vector2(-28, -164)
 		pixel("MISS", label + Vector2(2, 3), 16, BG)
 		pixel("MISS", label, 16, GOLD)
-	sprite(NAIWA_SIDESTEP, frame, foot, scale_factor, true)
+	sprite(creature_atlas("naiwa", true) if evolved else NAIWA_SIDESTEP, frame + (12 if evolved else 0), foot, scale_factor, true)
 
 func battle_health(member: Dictionary, rect: Rect2, caption: String) -> void:
 	var spec := Data.creature(member.id)
 	hud_plate(rect)
 	var status := caption + (" · 已觉醒" if member.get("awakened", false) else "")
 	write(status, rect.position + Vector2(10, 6), 13, ART_MUTED)
-	write(spec.name, rect.position + Vector2(10, 25), 19, BRIGHT, true)
+	write(Data.member_name(member), rect.position + Vector2(10, 25), 17, BRIGHT, true)
 	right("%s  Lv.%d" % [spec.type, member.level], rect.position + Vector2(rect.size.x - 10, 29), 14, BRIGHT)
 	hp_bar(member, Rect2(rect.position + Vector2(10, 59), Vector2(rect.size.x - 20, 6)), true)
 	rarity_tag(member.id, Rect2(rect.position + Vector2(10, 70), Vector2(49, 21)))
+	write("%d星" % member.get("stars", 1), rect.position + Vector2(65, 71), 13, ART_MUTED)
 	right("%d / %d" % [member.hp, Data.max_hp(member)], rect.end - Vector2(10, 28), 14, ART_MUTED)
 
 func command(slot: int, label: String, detail: String, action: String, enabled: bool, highlight: bool = false, arg: int = 0) -> void:
+	var row := -1 if slot >= 6 else floori(slot / 3.0)
 	var rect := Rect2(scene_bounds.position.x + 24.0 + (slot % 3) * 188.0,
-		scene_bounds.end.y - 138 + floori(slot / 3.0) * 59.0, 181.0, 52.0)
+		scene_bounds.end.y - 138 + row * 59.0, 181.0, 52.0)
 	var hover := enabled and hovered(rect)
 	var strong := highlight and enabled
 	hud_plate(rect, strong, hover)
@@ -1300,7 +1407,7 @@ func command(slot: int, label: String, detail: String, action: String, enabled: 
 	var name_color := TEXT if strong else (BRIGHT if enabled else ART_MUTED)
 	var detail_color := GOLD if strong else ART_MUTED
 	if not game.pad.active:
-		keycap(str(slot + 1), Rect2(left, rect.position.y + 13, 24, 24), detail_color)
+		keycap(str(slot + (2 if slot >= 6 else 1)), Rect2(left, rect.position.y + 13, 24, 24), detail_color)
 		left += 31.0
 	var space := rect.end.x - left - 7.0
 	var length := bold.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x
@@ -1314,14 +1421,27 @@ func draw_commands(player: Dictionary, opponent: Dictionary) -> void:
 	var ready: bool = game.can_act()
 	var relation := Data.affinity(player.id, opponent.id)
 	var effect := "克制" if relation > 1.0 else ("被抵抗" if relation < 1.0 else "属性")
-	for i in range(2):
-		var move := Data.skill(player.id, i)
-		if move.is_empty():
-			command(i, "无第二招式", "", "", false)
+	var count := Data.skill_count(player)
+	for i in range(maxi(2, count)):
+		var move: Dictionary = game.battle_skill(player, i, true)
+		if i >= count:
+			command(i, move.name, "Lv.%d 解锁" % Data.SKILL_LEVELS[Data.rarity(player.id)][0], "", false)
 			continue
 		var kind: String = move.get("kind", "")
-		var label := "下次承伤减半" if kind == "guard" else "%s · %d 伤害" % [effect if kind == "element" else "物理", game.attack_damage(i)]
-		command(i, move.name, label, "attack", ready, false, i)
+		var label := "%s · %d 伤害" % [effect if kind == "element" else "物理", game.attack_damage(i)]
+		var available: bool = game.skill_available(player, i, true)
+		match kind:
+			"guard": label = "下次承伤减半"
+			"heal": label = "回复 %d · 限一次" % Data.heal_power(player) if available else ("本场已用" if game.tactics_for(player, true).heal else "体力已满")
+			"focus": label = "下击 +%d · 限一次" % Data.focus_power(player) if available else "本场已用"
+		if move.has("evolution"):
+			if move.evolution == "brace":
+				label = "架盾 · 回复 %d" % (3 + Data.Evolution.stage(player.level))
+			elif move.evolution == "patch":
+				label = "%d 伤害 · 回 %d" % [game.attack_damage(i), 4 + Data.Evolution.stage(player.level)]
+			else:
+				label = "%d 伤害 · 限一次" % game.attack_damage(i)
+		command(i if i < 2 else i + 4, move.name, label, "attack", ready and available, false, i)
 	var capture_blocker: String = game.recruit_blocker()
 	var capture := "%d%% · 剩 %d 颗" % [game.catch_chance(), game.bag.ball] if capture_blocker.is_empty() else capture_blocker
 	command(2, "投捕获球", capture, "recruit", ready and capture_blocker.is_empty(), true)
@@ -1331,9 +1451,9 @@ func draw_commands(player: Dictionary, opponent: Dictionary) -> void:
 	var x := scene_bounds.end.x - 535.0
 	var y := scene_bounds.end.y - 155.0
 	var hint := "回合 %d" % (game.turn + 1) if ready else "回合结算中"
-	if ready and game.meme_battle():
-		hint = "对手起手 · " + game.meme_move(game.meme_next_action()).name
-	var boosts: int = game.boosts.get(player.id, 0)
+	if ready:
+		hint = "对手起手 · " + str(Data.skill(opponent.id, game.next_enemy_skill()).name)
+	var boosts: int = game.boosts.get(Data.member_key(player), 0)
 	if boosts > 0:
 		hint = "攻势提升 · 剩 %d 次攻击" % boosts
 	if player.id == "naiwa" and game.sidestep == game.Sidestep.COUNTER:

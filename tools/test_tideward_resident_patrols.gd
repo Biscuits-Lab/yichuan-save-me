@@ -126,6 +126,7 @@ func check_interaction(id: String) -> void:
 		"merchant", "dock_vendor": response = game.state == game.State.SHOP and game.shop_site == id
 		"inn": response = game.state == game.State.INN_SERVICE
 		"map_reader", "tide_watcher": response = game.state == game.State.OBSERVATIONS
+		"priest": response = game.dialogue.presenting() and game.dialogue.speaker_name == "神父"
 	check(response, id + " invokes the existing dialogue, quest or service")
 	for i in 6: game._process(DELTA)
 	check(p.foot == stopped, id + " remains still during interaction")
@@ -191,17 +192,24 @@ func run() -> void:
 	game.select_starter(0)
 	for m in World.LOCATIONS: check_area(m, "")
 	for r in Rooms.ROSTER: check_area(Rooms.ROSTER[r].map, r)
-	check(roster.size() == 23 and populated == 13 and Routes.PROFILES.size() + 1 == roster.size(), "Full live roster across 13 inhabited scenes")
+	check(roster.size() == 24 and populated == 13 and Routes.PROFILES.size() + 1 == roster.size(), "Full live roster across 13 inhabited scenes")
 	for id in roster:
 		check_interaction(id)
 		check_voice(id)
 	var atlas: Image = game.view.RESIDENT_ACTIONS.texture.get_image()
 	check(atlas.get_size() == Vector2i(240, 748), "The shipped atlas contains 22 rows")
+	var overrides: Dictionary = game.view.RESIDENT_ACTION_OVERRIDES
+	check("ruoyu" in overrides and game.view.staff_art.ruoyu.atlas.texture == game.view.RUOYU_QA_ART, "Ruoyu uses the QA design for action frames, field idle and dialogue portraits")
 	var unique := {}
 	for id in Routes.PROFILES:
 		var row: int = Routes.PROFILES[id].row
+		var sheet := atlas
+		if id in overrides:
+			sheet = overrides[id].texture.get_image()
+			row = 0
+			check(sheet.get_size() == Vector2i(240, 34), id + " has a dedicated six-frame atlas")
 		for i in 6:
-			var cell := atlas.get_region(Rect2i(i * 40, row * 34, 40, 34))
+			var cell := sheet.get_region(Rect2i(i * 40, row * 34, 40, 34))
 			var rect := cell.get_used_rect()
 			var signature := cell.get_data().hex_encode().sha256_text()
 			check(rect.position.y == 1 and rect.end.y == 33 and rect.position.x > 0 and rect.end.x < 40 and signature not in unique, id + " distinct transparent anchored frame " + str(i))

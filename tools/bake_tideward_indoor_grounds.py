@@ -6,6 +6,8 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageOps
 
 from bake_tideward_scene_repaint import panel_at, shadow_masks
+from bake_tideward_indoor_texels import register_texels
+from tideward_surface_materials import SurfaceMaterials
 
 ROOT = Path(__file__).resolve().parents[1]
 DOC = ROOT / "docs/tideward-indoor-grounds"
@@ -34,6 +36,7 @@ def place_building(yard, body, top_left):
         shade.putalpha(silhouette.filter(ImageFilter.GaussianBlur(blur)).point(lambda x: round(x * strength)))
         yard.alpha_composite(shade, offset)
     yard.alpha_composite(body, top_left)
+    return silhouette
 
 
 def original_cutaway(key, spec):
@@ -84,7 +87,7 @@ def front_overlay(key, body, top_left):
     return [top_left[0] + box[0], top_left[1] + box[1], box[2]-box[0], box[3]-box[1]]
 
 
-def register_rooms(rooms):
+def register_rooms(rooms, buildings=None):
     overlays = {}
     for index, (key, spec) in enumerate(rooms.items()):
         sheet = Image.open(DOC / f"exterior-{index // 3 + 1}.png")
@@ -106,7 +109,9 @@ def register_rooms(rooms):
         else:
             body, left = original_cutaway(key,spec)
             top = 0
-        place_building(yard, body, (left-x, top-y))
+        silhouette = place_building(yard, body, (left-x, top-y))
+        if buildings is not None:
+            buildings[key] = silhouette
         yard.convert("RGB").save(OUT / f"{key}.png",optimize=True)
     return overlays
 
@@ -126,13 +131,12 @@ def door_sprite(sprite):
     return door
 
 
-def register_furniture(rows):
+def register_furniture(rows, sized_sprites):
     atlas = Image.open(DOC / "furniture.png")
     architecture = Image.open(DOC / "doorways.png")
     sheets = [(atlas, [s for row in rows for s in row], 4, 4),
               (architecture, ["shop_door","inn_door","archive_door","relay_door","guest_screen","book_island"],2,3)]
-    masks = Image.new("RGBA",(512,912),(255,255,255,0))
-    specs = {}
+    sprites = []
     for master, keys, columns, nrows in sheets:
         for index, key in enumerate(keys):
             sprite = cutout(panel_at(master,index,columns,nrows,True))
@@ -142,17 +146,25 @@ def register_furniture(rows):
             else:
                 sprite.thumbnail((192,192),LANCZOS)
             (OUT / folder).mkdir(exist_ok=True)
-            sprite.save(OUT / folder / f"{key}.png",optimize=True)
-            box = [0,0,sprite.width,sprite.height]
-            cast, contact = shadow_masks(sprite,box)
-            x, y = len(specs)%4, len(specs)//4
-            cx, cy = x*128+2, y*152+1
-            for a, offset in [(cast,cy),(contact,cy+126)]:
-                tile = Image.new("RGBA",a.size,(255,255,255,0))
-                tile.putalpha(a)
-                masks.paste(tile,(cx,offset))
-            path = f"res://assets/generated/tideward/map_kit/indoor_grounds/{folder}/{key}.png"
-            specs[path] = [path, box, [cx,cy,124,124], [cx,cy+126,124,24], True]
+            path = OUT / folder / f"{key}.png"
+            sprite.save(path,optimize=True)
+            sprites.append((path, sprite))
+    sprites.extend(sized_sprites)
+    masks = Image.new("RGBA", (512, ((len(sprites)+3)//4)*152), (255,255,255,0))
+    specs = {}
+    for index, (file, sprite) in enumerate(sprites):
+        # The new sprites fit their footprint without stretching. Ignore any
+        # transparent side padding when projecting the new feet and silhouette.
+        left, top, right, bottom = sprite.getchannel("A").getbbox()
+        box = [left, top, right-left, bottom-top]
+        cast, contact = shadow_masks(sprite, box)
+        cx, cy = (index % 4)*128+2, (index//4)*152+1
+        for a, offset in [(cast,cy),(contact,cy+126)]:
+            tile = Image.new("RGBA",a.size,(255,255,255,0))
+            tile.putalpha(a)
+            masks.paste(tile,(cx,offset))
+        path = "res://" + file.relative_to(ROOT).as_posix()
+        specs[path] = [path, box, [cx,cy,124,124], [cx,cy+126,124,24], not file.stem.startswith("wall_")]
     masks.save(OUT / "furniture-shadows.png",optimize=True)
     entries = [f"\t{json.dumps(path)}: {json.dumps(spec)}" for path,spec in specs.items()]
     (OUT / "furniture_catalog.gd").write_text(
@@ -163,7 +175,10 @@ def register_furniture(rows):
 if __name__ == "__main__":
     recipe = json.loads((DOC / "registration.json").read_text(encoding="utf-8"))
     (OUT / "furniture").mkdir(parents=True,exist_ok=True)
-    overlays = register_rooms(recipe["rooms"])
-    register_furniture(recipe["furniture_rows"])
-    print("Registered 9 grounds, 3 foregrounds, 4 doorways and 18 furniture silhouettes.", overlays)
+    surfaces = SurfaceMaterials()
+    buildings = {}
+    overlays = register_rooms(recipe["rooms"], buildings)
+    sprites = register_texels(ROOT, DOC / "texel-scale", OUT, recipe["rooms"], overlays, surfaces, buildings)
+    register_furniture(recipe["furniture_rows"], sprites)
+    print(f"Registered {len(recipe['rooms'])} interior grounds and {len(sprites)} world-scale furniture and wall variants.")
 

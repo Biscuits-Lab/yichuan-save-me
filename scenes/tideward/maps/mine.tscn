@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/painted/ground/mine.png" id="ground"]
 [ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/lighting_repaint/joins/to_press.png" id="join_to_press"]
 
-[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/lighting_repaint/joins/to_coast_west.png" id="join_to_coast_west"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/lighting_repaint/joins/to_coast_west-v2.png" id="join_to_coast_west"]
 
 [ext_resource type="Script" path="res://scripts/tideward_map_element.gd" id="element"]
 [ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/props/relay_hut.png" id="art_relay_hut"]

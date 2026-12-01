@@ -14,6 +14,8 @@ const TILL := Vector2(0.875, 0.41)
 const CLERK := Vector2(0.558, 0.255)
 const CUSTOMER := Vector2(0.692, 0.595)
 const BOOK := Rect2(0.235, 0.174, 0.256, 0.451)
+# Width of the open ledger on the counter, in the same units as the player.
+const FIELD_BOOK_WIDTH := 15.0
 
 var ui: Node2D
 var game: Node
@@ -97,9 +99,15 @@ func handoff_phase() -> float:
 		elapsed = game.clock - float(game.village_fx.receipt.time)
 	return clampf(elapsed / 0.64, 0.0, 1.0)
 
+func ledger_rect(counter_width: float) -> Rect2:
+	var field_scale := FIELD_BOOK_WIDTH / (counter_width * BOOK.size.x)
+	# Page text and its hit target become active halfway through the camera move.
+	var book_size := BOOK.size * lerpf(field_scale, 1.0, smoothstep(0.0, 0.5, blend))
+	return Rect2(BOOK.get_center() - book_size / 2.0, book_size)
+
 func draw_objects(bounds: Rect2) -> void:
 	desk = Rect2(ui.map_point(bounds.position), bounds.size * ui.scene_bounds.size / ui.field_camera.size)
-	stamp(Motion.LEDGER, area(BOOK))
+	stamp(Motion.LEDGER, area(ledger_rect(bounds.size.x)))
 	var live := serving()
 	var receipt: Dictionary = game.village_fx.receipt if live else {}
 	draw_money(receipt)
@@ -109,9 +117,6 @@ func draw_objects(bounds: Rect2) -> void:
 		match game.state:
 			game.State.SHOP: hint = goods_controls()
 			game.State.FARM_TRADE: hint = farm_controls()
-	elif not live:
-		ink("阿棠", Rect2(0.265, 0.31, 0.083, 0.12), 14, Motion.FADED)
-		ink("货簿", Rect2(0.369, 0.31, 0.090, 0.12), 14, Motion.INK)
 
 func coin(at: Vector2, span: float, height: float, opacity := 1.0) -> void:
 	var size := Vector2(span, height) * desk.size.x

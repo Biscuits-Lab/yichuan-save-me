@@ -1,0 +1,1925 @@
+{
+  "cameraCount": 32,
+  "maxBoundsDelta": 0.00010000000000331966,
+  "maxCollisionDelta": 0,
+  "propCount": 27,
+  "wallCount": 48,
+  "officeRMS": 4.75,
+  "rooms": [
+    {
+      "id": "general_store",
+      "name": "归档杂货铺",
+      "mat": "蜂蜜色木板",
+      "focus": "账本",
+      "shot": "general_store-counter",
+      "node": "ShopCounter",
+      "player": [
+        337.88,
+        283.0
+      ],
+      "world": [
+        204.8,
+        60.216
+      ],
+      "oldStretch": 1.04,
+      "newStretch": 1.04,
+      "count": 3,
+      "walls": 10,
+      "floorAt": [
+        350,
+        302
+      ],
+      "floorWorld": [
+        864.0,
+        568.0
+      ],
+      "floorFrom": [
+        864.0,
+        568.0
+      ],
+      "floorTo": [
+        1728.0,
+        1136.0
+      ],
+      "beforeRMS": 14.57,
+      "afterRMS": 10.36
+    },
+    {
+      "id": "inn_room",
+      "name": "归档旅店",
+      "mat": "旧木地板",
+      "focus": "登记柜台",
+      "shot": "inn_room-counter",
+      "node": "InnCounter",
+      "player": [
+        241.88,
+        221.0
+      ],
+      "world": [
+        121.0,
+        41.0003
+      ],
+      "oldStretch": 2.16,
+      "newStretch": 1.0,
+      "count": 3,
+      "walls": 15,
+      "floorAt": [
+        345,
+        312
+      ],
+      "floorWorld": [
+        1152.0,
+        600.0
+      ],
+      "floorFrom": [
+        1152.0,
+        600.0
+      ],
+      "floorTo": [
+        2304.0,
+        1200.0
+      ],
+      "beforeRMS": 10.98,
+      "afterRMS": 8.71
+    },
+    {
+      "id": "archive_hall",
+      "name": "档案阅览室",
+      "mat": "青灰方石",
+      "focus": "西侧阅览桌",
+      "shot": "archive_hall-west-desk",
+      "node": "WestReadingDesk",
+      "player": [
+        -11.12,
+        298.0
+      ],
+      "world": [
+        76.0,
+        39.9999
+      ],
+      "oldStretch": 2.07,
+      "newStretch": 1.0,
+      "count": 2,
+      "walls": 0,
+      "floorAt": [
+        310,
+        283
+      ],
+      "floorWorld": [
+        1120.0,
+        608.0
+      ],
+      "floorFrom": [
+        1120.0,
+        608.0
+      ],
+      "floorTo": [
+        2240.0,
+        1216.0
+      ],
+      "beforeRMS": 9.54,
+      "afterRMS": 6.95
+    },
+    {
+      "id": "chart_store",
+      "name": "图版库",
+      "mat": "浅色铺石",
+      "focus": "图版桌",
+      "shot": "chart_store-desk",
+      "node": "ChartTable",
+      "player": [
+        256.88,
+        273.0
+      ],
+      "world": [
+        97.0,
+        43.0001
+      ],
+      "oldStretch": 1.66,
+      "newStretch": 1.0,
+      "count": 5,
+      "walls": 13,
+      "floorAt": [
+        312,
+        297
+      ],
+      "floorWorld": [
+        1040.0,
+        584.0
+      ],
+      "floorFrom": [
+        1040.0,
+        584.0
+      ],
+      "floorTo": [
+        2080.0,
+        1168.0
+      ],
+      "beforeRMS": 20.64,
+      "afterRMS": 13.31
+    },
+    {
+      "id": "forest_hut",
+      "name": "巡林工棚",
+      "mat": "烟色松木",
+      "focus": "修靴台",
+      "shot": "forest_hut-bench",
+      "node": "FieldBootBench",
+      "player": [
+        535.12,
+        340.0
+      ],
+      "world": [
+        64.0,
+        44.0001
+      ],
+      "oldStretch": 1.49,
+      "newStretch": 1.0,
+      "count": 1,
+      "walls": 0,
+      "floorAt": [
+        335,
+        296
+      ],
+      "floorWorld": [
+        808.0,
+        548.0
+      ],
+      "floorFrom": [
+        808.0,
+        548.0
+      ],
+      "floorTo": [
+        1616.0,
+        1096.0
+      ],
+      "beforeRMS": 13.03,
+      "afterRMS": 7.04
+    },
+    {
+      "id": "relay_room",
+      "name": "巡线值班室",
+      "mat": "深胡桃木",
+      "focus": "机柜",
+      "shot": "relay_room-console",
+      "node": "ControlDesk",
+      "player": [
+        243.62,
+        231.0
+      ],
+      "world": [
+        99.0,
+        66.0003
+      ],
+      "oldStretch": 1.49,
+      "newStretch": 1.0,
+      "count": 5,
+      "walls": 10,
+      "floorAt": [
+        334,
+        305
+      ],
+      "floorWorld": [
+        856.0,
+        568.0
+      ],
+      "floorFrom": [
+        856.0,
+        568.0
+      ],
+      "floorTo": [
+        1712.0,
+        1136.0
+      ],
+      "beforeRMS": 8.23,
+      "afterRMS": 4.95
+    },
+    {
+      "id": "desert_tent",
+      "name": "沙海值守帐篷",
+      "mat": "赭色编席",
+      "focus": "取水陶罐",
+      "shot": "desert_tent-jars",
+      "node": "WaterStation",
+      "player": [
+        270.36,
+        384.55
+      ],
+      "world": [
+        51.9999,
+        34.9999
+      ],
+      "oldStretch": 1.47,
+      "newStretch": 1.0,
+      "count": 3,
+      "walls": 0,
+      "floorAt": [
+        326,
+        322
+      ],
+      "floorWorld": [
+        752.0,
+        520.0
+      ],
+      "floorFrom": [
+        752.0,
+        520.0
+      ],
+      "floorTo": [
+        1504.0,
+        1040.0
+      ],
+      "beforeRMS": 12.72,
+      "afterRMS": 8.83
+    },
+    {
+      "id": "lighthouse_room",
+      "name": "回声航标塔",
+      "mat": "盐蚀灰石",
+      "focus": "值守桌",
+      "shot": "lighthouse_room-desk",
+      "node": "WatchTable",
+      "player": [
+        225.88,
+        228.0
+      ],
+      "world": [
+        89.0,
+        43.0
+      ],
+      "oldStretch": 1.53,
+      "newStretch": 1.0,
+      "count": 2,
+      "walls": 0,
+      "floorAt": [
+        326,
+        279
+      ],
+      "floorWorld": [
+        824.0,
+        572.0
+      ],
+      "floorFrom": [
+        824.0,
+        572.0
+      ],
+      "floorTo": [
+        1648.0,
+        1144.0
+      ],
+      "beforeRMS": 19.17,
+      "afterRMS": 11.75
+    },
+    {
+      "id": "mine_watch",
+      "name": "矿井值班室",
+      "mat": "矿脉岩板",
+      "focus": "工具台",
+      "shot": "mine_watch-bench",
+      "node": "PickBench",
+      "player": [
+        618.88,
+        349.0
+      ],
+      "world": [
+        70.0001,
+        41.0001
+      ],
+      "oldStretch": 1.57,
+      "newStretch": 1.0,
+      "count": 3,
+      "walls": 0,
+      "floorAt": [
+        332,
+        294
+      ],
+      "floorWorld": [
+        832.0,
+        564.0
+      ],
+      "floorFrom": [
+        832.0,
+        564.0
+      ],
+      "floorTo": [
+        1664.0,
+        1128.0
+      ],
+      "beforeRMS": 16.53,
+      "afterRMS": 10.21
+    }
+  ],
+  "furniture": [
+    {
+      "room": "general_store",
+      "id": "DryGoodsShelf",
+      "before": [
+        1.8072,
+        2.5806
+      ],
+      "after": [
+        1.0053,
+        1.0
+      ],
+      "old_stretch": 1.43,
+      "new_stretch": 1.01
+    },
+    {
+      "room": "general_store",
+      "id": "ProduceDisplay",
+      "before": [
+        2.4151,
+        4.0
+      ],
+      "after": [
+        1.0,
+        1.0
+      ],
+      "old_stretch": 1.66,
+      "new_stretch": 1.0
+    },
+    {
+      "room": "general_store",
+      "id": "StockShelf",
+      "before": [
+        1.8072,
+        2.5806
+      ],
+      "after": [
+        1.0053,
+        1.0
+      ],
+      "old_stretch": 1.43,
+      "new_stretch": 1.01
+    },
+    {
+      "room": "inn_room",
+      "id": "BreakfastTable",
+      "before": [
+        3.1475,
+        4.4286
+      ],
+      "after": [
+        1.0,
+        1.0
+      ],
+      "old_stretch": 1.41,
+      "new_stretch": 1.0
+    },
+    {
+      "room": "inn_room",
+      "id": "InnCounter",
+      "before": [
+        1.3223,
+        2.8536
+      ],
+      "after": [
+        1.0,
+        1.0
+      ],
+      "old_stretch": 2.16,
+      "new_stretch": 1.0
+    },
+    {
+      "room": "inn_room",
+      "id": "InnShelf",
+      "before": [
+        2.3077,
+        2.807
+      ],
+      "after": [
+        0.9934,
+        1.0
+      ],
+      "old_stretch": 1.22,
+      "new_stretch": 1.01
+    },
+    {
+      "room": "archive_hall",
+      "id": "EastReadingDesk",
+      "before": [
+        2.3158,
+        4.8
+      ],
+      "after": [
+        1.0,
+        1.0
+      ],
+      "old_stretch": 2.07,
+      "new_stretch": 1.0
+    },
+    {
+      "room": "archive_hall",
+      "id": "WestReadingDesk",
+      "before": [
+        2.3158,
+        4.8
+      ],
+      "after": [
+        1.0,
+        1.0
+      ],
+      "old_stretch": 2.07,
+      "new_stretch": 1.0
+    },
+    {
+      "room": "chart_store",
+      "id": "ChartTable",
+      "before": [
+        1.6495,
+        2.7442
+      ],
+      "after": [
+        1.0,
+        1.0
+      ],
+      "old_stretch": 1.66,
+      "new_stretch": 1.0
+    },
+    {
+      "room": "chart_store",
+      "id": "DispatchDesk",
+      "before": [
+        2.3158,
+        4.8
+      ],
+      "after": [
+        1.0,
+        1.0
+      ],
+      "old_stretch": 2.07,
+      "new_stretch": 1.0
+    },
+    {
+      "room": "chart_store",
+      "id": "ScrollShelfA",
+      "before": [
+        1.9737,
+        2.623
+      ],
+      "after": [
+        1.0064,
+        1.0
+      ],
+      "old_stretch": 1.33,
+      "new_stretch": 1.01
+    },
+    {
+      "room": "chart_store",
+      "id": "ScrollShelfB",
+      "before": [
+        1.875,
+        2.5806
+      ],
+      "after": [
+        1.0058,
+        1.0
+      ],
+      "old_stretch": 1.38,
+      "new_stretch": 1.01
+    },
+    {
+      "room": "chart_store",
+      "id": "ScrollShelfC",
+      "before": [
+        1.875,
+        2.5806
+      ],
+      "after": [
+        1.0058,
+        1.0
+      ],
+      "old_stretch": 1.38,
+      "new_stretch": 1.01
+    },
+    {
+      "room": "forest_hut",
+      "id": "FieldBootBench",
+      "before": [
+        2.9219,
+        4.3636
+      ],
+      "after": [
+        1.0,
+        1.0
+      ],
+      "old_stretch": 1.49,
+      "new_stretch": 1.0
+    },
+    {
+      "room": "relay_room",
+      "id": "ControlDesk",
+      "before": [
+        1.6162,
+        2.4091
+      ],
+      "after": [
+        1.0,
+        1.0
+      ],
+      "old_stretch": 1.49,
+      "new_stretch": 1.0
+    },
+    {
+      "room": "relay_room",
+      "id": "MeterBench",
+      "before": [
+        2.6528,
+        4.6829
+      ],
+      "after": [
+        1.0,
+        1.0
+      ],
+      "old_stretch": 1.77,
+      "new_stretch": 1.0
+    },
+    {
+      "room": "relay_room",
+      "id": "RelayBook",
+      "before": [
+        1.7978,
+        2.7442
+      ],
+      "after": [
+        1.0,
+        1.0
+      ],
+      "old_stretch": 1.53,
+      "new_stretch": 1.0
+    },
+    {
+      "room": "relay_room",
+      "id": "RelayShelf",
+      "before": [
+        2.3437,
+        2.7119
+      ],
+      "after": [
+        0.9934,
+        1.0
+      ],
+      "old_stretch": 1.16,
+      "new_stretch": 1.01
+    },
+    {
+      "room": "relay_room",
+      "id": "RelaySwitchRack",
+      "before": [
+        1.6162,
+        2.4091
+      ],
+      "after": [
+        1.0,
+        1.0
+      ],
+      "old_stretch": 1.49,
+      "new_stretch": 1.0
+    },
+    {
+      "room": "desert_tent",
+      "id": "RolledSupplies",
+      "before": [
+        1.5842,
+        3.0
+      ],
+      "after": [
+        1.0,
+        1.0
+      ],
+      "old_stretch": 1.89,
+      "new_stretch": 1.0
+    },
+    {
+      "room": "desert_tent",
+      "id": "WaterStation",
+      "before": [
+        3.6923,
+        5.4286
+      ],
+      "after": [
+        1.0,
+        1.0
+      ],
+      "old_stretch": 1.47,
+      "new_stretch": 1.0
+    },
+    {
+      "room": "desert_tent",
+      "id": "WaterWardenDesk",
+      "before": [
+        1.7978,
+        2.7442
+      ],
+      "after": [
+        1.0,
+        1.0
+      ],
+      "old_stretch": 1.53,
+      "new_stretch": 1.0
+    },
+    {
+      "room": "lighthouse_room",
+      "id": "WatchLampBench",
+      "before": [
+        2.8657,
+        4.55
+      ],
+      "after": [
+        1.0,
+        1.0
+      ],
+      "old_stretch": 1.59,
+      "new_stretch": 1.0
+    },
+    {
+      "room": "lighthouse_room",
+      "id": "WatchTable",
+      "before": [
+        1.7978,
+        2.7442
+      ],
+      "after": [
+        1.0,
+        1.0
+      ],
+      "old_stretch": 1.53,
+      "new_stretch": 1.0
+    },
+    {
+      "room": "mine_watch",
+      "id": "MiningShelf",
+      "before": [
+        1.9481,
+        2.6667
+      ],
+      "after": [
+        1.0063,
+        1.0
+      ],
+      "old_stretch": 1.37,
+      "new_stretch": 1.01
+    },
+    {
+      "room": "mine_watch",
+      "id": "PickBench",
+      "before": [
+        2.7429,
+        4.2927
+      ],
+      "after": [
+        1.0,
+        1.0
+      ],
+      "old_stretch": 1.57,
+      "new_stretch": 1.0
+    },
+    {
+      "room": "mine_watch",
+      "id": "ShiftDesk",
+      "before": [
+        1.7978,
+        2.7442
+      ],
+      "after": [
+        1.0,
+        1.0
+      ],
+      "old_stretch": 1.53,
+      "new_stretch": 1.0
+    }
+  ],
+  "walls": [
+    {
+      "room": "general_store",
+      "id": "NorthWall1",
+      "before": [
+        1.0,
+        0.5778
+      ],
+      "after": [
+        1.0,
+        1.0
+      ],
+      "old_stretch": 1.73,
+      "new_stretch": 1.0
+    },
+    {
+      "room": "general_store",
+      "id": "NorthWall10",
+      "before": [
+        1.0,
+        0.5778
+      ],
+      "after": [
+        1.0,
+        1.0
+      ],
+      "old_stretch": 1.73,
+      "new_stretch": 1.0
+    },
+    {
+      "room": "general_store",
+      "id": "NorthWall2",
+      "before": [
+        1.0,
+        0.5778
+      ],
+      "after": [
+        1.0,
+        1.0
+      ],
+      "old_stretch": 1.73,
+      "new_stretch": 1.0
+    },
+    {
+      "room": "general_store",
+      "id": "NorthWall3",
+      "before": [
+        1.0,
+        0.5778
+      ],
+      "after": [
+        1.0,
+        1.0
+      ],
+      "old_stretch": 1.73,
+      "new_stretch": 1.0
+    },
+    {
+      "room": "general_store",
+      "id": "NorthWall4",
+      "before": [
+        1.0,
+        0.5778
+      ],
+      "after": [
+        1.0,
+        1.0
+      ],
+      "old_stretch": 1.73,
+      "new_stretch": 1.0
+    },
+    {
+      "room": "general_store",
+      "id": "NorthWall5",
+      "before": [
+        1.0,
+        0.5778
+      ],
+      "after": [
+        1.0,
+        1.0
+      ],
+      "old_stretch": 1.73,
+      "new_stretch": 1.0
+    },
+    {
+      "room": "general_store",
+      "id": "NorthWall6",
+      "before": [
+        1.0,
+        0.5778
+      ],
+      "after": [
+        1.0,
+        1.0
+      ],
+      "old_stretch": 1.73,
+      "new_stretch": 1.0
+    },
+    {
+      "room": "general_store",
+      "id": "NorthWall7",
+      "before": [
+        1.0,
+        0.5778
+      ],
+      "after": [
+        1.0,
+        1.0
+      ],
+      "old_stretch": 1.73,
+      "new_stretch": 1.0
+    },
+    {
+      "room": "general_store",
+      "id": "NorthWall8",
+      "before": [
+        1.0,
+        0.5778
+      ],
+      "after": [
+        1.0,
+        1.0
+      ],
+      "old_stretch": 1.73,
+      "new_stretch": 1.0
+    },
+    {
+      "room": "general_store",
+      "id": "NorthWall9",
+      "before": [
+        1.0,
+        0.5778
+      ],
+      "after": [
+        1.0,
+        1.0
+      ],
+      "old_stretch": 1.73,
+      "new_stretch": 1.0
+    },
+    {
+      "room": "inn_room",
+      "id": "EastWingNorth1",
+      "before": [
+        1.0,
+        0.5778
+      ],
+      "after": [
+        1.0,
+        1.0
+      ],
+      "old_stretch": 1.73,
+      "new_stretch": 1.0
+    },
+    {
+      "room": "inn_room",
+      "id": "EastWingNorth2",
+      "before": [
+        1.0,
+        0.5778
+      ],
+      "after": [
+        1.0,
+        1.0
+      ],
+      "old_stretch": 1.73,
+      "new_stretch": 1.0
+    },
+    {
+      "room": "inn_room",
+      "id": "EastWingNorth3",
+      "before": [
+        1.0,
+        0.5778
+      ],
+      "after": [
+        1.0,
+        1.0
+      ],
+      "old_stretch": 1.73,
+      "new_stretch": 1.0
+    },
+    {
+      "room": "inn_room",
+      "id": "EastWingNorth4",
+      "before": [
+        1.0,
+        0.5778
+      ],
+      "after": [
+        1.0,
+        1.0
+      ],
+      "old_stretch": 1.73,
+      "new_stretch": 1.0
+    },
+    {
+      "room": "inn_room",
+      "id": "NorthWall1",
+      "before": [
+        1.0,
+        0.5778
+      ],
+      "after": [
+        1.0,
+        1.0
+      ],
+      "old_stretch": 1.73,
+      "new_stretch": 1.0
+    },
+    {
+      "room": "inn_room",
+      "id": "NorthWall10",
+      "before": [
+        1.0,
+        0.5778
+      ],
+      "after": [
+        1.0,
+        1.0
+      ],
+      "old_stretch": 1.73,
+      "new_stretch": 1.0
+    },
+    {
+      "room": "inn_room",
+      "id": "NorthWall11",
+      "before": [
+        1.0,
+        0.5778
+      ],
+      "after": [
+        1.0,
+        1.0
+      ],
+      "old_stretch": 1.73,
+      "new_stretch": 1.0
+    },
+    {
+      "room": "inn_room",
+      "id": "NorthWall2",
+      "before": [
+        1.0,
+        0.5778
+      ],
+      "after": [
+        1.0,
+        1.0
+      ],
+      "old_stretch": 1.73,
+      "new_stretch": 1.0
+    },
+    {
+      "room": "inn_room",
+      "id": "NorthWall3",
+      "before": [
+        1.0,
+        0.5778
+      ],
+      "after": [
+        1.0,
+        1.0
+      ],
+      "old_stretch": 1.73,
+      "new_stretch": 1.0
+    },
+    {
+      "room": "inn_room",
+      "id": "NorthWall4",
+      "before": [
+        1.0,
+        0.5778
+      ],
+      "after": [
+        1.0,
+        1.0
+      ],
+      "old_stretch": 1.73,
+      "new_stretch": 1.0
+    },
+    {
+      "room": "inn_room",
+      "id": "NorthWall5",
+      "before": [
+        1.0,
+        0.5778
+      ],
+      "after": [
+        1.0,
+        1.0
+      ],
+      "old_stretch": 1.73,
+      "new_stretch": 1.0
+    },
+    {
+      "room": "inn_room",
+      "id": "NorthWall6",
+      "before": [
+        1.0,
+        0.5778
+      ],
+      "after": [
+        1.0,
+        1.0
+      ],
+      "old_stretch": 1.73,
+      "new_stretch": 1.0
+    },
+    {
+      "room": "inn_room",
+      "id": "NorthWall7",
+      "before": [
+        1.0,
+        0.5778
+      ],
+      "after": [
+        1.0,
+        1.0
+      ],
+      "old_stretch": 1.73,
+      "new_stretch": 1.0
+    },
+    {
+      "room": "inn_room",
+      "id": "NorthWall8",
+      "before": [
+        1.0,
+        0.5778
+      ],
+      "after": [
+        1.0,
+        1.0
+      ],
+      "old_stretch": 1.73,
+      "new_stretch": 1.0
+    },
+    {
+      "room": "inn_room",
+      "id": "NorthWall9",
+      "before": [
+        1.0,
+        0.5778
+      ],
+      "after": [
+        1.0,
+        1.0
+      ],
+      "old_stretch": 1.73,
+      "new_stretch": 1.0
+    },
+    {
+      "room": "chart_store",
+      "id": "EastWingNorth1",
+      "before": [
+        1.0,
+        0.5778
+      ],
+      "after": [
+        1.0,
+        1.0
+      ],
+      "old_stretch": 1.73,
+      "new_stretch": 1.0
+    },
+    {
+      "room": "chart_store",
+      "id": "EastWingNorth2",
+      "before": [
+        1.0,
+        0.5778
+      ],
+      "after": [
+        1.0,
+        1.0
+      ],
+      "old_stretch": 1.73,
+      "new_stretch": 1.0
+    },
+    {
+      "room": "chart_store",
+      "id": "EastWingNorth3",
+      "before": [
+        1.0,
+        0.5778
+      ],
+      "after": [
+        1.0,
+        1.0
+      ],
+      "old_stretch": 1.73,
+      "new_stretch": 1.0
+    },
+    {
+      "room": "chart_store",
+      "id": "NorthWall1",
+      "before": [
+        1.0,
+        0.5778
+      ],
+      "after": [
+        1.0,
+        1.0
+      ],
+      "old_stretch": 1.73,
+      "new_stretch": 1.0
+    },
+    {
+      "room": "chart_store",
+      "id": "NorthWall10",
+      "before": [
+        1.0,
+        0.5778
+      ],
+      "after": [
+        1.0,
+        1.0
+      ],
+      "old_stretch": 1.73,
+      "new_stretch": 1.0
+    },
+    {
+      "room": "chart_store",
+      "id": "NorthWall2",
+      "before": [
+        1.0,
+        0.5778
+      ],
+      "after": [
+        1.0,
+        1.0
+      ],
+      "old_stretch": 1.73,
+      "new_stretch": 1.0
+    },
+    {
+      "room": "chart_store",
+      "id": "NorthWall3",
+      "before": [
+        1.0,
+        0.5778
+      ],
+      "after": [
+        1.0,
+        1.0
+      ],
+      "old_stretch": 1.73,
+      "new_stretch": 1.0
+    },
+    {
+      "room": "chart_store",
+      "id": "NorthWall4",
+      "before": [
+        1.0,
+        0.5778
+      ],
+      "after": [
+        1.0,
+        1.0
+      ],
+      "old_stretch": 1.73,
+      "new_stretch": 1.0
+    },
+    {
+      "room": "chart_store",
+      "id": "NorthWall5",
+      "before": [
+        1.0,
+        0.5778
+      ],
+      "after": [
+        1.0,
+        1.0
+      ],
+      "old_stretch": 1.73,
+      "new_stretch": 1.0
+    },
+    {
+      "room": "chart_store",
+      "id": "NorthWall6",
+      "before": [
+        1.0,
+        0.5778
+      ],
+      "after": [
+        1.0,
+        1.0
+      ],
+      "old_stretch": 1.73,
+      "new_stretch": 1.0
+    },
+    {
+      "room": "chart_store",
+      "id": "NorthWall7",
+      "before": [
+        1.0,
+        0.5778
+      ],
+      "after": [
+        1.0,
+        1.0
+      ],
+      "old_stretch": 1.73,
+      "new_stretch": 1.0
+    },
+    {
+      "room": "chart_store",
+      "id": "NorthWall8",
+      "before": [
+        1.0,
+        0.5778
+      ],
+      "after": [
+        1.0,
+        1.0
+      ],
+      "old_stretch": 1.73,
+      "new_stretch": 1.0
+    },
+    {
+      "room": "chart_store",
+      "id": "NorthWall9",
+      "before": [
+        1.0,
+        0.5778
+      ],
+      "after": [
+        1.0,
+        1.0
+      ],
+      "old_stretch": 1.73,
+      "new_stretch": 1.0
+    },
+    {
+      "room": "relay_room",
+      "id": "NorthWall1",
+      "before": [
+        1.0,
+        0.5778
+      ],
+      "after": [
+        1.0,
+        1.0
+      ],
+      "old_stretch": 1.73,
+      "new_stretch": 1.0
+    },
+    {
+      "room": "relay_room",
+      "id": "NorthWall10",
+      "before": [
+        1.0,
+        0.5778
+      ],
+      "after": [
+        1.0,
+        1.0
+      ],
+      "old_stretch": 1.73,
+      "new_stretch": 1.0
+    },
+    {
+      "room": "relay_room",
+      "id": "NorthWall2",
+      "before": [
+        1.0,
+        0.5778
+      ],
+      "after": [
+        1.0,
+        1.0
+      ],
+      "old_stretch": 1.73,
+      "new_stretch": 1.0
+    },
+    {
+      "room": "relay_room",
+      "id": "NorthWall3",
+      "before": [
+        1.0,
+        0.5778
+      ],
+      "after": [
+        1.0,
+        1.0
+      ],
+      "old_stretch": 1.73,
+      "new_stretch": 1.0
+    },
+    {
+      "room": "relay_room",
+      "id": "NorthWall4",
+      "before": [
+        1.0,
+        0.5778
+      ],
+      "after": [
+        1.0,
+        1.0
+      ],
+      "old_stretch": 1.73,
+      "new_stretch": 1.0
+    },
+    {
+      "room": "relay_room",
+      "id": "NorthWall5",
+      "before": [
+        1.0,
+        0.5778
+      ],
+      "after": [
+        1.0,
+        1.0
+      ],
+      "old_stretch": 1.73,
+      "new_stretch": 1.0
+    },
+    {
+      "room": "relay_room",
+      "id": "NorthWall6",
+      "before": [
+        1.0,
+        0.5778
+      ],
+      "after": [
+        1.0,
+        1.0
+      ],
+      "old_stretch": 1.73,
+      "new_stretch": 1.0
+    },
+    {
+      "room": "relay_room",
+      "id": "NorthWall7",
+      "before": [
+        1.0,
+        0.5778
+      ],
+      "after": [
+        1.0,
+        1.0
+      ],
+      "old_stretch": 1.73,
+      "new_stretch": 1.0
+    },
+    {
+      "room": "relay_room",
+      "id": "NorthWall8",
+      "before": [
+        1.0,
+        0.5778
+      ],
+      "after": [
+        1.0,
+        1.0
+      ],
+      "old_stretch": 1.73,
+      "new_stretch": 1.0
+    },
+    {
+      "room": "relay_room",
+      "id": "NorthWall9",
+      "before": [
+        1.0,
+        0.5778
+      ],
+      "after": [
+        1.0,
+        1.0
+      ],
+      "old_stretch": 1.73,
+      "new_stretch": 1.0
+    }
+  ],
+  "cameras": {
+    "archive_hall-desk": {
+      "worldView": [
+        -62.12,
+        61.0,
+        704.0,
+        396.0
+      ],
+      "player": [
+        289.88,
+        259.0
+      ],
+      "scale": 1.81818181818182,
+      "beforeRgbSha256": "da85b1acf0311ed79a17aff6f5de0fc8b7791a7386804ea76a8020e11b526e7e",
+      "sourceAndPackRgbSha256": "079c7c901e3badc006c0f0981a498952d69261f135aa2977ad373275672fe0dd"
+    },
+    "archive_hall-door": {
+      "worldView": [
+        32.0,
+        160.0,
+        704.0,
+        396.0
+      ],
+      "player": [
+        384.0,
+        455.12
+      ],
+      "scale": 1.81818181818182,
+      "beforeRgbSha256": "0fb9c7c05fbd439d6382d2da9c8e709f9469a857acd257d4b93ed296d4e10590",
+      "sourceAndPackRgbSha256": "33fddad19b6880ea16a5044c1f9dda32fd71d73812b7e990396a4e9137a46aba"
+    },
+    "archive_hall-west-desk": {
+      "worldView": [
+        -320.0,
+        100.0,
+        704.0,
+        396.0
+      ],
+      "player": [
+        -11.12,
+        298.0
+      ],
+      "scale": 1.81818181818182,
+      "beforeRgbSha256": "a79a1b8608e0d62962dce66084ab5817cdb8209b06f31202307c03329eba65af",
+      "sourceAndPackRgbSha256": "eafcc788512df06b5c0d720057387b8206beb8f47523cd7fd47c65cee189d7cd"
+    },
+    "chart_store-cabinet": {
+      "worldView": [
+        292.0,
+        1.0,
+        704.0,
+        396.0
+      ],
+      "player": [
+        767.62,
+        199.0
+      ],
+      "scale": 1.81818181818182,
+      "beforeRgbSha256": "a298acb917aa185b01c8293d8f30c4fed23221c69a3e6ccaeb190a60d727b62c",
+      "sourceAndPackRgbSha256": "f9c736f119f246ce37469646f55a697b9d6013b77038cac537645e02ad3248ca"
+    },
+    "chart_store-desk": {
+      "worldView": [
+        -44.0,
+        75.0,
+        704.0,
+        396.0
+      ],
+      "player": [
+        256.88,
+        273.0
+      ],
+      "scale": 1.81818181818182,
+      "beforeRgbSha256": "a0288007dcd6f6b51a5177a2d64eced37361b5a17b89b39f505efc6ec69b63a5",
+      "sourceAndPackRgbSha256": "3cc1673efcedd8ceba94ab8ad0ceb619428e527fcf0c9837148c0cf595460760"
+    },
+    "chart_store-door": {
+      "worldView": [
+        32.0,
+        156.0,
+        704.0,
+        396.0
+      ],
+      "player": [
+        384.0,
+        459.12
+      ],
+      "scale": 1.81818181818182,
+      "beforeRgbSha256": "e4994a0e71d00c5b3043f3aa730517ec0228d7cfb6f1c8bbd0c20f1582aa174b",
+      "sourceAndPackRgbSha256": "29b13ff655f55750a1d986f219cd64cc559c4492d3a89a5d76a6af8e995aabcc"
+    },
+    "desert_tent-desk": {
+      "worldView": [
+        8.0,
+        109.94,
+        704.0,
+        396.0
+      ],
+      "player": [
+        312.4,
+        307.94
+      ],
+      "scale": 1.81818181818182,
+      "beforeRgbSha256": "e4522173529a6517dd5173f8226d93348dae98b4eb4a54dfe4e22daff729cb37",
+      "sourceAndPackRgbSha256": "0350a110153c4d3262cc6a0d32d065619c471e582ced72e613bf9ff497dbaff3"
+    },
+    "desert_tent-door": {
+      "worldView": [
+        32.0,
+        138.0,
+        704.0,
+        396.0
+      ],
+      "player": [
+        384.0,
+        454.12
+      ],
+      "scale": 1.81818181818182,
+      "beforeRgbSha256": "4ff8c0862000d91931ff51b70848d927a8d168520052ae49e55bc158f490209f",
+      "sourceAndPackRgbSha256": "e877d9a0329259d39089a9b104e6b9b974fb2c109bd83e85cc5c106e2ba16b1e"
+    },
+    "desert_tent-jars": {
+      "worldView": [
+        8.0,
+        138.0,
+        704.0,
+        396.0
+      ],
+      "player": [
+        270.36,
+        384.55
+      ],
+      "scale": 1.81818181818182,
+      "beforeRgbSha256": "64c1c2280748985b04162dd567fccb8f5f20641c62f7f45992e7e064ab8cdecf",
+      "sourceAndPackRgbSha256": "4015eba410275fc4fc14e4be526ccfd7402f42f07318fe502acaba4f69090650"
+    },
+    "forest_hut-bench": {
+      "worldView": [
+        84.0,
+        142.0,
+        704.0,
+        396.0
+      ],
+      "player": [
+        535.12,
+        340.0
+      ],
+      "scale": 1.81818181818182,
+      "beforeRgbSha256": "e1ee178e4ace2d11b0e81ed50b70767cc3b3b36a0f66419b879abc73f05a22e9",
+      "sourceAndPackRgbSha256": "100f3164ef418cdb380cf09aa670f40f7f956874818bbce24e24aa25c96bc74a"
+    },
+    "forest_hut-desk": {
+      "worldView": [
+        -20.0,
+        57.0,
+        704.0,
+        396.0
+      ],
+      "player": [
+        190.88,
+        255.0
+      ],
+      "scale": 1.81818181818182,
+      "beforeRgbSha256": "008d1453fba6e237cd49c97f3a426ba495b6793ec2ff4f4e6984b88492ae0bc6",
+      "sourceAndPackRgbSha256": "c6229a7b6f4ecb08123f2e458c731c4018e3315c89dc7dac301c7a030826153b"
+    },
+    "forest_hut-door": {
+      "worldView": [
+        32.0,
+        152.0,
+        704.0,
+        396.0
+      ],
+      "player": [
+        384.0,
+        458.12
+      ],
+      "scale": 1.81818181818182,
+      "beforeRgbSha256": "bcf075fed79cf7b0cb8d76cdc76e01a3b638b14c81aef9121d49c9c588eb8437",
+      "sourceAndPackRgbSha256": "39711c576a944383b0f779d46571b82495a8c0cd3da1884052c85d6297c01652"
+    },
+    "general_store-counter": {
+      "worldView": [
+        -14.12,
+        85.0,
+        704.0,
+        396.0
+      ],
+      "player": [
+        337.88,
+        283.0
+      ],
+      "scale": 1.81818181818182,
+      "beforeRgbSha256": "7a0b34cecfccde222634b7c20c04d52ad751b5d0dececae84c23adb53c754dc3",
+      "sourceAndPackRgbSha256": "9c0196b001fd3c67370ca78c1d173ad8af7d267a336c4b9569b8a10ba1ec878b"
+    },
+    "general_store-door": {
+      "worldView": [
+        32.0,
+        148.0,
+        704.0,
+        396.0
+      ],
+      "player": [
+        384.0,
+        460.12
+      ],
+      "scale": 1.81818181818182,
+      "beforeRgbSha256": "b8bfba0d2d2884d5404d0d01f78fb0de3c34ee51b00001f7259bd72f6a6c5d36",
+      "sourceAndPackRgbSha256": "062d5224826589720c95a8fb28d1037b228a18ed9bfa9279c9fc7dc25a2ae8f1"
+    },
+    "general_store-produce": {
+      "worldView": [
+        112.0,
+        128.0,
+        704.0,
+        396.0
+      ],
+      "player": [
+        495.62,
+        326.0
+      ],
+      "scale": 1.81818181818182,
+      "beforeRgbSha256": "5934b3022ba49470789aaadb3ee09b5fcdf195a85fc25f1856dd020f8bf1b02e",
+      "sourceAndPackRgbSha256": "df5d07c86b4b5563e809de147ed19c400f5940521449c39aa50d9dbb5acd49ea"
+    },
+    "inn_room-bed": {
+      "worldView": [
+        119.12,
+        -1.39,
+        704.0,
+        396.0
+      ],
+      "player": [
+        471.12,
+        196.61
+      ],
+      "scale": 1.81818181818182,
+      "beforeRgbSha256": "30a7add6925f84dc010db06e9abe3d84cb5ea03ce48e2f407f599ea61cb92369",
+      "sourceAndPackRgbSha256": "4a029e9a16e47165033630287eddec29a7e81d3aa695a6b66e15ebed87a25b62"
+    },
+    "inn_room-chair": {
+      "worldView": [
+        -64.0,
+        154.0,
+        704.0,
+        396.0
+      ],
+      "player": [
+        188.62,
+        352.0
+      ],
+      "scale": 1.81818181818182,
+      "beforeRgbSha256": "a82a04eac3fe062950f3922336028d3ffec699b70b18a7df2dcd5ec0685e3d5c",
+      "sourceAndPackRgbSha256": "7747b78c96dbec46b6be95af79bbcb156601f8cc3353ed552940c18e12441b80"
+    },
+    "inn_room-counter": {
+      "worldView": [
+        -64.0,
+        23.0,
+        704.0,
+        396.0
+      ],
+      "player": [
+        241.88,
+        221.0
+      ],
+      "scale": 1.81818181818182,
+      "beforeRgbSha256": "1498b94655998b4b97f060e0ed30b5000875e31fdabd09e3132873d0b33d0a01",
+      "sourceAndPackRgbSha256": "70abc5f15d632dfd76fe2f6bc6b3f39e86e3c4041185951150e29cb0410079fa"
+    },
+    "inn_room-door": {
+      "worldView": [
+        32.0,
+        164.0,
+        704.0,
+        396.0
+      ],
+      "player": [
+        384.0,
+        462.12
+      ],
+      "scale": 1.81818181818182,
+      "beforeRgbSha256": "907b135ee76a0ec26cf6569f06cbfcfdb10f6be36aea0074bfd8460c0f444a3d",
+      "sourceAndPackRgbSha256": "4d5d95767ebaa00555ce48d0f6a92fcc2ad5a9c8b9a143c6a445b0740dabf1b9"
+    },
+    "inn_room-east-bed": {
+      "worldView": [
+        384.0,
+        0.61,
+        704.0,
+        396.0
+      ],
+      "player": [
+        827.88,
+        198.61
+      ],
+      "scale": 1.81818181818182,
+      "beforeRgbSha256": "fc9036ea442fc43b225b0ea070006e66b854b26ce99e73172b817bc08d63a085",
+      "sourceAndPackRgbSha256": "ee1202b6e2b0ac1320749d55b05734ec6c6c28265404c499e5da0e4153730f5e"
+    },
+    "lighthouse_room-desk": {
+      "worldView": [
+        -32.0,
+        30.0,
+        704.0,
+        396.0
+      ],
+      "player": [
+        225.88,
+        228.0
+      ],
+      "scale": 1.81818181818182,
+      "beforeRgbSha256": "e834f72036bb647978e47708aa23e472154482554e7f191348cd440ce92592d5",
+      "sourceAndPackRgbSha256": "30e1ad73d01496e761d36f85d374505adec0af8337541a00105d14be04fe6c16"
+    },
+    "lighthouse_room-door": {
+      "worldView": [
+        28.0,
+        164.0,
+        704.0,
+        396.0
+      ],
+      "player": [
+        380.0,
+        460.12
+      ],
+      "scale": 1.81818181818182,
+      "beforeRgbSha256": "bb3b5c39c18340fd7f015f4161cb48582b818a2f5d63019c3b5e9aa96fd9cd10",
+      "sourceAndPackRgbSha256": "0186605f182191ab30e8af8acf93c9007a869d4933dfae7f7e1c513b2c08138e"
+    },
+    "lighthouse_room-lens": {
+      "worldView": [
+        88.0,
+        34.0,
+        704.0,
+        396.0
+      ],
+      "player": [
+        559.62,
+        232.0
+      ],
+      "scale": 1.81818181818182,
+      "beforeRgbSha256": "9693ffa26902683e370b845f8e84c6c1f6190252d8e6ac0f2afc87e03b5255e2",
+      "sourceAndPackRgbSha256": "8efc882c9f29a6bb35262a45cb5a53df704e7dcd3227cd76c84798f7d1a59378"
+    },
+    "mine_watch-bench": {
+      "worldView": [
+        96.0,
+        151.0,
+        704.0,
+        396.0
+      ],
+      "player": [
+        618.88,
+        349.0
+      ],
+      "scale": 1.81818181818182,
+      "beforeRgbSha256": "a4aec1e0598822a4f1f49cf8e8c56bb6a22a08d072d5dc0678ccfb6cdd5920d4",
+      "sourceAndPackRgbSha256": "d340ffc72e2b5581d3a075f2480644b5135209be6b960fb5dc372de696e96667"
+    },
+    "mine_watch-desk": {
+      "worldView": [
+        -32.0,
+        44.0,
+        704.0,
+        396.0
+      ],
+      "player": [
+        233.88,
+        242.0
+      ],
+      "scale": 1.81818181818182,
+      "beforeRgbSha256": "8e0136d4dbb34e7017a68040461a17c4c008360d6f51a3c1faaf4651d6dcabf2",
+      "sourceAndPackRgbSha256": "d7723d6491f19888a21ac481da6bd95dbc478d47c4bd071755e15bfd3d5d9dba"
+    },
+    "mine_watch-door": {
+      "worldView": [
+        32.0,
+        156.0,
+        704.0,
+        396.0
+      ],
+      "player": [
+        384.0,
+        460.12
+      ],
+      "scale": 1.81818181818182,
+      "beforeRgbSha256": "81463b3c0395b35b7b75f556b108bb7158b9ad66c984c1477007853f561d3e79",
+      "sourceAndPackRgbSha256": "c61870ec209cc66dc9e1db8a32c56a979139699184f5765049409093cd879d10"
+    },
+    "office-central": {
+      "worldView": [
+        135.0,
+        128.5,
+        496.0,
+        279.0
+      ],
+      "player": [
+        383.0,
+        268.0
+      ],
+      "scale": 2.58064516129032,
+      "beforeRgbSha256": "7e5d240bee433f0a205be4e6df7377e3b3de679ee790b928d150bdda41969590",
+      "sourceAndPackRgbSha256": "7e5d240bee433f0a205be4e6df7377e3b3de679ee790b928d150bdda41969590"
+    },
+    "office-reception": {
+      "worldView": [
+        272.0,
+        219.5,
+        496.0,
+        279.0
+      ],
+      "player": [
+        550.0,
+        359.0
+      ],
+      "scale": 2.58064516129032,
+      "beforeRgbSha256": "38b497b724171a18eb072ce056bcc83045bcd988d8b9ef7ab229fa42f0071f14",
+      "sourceAndPackRgbSha256": "38b497b724171a18eb072ce056bcc83045bcd988d8b9ef7ab229fa42f0071f14"
+    },
+    "office-work": {
+      "worldView": [
+        0.0,
+        35.5,
+        496.0,
+        279.0
+      ],
+      "player": [
+        226.0,
+        175.0
+      ],
+      "scale": 2.58064516129032,
+      "beforeRgbSha256": "4dd1b6ca31eac2e19f40dd991423f8879b792c3ad20446d77199a1707d57bc14",
+      "sourceAndPackRgbSha256": "4dd1b6ca31eac2e19f40dd991423f8879b792c3ad20446d77199a1707d57bc14"
+    },
+    "relay_room-console": {
+      "worldView": [
+        -38.0,
+        33.0,
+        704.0,
+        396.0
+      ],
+      "player": [
+        243.62,
+        231.0
+      ],
+      "scale": 1.81818181818182,
+      "beforeRgbSha256": "b0c583d795c0db3e3c48981e632982c97b3411a7694200cdb21fa023ee6588ea",
+      "sourceAndPackRgbSha256": "ecd8a347746722140d78849690b89572b8c64fd722d6f92161bfa393114fa93e"
+    },
+    "relay_room-desk": {
+      "worldView": [
+        -38.0,
+        78.0,
+        704.0,
+        396.0
+      ],
+      "player": [
+        180.88,
+        276.0
+      ],
+      "scale": 1.81818181818182,
+      "beforeRgbSha256": "66a5b51c6ddd13f6aab6e1b91e7b1e273474b88516067e7b77fb6333a7e05371",
+      "sourceAndPackRgbSha256": "9a1f93bb81863cdf2ccbfa2945bd01c66ec05a0ae1b39eddd6dce7b20cd35709"
+    },
+    "relay_room-door": {
+      "worldView": [
+        32.0,
+        156.0,
+        704.0,
+        396.0
+      ],
+      "player": [
+        384.0,
+        460.12
+      ],
+      "scale": 1.81818181818182,
+      "beforeRgbSha256": "f5d381d775b29aba65fd2b00152c3e2465f9e640837b39ff25933063215916f6",
+      "sourceAndPackRgbSha256": "b634af32ebe5529e21db42bf7c83a8c6e87abbc5fbeda1f15862d91fcf4dd241"
+    }
+  },
+  "wallEdgeMaxChannelDelta": {
+    "wood": 0,
+    "stone": 0
+  },
+  "storeBoardJointRows": {
+    "strip": [
+      350,
+      286,
+      145,
+      95
+    ],
+    "beforeWorldY": [
+      306,
+      322,
+      341,
+      357,
+      376
+    ],
+    "afterWorldY": [
+      296,
+      306,
+      315,
+      325,
+      335,
+      344,
+      354,
+      364,
+      373
+    ]
+  },
+  "storeLedgerWorldWidth": {
+    "exploreBefore": 52.4288,
+    "exploreAfter": 15,
+    "tradeAfter": 52.4288
+  },
+  "sourceMatchesPackFrames": 32,
+  "packSha256": "8c63d55fa395a2edf93c17f0aad2cef2fd07c99573ef4123e71c943881700d38"
+}

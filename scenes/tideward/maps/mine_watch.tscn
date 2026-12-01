@@ -2,13 +2,13 @@
 
 [ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/indoor_grounds/mine_watch.png" id="ground"]
 [ext_resource type="Script" path="res://scripts/tideward_map_element.gd" id="element"]
-[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/props/book_desk.png" id="art_book_desk"]
-[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/props/bookshelf.png" id="art_bookshelf"]
 [ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/props/crates.png" id="art_crates"]
 
 [ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/indoor_grounds/mine_watch-front.png" id="cutaway_front"]
-[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/indoor_grounds/furniture/mining_bench.png" id="furn_mining_bench"]
 [ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/indoor_grounds/furniture/parcels.png" id="furn_parcels"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/indoor_grounds/texel-scale/book_desk_89x43.png" id="texel_book_desk_89x43"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/indoor_grounds/texel-scale/mining_shelf_78x60.png" id="texel_mining_shelf_78x60"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/indoor_grounds/texel-scale/mining_bench_70x41.png" id="texel_mining_bench_70x41"]
 
 [node name="MineWatch" type="Node2D"]
 texture_filter = 1
@@ -16,6 +16,7 @@ texture_filter = 1
 [node name="Ground" type="Sprite2D" parent="."]
 z_index = -4
 position = Vector2(-32, -12)
+scale = Vector2(0.5, 0.5)
 texture = ExtResource("ground")
 centered = false
 
@@ -37,26 +38,26 @@ y_sort_enabled = true
 [node name="ShiftDesk" type="Sprite2D" parent="Elements"]
 z_index = 1
 position = Vector2(202, 240)
-scale = Vector2(0.55625, 0.364405)
-texture = ExtResource("art_book_desk")
+scale = Vector2(1, 0.9999951)
+texture = ExtResource("texel_book_desk_89x43")
 centered = false
-offset = Vector2(-80, -118)
+offset = Vector2(-44.5, -43)
 script = ExtResource("element")
 passage = 2
 draw_order = 1
-footprints = Array[PackedVector2Array]([PackedVector2Array(-70.4, -43.907136, 70.4, -43.907136, 70.4, 2.744196, -70.4, 2.744196)])
+footprints = Array[PackedVector2Array]([PackedVector2Array(-39.16, -16.000058, 39.16, -16.000058, 39.16, 1.0000036, -39.16, 1.0000036)])
 
 [node name="MiningShelf" type="Sprite2D" parent="Elements"]
 z_index = 1
 position = Vector2(535, 242)
-scale = Vector2(0.513319, 0.375)
-texture = ExtResource("art_bookshelf")
+scale = Vector2(0.9937329, 1)
+texture = ExtResource("texel_mining_shelf_78x60")
 centered = false
-offset = Vector2(-75.5, -160)
+offset = Vector2(-39, -60)
 script = ExtResource("element")
 passage = 2
 draw_order = 1
-footprints = Array[PackedVector2Array]([PackedVector2Array(-66.001846, -40, 66.001846, -40, 66.001846, 2.666667, -66.001846, 2.666667)])
+footprints = Array[PackedVector2Array]([PackedVector2Array(-34.0936688, -15, 34.0936688, -15, 34.0936688, 1, -34.0936688, 1)])
 
 [node name="WatchStore" type="Sprite2D" parent="Elements"]
 z_index = 1
@@ -82,13 +83,13 @@ draw_order = 1
 [node name="PickBench" type="Sprite2D" parent="Elements"]
 z_index = 1
 position = Vector2(572, 348)
-scale = Vector2(0.364584, 0.232955)
-texture = ExtResource("furn_mining_bench")
+scale = Vector2(1.0000018, 1.000002)
+texture = ExtResource("texel_mining_bench_70x41")
 centered = false
-offset = Vector2(-96, -169.84)
+offset = Vector2(-35, -39.565)
 script = ExtResource("element")
 passage = 2
-footprints = Array[PackedVector2Array]([PackedVector2Array(-84.479951, -64.390174, 84.479951, -64.390174, 84.479951, 4.292678, -84.479951, 4.292678)])
+footprints = Array[PackedVector2Array]([PackedVector2Array(-30.7999821, -14.9999837, 30.7999821, -14.9999837, 30.7999821, 0.9999989, -30.7999821, 0.9999989)])
 draw_order = 1
 
 [node name="LampPartsCart" type="Sprite2D" parent="Elements"]

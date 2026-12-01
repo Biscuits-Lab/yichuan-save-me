@@ -5,6 +5,7 @@ import json
 
 import numpy as np
 from PIL import Image, ImageFilter
+from tideward_surface_materials import SurfaceMaterials
 
 ROOT = Path(__file__).resolve().parents[1]
 DOC = ROOT / "docs/tideward-scene-repaint"
@@ -184,6 +185,7 @@ def wind_strip(sprite, key):
 
 
 def main():
+    surfaces=SurfaceMaterials()
     recipe=json.loads((DOC/"imagegen.json").read_text(encoding="utf-8"))
     grounds,roads,props,variants,sleeves={},{},{},{},{}
     wall_faces={}
@@ -257,6 +259,8 @@ def main():
                         roads[resource]=uri
                     else:
                         area=key.removesuffix("_daily")
+                        if key in surfaces.zones["fields"]:
+                            image=surfaces.paint("fields",key,image,(0,0,768,512))
                         if not resource:
                             resource="@coast_b01"
                         if "/painted/ground/" in resource:

@@ -1,0 +1,349 @@
+{
+  "requirements": {
+    "level": 6,
+    "wins": 3
+  },
+  "techniqueLevels": [
+    6,
+    8,
+    10
+  ],
+  "rules": {
+    "fort": {
+      "category": "属性特化",
+      "name": "耐久特化",
+      "hp": 12,
+      "attack": 2,
+      "effect": "体力上限 +12、攻击 +2。原招式与施放节奏保留。"
+    },
+    "power": {
+      "category": "属性特化",
+      "name": "强攻特化",
+      "hp": 8,
+      "attack": 3,
+      "effect": "体力上限 +8、攻击 +3。每次造成伤害都按新攻击力结算。"
+    },
+    "brace": {
+      "category": "新招",
+      "name": "护阵变招",
+      "hp": 8,
+      "attack": 2,
+      "effect": "用一回合架盾，下次受到的伤害减半，并立即自回 3 / 4 / 5 点。"
+    },
+    "patch": {
+      "category": "新招",
+      "name": "回补变招",
+      "hp": 8,
+      "attack": 2,
+      "effect": "物理威力 −3，最低为 1；命中后自回 4 / 5 / 6 点。"
+    },
+    "pierce": {
+      "category": "新招",
+      "name": "破盾变招",
+      "hp": 8,
+      "attack": 2,
+      "effect": "物理威力 −2，最低为 1。对手有盾时，在减半结算后补回被挡伤害中的 3 / 4 / 5 点，最多补到未格挡值。"
+    },
+    "steady": {
+      "category": "新招",
+      "name": "逆势变招",
+      "hp": 8,
+      "attack": 2,
+      "effect": "物理威力 −2，最低为 1。自己在半血或以下时，本次额外造成固定 4 / 5 / 6 点。"
+    },
+    "finish": {
+      "category": "新招",
+      "name": "收尾变招",
+      "hp": 8,
+      "attack": 2,
+      "effect": "本系威力 −2 后计算克制或抵抗。目标在半血或以下时，再加固定 3 / 4 / 5 点。"
+    },
+    "rhythm": {
+      "category": "原招精通",
+      "name": "招牌追击",
+      "hp": 8,
+      "attack": 2,
+      "effect": "从第 3 回合起，第一次用一号招命中，额外造成固定 2 / 3 / 4 点。"
+    },
+    "mend": {
+      "category": "原招精通",
+      "name": "招牌回护",
+      "hp": 8,
+      "attack": 2,
+      "effect": "自己半血或以下时，第一次用一号招命中，自回 3 / 4 / 5 点。"
+    },
+    "guard_mend": {
+      "category": "原招精通",
+      "name": "架盾回护",
+      "hp": 8,
+      "attack": 2,
+      "effect": "本场第一次成功使用原有二号护身招式时，自回 3 / 4 / 5 点。"
+    }
+  },
+  "forms": {
+    "moss": {
+      "form": "折屏糯龟",
+      "route": "brace",
+      "move": "折屏护阵",
+      "appearance": "薄荷壳长成三扇折页，外缘留一枚米白书签；受击时纸屏像合书一样闭拢。"
+    },
+    "ember": {
+      "form": "炉心绒蛾",
+      "route": "power",
+      "move": "",
+      "appearance": "两对绒翼末端长出琥珀色炉窗斑，收翅遮住胸前余火，振翅时四窗齐亮。"
+    },
+    "tide": {
+      "form": "回泉泡鲵",
+      "route": "patch",
+      "move": "回泉轻撞",
+      "appearance": "外鳃舒展成两扇水叶，卷尾托两滴泉珠；低头撞击后，尾珠滚回背鳍。"
+    },
+    "naiwa": {
+      "form": "踏鼓奶蛙",
+      "route": "rhythm",
+      "move": "回身鼓点",
+      "appearance": "奶黄肚皮束一根宽鼓带，两腕各有短绳鼓槌；保留抚肚大笑和斜跨闪身的姿势。"
+    },
+    "nailong": {
+      "form": "暖炉奶龙",
+      "route": "fort",
+      "move": "",
+      "appearance": "圆肚前长出奶油色炉腹护片，三枚矮背鳍像温热的瓦；抱腹时护片合拢。"
+    },
+    "naidan": {
+      "form": "页巢奶蛋",
+      "route": "brace",
+      "move": "合壳藏页",
+      "appearance": "蛋壳下沿裂成三瓣折页底座，头顶保留完整圆弧；遇袭时两侧纸瓣向上扣合。"
+    },
+    "naidou": {
+      "form": "霜芽奶豆",
+      "route": "finish",
+      "move": "霜芽穿珠",
+      "appearance": "圆豆头顶抽出两片冰芽，两只短脚戴霜蓝芽套；缩身后从芽尖弹出冰粒。"
+    },
+    "milk_hen": {
+      "form": "焐巢奶鸡",
+      "route": "mend",
+      "move": "暖巢余温",
+      "appearance": "扇尾长出三根向内弯的长暖羽，颈羽拢成巢沿；俯身时尾羽护住胸腹。"
+    },
+    "niulai": {
+      "form": "赤轨牛来",
+      "route": "power",
+      "move": "",
+      "appearance": "双角前缘生出短铜套，前蹄厚如两块轨枕；蓄冲时双拳先并拢再分开。"
+    },
+    "banana_cat": {
+      "form": "蕉帆猫",
+      "route": "steady",
+      "move": "泪帆逆扑",
+      "appearance": "香蕉皮沿背部翻成两片软帆，泪眼露在帆口；逆风时用前爪扣住蕉梗。"
+    },
+    "shiba": {
+      "form": "守站柴犬",
+      "route": "fort",
+      "move": "",
+      "appearance": "卷尾下系一卷小站旗，颈侧宽领像挡风板；卧下仍保持交叉前爪的神情。"
+    },
+    "apple_cat": {
+      "form": "霜环苹果猫",
+      "route": "brace",
+      "move": "果环结霜",
+      "appearance": "保留红果皮与露出的猫脸，背部添一圈浅霜果棱，顶叶加宽成双层挡片。"
+    },
+    "gpt_princess": {
+      "form": "归档公主",
+      "route": "pierce",
+      "move": "裁页金印",
+      "appearance": "原来的小冠保留，双层裙摆折成档案页，右手托方形金印；落印时袖口展开。"
+    },
+    "doubao": {
+      "form": "回函豆包",
+      "route": "rhythm",
+      "move": "续行回车",
+      "appearance": "沿用棕色短发与黑上衣，腰旁展开三格答复卡夹；敲击时三张纸从右向左翻过。"
+    },
+    "milk_mouse": {
+      "form": "驿铃奶鼠",
+      "route": "patch",
+      "move": "送餐回程",
+      "appearance": "长耳和圆腹保留，双层保温包下面挂一只小铜铃，前脚抬起时包盖弹开。"
+    },
+    "skate_cat": {
+      "form": "双刃滑板猫",
+      "route": "pierce",
+      "move": "切沿豚跳",
+      "appearance": "宽檐帽保持原色，滑板侧边翻出两道冰刃；起跳前先压低前轮再侧切。"
+    },
+    "maodie": {
+      "form": "飞轮耄耋",
+      "route": "power",
+      "move": "",
+      "appearance": "八条白脚仍清楚可见，两枚橙轮收在身体两侧；低伏时轮缘与脚尖同时触地。"
+    },
+    "keycap_cat": {
+      "form": "和弦键帽猫",
+      "route": "rhythm",
+      "move": "三键终止式",
+      "appearance": "保留虎斑与蓝领巾，胸前键盘向两侧翻出一白一灰两枚大键，收爪前同时压下。"
+    },
+    "rest_capybara": {
+      "form": "苇席水豚",
+      "route": "brace",
+      "move": "翻席挡浪",
+      "appearance": "背上的小卷铺开成宽苇席，腰绳系两截浮竹；闭眼侧身就能让竹席挡在前方。"
+    },
+    "cone_goose": {
+      "form": "引道旗鹅",
+      "route": "fort",
+      "move": "",
+      "appearance": "路锥色背心展开两片橙白旗翼，喙颈仍细长，收翼后旗尖在背上交叉。"
+    },
+    "dramatic_prairie_dog": {
+      "form": "瞭哨犬鼠",
+      "route": "rhythm",
+      "move": "三拍回眸",
+      "appearance": "红方巾拴上一枚可翻折的小侧镜；仍背对来路，回头时才让镜面见光。"
+    },
+    "sneeze_panda": {
+      "form": "霰竹熊猫",
+      "route": "pierce",
+      "move": "破霜喷嚏",
+      "appearance": "青蓝围兜长成双层风囊，腋下夹短竹筒；打喷嚏时竹叶沿一个方向张开。"
+    },
+    "slice_rat": {
+      "form": "窑火搬运鼠",
+      "route": "patch",
+      "move": "热片分餐",
+      "appearance": "披萨托从纸片换成短柄小窑铲，鼠尾回勾托住饼边；分餐时抖下一角。"
+    },
+    "pop_mouth_cat": {
+      "form": "共鸣啵嘴猫",
+      "route": "steady",
+      "move": "收声反拍",
+      "appearance": "圆嘴和灰白花纹保留，两侧颊毛形成一对喇叭口；闭嘴时颈下小音环合上。"
+    },
+    "belly_seal": {
+      "form": "浮鼓海豹",
+      "route": "fort",
+      "move": "",
+      "appearance": "淡灰斑肚两侧长出鼓缘状皮褶，原绿色尾结添双流苏；翻身后肚面仍清楚。"
+    },
+    "dance_roach": {
+      "form": "切拍舞蠊",
+      "route": "steady",
+      "move": "切拍折返",
+      "appearance": "护目镜保留，鞘翅伸成长短错开的两片舞摆；出招前触角先打反拍。"
+    },
+    "party_kakapo": {
+      "form": "领拍鸮鹦鹉",
+      "route": "rhythm",
+      "move": "重拍落喙",
+      "appearance": "厚耳罩外侧添铜色节拍轮，一侧翼尖像短指挥棒；重拍时耳轮停在正上方。"
+    },
+    "spin_raccoon": {
+      "form": "轮盾浣熊",
+      "route": "guard_mend",
+      "move": "环盾回摆",
+      "appearance": "脚下圆盘加宽并竖起外圈，环纹尾巴与盘沿同心；举盾时盘尾合成整圆。"
+    },
+    "shout_goat": {
+      "form": "铜号山羊",
+      "route": "power",
+      "move": "",
+      "appearance": "弯角沿外缘形成两只短号口，前胸仍垂着旧铜铃；抬下巴时两角对准前方。"
+    },
+    "wrong_way_penguin": {
+      "form": "折返冰企鹅",
+      "route": "fort",
+      "move": "",
+      "appearance": "蓝围巾分成一长一短两片箭羽，厚脚底长出后翻冰刀；背上的旧路卷仍可见。"
+    },
+    "happy_cat": {
+      "form": "弹窗蹦蹦猫",
+      "route": "finish",
+      "move": "破窗起跳",
+      "appearance": "保留灰白脸与扒门的双爪，背上折起一扇小窗框；蹬地时两扇向外打开。"
+    },
+    "jerry_mouse": {
+      "form": "楔角杰瑞",
+      "route": "pierce",
+      "move": "楔角破隙",
+      "appearance": "抱着的奶酪楔嵌上硬纸护边，腰带多一个楔套；举楔时耳朵仍留出完整轮廓。"
+    },
+    "tom_cat": {
+      "form": "缄爪汤姆",
+      "route": "guard_mend",
+      "move": "收爪回气",
+      "appearance": "蓝灰猫的两只白爪仍交叠，两袖展开成两片厚软护腕；卸力时尾巴反向摆。"
+    },
+    "moo_calf": {
+      "form": "垛铃小牛",
+      "route": "fort",
+      "move": "",
+      "appearance": "黑白斑和垂眼保留，肩上出现短草垛状护垫，旧铃绳顺着前胸绕回。"
+    },
+    "hachiware_cat": {
+      "form": "折信小八",
+      "route": "mend",
+      "move": "贴心回笺",
+      "appearance": "仍是灰白软耳和噙泪大眼，胸前捧厚折信，纸角伸出一枚细红线结。"
+    },
+    "yellow_chick": {
+      "form": "校样小黄鸡",
+      "route": "rhythm",
+      "move": "三读批注",
+      "appearance": "保持红脸颊和眯眼，绿册添三枚长书签；第三次啄页时最长的书签翻起。"
+    },
+    "qq_yellow_face": {
+      "form": "幕间黄豆人",
+      "route": "steady",
+      "move": "揭幕回手",
+      "appearance": "两只小手能将半圆折幕掀到额头，眼睛从扇缝偷看；收幕时圆脸完整露出。"
+    },
+    "elegant_penguin": {
+      "form": "银盏司仪企鹅",
+      "route": "power",
+      "move": "",
+      "appearance": "原墨镜与领带保留，杯子变成带细柄的霜银高脚盏，黑白燕尾自然垂下。"
+    },
+    "fire_fan_inspector": {
+      "form": "赤翎扇巡使",
+      "route": "finish",
+      "move": "收扇点火",
+      "appearance": "折扇外骨分成三支朱红羽骨，长马尾以旧扇绳束高；收扇点火比横扫更窄。"
+    },
+    "chiikawa_cloud": {
+      "form": "灯旗小勇士",
+      "route": "mend",
+      "move": "抱旗定心",
+      "appearance": "小圆耳与粉颊保持原样，短检修旗接上温黄矿灯；害怕时两爪先抱住旗杆。"
+    },
+    "chiikawa_hachiware": {
+      "form": "三签引路猫",
+      "route": "patch",
+      "move": "引路回签",
+      "appearance": "蓝白面纹与笑眼保留，挎包的三枚纸签展成扇形路标；击掌后向身侧收签。"
+    },
+    "snow_king": {
+      "form": "霜钟雪王",
+      "route": "brace",
+      "move": "霜钟护礼",
+      "appearance": "白雪冠、红斗篷和甜筒杖保留，杖头在旋顶外生出一只透蓝霜钟；下杖罩住自己。"
+    },
+    "luo_xiaohei": {
+      "form": "环尾夜巡小黑",
+      "route": "guard_mend",
+      "move": "收影护息",
+      "appearance": "细黑尾展开成一长一短两段叶状尾影，耳内嫩绿可见；叶影收在身前形成黑月。"
+    },
+    "heixiu": {
+      "form": "叠影嘿咻",
+      "route": "finish",
+      "move": "叠影弹落",
+      "appearance": "主体仍是一颗双浅眼黑团，背后紧随两个较小的实心影瓣，落地时叠回一团。"
+    }
+  }
+}

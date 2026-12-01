@@ -1,7 +1,7 @@
 [gd_scene load_steps=26 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/outdoor_concept_r05/desert-ground.png" id="ground"]
-[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/lighting_repaint/joins/to_forest_south.png" id="join_to_forest_south"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/lighting_repaint/joins/to_forest_south-v2.png" id="join_to_forest_south"]
 
 [ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/lighting_repaint/joins/to_coast.png" id="join_to_coast"]
 
@@ -43,7 +43,7 @@ centered = false
 z_index = -4
 
 [node name="Road1" type="Sprite2D" parent="Roads"]
-position = Vector2(0, 512)
+position = Vector2(0, 486)
 texture = ExtResource("join_to_forest_south")
 centered = false
 

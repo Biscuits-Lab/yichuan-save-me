@@ -24,7 +24,9 @@ const RecruitReveal = preload("res://scripts/tideward_recruit_reveal.gd")
 const ShopCounter = preload("res://scripts/tideward_shop_counter.gd")
 const Residents = preload("res://scripts/tideward_residents.gd")
 
-enum State { STARTER, EXPLORE, BATTLE, TEAM, PAUSE, RESTART, BAG, SHOP, COOP, CROSSING, DRAW, CARRY, WORLD_MAP, DOORWAY, INN_SERVICE, READ_BOOK, DIALOGUE, SURFACE_CLEAR, OBSERVATIONS, ENCOUNTER, FUSION, FARM_TRADE, WAYPOINT, SAVE_SLOTS, OPENING }
+enum State { STARTER, EXPLORE, BATTLE, TEAM, PAUSE, RESTART, BAG, SHOP, COOP, CROSSING, DRAW, CARRY, WORLD_MAP, DOORWAY, INN_SERVICE, READ_BOOK, DIALOGUE, SURFACE_CLEAR, OBSERVATIONS, ENCOUNTER, FUSION, FARM_TRADE, WAYPOINT, SAVE_SLOTS, OPENING, ITEM_USE }
+const RESERVE_PAGE_SIZE := 6
+const PET_ITEMS := ["supply", "boost", "level", "rank", "soda"]
 enum Sidestep { READY, ARMED, DODGING, COUNTER, SPENT }
 enum Catalog { ALL, PARTY, SEEN }
 
@@ -38,9 +40,8 @@ const STRIKE := 0.40
 const WALK_SPEED := 118.0
 const CROSSING_TIME := 0.46
 const BOUNDARY_DARKEN := 0.16
-const BOUNDARY_BLACK_SOURCE := 0.04
-const BOUNDARY_BLACK_TARGET := 0.065
-const BOUNDARY_REVEAL := 0.195
+const BOUNDARY_COVER_HOLD := 0.016
+const BOUNDARY_REVEAL := 0.21
 const DOOR_TIME := 0.34
 const FOLD_TIME := 0.62
 const ENCOUNTER_CUE_TIME := 0.28
@@ -49,7 +50,9 @@ const ENCOUNTER_REVEAL_TIME := 0.24
 const FOOD_ANIMATION_TIME := 1.8
 const DRAW_REVEAL_TIME := 0.54
 const TRAIL_SPACING := 4.0
-const TRAIL_LENGTH := 24
+const TRAIL_LENGTH := 48
+const CORNER_ASSIST_WIDTH := 5
+const CORNER_LOOKAHEAD := 7.0
 const FOLLOW_GAPS := [22.0, 41.0, 60.0]
 const FOLLOW_IDLE_GAPS := [18.0, 33.0, 48.0]
 const FOLLOW_SIDES := [16.0, -14.0, 12.0]
@@ -84,6 +87,7 @@ var facing := Vector2.DOWN
 var walking := false
 var gait := 0.0
 var trail: Array[Vector2] = []
+var trail_heading := Vector2.ZERO
 var followers: Dictionary = {}
 var residents := Residents.new()
 var yang_patrol: Residents.Yang:
@@ -93,11 +97,15 @@ var party: Array[Dictionary] = []
 var carried: Array[String] = []
 var visited: Array[String] = []
 var active_waypoints: Array[String] = []
+var waypoint_selection := 0
+var waypoint_picker_open := false
 var chronicle := Chronicle.INITIAL.duplicate()
 var viewers_region := 0
 var atlas_inner := false
 var map_selected := "village"
 var carried_slot := 0
+var pet_selected := ""
+var roster_page := 0
 var seen: Array[String] = []
 var meme_cleared: Array[String] = []
 var lead := 0
@@ -113,6 +121,8 @@ var egg_cracked_at := 0.0
 var egg_in_reserve := false
 var fusion_stock: Dictionary = {}
 var fusion_id := ""
+var evolution_panel := false
+var evolution_reveal_at := -10.0
 var fusion_line := ""
 var fusion_origin: State = State.TEAM
 var note := ""
@@ -128,7 +138,7 @@ var menu_origin: State = State.EXPLORE
 var team_in_battle: bool:
 	get: return state == State.CARRY and menu_origin == State.BATTLE
 var bag_in_battle: bool:
-	get: return state == State.BAG and menu_origin == State.BATTLE
+	get: return state in [State.BAG, State.ITEM_USE] and menu_origin == State.BATTLE
 var observation_zone := ""
 var observation_rows: Array[Dictionary] = []
 var shop_site := "merchant"
@@ -144,6 +154,9 @@ var draw_line := ""
 var item_page := 0
 var item_selection := 0
 var bag_target := ""
+var pending_item := ""
+var item_use_origin: State = State.BAG
+var pack_notice := ""
 var food_feedback := ""
 var food_started := 0.0
 var team_page := 0
@@ -159,7 +172,11 @@ var inner_trial := false
 var meme_guard := false
 var partner_guard := ""
 var boosts: Dictionary = {}
-var sidestep := Sidestep.READY
+var sidestep: int:
+	get: return tactics_for(active_member(), true).sidestep if not party.is_empty() else Sidestep.READY
+	set(value):
+		if not party.is_empty():
+			tactics_for(active_member(), true).sidestep = value
 var turn := 0
 var battle_line := ""
 var battle_detail := ""
@@ -167,9 +184,11 @@ var timer := 0.0
 var next_step: Callable
 var anim_side := -1
 var anim_move := 0
+var anim_action := {}
 var striking := false
 var hit_side := -1
 var hit_damage := 0
+var battle_tactics: Array[Dictionary] = [{}, {}]
 var battle_members: Array[String] = []
 var game_window: Window
 var previous_scale_aspect: Window.ContentScaleAspect
@@ -329,9 +348,13 @@ func _process(delta: float) -> void:
 			if not battle_active():
 				sync_followers()
 		if timer > 0.0:
-			timer = maxf(0.0, timer - delta)
-			if state == State.CROSSING and not is_boundary_crossing():
-				move_crossing_followers(delta)
+			var elapsed := minf(timer, delta)
+			timer -= elapsed
+			if state == State.CROSSING:
+				if is_boundary_crossing():
+					move_boundary_party(elapsed)
+				else:
+					move_crossing_followers(delta)
 			if timer == 0.0:
 				var step := next_step
 				next_step = Callable()
@@ -455,34 +478,28 @@ func walk(direction: Vector2, delta: float) -> void:
 		return
 	var before := player
 	if not direction.is_zero_approx():
-		facing = Vector2(signf(direction.x), 0) if absf(direction.x) > absf(direction.y) else Vector2(0, signf(direction.y))
-		var movement := direction * WALK_SPEED * delta
+		var bearing := snappedf(direction.angle(), TAU / 8.0)
+		facing = Vector2.from_angle(bearing).round().normalized()
+		var movement := direction.limit_length() * WALK_SPEED * delta
 		var layout := World.layout(location, room_id)
 		var steps := maxi(1, ceili(movement.length() / MapLayout.SWEEP_STEP))
 		var step := movement / steps
 		for _i in range(steps):
-			if try_walk_step(layout, step):
-				if state != State.EXPLORE:
-					return
-				continue
-			if room_id.is_empty():
-				var slide := World.road_join_slide(location, player, step)
-				if not slide.is_zero_approx() and not World.beyond_boundary_fade_side(location, player + slide):
-					player += slide
-					continue
-			if not is_zero_approx(step.x) and not is_zero_approx(step.y):
-				try_walk_step(layout, Vector2(step.x, 0))
-				if state == State.EXPLORE:
-					try_walk_step(layout, Vector2(0, step.y))
-				if state != State.EXPLORE:
-					return
+			var from := player
+			if not try_walk_step(layout, step) and state == State.EXPLORE:
+				player += slide_step(layout, player, step)
+			if state != State.EXPLORE:
+				return
+			var heading := from.direction_to(player)
+			if not heading.is_zero_approx():
+				if not trail_heading.is_zero_approx() and trail_heading.dot(heading) < 0.98 and not trail.back().is_equal_approx(from):
+					append_trail(from)
+				if trail.back().distance_to(player) >= TRAIL_SPACING:
+					append_trail(player)
+				trail_heading = heading
 	var distance := player.distance_to(before)
 	walking = distance > 0.001
 	gait += distance
-	if trail.back().distance_to(player) >= TRAIL_SPACING:
-		trail.append(player)
-		if trail.size() > TRAIL_LENGTH:
-			trail.pop_front()
 	move_followers(delta)
 	if not walking:
 		return
@@ -504,11 +521,10 @@ func try_walk_step(layout: MapLayout, step: Vector2) -> bool:
 		if step.y > 0.0 and next.y >= threshold.end.y and next.x >= threshold.position.x and next.x <= threshold.end.x:
 			change_room("")
 			return true
-	elif not World.MAP_BOUNDS.has_point(next):
-		var gate := World.exit_at(location, next)
+	elif location in ["office", "village"] or not World.MAP_BOUNDS.has_point(next):
+		var gate := World.exit_at(location, next, step)
 		if not gate.is_empty():
-			if not World.boundary_fade_gate(World.GATES[gate]) or step.dot(World.GATES[gate].dir) > 0.0:
-				return start_crossing(gate, next)
+			return start_crossing(gate, next)
 		if World.beyond_boundary_fade_side(location, next):
 			return false
 	if field_segment_clear(layout, player, next):
@@ -550,14 +566,20 @@ func choose_office_partner(pool: Array) -> String:
 
 func reset_trail() -> void:
 	trail.assign([player])
+	trail_heading = Vector2.ZERO
 	followers.clear()
 	walking = false
 	gait = 0.0
 	sync_followers()
 
+func append_trail(point: Vector2) -> void:
+	trail.append(point)
+	if trail.size() > TRAIL_LENGTH:
+		trail.pop_front()
+
 func following_order() -> Array[String]:
 	var pack: Array[String] = carried.duplicate()
-	var leader: String = active_member().id
+	var leader := Data.member_key(active_member())
 	pack.erase(leader)
 	pack.push_front(leader)
 	return pack
@@ -585,15 +607,45 @@ func sync_followers() -> void:
 					point = center
 					break
 			var phase := float(posmod(hash(id), 1000)) / 1000.0 * 3.0
-			followers[id] = {"id": id, "kind": "pet", "point": point, "phase": phase,
+			followers[id] = {"id": party[member_index(id)].id, "member_key": id, "kind": "pet", "point": point, "phase": phase,
 				"distance": 0.0, "moving": false, "mirror": player.x > point.x, "rest": 1.0}
 		followers[id].slot = slot
 
 func field_segment_clear(layout: MapLayout, from: Vector2, to: Vector2) -> bool:
+	if room_id.is_empty() and World.beyond_boundary_fade_side(location, to):
+		return false
 	for patrol: Residents.Patrol in residents.area(location, room_id).actors.values():
 		if not patrol.allows_passage(from, to):
 			return false
 	return layout.segment_clear(from, to)
+
+func slide_step(layout: MapLayout, from: Vector2, step: Vector2) -> Vector2:
+	if step.is_zero_approx():
+		return Vector2.ZERO
+	if room_id.is_empty():
+		var seam := World.road_join_slide(location, from, step)
+		if not seam.is_zero_approx() and field_segment_clear(layout, from, from + seam):
+			return seam
+	if not is_zero_approx(step.x) and not is_zero_approx(step.y):
+		var along_x := Vector2(step.x, 0)
+		var along_y := Vector2(0, step.y)
+		var first := along_x if absf(step.x) >= absf(step.y) else along_y
+		if field_segment_clear(layout, from, from + first):
+			return first
+		var other := step - first
+		if field_segment_clear(layout, from, from + other):
+			return other
+	# Nudge only if there is a continuous L-shaped passage into the intended lane.
+	# The search is wider than a frame's movement; the applied step never is.
+	var forward := step.normalized()
+	var side := forward.orthogonal()
+	for offset in range(1, CORNER_ASSIST_WIDTH + 1):
+		for sign_side: float in [-1.0, 1.0]:
+			var shift := side * offset * sign_side
+			var shoulder := from + shift
+			if field_segment_clear(layout, from, shoulder) and field_segment_clear(layout, shoulder, shoulder + forward * CORNER_LOOKAHEAD):
+				return shift.limit_length(step.length())
+	return Vector2.ZERO
 
 func follower_spawn_clear(place: Vector2) -> bool:
 	if room_id.is_empty() and World.beyond_boundary_fade_side(location, place):
@@ -624,25 +676,31 @@ func move_followers(delta: float) -> void:
 		var slot: int = pet.slot
 		pet.rest = move_toward(pet.rest, 0.0 if walking else 1.0, 2.6 * delta)
 		var gap := lerpf(FOLLOW_GAPS[slot], FOLLOW_IDLE_GAPS[slot], pet.rest)
-		var path := trail_point(gap)
 		var phase: float = clock + pet.phase
+		# Keep the idle fore-and-aft step on the trail even when the side of the lane is blocked.
+		gap -= cos(phase * 1.6) * pet.rest * 3.0
+		var path := trail_point(gap)
 		var offset: Vector2 = side * (FOLLOW_SIDES[slot] * lerpf(0.45, 1.0, pet.rest) + sin(phase * 1.9) * pet.rest * 5.5)
-		offset += facing * (cos(phase * 1.6) * pet.rest * 3.0)
 		var target := path + offset
 		if not field_segment_clear(layout, path, target):
 			target = path
 		var point: Vector2 = pet.point
+		if not field_segment_clear(layout, point, target):
+			target = path
+			if not field_segment_clear(layout, point, path):
+				# Follow the newest reachable part of the leader's trail behind this slot.
+				var previous := player
+				var walked := 0.0
+				for i in range(trail.size() - 1, -1, -1):
+					walked += previous.distance_to(trail[i])
+					previous = trail[i]
+					if walked >= gap and field_segment_clear(layout, point, previous):
+						target = previous
+						break
 		var step := ((target - point) * (1.0 - exp(-delta * FOLLOW_RESPONSE))).limit_length(WALK_SPEED * 1.3 * delta)
 		var next := point + step
 		if not field_segment_clear(layout, point, next):
-			next = point
-			var slide := World.road_join_slide(location, point, step) if room_id.is_empty() else Vector2.ZERO
-			if not slide.is_zero_approx():
-				next += slide
-			else:
-				for axis in [Vector2(step.x, 0), Vector2(0, step.y)]:
-					if field_segment_clear(layout, next, next + axis):
-						next += axis
+			next = point + slide_step(layout, point, step.limit_length(MapLayout.SWEEP_STEP))
 		move_follower(pet, next, delta)
 		if not pet.moving and absf(player.x - next.x) > 9.0:
 			pet.mirror = player.x > next.x
@@ -812,6 +870,9 @@ func open_waypoint() -> void:
 			tell("存档写入失败，传送点未激活。")
 			return
 		audio.sfx("repair")
+	waypoint_selection = 0
+	waypoint_picker_open = false
+	view.waypoint_panel.refresh()
 	open_menu(State.WAYPOINT)
 
 func waypoint_destinations() -> Array[String]:
@@ -822,6 +883,24 @@ func waypoint_destinations() -> Array[String]:
 				and World.map_open(id, chapter, inner_step)):
 			destinations.append(id)
 	return destinations
+
+func toggle_waypoint_picker() -> void:
+	if state == State.WAYPOINT and not waypoint_destinations().is_empty():
+		waypoint_picker_open = not waypoint_picker_open
+		view.queue_redraw()
+
+func cycle_waypoint(offset: int) -> void:
+	if state != State.WAYPOINT:
+		return
+	var count := waypoint_destinations().size()
+	if count > 1:
+		waypoint_selection = posmod(waypoint_selection + offset, count)
+		view.queue_redraw()
+
+func select_waypoint(index: int) -> void:
+	if state == State.WAYPOINT and waypoint_picker_open and index >= 0 and index < waypoint_destinations().size():
+		waypoint_selection = index
+		toggle_waypoint_picker()
 
 func use_waypoint(index: int) -> void:
 	if state != State.WAYPOINT or location not in active_waypoints or interaction() != World.WAYPOINT_SITE:
@@ -844,15 +923,17 @@ func start_crossing(id: String, next: Vector2) -> bool:
 	var normal: Vector2 = gate.dir
 	var lane: Vector2 = (next - gate.edge).slide(normal)
 	if World.boundary_fade_gate(gate):
-		# The two true doorway rows (260/217) are aligned by the existing
-		# lateral offset. No player, camera, or follower runs through the fake sleeve.
+		# Close the shadow while the party is still walking into the doorway.
+		var departure: Vector2 = gate.core_edge + lane - normal * 0.5
+		if not field_segment_clear(World.layout(location), player, departure):
+			return false
 		var arrival := World.approach(opposite) + lane
 		if not World.walkable(gate.target, arrival):
 			arrival = World.approach(opposite)
 		crossing = {"gate": id, "target": gate.target, "direction": normal,
-			"arrival": arrival, "boundary_phase": 0}
+			"departure": departure, "arrival": arrival, "boundary_phase": 0}
 		facing = normal
-		walking = false
+		walking = true
 		state = State.CROSSING
 		wait_for(BOUNDARY_DARKEN, start_boundary_black)
 		return true
@@ -893,20 +974,25 @@ func start_boundary_reveal() -> void:
 
 
 func load_boundary_target() -> void:
-	# This is the only map assignment. Phase 1 and phase 2 are opaque black,
-	# even across a frame stall. Nothing is saved until the reveal ends.
+	# The map and projection change only while the doorway shadow is opaque.
 	location = crossing.target
-	player = crossing.arrival
+	var direction: Vector2 = crossing.direction
+	var arrival: Vector2 = crossing.arrival
+	var entry := arrival - direction * (BOUNDARY_REVEAL * WALK_SPEED)
+	player = entry if field_segment_clear(World.layout(location), entry, arrival) else arrival
+	var stride := gait
 	reset_trail()
+	gait = stride
+	residents.arrive(location, room_id, player)
 	zone = ""
 	crossing.boundary_phase = 2
-	wait_for(BOUNDARY_BLACK_TARGET, start_boundary_reveal)
+	wait_for(BOUNDARY_COVER_HOLD, start_boundary_reveal)
 
 
 func start_boundary_black() -> void:
 	# Render the fully closed source frame before reassigning the map.
 	crossing.boundary_phase = 1
-	wait_for(BOUNDARY_BLACK_SOURCE, load_boundary_target)
+	wait_for(BOUNDARY_COVER_HOLD, load_boundary_target)
 
 
 func boundary_crossing_opacity() -> float:
@@ -919,6 +1005,23 @@ func boundary_crossing_opacity() -> float:
 
 func is_boundary_crossing() -> bool:
 	return state == State.CROSSING and crossing.has("boundary_phase")
+
+
+func move_boundary_party(delta: float) -> void:
+	var phase: int = crossing.boundary_phase
+	if phase == 1 or phase == 2:
+		return
+	var target: Vector2 = crossing.departure if phase == 0 else crossing.arrival
+	var before := player
+	player = player.move_toward(target, WALK_SPEED * delta)
+	var distance := before.distance_to(player)
+	walking = distance > 0.001
+	gait += distance
+	if walking:
+		trail_heading = facing
+		if trail.back().distance_to(player) >= TRAIL_SPACING:
+			append_trail(player)
+	move_followers(delta)
 
 
 func move_crossing_followers(delta: float) -> void:
@@ -1092,7 +1195,7 @@ func interact_in_field(site: String) -> void:
 				tell(World.QUEST[World.Chapter.RETURN].line, site)
 				open_menu(State.SURFACE_CLEAR)
 				return
-			var line := "出门前进杂货铺找阿棠备药。村南的版本档案馆收着最早的外测图，想查旧路可以过去。"
+			var line := "出门前进杂货铺找%s备药。村南的版本档案馆收着最早的外测图，想查旧路可以过去。" % Rooms.STOREKEEPER
 			if chronicle.press == Chronicle.COMPLETE:
 				line = "试印本挂到村口了。来送货的人顺着图上的小桥走，今天赶在天黑前就到了。"
 			elif chapter == World.Chapter.COMPLETE:
@@ -1115,7 +1218,7 @@ func interact_in_field(site: String) -> void:
 		"apprentice":
 			var line: String = field_points()[site].idle
 			if bag.ball == 0:
-				line = "球袋空了？旅店的栖禾有留给巡林人的捕获球。下回过桥时再带上。"
+				line = "球袋空了？旅店的%s有留给巡林人的捕获球。下回过桥时再带上。" % Rooms.INNKEEPER
 			elif coop.hens > 0:
 				line = "我听见鸡窝里有扑扇声了。等窝里亮起一小点金光，就能去取蛋。"
 			room_dialogue(line, site)
@@ -1445,7 +1548,7 @@ func complete_chapter(line: String) -> String:
 func run_qa() -> void:
 	if qa_passed:
 		tell("我这显示已通过。拿着回归记录去评审室。", "ruoyu")
-	elif party.size() < 2:
+	elif not party.any(func(member: Dictionary) -> bool: return member.id != active_member().id):
 		tell("我这至少得两种伙伴才能做兼容性测试。再找一位来。", "ruoyu")
 	else:
 		qa_passed = true
@@ -1459,9 +1562,9 @@ func apply_supplies() -> void:
 	bag.ball = maxi(bag.ball, Data.PROBE_SUPPLY)
 	bag.supply = maxi(bag.supply, Data.KIT_SUPPLY)
 
-func member_index(id: String) -> int:
+func member_index(key: String) -> int:
 	for i in range(party.size()):
-		if party[i].id == id:
+		if Data.member_key(party[i]) == key:
 			return i
 	return -1
 
@@ -1476,33 +1579,39 @@ func carried_members() -> Array[Dictionary]:
 			members.append(party[index])
 	return members
 
-func add_partner(member: Dictionary) -> void:
+func add_partner(member: Dictionary) -> String:
 	if member.id == Coop.HEN:
 		if coop.hens >= Coop.SLOT_COUNT:
-			return
+			return ""
 		coop.hens += 1
 		Coop.start_new_nests(coop, Coop.now())
-		if member_index(Coop.HEN) >= 0:
-			return
+	var key := Data.new_member_key(member.id, party)
+	member.uid = key
 	party.append(member)
 	if member.id not in seen:
 		seen.append(member.id)
 	if carried.size() < Data.CARRY_LIMIT:
-		carried.append(member.id)
+		carried.append(key)
+	return key
 
 func recruit_destination(id: String) -> String:
 	return "已加入随身队伍。" if id in carried else "已收录到图鉴，可在探索时编队。"
 
-func remove_new_partner(id: String, unseen: bool) -> void:
-	party.pop_back()
-	carried.erase(id)
+func remove_new_partner(key: String, unseen: bool) -> void:
+	var removed: Dictionary = party.pop_back()
+	carried.erase(key)
+	if removed.id == Coop.HEN:
+		coop.hens -= 1
+		for slot in range(mini(coop.hens, coop.slots), Coop.SLOT_COUNT):
+			coop.ready_at[slot] = 0
 	if unseen:
-		seen.erase(id)
+		seen.erase(removed.id)
 
 func begin_battle(id: String, level: int, round_index: int = 0, story: bool = false, calibration: bool = false) -> void:
 	var from_encounter := state == State.ENCOUNTER
 	encounter_reveal_until = clock + ENCOUNTER_REVEAL_TIME if from_encounter else 0.0
-	enemy = Data.member(id, level)
+	enemy = Data.encounter_member(id, level)
+	battle_tactics = [{}, {}]
 	trial_round = round_index
 	chapter_battle = story
 	inner_trial = calibration
@@ -1513,7 +1622,7 @@ func begin_battle(id: String, level: int, round_index: int = 0, story: bool = fa
 	food_feedback = ""
 	turn = 0
 	state = State.BATTLE
-	battle_members.assign([active_member().id])
+	battle_members.assign([Data.member_key(active_member())])
 	walking = false
 	capture_hint_pending = from_encounter and zone == "forest" and id in World.WILD.forest.pets and unfamiliar_meadow() and recruit_blocker().is_empty()
 	if id in Data.SPECIES and id not in seen:
@@ -1565,18 +1674,61 @@ func recruitable_battle() -> bool:
 func can_flee() -> bool:
 	return wild_battle() or meme_battle()
 
-func meme_move(index: int) -> Dictionary:
-	return Monsters.ROSTER[enemy.id].moves[index]
+func tactics_for(member: Dictionary, player_side: bool) -> Dictionary:
+	var side: Dictionary = battle_tactics[0 if player_side else 1]
+	var key := Data.member_key(member)
+	if not side.has(key):
+		side[key] = {"heal": false, "focus": false, "charge": 0, "evolution_spent": false, "sidestep": Sidestep.READY}
+	return side[key]
 
-func meme_next_action() -> int:
-	return Monsters.action(enemy.id, turn + 1, enemy.hp, Data.max_hp(enemy))
+func battle_skill(member: Dictionary, slot: int, player_side: bool) -> Dictionary:
+	if slot == 1 and member.get("awakened", false) and member.get("evolution_prepared", false):
+		if not tactics_for(member, player_side).evolution_spent and Data.Evolution.is_equippable(member.id):
+			return Data.Evolution.move(member)
+	return Data.skill(member.id, slot)
+
+func skill_available(member: Dictionary, index: int, player_side: bool) -> bool:
+	if index < 0 or index >= Data.skill_count(member):
+		return false
+	var kind: String = battle_skill(member, index, player_side).get("kind", "")
+	if kind in ["heal", "focus"]:
+		return not tactics_for(member, player_side)[kind] and (kind != "heal" or member.hp < Data.max_hp(member))
+	return true
+
+func next_enemy_skill() -> int:
+	var round_number := turn + 1
+	if not skill_available(enemy, 1, false):
+		return 0
+	var favorable := Data.affinity(enemy.id, active_member().id) > 1.0
+	var signature := int(round_number % 3 == 0 or (trial_round > 0 and favorable and round_number % 2 == 0))
+	if meme_battle() and Monsters.ROSTER[enemy.id].moves.size() > 1:
+		signature = Monsters.action(enemy.id, round_number, enemy.hp, Data.max_hp(enemy))
+	if signature == 1:
+		return 1
+	if enemy.hp * 2 <= Data.max_hp(enemy) and skill_available(enemy, 2, false):
+		return 2
+	if round_number >= 2 and skill_available(enemy, 3, false):
+		return 3
+	return 0
 
 func attack_damage(move: int) -> int:
 	var member := active_member()
-	var action := Data.skill(member.id, move)
-	var boost := Data.BOOST_POWER if boosts.get(member.id, 0) > 0 else 0
-	var counter := Data.SIDESTEP_DAMAGE if member.id == "naiwa" and sidestep == Sidestep.COUNTER else 0
-	return Combat.attack_preview(member, enemy, action, turn + 1, boost + counter, meme_guard)
+	if move < 0 or move >= Data.skill_count(member):
+		return 0
+	return strike_damage(member, enemy, battle_skill(member, move, true), move, true)
+
+func strike_damage(attacker: Dictionary, defender: Dictionary, action: Dictionary, slot: int, player_side: bool) -> int:
+	var tactics := tactics_for(attacker, player_side)
+	var number := turn + int(player_side)
+	var bonus := int(tactics.charge)
+	if player_side and boosts.get(Data.member_key(attacker), 0) > 0:
+		bonus += Data.BOOST_POWER
+	if player_side and attacker.id == "naiwa" and sidestep == Sidestep.COUNTER:
+		bonus += Data.SIDESTEP_DAMAGE
+	if not tactics.evolution_spent and Data.Evolution.passive(attacker, slot, number, Data.max_hp(attacker)) == "rhythm":
+		bonus += 2 + Data.Evolution.stage(attacker.level)
+	var guarded: bool = meme_guard if player_side else partner_guard == Data.member_key(defender)
+	return Combat.attack_preview(attacker, defender, action, number, bonus, guarded)
 
 func enable_commands() -> void:
 	encounter_reveal_until = 0.0
@@ -1591,7 +1743,7 @@ func wait_for(seconds: float, step: Callable) -> void:
 	next_step = step
 
 func attack(move: int) -> void:
-	if can_act() and not Data.skill(active_member().id, move).is_empty():
+	if can_act() and skill_available(active_member(), move, true):
 		play_attack(true, move)
 
 func can_sidestep() -> bool:
@@ -1609,13 +1761,13 @@ func use_sidestep() -> void:
 
 func play_attack(player_turn: bool, move: int) -> void:
 	var attacker: Dictionary = active_member() if player_turn else enemy
-	var species := Data.creature(attacker.id)
-	var action := Data.skill(attacker.id, move)
+	var action := battle_skill(attacker, move, player_turn)
+	anim_action = action
 	anim_side = 0 if player_turn else 1
 	anim_move = move
 	striking = false
 	hit_side = -1
-	battle_line = "%s使出了%s！" % [species.name, action.name]
+	battle_line = "%s使出了%s！" % [Data.member_name(attacker), action.name]
 	battle_detail = action.get("cue", "")
 	wait_for(WINDUP, strike.bind(player_turn, move, action))
 
@@ -1623,13 +1775,34 @@ func strike(player_turn: bool, move: int, action: Dictionary) -> void:
 	striking = true
 	var attacker: Dictionary = active_member() if player_turn else enemy
 	var defender: Dictionary = enemy if player_turn else active_member()
+	var kind: String = action.get("kind", "")
+	var tactics := tactics_for(attacker, player_turn)
+	var route: String = action.get("evolution", "")
+	var passive := "" if tactics.evolution_spent else Data.Evolution.passive(attacker, move, turn + int(player_turn), Data.max_hp(attacker))
+	if kind in ["heal", "focus"]:
+		tactics[kind] = true
+		if kind == "heal":
+			var recovery := mini(Data.heal_power(attacker), Data.max_hp(attacker) - int(attacker.hp))
+			attacker.hp += recovery
+			battle_detail = "回复 %d 点体力。" % recovery
+		else:
+			tactics.charge = Data.focus_power(attacker)
+			battle_detail = "蓄势就绪，下次命中额外造成 %d 点伤害。" % tactics.charge
+		audio.sfx("select")
+		wait_for(STRIKE, resolve_strike.bind(player_turn))
+		return
 	if action.get("kind", "") == "guard":
-		raise_guard(player_turn, attacker.id)
+		raise_guard(player_turn, Data.member_key(attacker))
 		battle_detail = "护盾就位，下一次承受的伤害减半。"
+		if route == "brace" or passive == "guard_mend":
+			tactics.evolution_spent = true
+			recover_evolution(attacker, 3 + Data.Evolution.stage(attacker.level))
 		audio.sfx("select")
 		wait_for(STRIKE, resolve_strike.bind(player_turn))
 		return
 	if not player_turn and sidestep == Sidestep.ARMED:
+		if not route.is_empty():
+			tactics.evolution_spent = true
 		sidestep = Sidestep.DODGING
 		hit_damage = 0
 		battle_line = "奶蛙横跨一步，躲过了攻击！"
@@ -1637,22 +1810,28 @@ func strike(player_turn: bool, move: int, action: Dictionary) -> void:
 		audio.sfx("select")
 		wait_for(STRIKE, resolve_strike.bind(false))
 		return
-	var hit_guard: bool = meme_guard if player_turn else partner_guard == defender.id
-	var damage := attack_damage(move) if player_turn else skill_damage(attacker, defender, action, turn)
-	if not player_turn and hit_guard:
-		damage = ceili(damage / 2.0)
+	var hit_guard: bool = meme_guard if player_turn else partner_guard == Data.member_key(defender)
+	var damage := strike_damage(attacker, defender, action, move, player_turn)
+	tactics.charge = 0
 	hit_damage = mini(defender.hp, damage)
 	if player_turn:
 		meme_guard = false
 	elif hit_guard:
 		partner_guard = ""
-	if player_turn and boosts.get(attacker.id, 0) > 0:
-		boosts[attacker.id] -= 1
+	var attacker_key := Data.member_key(attacker)
+	if player_turn and boosts.get(attacker_key, 0) > 0:
+		boosts[attacker_key] -= 1
 	if player_turn and attacker.id == "naiwa" and sidestep == Sidestep.COUNTER:
 		sidestep = Sidestep.SPENT
 	defender.hp -= hit_damage
 	hit_side = 1 if player_turn else 0
 	battle_detail = "造成 %d 点伤害。" % hit_damage
+	if not route.is_empty() or not passive.is_empty():
+		tactics.evolution_spent = true
+		if route == "patch" or passive == "mend":
+			recover_evolution(attacker, (4 if route == "patch" else 3) + Data.Evolution.stage(attacker.level))
+		if passive == "rhythm":
+			battle_detail += " %s发动。" % Data.Evolution.form(attacker.id).move
 	if hit_guard:
 		battle_detail += " 护盾已消耗。"
 	if action.get("kind", "") == "element":
@@ -1669,6 +1848,12 @@ func strike(player_turn: bool, move: int, action: Dictionary) -> void:
 func skill_damage(attacker: Dictionary, defender: Dictionary, action: Dictionary, round_number: int) -> int:
 	return Combat.skill_damage(attacker, defender, action, round_number)
 
+func recover_evolution(attacker: Dictionary, amount: int) -> void:
+	var recovery := mini(amount, Data.max_hp(attacker) - int(attacker.hp))
+	attacker.hp += recovery
+	if recovery > 0:
+		battle_detail += " 回复 %d 点体力。" % recovery
+
 func raise_guard(player_turn: bool, attacker_id: String) -> void:
 	if player_turn:
 		partner_guard = attacker_id
@@ -1676,7 +1861,9 @@ func raise_guard(player_turn: bool, attacker_id: String) -> void:
 		meme_guard = true
 
 func apply_skill_effects(attacker: Dictionary, action: Dictionary, round_number: int, player_turn: bool) -> void:
-	var recovery := mini(action.get("recover", 0), Data.max_hp(attacker) - attacker.hp)
+	var recovery := 0
+	if action.has("recover"):
+		recovery = mini(int(action.recover) + Data.skill_grade(attacker) - 1, Data.max_hp(attacker) - attacker.hp)
 	if recovery > 0:
 		attacker.hp += recovery
 		battle_detail += " 出招者回复 %d 点体力。" % recovery
@@ -1686,7 +1873,7 @@ func apply_skill_effects(attacker: Dictionary, action: Dictionary, round_number:
 		battle_detail += " 出招者反震损失 %d 点体力。" % recoil
 	var cycle: int = action.get("guard_every", 0)
 	if (round_number == 1 and action.get("first_guard", false)) or (cycle > 0 and round_number % cycle == 0):
-		raise_guard(player_turn, attacker.id)
+		raise_guard(player_turn, Data.member_key(attacker))
 		battle_detail += " 出招者护盾就位。"
 
 func resolve_strike(player_turn: bool) -> void:
@@ -1702,14 +1889,8 @@ func resolve_strike(player_turn: bool) -> void:
 		handle_knockout()
 
 func enemy_turn() -> void:
-	if meme_battle():
-		var action := meme_next_action()
-		turn += 1
-		play_attack(false, action)
-		return
+	var move := next_enemy_skill()
 	turn += 1
-	var favorable: bool = Data.affinity(enemy.id, active_member().id) > 1.0
-	var move := 1 if turn % 3 == 0 or (trial_round > 0 and favorable and turn % 2 == 0) else 0
 	play_attack(false, move)
 
 func defeat_enemy() -> void:
@@ -1760,7 +1941,7 @@ func defeat_enemy() -> void:
 func handle_knockout() -> void:
 	var fallen: String = Data.creature(active_member().id).name
 	for i in range(party.size()):
-		if party[i].id in carried and party[i].hp > 0:
+		if Data.member_key(party[i]) in carried and party[i].hp > 0:
 			lead = i
 			mark_battle_member()
 			battle_line = "%s倒下了。%s接替出战！" % [fallen, Data.creature(party[i].id).name]
@@ -1803,8 +1984,6 @@ func recruit_blocker() -> String:
 		return "不可捕获"
 	if enemy.id == Coop.HEN and coop.hens >= Coop.SLOT_COUNT:
 		return "奶鸡位已满"
-	if enemy.id != Coop.HEN and member_index(enemy.id) >= 0:
-		return "图鉴已有该伙伴"
 	return "捕获球用完了" if bag.ball <= 0 else ""
 
 func recruit() -> void:
@@ -1821,9 +2000,8 @@ func resolve_recruit() -> void:
 	if rng.randi_range(1, 100) <= catch_chance():
 		var member: Dictionary = enemy.duplicate()
 		member.hp = maxi(member.hp, ceili(Data.max_hp(member) / 2.0))
-		var new_species := member_index(member.id) < 0
-		add_partner(member)
-		var destination := recruit_destination(member.id) if new_species else ""
+		var key := add_partner(member)
+		var destination := recruit_destination(key)
 		if member.id == Coop.HEN:
 			destination += "鸡窝已登记 %d / %d 只。" % [coop.hens, Coop.SLOT_COUNT]
 		battle_line = "%s被捕获！%s" % [name, destination]
@@ -1831,7 +2009,7 @@ func resolve_recruit() -> void:
 		var reward := ""
 		if meme_battle():
 			reward = complete_meme_encounter(member.id)
-			focus_catalog(member.id)
+			focus_catalog(key)
 		if not reward.is_empty():
 			battle_detail += "  ·  " + reward
 		audio.sfx("win")
@@ -1855,10 +2033,13 @@ func flee() -> void:
 
 func gain_xp(amount: int) -> String:
 	var member := active_member()
-	return " · 升至 Lv.%d" % member.level if Data.apply_xp(member, amount) else ""
+	var previous_count := Data.skill_count(member)
+	if not Data.apply_xp(member, amount):
+		return ""
+	return " · 升至 Lv.%d" % member.level + Data.learned_skills(member, previous_count)
 
 func mark_battle_member() -> void:
-	var id: String = active_member().id
+	var id := Data.member_key(active_member())
 	if id not in battle_members:
 		battle_members.append(id)
 
@@ -1866,16 +2047,17 @@ func award_battle_growth(amount: int) -> String:
 	if amount <= 0:
 		return ""
 	var notes := PackedStringArray()
-	var current := active_member()
+	var current := Data.member_key(active_member())
 	for id in battle_members:
 		var member: Dictionary = party[member_index(id)]
 		var was_ready := Data.can_awaken(member)
 		member.wins = mini(Data.AWAKEN_WINS, member.get("wins", 0) + 1)
-		var xp := amount if member.id == current.id else maxi(1, floori(amount / 2.0))
+		var xp := amount if id == current else maxi(1, floori(amount / 2.0))
+		var previous_count := Data.skill_count(member)
 		if Data.apply_xp(member, xp):
-			notes.append("%s Lv.%d" % [Data.creature(id).name, member.level])
+			notes.append("%s Lv.%d" % [Data.member_name(member), member.level] + Data.learned_skills(member, previous_count))
 		if not was_ready and Data.can_awaken(member):
-			notes.append("%s可觉醒" % Data.creature(id).name)
+			notes.append("%s可觉醒" % Data.member_name(member))
 	return " · " + "、".join(notes) if not notes.is_empty() else ""
 
 func end_battle(result: String, speaker: String = "", reward: String = "") -> void:
@@ -1898,11 +2080,30 @@ func end_battle(result: String, speaker: String = "", reward: String = "") -> vo
 func toggle_bag() -> void:
 	if state == State.BAG:
 		close_menu()
+	elif state == State.CARRY and not team_in_battle:
+		show_pack_items()
 	elif state == State.EXPLORE or can_act():
-		item_page = 0
-		item_selection = 0
-		bag_target = active_member().id
+		prepare_pack_items()
 		open_menu(State.BAG)
+
+func prepare_pack_items() -> void:
+	item_page = 0
+	item_selection = 0
+	pack_notice = ""
+
+func show_pack_items() -> void:
+	if state != State.CARRY or team_in_battle:
+		return
+	prepare_pack_items()
+	state = State.BAG
+	view.queue_redraw()
+
+func show_pack_pets() -> void:
+	if state != State.BAG or bag_in_battle:
+		return
+	focus_pet(Data.member_key(active_member()))
+	state = State.CARRY
+	view.queue_redraw()
 
 func open_menu(target: State) -> void:
 	menu_origin = state
@@ -1940,33 +2141,76 @@ func item_blocker(id: String, in_battle: bool) -> String:
 	return Supplies.item_blocker(id, bag[id], item_target(), carried_members(), boosts, in_battle)
 
 func item_target() -> Dictionary:
-	if state == State.BAG and not bag_in_battle and bag_target in carried:
-		return party[member_index(bag_target)]
+	if state == State.ITEM_USE and not bag_in_battle:
+		var index := member_index(bag_target)
+		if index >= 0:
+			return party[index]
 	return active_member()
 
-func change_bag_target(offset: int) -> void:
-	if state == State.BAG and not bag_in_battle and carried.size() > 1:
-		bag_target = carried[posmod(carried.find(bag_target) + offset, carried.size())]
+func begin_item_use(id: String = "") -> void:
+	if state == State.BAG:
+		if id not in item_rows():
+			return
+		bag_target = Data.member_key(active_member())
+		roster_page = 0
+	elif state == State.CARRY and not team_in_battle:
+		bag_target = Data.member_key(selected_pet())
+		id = ""
+	else:
+		return
+	item_use_origin = state
+	pending_item = id
+	pack_notice = ""
+	state = State.ITEM_USE
+	view.queue_redraw()
+
+func choose_item_target(index: int) -> void:
+	if state == State.ITEM_USE and item_use_origin == State.BAG and not bag_in_battle and index >= 0 and index < party.size():
+		bag_target = Data.member_key(party[index])
+		view.queue_redraw()
+
+func choose_pet_item(index: int) -> void:
+	if state == State.ITEM_USE and item_use_origin == State.CARRY and index >= 0 and index < PET_ITEMS.size():
+		pending_item = PET_ITEMS[index]
+		view.queue_redraw()
+
+func close_item_use() -> void:
+	if state == State.ITEM_USE:
+		pending_item = ""
+		state = item_use_origin
+		view.queue_redraw()
 
 func purchase_blocker(id: String) -> String:
 	return Supplies.purchase_blocker(id, bag[id], coins)
 
 func use_item(id: String) -> void:
 	var in_battle := battle_active()
-	if (state != State.BAG and not can_act()) or not can_use_item(id, in_battle):
+	if (state != State.ITEM_USE and not can_act()) or not can_use_item(id, in_battle):
 		return
+	if state == State.ITEM_USE and id != pending_item:
+		return
+	var before: Array = [] if in_battle else party.duplicate(true)
 	var result := Supplies.apply_item(id, item_target(), carried_members(), boosts, in_battle)
 	bag[id] -= 1
+	if not in_battle and not checkpoint():
+		for index in range(party.size()):
+			party[index].assign(before[index])
+		bag[id] += 1
+		pack_notice = "存档写入失败，道具和宠物状态已恢复。"
+		view.queue_redraw()
+		return
 	audio.sfx("coffee" if id in ["supply", "boost", "meal", "soda"] else "repair")
-	if state == State.BAG:
-		toggle_bag()
+	if state == State.ITEM_USE:
+		close_item_use()
+		pack_notice = "%s  %s 剩 ×%d" % [result.line, Data.ITEMS[id].name, bag[id]]
+		if in_battle:
+			close_menu()
 	if in_battle:
 		battle_line = result.line
 		battle_detail = "下一次攻击伤害 +%d。" % Data.BOOST_POWER if result.attack_bonus else "使用了%s。" % Data.ITEMS[id].name
 		wait_for(0.68, enemy_turn)
 	else:
 		tell(result.line)
-		checkpoint()
 	if id in Data.FOOD_ITEMS:
 		food_feedback = id
 		food_started = clock
@@ -1985,7 +2229,8 @@ func pick_item(index: int) -> void:
 		return
 	var id: String = rows[index]
 	if state == State.BAG:
-		use_item(id)
+		item_selection = index
+		begin_item_use(id)
 		return
 	var price: int = Data.ITEMS[id].price
 	item_selection = index
@@ -2035,6 +2280,9 @@ func confirm_selection() -> void:
 	if state == State.EXPLORE:
 		interact()
 		return
+	if state == State.WAYPOINT and waypoint_picker_open:
+		select_waypoint(waypoint_selection)
+		return
 	if state == State.DRAW and drawing_card():
 		var style := draw_style()
 		var age := clock - draw_started
@@ -2051,10 +2299,12 @@ func draw_partner() -> void:
 
 func award_card(id: String) -> void:
 	var unseen := id not in seen
+	var key := add_partner(Data.member(id, 3))
+	if key.is_empty():
+		return
 	coins -= Data.DRAW_PRICE
-	add_partner(Data.member(id, 3))
 	if not checkpoint():
-		remove_new_partner(id, unseen)
+		remove_new_partner(key, unseen)
 		coins += Data.DRAW_PRICE
 		draw_result = ""
 		draw_line = "存档写入失败，本次铜币已退回。"
@@ -2069,20 +2319,22 @@ func award_card(id: String) -> void:
 	view.recruit_folio.reveal.begin_audio(audio, style, dialogue.reduced_motion)
 
 func focus_catalog(id: String) -> void:
-	var index := catalog_rows().find(id)
+	var key := id if catalog_filter == Catalog.PARTY else id.get_slice("@", 0)
+	var index := catalog_rows().find(key)
 	if index < 0:
 		catalog_filter = Catalog.ALL
-		index = Data.SPECIES.find(id)
+		key = id.get_slice("@", 0)
+		index = Data.SPECIES.find(key)
 	if index < 0:
 		return
 	@warning_ignore("integer_division")
 	team_page = index / Data.TEAM_PAGE_SIZE
-	catalog_selected = id
+	catalog_selected = key
 
 func catalog_rows() -> Array:
 	match catalog_filter:
 		Catalog.PARTY:
-			return party.map(func(member: Dictionary) -> String: return member.id)
+			return party.map(func(member: Dictionary) -> String: return Data.member_key(member))
 		Catalog.SEEN:
 			return Data.SPECIES.filter(func(id: String) -> bool: return id in seen)
 	return Data.SPECIES
@@ -2124,33 +2376,73 @@ func choose_follower() -> void:
 	open_menu(State.TEAM)
 	catalog_filter = Catalog.PARTY
 	for member in party:
-		if member.id not in carried:
-			focus_catalog(member.id)
+		var key := Data.member_key(member)
+		if key not in carried:
+			focus_catalog(key)
 			return
-	focus_catalog(active_member().id)
+	focus_catalog(Data.member_key(active_member()))
 
 func toggle_carried(slot: int = -1) -> void:
 	if state == State.CARRY:
 		close_menu()
+	elif state == State.BAG and not bag_in_battle:
+		show_pack_pets()
 	elif state == State.EXPLORE or can_act():
-		carried_slot = slot if slot >= 0 and slot < carried.size() else maxi(0, carried.find(active_member().id))
+		carried_slot = slot if slot >= 0 and slot < carried.size() else maxi(0, carried.find(Data.member_key(active_member())))
+		focus_pet(carried[carried_slot])
+		pack_notice = ""
 		open_menu(State.CARRY)
 
+func reserve_members() -> Array[Dictionary]:
+	return party.filter(func(member: Dictionary) -> bool: return Data.member_key(member) not in carried)
+
+func move_roster_page(offset: int) -> void:
+	var pages := maxi(1, ceili(float(reserve_members().size()) / RESERVE_PAGE_SIZE))
+	roster_page = clampi(roster_page + offset, 0, pages - 1)
+	view.queue_redraw()
+
+func selected_pet() -> Dictionary:
+	var index := member_index(pet_selected)
+	return active_member() if index < 0 else party[index]
+
+func focus_pet(key: String) -> void:
+	pet_selected = key
+	roster_page = 0
+	var reserves := reserve_members()
+	for index in range(reserves.size()):
+		if Data.member_key(reserves[index]) == key:
+			@warning_ignore("integer_division")
+			roster_page = index / RESERVE_PAGE_SIZE
+			return
+
+func select_pet(index: int) -> void:
+	if state == State.CARRY and not team_in_battle and index >= 0 and index < party.size():
+		pet_selected = Data.member_key(party[index])
+		view.queue_redraw()
+
+func managing_pet_key() -> String:
+	return catalog_selected if state == State.TEAM else Data.member_key(selected_pet())
+
 func can_edit_carried(id: String) -> bool:
-	return state in [State.CARRY, State.TEAM] and menu_origin not in [State.BATTLE, State.DRAW] and id != active_member().id and member_index(id) >= 0
+	return state in [State.CARRY, State.TEAM] and menu_origin not in [State.BATTLE, State.DRAW] and id != Data.member_key(active_member()) and member_index(id) >= 0
 
 func toggle_member_carried(id: String) -> void:
 	if not can_edit_carried(id):
 		return
+	var old := carried.duplicate()
 	if id in carried:
 		carried.erase(id)
-		carried_slot = clampi(carried_slot, 0, carried.size() - 1)
 	elif carried.size() < Data.CARRY_LIMIT:
 		carried.append(id)
 	else:
 		return
+	if not checkpoint():
+		carried.assign(old)
+		return
+	carried_slot = clampi(carried_slot, 0, carried.size() - 1)
+	if state == State.CARRY:
+		focus_pet(id)
 	audio.sfx("select")
-	checkpoint()
 
 func select_carried(slot: int) -> void:
 	if state == State.CARRY and slot >= 0 and slot < carried.size():
@@ -2161,24 +2453,25 @@ func switch_carried(slot: int) -> void:
 		return
 	carried_slot = slot
 	var id: String = carried[slot]
+	if not team_in_battle:
+		focus_pet(id)
+		set_explore_lead(id)
+		return
 	if not can_set_lead(id):
 		return
 	lead = member_index(id)
-	var name: String = Data.creature(id).name
+	var name := Data.member_name(active_member())
 	audio.sfx("select")
-	if team_in_battle:
-		mark_battle_member()
-		close_menu()
-		battle_line = "%s接替出战！" % name
-		battle_detail = "换人消耗一次行动。"
-		wait_for(0.65, enemy_turn)
-	else:
-		tell("%s成为领队。" % name)
-		checkpoint()
+	mark_battle_member()
+	close_menu()
+	battle_line = "%s接替出战！" % name
+	battle_detail = "换人消耗一次行动。"
+	wait_for(0.65, enemy_turn)
 
 func awaken(id: String) -> void:
 	var index := member_index(id)
-	if state not in [State.CARRY, State.TEAM] or menu_origin in [State.BATTLE, State.DRAW] or index < 0:
+	var preview := state == State.FUSION and evolution_panel and fusion_id == id
+	if (not preview and state not in [State.CARRY, State.TEAM]) or menu_origin in [State.BATTLE, State.DRAW] or index < 0:
 		return
 	var member := party[index]
 	if not Data.can_awaken(member):
@@ -2191,12 +2484,36 @@ func awaken(id: String) -> void:
 		member.hp = old_hp
 		return
 	audio.sfx("win")
-	tell("%s已觉醒！体力上限 +%d，攻击 +%d。" % [Data.creature(id).name, Data.AWAKEN_HP, Data.AWAKEN_POWER])
+	var rule := Data.Evolution.rule(member.id)
+	var message := "%s进化为%s！体力上限 +%d，攻击 +%d。" % [Data.creature(member.id).name, Data.member_name(member), rule.hp, rule.attack]
+	if preview:
+		fusion_line = message
+		evolution_reveal_at = clock
+		view.queue_redraw()
+	else:
+		tell(message)
 
-func open_fusion(id: String) -> void:
+func prepare_evolution_move() -> void:
+	if state != State.FUSION or not evolution_panel or menu_origin in [State.BATTLE, State.DRAW]:
+		return
+	var member := party[member_index(fusion_id)]
+	if not member.get("awakened", false) or not Data.Evolution.is_equippable(member.id):
+		return
+	var old: bool = member.get("evolution_prepared", false)
+	member.evolution_prepared = not old
+	if not checkpoint():
+		member.evolution_prepared = old
+		return
+	var action := Data.skill(member.id, 1) if old else Data.Evolution.move(member)
+	fusion_line = "二号招已装备「%s」。" % action.name
+	view.queue_redraw()
+
+func open_fusion(id: String, preview_evolution: bool = false) -> void:
 	if state not in [State.TEAM, State.CARRY] or menu_origin in [State.BATTLE, State.DRAW] or member_index(id) < 0:
 		return
 	fusion_id = id
+	evolution_panel = preview_evolution
+	evolution_reveal_at = -10.0
 	fusion_line = ""
 	fusion_origin = state
 	state = State.FUSION
@@ -2222,7 +2539,7 @@ func promote_blocker() -> String:
 	var stars: int = party[index].stars
 	if stars >= Data.MAX_STARS:
 		return "已达三星"
-	return "需要一只同种 %d 星后备" % stars if reserve_count(fusion_id, stars) == 0 else ""
+	return "需要一只同种 %d 星后备" % stars if reserve_count(party[index].id, stars) == 0 else ""
 
 func fuse_partner() -> void:
 	if not promote_blocker().is_empty():
@@ -2230,17 +2547,19 @@ func fuse_partner() -> void:
 	var member := party[member_index(fusion_id)]
 	var stars: int = member.stars
 	var hp: int = member.hp
-	change_reserve_count(fusion_id, stars, -1)
+	var previous_count := Data.skill_count(member)
+	change_reserve_count(member.id, stars, -1)
 	member.stars += 1
 	if hp > 0:
 		member.hp += Data.STAR_HP
 	if not checkpoint():
 		member.stars = stars
 		member.hp = hp
-		change_reserve_count(fusion_id, stars, 1)
+		change_reserve_count(member.id, stars, 1)
 		fusion_line = "存档写入失败，后备已退回。"
 		return
-	fusion_line = "%s升至 %d 星。体力上限 +%d，攻击 +%d。" % [Data.creature(fusion_id).name, member.stars, Data.STAR_HP, Data.STAR_POWER]
+	fusion_line = "%s升至 %d 星。体力上限 +%d，攻击 +%d。" % [Data.member_name(member), member.stars, Data.STAR_HP, Data.STAR_POWER]
+	fusion_line += Data.learned_skills(member, previous_count)
 	audio.sfx("win")
 
 func reserve_fuse_blocker() -> String:
@@ -2249,19 +2568,20 @@ func reserve_fuse_blocker() -> String:
 		return "请选择伙伴"
 	if party[index].stars >= Data.MAX_STARS:
 		return "已达三星"
-	return "需要两只同种 1 星后备" if reserve_count(fusion_id, 1) < 2 else ""
+	return "需要两只同种 1 星后备" if reserve_count(party[index].id, 1) < 2 else ""
 
 func fuse_reserves() -> void:
 	if not reserve_fuse_blocker().is_empty():
 		return
-	change_reserve_count(fusion_id, 1, -2)
-	change_reserve_count(fusion_id, 2, 1)
+	var species: String = party[member_index(fusion_id)].id
+	change_reserve_count(species, 1, -2)
+	change_reserve_count(species, 2, 1)
 	if not checkpoint():
-		change_reserve_count(fusion_id, 1, 2)
-		change_reserve_count(fusion_id, 2, -1)
+		change_reserve_count(species, 1, 2)
+		change_reserve_count(species, 2, -1)
 		fusion_line = "存档写入失败，后备已退回。"
 		return
-	fusion_line = "已融合一只 2 星%s后备。" % Data.creature(fusion_id).name
+	fusion_line = "已融合一只 2 星%s后备。" % Data.creature(species).name
 	audio.sfx("repair")
 
 func toggle_world_map() -> void:
@@ -2294,6 +2614,8 @@ func change_page(offset: int) -> void:
 		if page != team_page:
 			team_page = page
 			select_catalog_slot(0)
+	elif (state == State.CARRY and not team_in_battle) or (state == State.ITEM_USE and item_use_origin == State.BAG and not bag_in_battle):
+		move_roster_page(offset)
 	elif state == State.WORLD_MAP and not atlas_inner:
 		select_region(viewers_region + offset)
 	else:
@@ -2304,18 +2626,28 @@ func set_lead(slot: int) -> void:
 	if state != State.TEAM or slot < 0 or slot >= rows.size():
 		return
 	select_catalog_slot(slot)
-	if not can_set_lead(catalog_selected):
+	set_explore_lead(catalog_selected)
+
+func set_explore_lead(key: String) -> void:
+	if state not in [State.TEAM, State.CARRY] or team_in_battle or not can_set_lead(key):
 		return
-	if catalog_selected not in carried:
+	var old := carried.duplicate()
+	var previous := lead
+	if key not in carried:
 		if carried.size() < Data.CARRY_LIMIT:
-			carried.append(catalog_selected)
+			carried.append(key)
 		else:
-			carried[carried.find(active_member().id)] = catalog_selected
-	lead = member_index(catalog_selected)
-	var name: String = Data.creature(active_member().id).name
+			carried[carried.find(Data.member_key(active_member()))] = key
+	lead = member_index(key)
+	if not checkpoint():
+		carried.assign(old)
+		lead = previous
+		return
+	if state == State.CARRY:
+		focus_pet(key)
+	var name := Data.member_name(active_member())
 	audio.sfx("select")
 	tell("%s成为领队。" % name)
-	checkpoint()
 
 func cancel() -> void:
 	match state:
@@ -2332,8 +2664,13 @@ func cancel() -> void:
 				state = State.PAUSE
 		State.TEAM:
 			toggle_team()
-		State.CARRY, State.WORLD_MAP, State.SHOP, State.INN_SERVICE, State.READ_BOOK, State.OBSERVATIONS, State.COOP, State.WAYPOINT:
+		State.CARRY, State.WORLD_MAP, State.SHOP, State.INN_SERVICE, State.READ_BOOK, State.OBSERVATIONS, State.COOP:
 			close_menu()
+		State.WAYPOINT:
+			if waypoint_picker_open:
+				toggle_waypoint_picker()
+			else:
+				close_menu()
 		State.FUSION:
 			state = fusion_origin
 			view.queue_redraw()
@@ -2345,6 +2682,8 @@ func cancel() -> void:
 			tell("准备好就来找我。也可以直接去村南的档案馆，在广场翻开夹页镜。", "steward")
 		State.BAG:
 			toggle_bag()
+		State.ITEM_USE:
+			close_item_use()
 		State.DRAW, State.FARM_TRADE:
 			if state == State.DRAW and not draw_result.is_empty():
 				draw_started = minf(draw_started, clock - float(draw_style().end) - 0.001)
@@ -2376,19 +2715,36 @@ func activate(action: String, index: int = 0) -> void:
 				toggle_carried(index)
 		"carried_select": select_carried(index)
 		"switch": switch_carried(index)
+		"pack_pets": show_pack_pets()
+		"pack_items": show_pack_items()
+		"pet_select": select_pet(index)
+		"pet_lead": set_explore_lead(Data.member_key(selected_pet()))
+		"roster_page": change_page(index)
+		"use_from_pet": begin_item_use()
+		"use_target": choose_item_target(index)
+		"pet_item": choose_pet_item(index)
+		"confirm_item":
+			if state == State.ITEM_USE:
+				use_item(pending_item)
 		"carry_edit":
-			toggle_member_carried(catalog_selected if state == State.TEAM else carried[carried_slot])
+			if state in [State.TEAM, State.CARRY]:
+				toggle_member_carried(managing_pet_key())
 		"awaken":
-			awaken(catalog_selected if state == State.TEAM else carried[carried_slot])
-		"open_fusion":
-			if state == State.TEAM:
-				open_fusion(catalog_selected)
-			elif state == State.CARRY:
-				open_fusion(carried[carried_slot])
+			if state == State.FUSION:
+				awaken(fusion_id)
+			elif state in [State.TEAM, State.CARRY]:
+				awaken(managing_pet_key())
+		"prepare_evolution": prepare_evolution_move()
+		"open_fusion", "open_evolution":
+			if state in [State.TEAM, State.CARRY]:
+				open_fusion(managing_pet_key(), action == "open_evolution")
 		"fuse_partner": fuse_partner()
 		"fuse_reserves": fuse_reserves()
 		"world_map": toggle_world_map()
-		"waypoint_destination": use_waypoint(index)
+		"waypoint_picker": toggle_waypoint_picker()
+		"waypoint_cycle": cycle_waypoint(index)
+		"waypoint_destination": select_waypoint(index)
+		"waypoint_travel": use_waypoint(waypoint_selection)
 		"enter_inner_world": enter_inner_world()
 		"observation_zone":
 			var zones := World.WILD.keys()
@@ -2410,13 +2766,14 @@ func activate(action: String, index: int = 0) -> void:
 		"bag": toggle_bag()
 		"item": pick_item(index)
 		"item_select":
-			if state in [State.BAG, State.SHOP] and index >= 0 and index < item_rows().size():
+			if state == State.BAG:
+				pick_item(index)
+			elif state == State.SHOP and index >= 0 and index < item_rows().size():
 				item_selection = index
 				shop_line = ""
 				village_fx.receipt.clear()
 				view.queue_redraw()
 		"item_page": set_item_page(index)
-		"bag_target": change_bag_target(index)
 		"counter_crop":
 			if state == State.FARM_TRADE and index >= 0 and index < Farm.CROPS.size():
 				view.shop_counter.crop = index
@@ -2502,7 +2859,13 @@ func handle_key(key: int) -> void:
 				set_lead(key - KEY_1)
 			elif key == KEY_7:
 				use_sidestep()
-		KEY_E: interact()
+			elif state == State.BATTLE:
+				attack(2 + key - KEY_8)
+		KEY_E:
+			if state == State.WAYPOINT:
+				toggle_waypoint_picker()
+			else:
+				interact()
 		KEY_G: open_draw()
 		KEY_SPACE:
 			if state == State.DRAW:
@@ -2569,7 +2932,11 @@ func handle_gamepad(event: InputEvent) -> void:
 		JOY_BUTTON_A:
 			confirm_selection()
 		JOY_BUTTON_B: cancel()
-		JOY_BUTTON_X: toggle_bag()
+		JOY_BUTTON_X:
+			if state == State.WAYPOINT:
+				toggle_waypoint_picker()
+			else:
+				toggle_bag()
 		JOY_BUTTON_Y:
 			if state == State.DRAW:
 				finish_draw_reveal()

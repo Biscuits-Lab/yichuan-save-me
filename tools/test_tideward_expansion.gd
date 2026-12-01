@@ -122,14 +122,16 @@ func test_party_and_growth() -> void:
 	await snap("awakened")
 	press(KEY_ESCAPE)
 	press(KEY_I)
-	game.change_bag_target(-1)
+	press(KEY_2)
+	game.activate("use_target", game.member_index("tide"))
 	var ally: Dictionary = game.item_target()
-	ally.hp -= 11
+	ally.hp = Data.max_hp(ally) - 11
 	var before: int = game.bag.supply
 	var leader: String = game.active_member().id
 	await snap("backpack-target")
-	press(KEY_2)
+	game.activate("confirm_item")
 	check(game.bag.supply == before - 1 and ally.hp == Data.max_hp(ally) and game.active_member().id == leader and ally.id != leader, "The backpack can heal a selected teammate without switching")
+	press(KEY_ESCAPE)
 
 func test_legacy_v5() -> void:
 	var legacy := Save.read(save_path)
@@ -157,20 +159,24 @@ func test_road_previews() -> void:
 	for pair in ROAD_PAIRS:
 		game.location = pair[0]
 		var gate: Dictionary = World.GATES[pair[1]]
-		game.player = Vector2(gate.edge) - Vector2(gate.dir) * 2.0
-		game.reset_trail()
-		game.walk(gate.dir, 0.048)
+		enter_preview_gate(pair[1])
 		check(game.state == game.State.CROSSING, "Outgoing road triggers: " + gate.road)
 		game._process(game.CROSSING_TIME / 2)
 		await snap("road-" + gate.road)
 		settle()
 		check(game.location == gate.target, "Outgoing road arrives: " + gate.road)
-		var back: Dictionary = World.GATES[gate.other]
-		game.player = Vector2(back.edge) - Vector2(back.dir) * 2.0
-		game.reset_trail()
-		game.walk(back.dir, 0.048)
+		enter_preview_gate(gate.other)
 		settle()
 		check(game.location == pair[0], "The same path crosses in reverse: " + gate.road)
+
+func enter_preview_gate(gate_id: String) -> void:
+	var gate: Dictionary = World.GATES[gate_id]
+	if World.boundary_fade_gate(gate):
+		take_road(gate_id)
+		return
+	game.player = Vector2(gate.edge) - Vector2(gate.dir) * 2.0
+	game.reset_trail()
+	game.walk(gate.dir, 0.048)
 
 func walk_to(target: Vector2) -> bool:
 	if game.dialogue.presenting():
@@ -503,7 +509,8 @@ func test_town_services() -> void:
 func test_profile_npcs() -> void:
 	var cast: Image = game.view.PROFILE_CAST.get_image()
 	var size := Vector2i(208, 232)
-	check(cast.get_size() == size * Vector2i(4, 3) and game.view.PROFILE_FRAMES.size() == 11, "The profile atlas contains eleven mapped cutouts")
+	check(cast.get_size() == size * Vector2i(4, 3) and game.view.PROFILE_FRAMES.size() == 10, "The resident sheet maps ten portraits")
+	check(game.view.staff_art.ruoyu.atlas.texture == game.view.RUOYU_QA_ART and game.view.staff_art.priest.atlas.texture == game.view.RESIDENT_ACTION_OVERRIDES.priest.texture, "Ruoyu and the priest use their dedicated art")
 	for id in game.view.PROFILE_FRAMES:
 		var index: int = game.view.PROFILE_FRAMES[id]
 		@warning_ignore("integer_division")
@@ -515,6 +522,7 @@ func test_profile_npcs() -> void:
 		["office", "", "ruoyu", Vector2(384, 335)],
 		["village", "", "steward", Vector2(334, 241)],
 		["village", "", "fire_keeper", Vector2(265, 239)],
+		["village", "", "priest", Vector2(428, 302)],
 		["archive", "", "rogier", Vector2(511, 301)],
 		["archive", "chart_store", "rusted_coin", Vector2(427, 268)],
 		["forest", "forest_hut", "sekiro", Vector2(399, 287)],
@@ -524,7 +532,8 @@ func test_profile_npcs() -> void:
 		["mine", "mine_watch", "ashen_worker", Vector2(434, 264)],
 	]
 	var dialogue_checks := {
-		"fire_keeper": [World.Chapter.BRIEFING, "栖禾", "归档后的图"],
+		"fire_keeper": [World.Chapter.BRIEFING, "托莲娜", "归档后的图"],
+		"priest": [World.Chapter.BRIEFING, "借着我的灯", "照着新图"],
 		"rogier": [World.Chapter.FOREST, "旧交付簿", "试印本"],
 		"rusted_coin": [World.Chapter.FOREST, "出库抄件", "试印本"],
 		"sekiro": [World.Chapter.FOREST, "回传箱", "海湾送水"],

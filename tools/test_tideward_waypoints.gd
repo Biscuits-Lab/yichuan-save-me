@@ -3,6 +3,8 @@ extends SceneTree
 const World = preload("res://scripts/tideward_world.gd")
 const Save = preload("res://scripts/tideward_save.gd")
 const Inner = preload("res://scripts/tideward_inner.gd")
+const Rooms = preload("res://scripts/tideward_rooms.gd")
+const WaypointPanel = preload("res://scripts/tideward_waypoint_panel.gd")
 
 var game: Node
 var failures := 0
@@ -25,39 +27,69 @@ func key(code: Key) -> void:
 	event.pressed = false
 	root.push_input(event)
 
-func pad_confirm() -> void:
+func pad_button(button: JoyButton) -> void:
 	var event := InputEventJoypadButton.new()
 	event.device = 7
-	event.button_index = JOY_BUTTON_A
+	event.button_index = button
 	event.pressed = true
 	root.push_input(event)
 	event.pressed = false
 	root.push_input(event)
 
-func choose_destination() -> void:
+func buttons_for(action: String) -> Array[Dictionary]:
+	return game.view.buttons.filter(func(entry: Dictionary) -> bool: return entry.action == action)
+
+func click_action(action: String, index: int = 0) -> void:
 	if not graphics:
-		game.activate("waypoint_destination", 0)
+		game.activate(action, index)
 		return
-	var entries: Array = game.view.buttons.filter(func(entry: Dictionary) -> bool: return entry.action == "waypoint_destination")
-	check(entries.size() == 1, "One destination is drawn and clickable")
-	if entries.size() != 1:
-		return
+	for entry in buttons_for(action):
+		if entry.index == index:
+			click(entry.rect.get_center())
+			return
+	check(false, "Clickable action %s exists at %d" % [action, index])
+
+func click(point: Vector2) -> void:
 	var event := InputEventMouseButton.new()
 	event.pressed = true
 	event.button_index = MOUSE_BUTTON_LEFT
-	var logical: Vector2 = game.view.get_global_transform_with_canvas() * entries[0].rect.get_center()
+	var logical: Vector2 = game.view.get_global_transform_with_canvas() * point
 	event.position = root.get_final_transform() * logical
 	event.global_position = event.position
+	root.push_input(event)
+	event.pressed = false
 	root.push_input(event)
 
 func capture(name: String) -> void:
 	if not graphics:
 		return
+	await draw_frames()
+	var path := "res://output/previews/waypoint-" + name + ".png"
+	check(root.get_texture().get_image().save_png(path) == OK, "Captured " + name)
+
+func draw_frames() -> void:
+	if not graphics:
+		return
 	for i in range(4):
 		await process_frame
 	await RenderingServer.frame_post_draw
-	var path := "res://output/previews/waypoint-" + name + ".png"
-	check(root.get_texture().get_image().save_png(path) == OK, "Captured " + name)
+
+func test_glass() -> void:
+	var frame := WaypointPanel.FRAME.get_image()
+	check(frame.get_pixelv(Vector2i(WaypointPanel.FRAME_CENTER)).a < 0.01 and frame.get_pixel(624, 73).a > 0.9, "The imported frame has a transparent aperture and an opaque rim")
+	var texture: Texture2D = game.view.waypoint_panel.glass.lens.get_texture()
+	var before := texture.get_image()
+	check(before.get_pixel(0, 0).a < 0.01 and before.get_pixel(256, 256).a > 0.9, "The glass projection is circular and has a visible center")
+	await create_timer(0.20).timeout
+	await draw_frames()
+	check(before.get_data() != texture.get_image().get_data(), "Water refraction animates while the mirror is open")
+	game.dialogue.reduced_motion = true
+	await draw_frames()
+	var still := texture.get_image().get_data()
+	await create_timer(0.20).timeout
+	await draw_frames()
+	check(still == texture.get_image().get_data(), "Reduced motion keeps the mirror still")
+	game.dialogue.reduced_motion = false
 
 func load_run() -> Node:
 	var instance: Node = load("res://scenes/tideward.tscn").instantiate()
@@ -87,13 +119,24 @@ func run() -> void:
 		check(World.walkable(map_id, arrival) and World.encounter_zone(map_id, arrival).is_empty(), "Safe landing point at " + map_id)
 		check(World.walkable(map_id, World.WAYPOINTS[map_id], "", true) and not World.walkable(map_id, World.WAYPOINTS[map_id]), "Device footprint sits on valid ground at " + map_id)
 	game = load_run()
+	var village_people: String = game.view.waypoint_panel.residents("village", 252, 15)
+	var inn_hint := "%s · %s" % [Rooms.INNKEEPER, Rooms.ROSTER[Rooms.INN].name]
+	check(village_people.contains(World.SITES.village.steward.name) and village_people.contains(inn_hint), "Current map lists outdoor residents and names the rooms of indoor residents")
+	var hut: Dictionary = Rooms.ROSTER.forest_hut
+	check(game.view.waypoint_panel.residents("forest", 252, 15) == "%s · %s" % [hut.points.sekiro.name, hut.name], "Destination summary lists the resident and the hut")
+	check(game.view.waypoint_panel.residents(Inner.ARCHIVE, 252, 15) == "暂无常驻人物", "A map without residents has an empty roster message")
 	game.select_starter(0)
 	key(KEY_E)
 	check(game.active_waypoints.is_empty(), "Interaction from a distance leaves the device inactive")
 	game.player = World.waypoint_arrival("village")
 	await capture("device")
 	key(KEY_E)
-	check(game.state == game.State.WAYPOINT and game.waypoint_destinations().is_empty(), "The first activation opens an empty list")
+	check(game.state == game.State.WAYPOINT and game.waypoint_destinations().is_empty(), "The first activation has no travel destinations")
+	await capture("mirror-first-activation")
+	if graphics:
+		check(buttons_for("waypoint_picker").is_empty() and buttons_for("waypoint_travel").is_empty(), "The first activation has no destination buttons")
+	key(KEY_E)
+	check(not game.waypoint_picker_open, "A waypoint without routes keeps the picker closed")
 	check(Save.read(save_path).get("active_waypoints") == ["village"], "Activation is immediately written to the save")
 	game.use_waypoint(0)
 	check(game.state == game.State.WAYPOINT, "An unknown destination cannot trigger travel")
@@ -109,20 +152,32 @@ func run() -> void:
 	await create_timer(0.7).timeout
 	check(game.location == "forest", "Reached the forest through normal crossing")
 	game.player = World.waypoint_arrival("forest")
-	pad_confirm()
+	pad_button(JOY_BUTTON_A)
 	check(game.state == game.State.WAYPOINT and game.waypoint_destinations() == ["village"], "Controller activation reveals the first return route")
-	await capture("destinations")
+	await draw_frames()
 	if graphics:
-		pad_confirm()
+		pad_button(JOY_BUTTON_A)
 	else:
-		game.activate("waypoint_destination", 0)
+		game.activate("waypoint_travel")
 	check(game.state == game.State.DOORWAY, "Selected destination starts a transition")
 	await create_timer(0.9).timeout
 	check_arrival("village")
 	var coins: int = game.coins
 	key(KEY_E)
-	await capture("return-trip")
-	choose_destination()
+	await draw_frames()
+	if graphics:
+		var controls := buttons_for("waypoint_picker")
+		check(controls.size() == 1 and controls[0].circular, "The preview registers one circular mirror")
+		if not controls.is_empty():
+			click(controls[0].rect.position + Vector2(3, 3))
+			check(not game.waypoint_picker_open, "A click in a transparent corner leaves the picker closed")
+	click_action("waypoint_picker")
+	check(game.waypoint_picker_open, "Clicking the mirror opens the destination picker")
+	await draw_frames()
+	click_action("waypoint_destination")
+	check(not game.waypoint_picker_open and game.state == game.State.WAYPOINT, "Picking a destination only updates the preview")
+	await draw_frames()
+	click_action("waypoint_travel")
 	await create_timer(0.9).timeout
 	check_arrival("forest")
 	check(game.coins == coins, "Travel is free")
@@ -152,6 +207,53 @@ func run() -> void:
 	game.use_waypoint(0)
 	await create_timer(0.9).timeout
 	check_arrival(Inner.ARCHIVE)
+
+	game.location = "village"
+	game.player = World.waypoint_arrival("village")
+	game.inner_step = Inner.Step.COMPLETE
+	game.visited.assign(World.LOCATIONS.keys())
+	game.active_waypoints.assign(World.WAYPOINTS.keys())
+	key(KEY_E)
+	var destinations: Array[String] = game.waypoint_destinations()
+	check(destinations.size() == World.WAYPOINTS.size() - Inner.MAPS.size() - 1, "Only other waypoints in the same world are offered")
+	key(KEY_LEFT)
+	check(game.waypoint_selection == destinations.size() - 1, "The left key wraps to the last destination")
+	pad_button(JOY_BUTTON_DPAD_RIGHT)
+	check(game.waypoint_selection == 0, "The controller wraps back to the first destination")
+	await draw_frames()
+	click_action("waypoint_cycle", 1)
+	key(KEY_RIGHT)
+	check(destinations[game.waypoint_selection] == "forest", "The right arrow and right key switch the preview")
+	await capture("mirror-preview")
+	if graphics:
+		await test_glass()
+	pad_button(JOY_BUTTON_X)
+	check(game.waypoint_picker_open, "The controller opens the destination picker")
+	await capture("mirror-picker")
+	if graphics:
+		var entries := buttons_for("waypoint_destination")
+		var screen: Rect2 = game.view.scene_bounds
+		check(entries.size() == destinations.size(), "The picker has a row for each destination")
+		for i in range(entries.size()):
+			var row: Rect2 = entries[i].rect
+			check(entries[i].index == i and screen.encloses(row), "Destination %d is clickable on screen" % i)
+			for j in range(i):
+				check(not row.intersects(entries[j].rect), "Picker rows have separate hit areas")
+	key(KEY_DOWN)
+	check(game.waypoint_selection == 3, "The list previews the destination highlighted with the down key")
+	key(KEY_ESCAPE)
+	check(not game.waypoint_picker_open and game.state == game.State.WAYPOINT, "Back dismisses the picker first")
+	key(KEY_E)
+	await draw_frames()
+	click_action("waypoint_destination", 5)
+	check(game.waypoint_selection == 5 and game.state == game.State.WAYPOINT, "A lower picker row can be selected without traveling")
+	await draw_frames()
+	if graphics:
+		key(KEY_ENTER)
+	else:
+		game.activate("waypoint_travel")
+	await create_timer(0.9).timeout
+	check_arrival(destinations[5])
 	for suffix in ["", ".bak", ".tmp", ".legacy"]:
 		var path: String = save_path + suffix
 		if FileAccess.file_exists(path):

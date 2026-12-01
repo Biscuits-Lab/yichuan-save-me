@@ -29,7 +29,6 @@ const SCROLL_PIXELS := [
 ]
 const CODEX := Rect2(166, 91, 948, 536)
 const FIELD_PARTY := Rect2(210, 142, 860, 436)
-const PACK := Rect2(266, 139, 748, 442)
 const INN_REGISTER := Rect2(803, 161, 443, 403)
 const RECORD_BOOK := Rect2(218, 128, 844, 465)
 const CHALK := Color("f6ead0")
@@ -119,7 +118,7 @@ func save_slot_row(row: Rect2, entry: Dictionary, index: int) -> void:
 	if not progress.is_empty():
 		var leader: Dictionary = progress.party[progress.lead]
 		var area: String = World.LOCATIONS[progress.location].name if progress.room.is_empty() else Rooms.ROSTER[progress.room].name
-		ui.creature_portrait(leader.id, row.position + Vector2(127, 65), 0.63)
+		ui.creature_portrait(leader.id, row.position + Vector2(127, 65), 0.63, Color.WHITE, leader.get("awakened", false))
 		ui.write(area + " · " + World.QUEST[progress.chapter].title, row.position + Vector2(169, 14), 16, UI.TEXT, true)
 		var local_time := int(entry.modified) + int(Time.get_time_zone_from_system().bias) * 60
 		var updated := Time.get_datetime_string_from_unix_time(local_time, true).left(16)
@@ -141,7 +140,10 @@ func team() -> void:
 	var from_draw: bool = game.menu_origin == game.State.DRAW
 	ui.write("伙伴图鉴", Vector2(662, 112), 26, UI.TEXT, true)
 	ui.close_button(Rect2(980, 111, 110, 35), "返回卡池" if from_draw else "收起")
-	ui.write("已收集 %d / %d  ·  随身 %d / %d" % [game.party.size(), Data.SPECIES.size(), game.carried.size(), Data.CARRY_LIMIT], Vector2(663, 151), 14, UI.MUTED)
+	var species := {}
+	for member in game.party:
+		species[member.id] = true
+	ui.write("已收集 %d / %d  ·  随身 %d / %d" % [species.size(), Data.SPECIES.size(), game.carried.size(), Data.CARRY_LIMIT], Vector2(663, 151), 14, UI.MUTED)
 	for i in range(3):
 		ui.tab(Rect2(662 + i * 104, 183, 96, 32), ["全部", "已入队", "已发现"][i], "catalog_filter", i, game.catalog_filter == i)
 	ui.draw_line(Vector2(663, 226), Vector2(1089, 226), UI.LINE)
@@ -159,34 +161,37 @@ func team() -> void:
 	var selection: int = rows.find(game.catalog_selected)
 	catalog_detail(game.catalog_selected if selection >= 0 else "", selection)
 
-func catalog_tile(id: String, slot: int, rect: Rect2) -> void:
+func catalog_tile(key: String, slot: int, rect: Rect2) -> void:
+	var id := key.get_slice("@", 0)
 	var spec := Data.creature(id)
-	var index: int = game.member_index(id)
+	var index: int = game.member_index(key)
 	var owned := index >= 0
 	var known: bool = owned or id in game.seen
-	var selected: bool = id == game.catalog_selected
+	var selected: bool = key == game.catalog_selected
 	if selected or ui.hovered(rect):
 		ui.panel(rect, UI.INSET, UI.MINT if selected else UI.LINE)
 	else:
 		ui.draw_line(rect.end - Vector2(rect.size.x - 7, 0), rect.end - Vector2(7, 0), Color("dabc90"))
-	ui.creature_portrait(id, rect.position + Vector2(rect.size.x / 2, 49), 0.66, Color.WHITE if known else Color("74685c"))
+	ui.creature_portrait(id, rect.position + Vector2(rect.size.x / 2, 49), 0.66, Color.WHITE if known else Color("74685c"), owned and game.party[index].get("awakened", false))
 	if owned:
 		ui.write("%d 星" % game.party[index].stars, rect.position + Vector2(7, 4), 12, UI.GOLD, true)
 	ui.centered(spec.name, Rect2(rect.position + Vector2(2, 49), Vector2(rect.size.x - 4, 21)), 15, UI.TEXT if known else UI.MUTED, true)
-	var status := "随身" if id in game.carried else ("已收服" if owned else ("发现" if known else "未遇到"))
+	var status := "随身" if key in game.carried else ("已收服" if owned else ("发现" if known else "未遇到"))
 	ui.rarity_tag(id, Rect2(rect.position + Vector2(18, 71), Vector2(43, 17)))
 	ui.write(status, rect.position + Vector2(68, 71), 12, UI.MUTED)
-	ui.register(rect, "catalog_select", slot, selected and not game.can_set_lead(id))
+	ui.register(rect, "catalog_select", slot, selected and not game.can_set_lead(key))
 
-func catalog_detail(id: String, slot: int) -> void:
-	if id.is_empty():
+func catalog_detail(key: String, slot: int) -> void:
+	if key.is_empty():
 		ui.centered("选择伙伴查看档案", Rect2(191, 120, 428, 456), 18, UI.MUTED)
 		return
+	var id := key.get_slice("@", 0)
 	var spec := Data.creature(id)
-	var index: int = game.member_index(id)
+	var index: int = game.member_index(key)
 	var owned := index >= 0
 	var known: bool = owned or id in game.seen
-	ui.write(spec.name, Vector2(191, 111), 29, UI.TEXT, true)
+	var evolved: bool = owned and game.party[index].get("awakened", false)
+	ui.write(Data.member_name(game.party[index]) if evolved else spec.name, Vector2(191, 111), 26, UI.TEXT, true)
 	ui.type_tag(spec.type, Rect2(468, 121, 73, 25))
 	ui.rarity_tag(id, Rect2(550, 121, 66, 25))
 	var art := Rect2(194, 167, 418, 154)
@@ -196,16 +201,22 @@ func catalog_detail(id: String, slot: int) -> void:
 	ui.panel(art.grow(4), Color("e9d2a5"), UI.LINE)
 	ui.draw_map_backdrop(scenery, art, 108)
 	ui.draw_rect(art, Color("31271d30"))
-	ui.sprite(ui.creature_atlas(id), int(game.clock * 2.6) % 2, art.get_center() + Vector2(0, 54), 1.99, false, Color.WHITE if known else Color("465549"))
-	ui.text_block(spec.get("description", spec.get("intro", "")), Vector2(192, 340), 424, 15)
+	ui.sprite(ui.creature_atlas(id, evolved), int(game.clock * 2.6) % 2, art.get_center() + Vector2(0, 54), 1.99, false, Color.WHITE if known else Color("465549"))
+	var description: String = Data.Evolution.form(id).appearance if evolved else spec.get("description", spec.get("intro", ""))
+	ui.text_block(description, Vector2(192, 340), 424, 15)
 	ui.write(World.sightings(id), Vector2(192, 398), 15, UI.GOLD, true)
 	ui.draw_line(Vector2(192, 427), Vector2(616, 427), UI.LINE)
 	var skills := PackedStringArray()
-	for i in range(spec.moves.size()):
-		skills.append(Data.skill(id, i).name)
+	var sample: Dictionary = game.party[index] if owned else Data.encounter_member(id, spec.get("level", 3))
+	for i in range(Data.skill_count(sample)):
+		var move := Data.Evolution.move(sample) if i == 1 and sample.get("evolution_prepared", false) else Data.skill(id, i)
+		skills.append(move.name)
 	if id == "naiwa":
-		skills.append("闪身步")
-	ui.text_block("招式  " + " · ".join(skills), Vector2(192, 437), 420, 14)
+		skills.append("天赋·闪身步")
+	ui.write("招式  " + " · ".join(skills), Vector2(192, 434), 13)
+	var next := Data.next_skill(sample)
+	if not next.is_empty():
+		ui.write("下一招  " + next, Vector2(192, 454), 13, UI.MUTED)
 	if not owned:
 		ui.write("已发现" if known else "未遇到", Vector2(192, 486), 16, UI.MUTED, true)
 		if id in Monsters.DRAW_ROSTER:
@@ -220,31 +231,31 @@ func catalog_detail(id: String, slot: int) -> void:
 	ui.right(awakening_status(member), Vector2(616, 525), 13, UI.GOLD)
 	if game.menu_origin != game.State.DRAW:
 		var leading: bool = index == game.lead
-		var lead_label := "设为领队" if id in game.carried else "带上并领队"
+		var lead_label := "设为领队" if key in game.carried else "带上并领队"
 		if leading:
 			lead_label = "当前领队"
 		elif member.hp <= 0:
 			lead_label = "体力耗尽"
-		var carried: bool = id in game.carried
-		var can_carry: bool = game.can_edit_carried(id) and (carried or game.carried.size() < Data.CARRY_LIMIT)
+		var carried: bool = key in game.carried
+		var can_carry: bool = game.can_edit_carried(key) and (carried or game.carried.size() < Data.CARRY_LIMIT)
 		var carry_label := "收回伙伴" if carried else ("带上伙伴" if can_carry else "队伍已满")
-		ui.button(Rect2(192, 564, 100, 35), lead_label, "lead", slot, true, "", game.can_set_lead(id))
+		ui.button(Rect2(192, 564, 100, 35), lead_label, "lead", slot, true, "", game.can_set_lead(key))
 		ui.button(Rect2(300, 564, 100, 35), carry_label, "carry_edit", 0, false, "", can_carry)
-		ui.button(Rect2(408, 564, 100, 35), "已觉醒" if member.awakened else "历练觉醒", "awaken", 0, false, "", Data.can_awaken(member))
-		ui.button(Rect2(516, 564, 100, 35), "升星觉醒", "open_fusion")
+		ui.button(Rect2(408, 564, 100, 35), "进化详情" if member.awakened else "觉醒进化", "open_evolution")
+		ui.button(Rect2(516, 564, 100, 35), "伙伴升星", "open_fusion")
 
 func awakening_status(member: Dictionary) -> String:
 	if member.awakened:
-		return "已觉醒 · 体力 +%d · 攻击 +%d" % [Data.AWAKEN_HP, Data.AWAKEN_POWER]
+		var rule := Data.Evolution.rule(member.id)
+		return "已进化 · 体力 +%d · 攻击 +%d" % [rule.hp, rule.attack]
 	if Data.can_awaken(member):
 		return "可觉醒"
 	return "觉醒条件  Lv.%d · 胜场 %d / %d" % [Data.AWAKEN_LEVEL, member.wins, Data.AWAKEN_WINS]
 
 func carried_party() -> void:
-	var fighting: bool = game.team_in_battle
 	ui.paper_sheet(FIELD_PARTY)
-	ui.write("战斗换人" if fighting else "随身队伍", Vector2(231, 154), 26, UI.TEXT, true)
-	ui.write("选择有体力的伙伴，换人会消耗一次行动。" if fighting else "随行 %d / %d" % [game.carried.size(), Data.CARRY_LIMIT], Vector2(232, 197), 15, UI.MUTED)
+	ui.write("战斗换人", Vector2(231, 154), 26, UI.TEXT, true)
+	ui.write("选择有体力的伙伴，换人会消耗一次行动。", Vector2(232, 197), 15, UI.MUTED)
 	ui.close_button(Rect2(930, 158, 116, 36))
 	var selected: int = clampi(game.carried_slot, 0, game.carried.size() - 1)
 	for i in range(game.carried.size()):
@@ -252,28 +263,25 @@ func carried_party() -> void:
 		var member: Dictionary = game.party[game.member_index(id)]
 		var rect := Rect2(231 + 167 * i, 241, 157, 230)
 		ui.panel(rect, UI.INSET if selected == i else UI.PANEL, UI.MINT if selected == i else UI.LINE)
-		portrait_surface(Rect2(rect.position + Vector2(6, 6), Vector2(145, 113)), UI.TYPE_PAPER[Data.creature(id).type])
-		ui.creature_portrait(id, rect.position + Vector2(78, 108), 1.37)
-		ui.write(Data.creature(id).name, rect.position + Vector2(10, 125), 17, UI.TEXT, true)
+		portrait_surface(Rect2(rect.position + Vector2(6, 6), Vector2(145, 113)), UI.TYPE_PAPER[Data.creature(member.id).type])
+		ui.creature_portrait(member.id, rect.position + Vector2(78, 108), 1.37, Color.WHITE, member.get("awakened", false))
+		ui.write(Data.member_name(member), rect.position + Vector2(10, 125), 17, UI.TEXT, true)
 		ui.write("Lv.%d · %d 星" % [member.level, member.stars], rect.position + Vector2(10, 155), 13, UI.MUTED)
 		ui.right("%d / %d" % [member.hp, Data.max_hp(member)], rect.end - Vector2(10, 75), 13)
 		ui.hp_bar(member, Rect2(rect.position + Vector2(10, 181), Vector2(137, 5)))
-		var caption := "当前出战" if fighting else "当前领队"
-		if id != game.active_member().id:
+		var caption := "当前出战"
+		if id != Data.member_key(game.active_member()):
 			caption = "体力耗尽" if member.hp <= 0 else ("已觉醒" if member.awakened else ("可觉醒" if Data.can_awaken(member) else "可出战"))
 		ui.write(caption, rect.position + Vector2(10, 194), 13, UI.GOLD)
 		ui.register(rect, "carried_select", i, selected == i)
-	if not fighting:
-		ui.button(Rect2(231, 521, 200, 35), "去图鉴编队", "team")
-	draw_carried_details(game.carried[selected], selected, fighting)
+	draw_carried_details(game.carried[selected], selected)
 
-func draw_carried_details(id: String, slot: int, fighting: bool) -> void:
+func draw_carried_details(id: String, slot: int) -> void:
 	var member: Dictionary = game.party[game.member_index(id)]
-	var spec := Data.creature(id)
 	var rect := Rect2(752, 219, 294, 338)
 	ui.panel(rect, UI.INSET, UI.LINE)
-	ui.write(spec.name, rect.position + Vector2(12, 9), 22, UI.TEXT, true)
-	ui.rarity_tag(id, Rect2(rect.end.x - 66, rect.position.y + 14, 54, 23))
+	ui.write(Data.member_name(member), rect.position + Vector2(12, 9), 20, UI.TEXT, true)
+	ui.rarity_tag(member.id, Rect2(rect.end.x - 66, rect.position.y + 14, 54, 23))
 	var xp := "已达最高等级" if member.level == Data.MAX_LEVEL else "经验 %d / %d" % [member.xp, Data.xp_goal(member.level)]
 	ui.write("Lv.%d · %d 星 · 强化 +%d" % [member.level, member.stars, member.rank], rect.position + Vector2(12, 48), 14, UI.TEXT, true)
 	ui.right("%d / %d" % [member.hp, Data.max_hp(member)], Vector2(rect.end.x - 12, rect.position.y + 48), 14)
@@ -284,70 +292,12 @@ func draw_carried_details(id: String, slot: int, fighting: bool) -> void:
 	ui.write("历练觉醒", rect.position + Vector2(12, 135), 17, UI.TEXT, true)
 	ui.write(awakening_status(member), rect.position + Vector2(12, 166), 13, UI.GOLD)
 	ui.write("出战取胜可获得经验与觉醒胜场。", rect.position + Vector2(12, 191), 13, UI.MUTED)
-	if not fighting:
-		ui.button(Rect2(rect.position + Vector2(12, 238), Vector2(86, 33)), "已觉醒" if member.awakened else "历练觉醒", "awaken", 0, false, "", Data.can_awaken(member))
-		ui.button(Rect2(rect.position + Vector2(104, 238), Vector2(86, 33)), "升星觉醒", "open_fusion")
-		ui.button(Rect2(rect.position + Vector2(196, 238), Vector2(86, 33)), "收回伙伴", "carry_edit", 0, false, "", game.can_edit_carried(id))
-	var label := "派上场" if fighting else "设为领队"
+	var label := "派上场"
 	if member.hp <= 0:
 		label = "体力耗尽"
-	elif id == game.active_member().id:
-		label = "当前出战" if fighting else "当前领队"
+	elif id == Data.member_key(game.active_member()):
+		label = "当前出战"
 	ui.button(Rect2(rect.position + Vector2(12, 286), Vector2(270, 37)), label, "switch", slot, true, game.pad.key("A", "Enter"), game.can_set_lead(id))
-
-func items() -> void:
-	var heading := "战斗背包" if game.bag_in_battle else "随身背包"
-	ui.paper_sheet(PACK)
-	ui.hud_plate(Rect2(280, 152, 720, 44))
-	ui.write(heading, Vector2(294, 159), 22, UI.BRIGHT, true)
-	ui.right("%d 铜币" % game.coins, Vector2(888, 164), 15, UI.ART_MUTED)
-	ui.close_button(Rect2(898, 159, 92, 29))
-	if not game.bag_in_battle:
-		for i in range(2):
-			ui.tab(Rect2(284 + i * 91, 210, 84, 32), ["道具", "饮食"][i], "item_page", i, game.item_page == i)
-	else:
-		ui.write("使用补给会消耗一次行动。", Vector2(285, 215), 14, UI.MUTED)
-	if not game.bag_in_battle:
-		ui.write("使用对象  " + Data.creature(game.item_target().id).name, Vector2(643, 214), 15, UI.TEXT, true)
-		ui.button(Rect2(913, 210, 38, 32), "←", "bag_target", -1, false, "", game.carried.size() > 1)
-		ui.button(Rect2(958, 210, 38, 32), "→", "bag_target", 1, false, "", game.carried.size() > 1)
-	var rows: Array = game.item_rows()
-	for i in range(rows.size()):
-		var id: String = rows[i]
-		var selected: bool = game.item_selection == i
-		var row := Rect2(284, 251 + i * 47, 336, 43)
-		if selected or ui.hovered(row):
-			ui.panel(row, UI.INSET, ui.frame_trim)
-			if selected:
-				ui.draw_rect(Rect2(row.position + Vector2(2, 7), Vector2(3, 29)), ui.frame_ink)
-		else:
-			ui.draw_rect(Rect2(row.position + Vector2(9, 42), Vector2(row.size.x - 18, 1)), Color(UI.LINE, 0.60))
-		var left := row.position.x + 11.0
-		if not game.pad.active:
-			ui.keycap(str(i + 1), Rect2(left, row.position.y + 10, 23, 22), UI.MUTED)
-			left += 32
-		item_icon(id, Rect2(left, row.position.y + 5, 32, 32))
-		ui.write(Data.ITEMS[id].name, Vector2(left + 42, row.position.y + 9), 16, UI.TEXT, true)
-		ui.right("×%d" % game.bag[id], row.position + Vector2(row.size.x - 12, 10), 15)
-		ui.register(row, "item_select", i, selected and not game.item_blocker(id, game.bag_in_battle).is_empty())
-	var member: Dictionary = game.item_target()
-	ui.write("%s · 体力 %d / %d" % [Data.creature(member.id).name, member.hp, Data.max_hp(member)], Vector2(285, 521), 15, UI.TEXT)
-	ui.hp_bar(member, Rect2(285, 548, 202, 5))
-	var index: int = clampi(game.item_selection, 0, rows.size() - 1)
-	var current: String = rows[index]
-	var item: Dictionary = Data.ITEMS[current]
-	ui.panel(Rect2(638, 251, 358, 310), UI.FIELD_PAPER, ui.frame_trim)
-	var badge := Rect2(652, 265, 83, 81)
-	ui.panel(badge, UI.INSET, UI.LINE)
-	item_icon(current, Rect2(662, 274, 64, 64))
-	ui.write(item.name, Vector2(752, 276), 22, UI.TEXT, true)
-	ui.write("持有 ×%d" % game.bag[current], Vector2(753, 312), 15, UI.MUTED)
-	ui.draw_rect(Rect2(652, 358, 330, 1), UI.LINE)
-	ui.text_block(item.desc, Vector2(652, 373), 326, 16)
-	var blocker: String = game.item_blocker(current, game.bag_in_battle)
-	if not blocker.is_empty():
-		ui.write(blocker, Vector2(652, 482), 15, UI.GOLD)
-	ui.button(Rect2(652, 509, 330, 37), "使用", "item", index, true, game.pad.key("A", "Enter"), blocker.is_empty())
 
 func item_icon(id: String, rect: Rect2) -> void:
 	var index := Data.FOOD_ITEMS.find(id)
@@ -410,7 +360,7 @@ func inn_register() -> void:
 	ui.paper_sheet(INN_REGISTER)
 	ui.staff_sprite("inn", Vector2(847, 249), 76)
 	ui.write("归档旅店", Vector2(889, 175), 26, UI.TEXT, true)
-	ui.write("栖禾  ·  住宿登记", Vector2(890, 217), 15, UI.MUTED)
+	ui.write("%s  ·  住宿登记" % Rooms.INNKEEPER, Vector2(890, 217), 15, UI.MUTED)
 	ui.draw_line(Vector2(825, 257), Vector2(1223, 257), UI.LINE)
 	ui.write("床铺", Vector2(826, 275), 18, UI.TEXT, true)
 	ui.write("恢复全队伙伴的体力", Vector2(935, 276), 17, UI.MUTED)
@@ -493,23 +443,6 @@ func surface_clear() -> void:
 	ui.write(game.note_reward, Vector2(324, 600), 16, UI.GOLD)
 	ui.close_button(Rect2(602, 611, 143, 38), "稍后再去")
 	ui.button(Rect2(757, 611, 199, 38), "进入里世界", "enter_inner_world", 0, true, game.pad.key("A", "Enter"))
-
-func waypoint() -> void:
-	var destinations: Array[String] = game.waypoint_destinations()
-	var height := 112.0 + maxi(1, destinations.size()) * 48.0
-	var rect := Rect2(405, floorf((UI.SCREEN.size.y - height) / 2.0), 470, height)
-	ui.paper_sheet(rect)
-	ui.write("传送点", rect.position + Vector2(22, 12), 27, UI.TEXT, true)
-	ui.write("当前位置 · " + World.LOCATIONS[game.location].name, rect.position + Vector2(22, 53), 16, UI.MUTED)
-	ui.close_button(Rect2(rect.end.x - 130, rect.position.y + 22, 108, 36), "返回")
-	ui.draw_line(rect.position + Vector2(22, 80), Vector2(rect.end.x - 22, rect.position.y + 80), UI.LINE)
-	if destinations.is_empty():
-		ui.write("已激活。找到并激活另一处传送点后，即可往返。", rect.position + Vector2(22, 109), 16, UI.TEXT)
-		return
-	for i in range(destinations.size()):
-		var name: String = World.LOCATIONS[destinations[i]].name
-		var position := rect.position + Vector2(22, 95 + i * 48)
-		ui.button(Rect2(position, Vector2(rect.size.x - 44, 40)), name, "waypoint_destination", i, i == 0)
 
 func pause(confirm_restart: bool) -> void:
 	var rect := Rect2(415, 164, 450, 392) if not confirm_restart else Rect2(415, 205, 450, 310)

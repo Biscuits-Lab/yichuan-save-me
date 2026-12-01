@@ -1,17 +1,19 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=14 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/indoor_grounds/chart_store.png" id="ground"]
 [ext_resource type="Script" path="res://scripts/tideward_map_element.gd" id="element"]
-[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/props/book_desk.png" id="art_book_desk"]
-[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/props/bookshelf.png" id="art_bookshelf"]
 [ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/props/crates.png" id="art_crates"]
 [ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/props/wall_stone.png" id="art_wall_stone"]
 
 [ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/indoor_grounds/doorways/archive_door.png" id="building_door"]
 [ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/indoor_grounds/furniture/map_drawers.png" id="furn_map_drawers"]
 [ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/indoor_grounds/furniture/chart_cart.png" id="furn_chart_cart"]
-[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/indoor_grounds/furniture/reading_desk.png" id="furn_reading_desk"]
 [ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/indoor_grounds/furniture/book_island.png" id="furn_book_island"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/indoor_grounds/texel-scale/book_desk_97x43.png" id="texel_book_desk_97x43"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/indoor_grounds/texel-scale/scroll_shelf_77x61.png" id="texel_scroll_shelf_77x61"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/indoor_grounds/texel-scale/scroll_shelf_81x62.png" id="texel_scroll_shelf_81x62"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/indoor_grounds/texel-scale/reading_desk_76x40.png" id="texel_reading_desk_76x40"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/indoor_grounds/texel-scale/wall_stone_64x45.png" id="texel_wall_stone_64x45"]
 
 [node name="ChartStore" type="Node2D"]
 texture_filter = 1
@@ -19,6 +21,7 @@ texture_filter = 1
 [node name="Ground" type="Sprite2D" parent="."]
 z_index = -4
 position = Vector2(-44, -32)
+scale = Vector2(0.5, 0.5)
 texture = ExtResource("ground")
 centered = false
 
@@ -40,50 +43,50 @@ y_sort_enabled = true
 [node name="ChartTable" type="Sprite2D" parent="Elements"]
 z_index = 1
 position = Vector2(244, 271)
-scale = Vector2(0.60625, 0.364408)
-texture = ExtResource("art_book_desk")
+scale = Vector2(1, 1.0000033)
+texture = ExtResource("texel_book_desk_97x43")
 centered = false
-offset = Vector2(-80, -118)
+offset = Vector2(-48.5, -43)
 script = ExtResource("element")
 passage = 2
 draw_order = 1
-footprints = Array[PackedVector2Array]([PackedVector2Array(-70.4, -43.906819, 70.4, -43.906819, 70.4, 2.744176, -70.4, 2.744176)])
+footprints = Array[PackedVector2Array]([PackedVector2Array(-42.68, -15.9999425, 42.68, -15.9999425, 42.68, 0.9999963, -42.68, 0.9999963)])
 
 [node name="ScrollShelfA" type="Sprite2D" parent="Elements"]
 z_index = 1
 position = Vector2(161, 159)
-scale = Vector2(0.506674, 0.38125)
-texture = ExtResource("art_bookshelf")
+scale = Vector2(0.9936075, 1)
+texture = ExtResource("texel_scroll_shelf_77x61")
 centered = false
-offset = Vector2(-75.5, -160)
+offset = Vector2(-38.5, -61)
 script = ExtResource("element")
 passage = 2
 draw_order = 1
-footprints = Array[PackedVector2Array]([PackedVector2Array(-65.99903, -36.721311, 65.99903, -36.721311, 65.99903, 2.622951, -65.99903, 2.622951)])
+footprints = Array[PackedVector2Array]([PackedVector2Array(-33.6551345, -14, 33.6551345, -14, 33.6551345, 1, -33.6551345, 1)])
 
 [node name="ScrollShelfB" type="Sprite2D" parent="Elements"]
 z_index = 1
 position = Vector2(373, 160)
-scale = Vector2(0.533323, 0.3875)
-texture = ExtResource("art_bookshelf")
+scale = Vector2(0.9942194, 1)
+texture = ExtResource("texel_scroll_shelf_81x62")
 centered = false
-offset = Vector2(-75.5, -160)
+offset = Vector2(-40.5, -62)
 script = ExtResource("element")
 passage = 2
 draw_order = 1
-footprints = Array[PackedVector2Array]([PackedVector2Array(-66.001254, -36.129032, 66.001254, -36.129032, 66.001254, 2.580645, -66.001254, 2.580645)])
+footprints = Array[PackedVector2Array]([PackedVector2Array(-35.4046462, -14, 35.4046462, -14, 35.4046462, 1, -35.4046462, 1)])
 
 [node name="ScrollShelfC" type="Sprite2D" parent="Elements"]
 z_index = 1
 position = Vector2(577, 164)
-scale = Vector2(0.533333, 0.3875)
-texture = ExtResource("art_bookshelf")
+scale = Vector2(0.9942381, 1)
+texture = ExtResource("texel_scroll_shelf_81x62")
 centered = false
-offset = Vector2(-75.5, -160)
+offset = Vector2(-40.5, -62)
 script = ExtResource("element")
 passage = 2
 draw_order = 1
-footprints = Array[PackedVector2Array]([PackedVector2Array(-66, -36.129032, 66, -36.129032, 66, 2.580645, -66, 2.580645)])
+footprints = Array[PackedVector2Array]([PackedVector2Array(-35.4039735, -14, 35.4039735, -14, 35.4039735, 1, -35.4039735, 1)])
 
 [node name="ChartCrates" type="Sprite2D" parent="Elements"]
 z_index = 1
@@ -100,124 +103,114 @@ footprints = Array[PackedVector2Array]([PackedVector2Array(-69.955368, -35.45485
 [node name="NorthWall1" type="Sprite2D" parent="Elements"]
 z_index = 1
 position = Vector2(85, 96)
-scale = Vector2(1, 1.73077)
-texture = ExtResource("art_wall_stone")
+texture = ExtResource("texel_wall_stone_64x45")
 centered = false
-offset = Vector2(-32, -26)
+offset = Vector2(-32, -45)
 script = ExtResource("element")
 passage = 2
 draw_order = 1
-footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -4.62222, 32, -4.62222, 32, 1.15556, -32, 1.15556)])
+footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -7.9999962, 32, -7.9999962, 32, 2.0000077, -32, 2.0000077)])
 
 [node name="NorthWall2" type="Sprite2D" parent="Elements"]
 z_index = 1
 position = Vector2(149, 96)
-scale = Vector2(1, 1.73077)
-texture = ExtResource("art_wall_stone")
+texture = ExtResource("texel_wall_stone_64x45")
 centered = false
-offset = Vector2(-32, -26)
+offset = Vector2(-32, -45)
 script = ExtResource("element")
 passage = 2
 draw_order = 1
-footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -4.62222, 32, -4.62222, 32, 1.15556, -32, 1.15556)])
+footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -7.9999962, 32, -7.9999962, 32, 2.0000077, -32, 2.0000077)])
 
 [node name="NorthWall3" type="Sprite2D" parent="Elements"]
 z_index = 1
 position = Vector2(213, 96)
-scale = Vector2(1, 1.73077)
-texture = ExtResource("art_wall_stone")
+texture = ExtResource("texel_wall_stone_64x45")
 centered = false
-offset = Vector2(-32, -26)
+offset = Vector2(-32, -45)
 script = ExtResource("element")
 passage = 2
 draw_order = 1
-footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -4.62222, 32, -4.62222, 32, 1.15556, -32, 1.15556)])
+footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -7.9999962, 32, -7.9999962, 32, 2.0000077, -32, 2.0000077)])
 
 [node name="NorthWall4" type="Sprite2D" parent="Elements"]
 z_index = 1
 position = Vector2(277, 96)
-scale = Vector2(1, 1.73077)
-texture = ExtResource("art_wall_stone")
+texture = ExtResource("texel_wall_stone_64x45")
 centered = false
-offset = Vector2(-32, -26)
+offset = Vector2(-32, -45)
 script = ExtResource("element")
 passage = 2
 draw_order = 1
-footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -4.62222, 32, -4.62222, 32, 1.15556, -32, 1.15556)])
+footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -7.9999962, 32, -7.9999962, 32, 2.0000077, -32, 2.0000077)])
 
 [node name="NorthWall5" type="Sprite2D" parent="Elements"]
 z_index = 1
 position = Vector2(341, 96)
-scale = Vector2(1, 1.73077)
-texture = ExtResource("art_wall_stone")
+texture = ExtResource("texel_wall_stone_64x45")
 centered = false
-offset = Vector2(-32, -26)
+offset = Vector2(-32, -45)
 script = ExtResource("element")
 passage = 2
 draw_order = 1
-footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -4.62222, 32, -4.62222, 32, 1.15556, -32, 1.15556)])
+footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -7.9999962, 32, -7.9999962, 32, 2.0000077, -32, 2.0000077)])
 
 [node name="NorthWall6" type="Sprite2D" parent="Elements"]
 z_index = 1
 position = Vector2(405, 96)
-scale = Vector2(1, 1.73077)
-texture = ExtResource("art_wall_stone")
+texture = ExtResource("texel_wall_stone_64x45")
 centered = false
-offset = Vector2(-32, -26)
+offset = Vector2(-32, -45)
 script = ExtResource("element")
 passage = 2
 draw_order = 1
-footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -4.62222, 32, -4.62222, 32, 1.15556, -32, 1.15556)])
+footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -7.9999962, 32, -7.9999962, 32, 2.0000077, -32, 2.0000077)])
 
 [node name="NorthWall7" type="Sprite2D" parent="Elements"]
 z_index = 1
 position = Vector2(469, 96)
-scale = Vector2(1, 1.73077)
-texture = ExtResource("art_wall_stone")
+texture = ExtResource("texel_wall_stone_64x45")
 centered = false
-offset = Vector2(-32, -26)
+offset = Vector2(-32, -45)
 script = ExtResource("element")
 passage = 2
 draw_order = 1
-footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -4.62222, 32, -4.62222, 32, 1.15556, -32, 1.15556)])
+footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -7.9999962, 32, -7.9999962, 32, 2.0000077, -32, 2.0000077)])
 
 [node name="NorthWall8" type="Sprite2D" parent="Elements"]
 z_index = 1
 position = Vector2(533, 96)
-scale = Vector2(1, 1.73077)
-texture = ExtResource("art_wall_stone")
+texture = ExtResource("texel_wall_stone_64x45")
 centered = false
-offset = Vector2(-32, -26)
+offset = Vector2(-32, -45)
 script = ExtResource("element")
 passage = 2
 draw_order = 1
-footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -4.62222, 32, -4.62222, 32, 1.15556, -32, 1.15556)])
+footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -7.9999962, 32, -7.9999962, 32, 2.0000077, -32, 2.0000077)])
 
 [node name="NorthWall9" type="Sprite2D" parent="Elements"]
 z_index = 1
 position = Vector2(597, 96)
-scale = Vector2(1, 1.73077)
-texture = ExtResource("art_wall_stone")
+texture = ExtResource("texel_wall_stone_64x45")
 centered = false
-offset = Vector2(-32, -26)
+offset = Vector2(-32, -45)
 script = ExtResource("element")
 passage = 2
 draw_order = 1
-footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -4.62222, 32, -4.62222, 32, 1.15556, -32, 1.15556)])
+footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -7.9999962, 32, -7.9999962, 32, 2.0000077, -32, 2.0000077)])
 
 [node name="NorthWall10" type="Sprite2D" parent="Elements"]
 z_index = 1
 position = Vector2(655.5, 96)
-scale = Vector2(1, 1.73077)
-texture = ExtResource("art_wall_stone")
+texture = ExtResource("texel_wall_stone_64x45")
 centered = false
-offset = Vector2(-26.5, -26)
+offset = Vector2(-26.5, -45)
 region_enabled = true
-region_rect = Rect2(0, 0, 53, 26)
+region_rect = Rect2(0, 0, 53, 45)
 script = ExtResource("element")
 passage = 2
 draw_order = 1
-footprints = Array[PackedVector2Array]([PackedVector2Array(-26.5, -4.62222, 26.5, -4.62222, 26.5, 1.15556, -26.5, 1.15556)])
+footprints = Array[PackedVector2Array]([PackedVector2Array(-26.5, -7.9999962, 26.5, -7.9999962, 26.5, 2.0000077, -26.5, 2.0000077)])
 
 [node name="WestWall1" type="Sprite2D" parent="Elements"]
 z_index = 1
@@ -518,38 +511,35 @@ footprints = Array[PackedVector2Array]([PackedVector2Array(-116, -10, -77, -10, 
 [node name="EastWingNorth1" type="Sprite2D" parent="Elements"]
 z_index = 1
 position = Vector2(714, 96)
-scale = Vector2(1, 1.73077)
-texture = ExtResource("art_wall_stone")
+texture = ExtResource("texel_wall_stone_64x45")
 centered = false
-offset = Vector2(-32, -26)
+offset = Vector2(-32, -45)
 script = ExtResource("element")
 passage = 2
 draw_order = 1
-footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -4.62222, 32, -4.62222, 32, 1.15556, -32, 1.15556)])
+footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -7.9999962, 32, -7.9999962, 32, 2.0000077, -32, 2.0000077)])
 
 [node name="EastWingNorth2" type="Sprite2D" parent="Elements"]
 z_index = 1
 position = Vector2(778, 96)
-scale = Vector2(1, 1.73077)
-texture = ExtResource("art_wall_stone")
+texture = ExtResource("texel_wall_stone_64x45")
 centered = false
-offset = Vector2(-32, -26)
+offset = Vector2(-32, -45)
 script = ExtResource("element")
 passage = 2
 draw_order = 1
-footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -4.62222, 32, -4.62222, 32, 1.15556, -32, 1.15556)])
+footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -7.9999962, 32, -7.9999962, 32, 2.0000077, -32, 2.0000077)])
 
 [node name="EastWingNorth3" type="Sprite2D" parent="Elements"]
 z_index = 1
 position = Vector2(842, 96)
-scale = Vector2(1, 1.73077)
-texture = ExtResource("art_wall_stone")
+texture = ExtResource("texel_wall_stone_64x45")
 centered = false
-offset = Vector2(-32, -26)
+offset = Vector2(-32, -45)
 script = ExtResource("element")
 passage = 2
 draw_order = 1
-footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -4.62222, 32, -4.62222, 32, 1.15556, -32, 1.15556)])
+footprints = Array[PackedVector2Array]([PackedVector2Array(-32, -7.9999962, 32, -7.9999962, 32, 2.0000077, -32, 2.0000077)])
 
 [node name="EastWingSouth1" type="Sprite2D" parent="Elements"]
 z_index = 1
@@ -614,13 +604,13 @@ draw_order = 1
 [node name="DispatchDesk" type="Sprite2D" parent="Elements"]
 z_index = 1
 position = Vector2(187, 378)
-scale = Vector2(0.431818, 0.208334)
-texture = ExtResource("furn_reading_desk")
+scale = Vector2(1, 1.0000032)
+texture = ExtResource("texel_reading_desk_76x40")
 centered = false
-offset = Vector2(-88, -185.28)
+offset = Vector2(-38, -38.6)
 script = ExtResource("element")
 passage = 2
-footprints = Array[PackedVector2Array]([PackedVector2Array(-77.439951, -76.799917, 77.439951, -76.799917, 77.439951, 4.799995, -77.439951, 4.799995)])
+footprints = Array[PackedVector2Array]([PackedVector2Array(-33.4399788, -15.9999827, 33.4399788, -15.9999827, 33.4399788, 0.999999, -33.4399788, 0.999999)])
 draw_order = 1
 
 [node name="PlanIsland" type="Sprite2D" parent="Elements"]

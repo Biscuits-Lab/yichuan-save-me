@@ -1,0 +1,227 @@
+{
+  "name": "《未刊之路》玩家柴犬主角斜向行走",
+  "date": "2026-12-01",
+  "generator": "OpenAI ImageGen",
+  "transparent_background": true,
+  "model_reference": {
+    "path": "assets/generated/dungeon/hero.png",
+    "sha256": "5f62f1dce86fd519937d8a4be1e8171bd4588d061c4784a6811640642c32802c",
+    "cell_px": [
+      313,
+      313
+    ],
+    "rows": [
+      "right",
+      "back",
+      "left",
+      "front"
+    ]
+  },
+  "atlas": {
+    "path": "assets/generated/tideward/hero-diagonal-walk.png",
+    "sha256": "a774ca579a14d7fedd1e9d2a4b5c5936dc6c6383d1b828b516584d47b3e7525c",
+    "size_px": [
+      1252,
+      1252
+    ],
+    "grid": [
+      4,
+      4
+    ],
+    "cell_px": [
+      313,
+      313
+    ],
+    "columns": [
+      "双脚着地，也是停步帧",
+      "第一脚迈出",
+      "换重心、收脚",
+      "另一脚迈出"
+    ]
+  },
+  "runtime": {
+    "combined_size_px": [
+      148,
+      296
+    ],
+    "cell_px": [
+      37,
+      37
+    ],
+    "foot_anchor_px": [
+      19,
+      34
+    ],
+    "opaque_foot_row_zero_based": 33,
+    "distance_per_key_world_px": 14,
+    "playback": "移动时按实走距离推进四帧，松键保持刚走的方向，回到第 0 列。"
+  },
+  "assembly": "四个方向分别生成原画。每行取四格母稿的左上、右上、左下三姿势，第四格使用单独补绘的反脚。两个前斜方向共用各自的正斜面头部原画，并跟随各关键姿势的颈线配准。保留四正向原图。",
+  "rebuild": "python tools/build_tideward_hero_diagonal_atlas.py",
+  "directions": [
+    {
+      "direction": "up-left",
+      "label": "左上",
+      "atlas_row": 0,
+      "runtime_row": 4,
+      "paint": {
+        "walk": {
+          "file": "keys/up-left-walk.png",
+          "size": [
+            1254,
+            1254
+          ],
+          "sha256": "54d0d53b0a0700122343a9ad5a53014cdebf152e7e70de9b36a953b7c2952c48",
+          "references": [
+            "hero.png:back:0,1",
+            "hero.png:left:0,1",
+            "hero.png:full"
+          ],
+          "prompt": "Use case: precise-object-edit. Paint a production four-key WALK cycle for the EXISTING Shiba Inu playable field hero in the 2D pixel RPG The Unprinted Road / 未刊之路. Reference images A and B are two neighboring canonical camera angles of this exact dog; they establish the immutable costume, face, original limb lengths and palette. Reference C is the complete canonical turnaround and existing stride rhythm. Paint the NEW in-between camera angle specified below, not two different views. Match the original exaggerated chibi proportions and compact silhouette tightly: same large orange Shiba head (about half the body), small upright triangular ears with pale insides, short cream muzzle and stern little ink-black eyes, short legs, cream-tipped curled tail, deep navy wrap tunic with gold trim, knotted rope belt, red neckerchief and golden tan woven backpack. Same grounded, warm pixel-painted handheld RPG sprite with crisp deep blue-black outlines, carefully clustered colors, no smooth 3D gradient, no realistic fur. All four cells have exactly this one facing and hold the same scale and head size. Slight top-down original camera; choose a true 45-degree three-quarter view. Do not tilt the sheet or rotate a flat standing sprite. Croppable clean genuinely transparent RGBA, no painted ground, cast/contact shadow, horizon, glow, plate, captions, numbers, arrows, labels or interface. Square 2 by 2 sheet, one entire isolated figure per quadrant. Leave a wide transparent gutter in every cell, including above ear tips and below both feet. Four sequential keys in reading order: TOP LEFT quiet double-support neutral, both boots resting visibly under hips, this exact pose will also be shown at a stop; TOP RIGHT stride A, the first boot reaches and the opposite forepaw swings, rear boot lifts; BOTTOM LEFT second passing / weight-transfer, a modest distinct bent-knee passing pose with a small bob, neither a duplicate neutral nor a second stop; BOTTOM RIGHT stride B with the other boot clearly leading and reversed arm swing. Mirror the limb sequence only; the torso never changes heading. A short natural walk with readable opposing steps at 32 pixels tall; keep the feet on a common floor level, steady center of mass, backpack attached to the upper back, slight scarf and tail follow-through. No new clothing, weapons, friends, props or extra appendages.\nThe direction for EVERY frame on this sheet is NORTHWEST, moving diagonally AWAY from the camera toward the UPPER LEFT corner of the screen. Rear-left three-quarter turn, exactly halfway between the two references. In every panel the orange nape and the back face of the tan woven backpack dominate, but the backpack and shoulders are visibly foreshortened, with its plane angled toward screen right; a small slice of the animal's left-facing cheek may peek along the LEFT head edge. Feet, hips and ears also aim toward upper left. Show asymmetry in the ears and alternate glimpses of one trailing boot sole. The frontal V of the scarf and the forward belt bow are hidden from this rear camera; the red neck band and tied ends are visible. Do not show a frontal pair of eyes."
+        },
+        "opposite-contact": {
+          "file": "keys/up-left-opposite-contact.png",
+          "size": [
+            1254,
+            1254
+          ],
+          "sha256": "fa01153b9581260d75d8d41008b7b6be519fedd5b506a0b206e08179a5d97819",
+          "references": [
+            "up-left-walk.png:top-right"
+          ],
+          "prompt": "Use case: precise-object-edit. Make the OPPOSITE FOOT CONTACT animation key from the attached exact 3/4 rear, top-down Shiba field-player sprite. Output ONE full-body figure only with wide clean fully transparent RGBA margins. The attached drawing already has the correct head, camera, body, proportions, orange fur, navy-and-gold tunic, tan backpack, cream-tipped curled tail, red scarf and light. Keep the dog walking away towards the upper LEFT; leave the orientation and upper head silhouette exactly as shown. The purpose of this edit is to clearly change which rear boot shows its underside. In the reference the big BROWN SOLE is under the RIGHT half of the picture. Draw the reverse weight shift: the prominent, raised, viewer-facing BROWN SOLE now belongs visibly to the boot on the LEFT side of the picture, to the LEFT of the vertical midline between the hips. The RIGHT boot is the other boot planted FORWARD into the scene, seen higher, smaller and mainly from above or its outer side. The two boots are separated and both attached in the correct hip sockets. Reverse the two forepaw positions as well: the forearm that was extended in the reference becomes the shorter tucked arm, the previously tucked arm now swings. This is the second half of a natural walk; keep the body upright and nearly at the same height, no kick or running leap. Keep the backpack, head and curled tail on the SAME screen side and SAME angle as the reference. NEVER flip the whole picture. Sharply painted chunky pixel clusters, saturated original colors and dark outlines, highly legible feet at 32px in game. No backdrop, ground, shadow, glow, letters, notes, grid or other figures."
+        }
+      }
+    },
+    {
+      "direction": "down-left",
+      "label": "左下",
+      "atlas_row": 1,
+      "runtime_row": 5,
+      "paint": {
+        "walk": {
+          "file": "keys/down-left-walk.png",
+          "size": [
+            1254,
+            1254
+          ],
+          "sha256": "dd13ff766263c8de8d1ad40b754ae2afede248ccca4da26351f605b15d97424f",
+          "references": [
+            "hero.png:front:0,1",
+            "hero.png:left:0,1",
+            "hero.png:full"
+          ],
+          "prompt": "Use case: precise-object-edit. Paint a production four-key WALK cycle for the EXISTING Shiba Inu playable field hero in the 2D pixel RPG The Unprinted Road / 未刊之路. Reference images A and B are two neighboring canonical camera angles of this exact dog; they establish the immutable costume, face, original limb lengths and palette. Reference C is the complete canonical turnaround and existing stride rhythm. Paint the NEW in-between camera angle specified below, not two different views. Match the original exaggerated chibi proportions and compact silhouette tightly: same large orange Shiba head (about half the body), small upright triangular ears with pale insides, short cream muzzle and stern little ink-black eyes, short legs, cream-tipped curled tail, deep navy wrap tunic with gold trim, knotted rope belt, red neckerchief and golden tan woven backpack. Same grounded, warm pixel-painted handheld RPG sprite with crisp deep blue-black outlines, carefully clustered colors, no smooth 3D gradient, no realistic fur. All four cells have exactly this one facing and hold the same scale and head size. Slight top-down original camera; choose a true 45-degree three-quarter view. Do not tilt the sheet or rotate a flat standing sprite. Croppable clean genuinely transparent RGBA, no painted ground, cast/contact shadow, horizon, glow, plate, captions, numbers, arrows, labels or interface. Square 2 by 2 sheet, one entire isolated figure per quadrant. Leave a wide transparent gutter in every cell, including above ear tips and below both feet. Four sequential keys in reading order: TOP LEFT quiet double-support neutral, both boots resting visibly under hips, this exact pose will also be shown at a stop; TOP RIGHT stride A, the first boot reaches and the opposite forepaw swings, rear boot lifts; BOTTOM LEFT second passing / weight-transfer, a modest distinct bent-knee passing pose with a small bob, neither a duplicate neutral nor a second stop; BOTTOM RIGHT stride B with the other boot clearly leading and reversed arm swing. Mirror the limb sequence only; the torso never changes heading. A short natural walk with readable opposing steps at 32 pixels tall; keep the feet on a common floor level, steady center of mass, backpack attached to the upper back, slight scarf and tail follow-through. No new clothing, weapons, friends, props or extra appendages.\nThe direction for EVERY frame on this sheet is SOUTHWEST, moving diagonally TOWARD the camera toward the LOWER LEFT corner of the screen. Front-left three-quarter turn, exactly halfway between the frontal and left-facing references. Both head and shoulders face the lower-left; the black nose sits clearly to the LEFT of the head's center with a broad visible cream muzzle, one near dark eye is prominent, the far eye foreshortened but present. Red front neckerchief triangle and belt knot show, woven pack only peeks behind the screen-right outline. Near stepping boot travels forward down-left, visually lower and slightly larger than the back boot. Facing must never drift into full sideways profile or square-on front."
+        },
+        "opposite-contact": {
+          "file": "keys/down-left-opposite-contact.png",
+          "size": [
+            1152,
+            1366
+          ],
+          "sha256": "9300729b09573b90666b7e302d773f2a20138561d5136d56cc5581101874ac99",
+          "references": [
+            "down-left-walk.png:top-right",
+            "hero.png:front:0,1"
+          ],
+          "prompt": "Use case: precise-object-edit. A single opposite WALK CONTACT key for a two-legged Shiba hero. Treat reference 1 as an animation cel to edit. Return the very same compact dog, angle, large head, costume, pack, outline widths, palette and light. The orange head, ears, angled eyes, muzzle facing screen LEFT, neckerchief and backpack must appear fixed to the same locations and silhouette on the same 3/4-facing body. Make the NEXT, OPPOSITE foot reach. The artist's key in reference 1 has the prominent lowest cream boot on the LEFT side of the vertical belt knot axis; this new key must have the large lowest cream boot clearly on the RIGHT side of that axis. CRITICAL screen-space construction: draw a long reaching trouser leg directly below the jacket on SCREEN RIGHT, a big cream paw exposing the dark brown toe/sole on the RIGHT end of the image; its bottom is the lowest point. Draw a short receding leg on SCREEN LEFT, its small boot higher and behind. Opposite arm swing: the arm above the new long leg swings back and the opposite arm swings forward. Keep a grounded relaxed walking stride matching the other frame, modest head/hip shift, not a sprint or jump, absolutely no big changes to head, scarf, tail or pack. Do not horizontally flip the dog. Reference 2 is its approved matching frontal color and identity. One complete character cel on genuine transparent background, isolated, no cast ground shadows, no guide lines, no text, all ears/boots inside with comfortable margin. Keep the wide fabric cuffs and cream paws faithful to reference."
+        },
+        "head": {
+          "file": "keys/down-left-head.png",
+          "size": [
+            1312,
+            1199
+          ],
+          "sha256": "8429c021a14abf799943292e8ce031bf244f2fb4217a0f9a5452459e0d898ec3",
+          "references": [
+            "hero.png:front:0,1",
+            "down-left-walk.png:top-right"
+          ],
+          "prompt": "Use case: precise-object-edit. A cel for a layered 2D Shiba RPG walk cycle, extracted HEAD ONLY, on truly transparent RGBA, one head, exactly two ears and two eyes and one nose. Reference A is the original approved frontal expression and colors; B shows the existing coat and character. Paint the same frontal head turning just 25 to 30 degrees toward screen LEFT, with its gaze still coming TOWARD THE VIEWER. Camera is mainly in front, gently above. The original project's cardinal side art already has a strong near-profile; this new in-between head must have an unmistakably near-frontal silhouette. The left and right sides of the cheek contours must both be clearly visible all the way below the eyes. Insert the black nose well INSIDE the continuous cream mask, at about 36–39% of the full head width from the leftmost fur (center is 50%). Leave a large visible section of warm cream cheek between the nose and the outline on screen LEFT. Draw two separate black eyes at either side of the nose, both visible, near eye on screen RIGHT larger and more open, far eye on screen LEFT at about 65–75% of its width; two distinct cream eyebrow lozenges and pale inner ears. No visible human-like eye whites. Big orange Shiba head, short wide muzzle with flat dark nose and stern lovable low brows, crisp deep navy pixel-game outline and warm cream cheeks. Keep the same stubby round chibi head with clean few-color clusters, silhouette and source proportions, not a realistic dog. Match the thick lower cheek outline, complete chin with clean continuous outside contour, stop at the underside of the chin. No torso, scarf, shoulders, body, neckerchief, collar, feet, cast shadow or debris anywhere. All hair/ears in frame with generous clear margin. It will be anchored onto the already drawn body with the real red scarf below, so show only its whole isolated head. Output only the single head sprite, no sheet, lettering, comparisons or accessories."
+        }
+      }
+    },
+    {
+      "direction": "up-right",
+      "label": "右上",
+      "atlas_row": 2,
+      "runtime_row": 6,
+      "paint": {
+        "walk": {
+          "file": "keys/up-right-walk.png",
+          "size": [
+            1254,
+            1254
+          ],
+          "sha256": "aa211ef23683adb7e78b881c76a1ae6f901810bc4599bd0535163ac8d0be2025",
+          "references": [
+            "hero.png:back:0,1",
+            "hero.png:right:0,1",
+            "hero.png:full"
+          ],
+          "prompt": "Use case: precise-object-edit. Paint a production four-key WALK cycle for the EXISTING Shiba Inu playable field hero in the 2D pixel RPG The Unprinted Road / 未刊之路. Reference images A and B are two neighboring canonical camera angles of this exact dog; they establish the immutable costume, face, original limb lengths and palette. Reference C is the complete canonical turnaround and existing stride rhythm. Paint the NEW in-between camera angle specified below, not two different views. Match the original exaggerated chibi proportions and compact silhouette tightly: same large orange Shiba head (about half the body), small upright triangular ears with pale insides, short cream muzzle and stern little ink-black eyes, short legs, cream-tipped curled tail, deep navy wrap tunic with gold trim, knotted rope belt, red neckerchief and golden tan woven backpack. Same grounded, warm pixel-painted handheld RPG sprite with crisp deep blue-black outlines, carefully clustered colors, no smooth 3D gradient, no realistic fur. All four cells have exactly this one facing and hold the same scale and head size. Slight top-down original camera; choose a true 45-degree three-quarter view. Do not tilt the sheet or rotate a flat standing sprite. Croppable clean genuinely transparent RGBA, no painted ground, cast/contact shadow, horizon, glow, plate, captions, numbers, arrows, labels or interface. Square 2 by 2 sheet, one entire isolated figure per quadrant. Leave a wide transparent gutter in every cell, including above ear tips and below both feet. Four sequential keys in reading order: TOP LEFT quiet double-support neutral, both boots resting visibly under hips, this exact pose will also be shown at a stop; TOP RIGHT stride A, the first boot reaches and the opposite forepaw swings, rear boot lifts; BOTTOM LEFT second passing / weight-transfer, a modest distinct bent-knee passing pose with a small bob, neither a duplicate neutral nor a second stop; BOTTOM RIGHT stride B with the other boot clearly leading and reversed arm swing. Mirror the limb sequence only; the torso never changes heading. A short natural walk with readable opposing steps at 32 pixels tall; keep the feet on a common floor level, steady center of mass, backpack attached to the upper back, slight scarf and tail follow-through. No new clothing, weapons, friends, props or extra appendages.\nThe direction for EVERY frame on this sheet is NORTHEAST, moving diagonally AWAY from the camera toward the UPPER RIGHT corner of the screen. Rear-right three-quarter turn, exactly halfway between the two references. In every panel the broad orange nape and the back face of the tan woven backpack dominate, the backpack edges and shoulders are visibly foreshortened, the basket plane angled toward screen left; a small slice of right-facing cream cheek may peek at the RIGHT edge of the head. Both feet, hips and ears aim to upper right. The nearer shoulder, offset curled tail and alternating rear boot soles make the away direction unambiguous. The frontal triangle of the neckerchief and belt bow are hidden from this rear camera. No frontal pair of eyes."
+        },
+        "opposite-contact": {
+          "file": "keys/up-right-opposite-contact.png",
+          "size": [
+            1254,
+            1254
+          ],
+          "sha256": "a8f1fdf03a4e3d5fb193483fa23c3314e0cfce5934916341fa756023d9e7b454",
+          "references": [
+            "up-right-walk.png:top-right"
+          ],
+          "prompt": "Use case: precise-object-edit. Make the OPPOSITE FOOT CONTACT animation key from the attached exact 3/4 rear, top-down Shiba field-player sprite. Output ONE full-body figure only with wide clean fully transparent RGBA margins. The attached drawing already has the correct head, camera, body, proportions, orange fur, navy-and-gold tunic, tan backpack, cream-tipped curled tail, red scarf and light. Keep the dog walking away towards the upper RIGHT; leave the orientation and upper head silhouette exactly as shown. The purpose of this edit is to clearly change which rear boot shows its underside. In the reference the big BROWN SOLE is under the LEFT half of the picture. Draw the reverse weight shift: the prominent, raised, viewer-facing BROWN SOLE now belongs visibly to the boot on the RIGHT side of the picture, to the RIGHT of the vertical midline between the hips. The LEFT boot is the other boot planted FORWARD into the scene, seen higher, smaller and mainly from above or its outer side. The two boots are separated and both attached in the correct hip sockets. Reverse the two forepaw positions as well: the forearm that was extended in the reference becomes the shorter tucked arm, the previously tucked arm now swings. This is the second half of a natural walk; keep the body upright and nearly at the same height, no kick or running leap. Keep the backpack, head and curled tail on the SAME screen side and SAME angle as the reference. NEVER flip the whole picture. Sharply painted chunky pixel clusters, saturated original colors and dark outlines, highly legible feet at 32px in game. No backdrop, ground, shadow, glow, letters, notes, grid or other figures."
+        }
+      }
+    },
+    {
+      "direction": "down-right",
+      "label": "右下",
+      "atlas_row": 3,
+      "runtime_row": 7,
+      "paint": {
+        "walk": {
+          "file": "keys/down-right-walk.png",
+          "size": [
+            1254,
+            1254
+          ],
+          "sha256": "2cae0c4393dc1c4416fbfe6b9ea22de75bbf63053516b1a48147b11910e514c6",
+          "references": [
+            "hero.png:front:0,1",
+            "hero.png:right:0,1",
+            "hero.png:full"
+          ],
+          "prompt": "Use case: precise-object-edit. Paint a production four-key WALK cycle for the EXISTING Shiba Inu playable field hero in the 2D pixel RPG The Unprinted Road / 未刊之路. Reference images A and B are two neighboring canonical camera angles of this exact dog; they establish the immutable costume, face, original limb lengths and palette. Reference C is the complete canonical turnaround and existing stride rhythm. Paint the NEW in-between camera angle specified below, not two different views. Match the original exaggerated chibi proportions and compact silhouette tightly: same large orange Shiba head (about half the body), small upright triangular ears with pale insides, short cream muzzle and stern little ink-black eyes, short legs, cream-tipped curled tail, deep navy wrap tunic with gold trim, knotted rope belt, red neckerchief and golden tan woven backpack. Same grounded, warm pixel-painted handheld RPG sprite with crisp deep blue-black outlines, carefully clustered colors, no smooth 3D gradient, no realistic fur. All four cells have exactly this one facing and hold the same scale and head size. Slight top-down original camera; choose a true 45-degree three-quarter view. Do not tilt the sheet or rotate a flat standing sprite. Croppable clean genuinely transparent RGBA, no painted ground, cast/contact shadow, horizon, glow, plate, captions, numbers, arrows, labels or interface. Square 2 by 2 sheet, one entire isolated figure per quadrant. Leave a wide transparent gutter in every cell, including above ear tips and below both feet. Four sequential keys in reading order: TOP LEFT quiet double-support neutral, both boots resting visibly under hips, this exact pose will also be shown at a stop; TOP RIGHT stride A, the first boot reaches and the opposite forepaw swings, rear boot lifts; BOTTOM LEFT second passing / weight-transfer, a modest distinct bent-knee passing pose with a small bob, neither a duplicate neutral nor a second stop; BOTTOM RIGHT stride B with the other boot clearly leading and reversed arm swing. Mirror the limb sequence only; the torso never changes heading. A short natural walk with readable opposing steps at 32 pixels tall; keep the feet on a common floor level, steady center of mass, backpack attached to the upper back, slight scarf and tail follow-through. No new clothing, weapons, friends, props or extra appendages.\nThe direction for EVERY frame on this sheet is SOUTHEAST, moving diagonally TOWARD the camera toward the LOWER RIGHT corner of the screen. Front-right three-quarter turn, exactly halfway between the front and right-facing references. The black nose clearly sits RIGHT of head center, cream muzzle turns toward the lower right; show the near eye full and the far eye more narrowly. The near shoulder and nearer boot are larger, scarf triangle and belt knot visible; woven pack just peeks on the screen-left rear outline. Keep the same southeast three-quarter view in all four panels. Both feet and hips walk toward the lower right, with the advancing boot lower than the rear boot."
+        },
+        "opposite-contact": {
+          "file": "keys/down-right-opposite-contact.png",
+          "size": [
+            1158,
+            1359
+          ],
+          "sha256": "4f763fe0230d99adee695aef16baac00309272bd77befbe98be6d246cbc50cd0",
+          "references": [
+            "down-right-walk.png:top-right",
+            "hero.png:front:0,1"
+          ],
+          "prompt": "Use case: precise-object-edit. A single opposite WALK CONTACT key for a two-legged Shiba hero. Treat reference 1 as an animation cel to edit. Return the very same compact dog, angle, large head, costume, pack, outline widths, palette and light. The orange head, ears, angled eyes, muzzle facing screen RIGHT, neckerchief and backpack must appear fixed to the same locations and silhouette on the same 3/4-facing body. Make the NEXT, OPPOSITE foot reach. The artist's key in reference 1 has the prominent lowest cream boot on the RIGHT side of the vertical belt knot axis; this new key must have the large lowest cream boot clearly on the LEFT side of that axis. CRITICAL screen-space construction: draw a long reaching trouser leg directly below the jacket on SCREEN LEFT, a big cream paw exposing the dark brown toe/sole on the LEFT end of the image; its bottom is the lowest point. Draw a short receding leg on SCREEN RIGHT, its small boot higher and behind. Opposite arm swing: the arm above the new long leg swings back and the opposite arm swings forward. Keep a grounded relaxed walking stride matching the other frame, modest head/hip shift, not a sprint or jump, absolutely no big changes to head, scarf, tail or pack. Do not horizontally flip the dog. Reference 2 is its approved matching frontal color and identity. One complete character cel on genuine transparent background, isolated, no cast ground shadows, no guide lines, no text, all ears/boots inside with comfortable margin. Keep the wide fabric cuffs and cream paws faithful to reference."
+        },
+        "head": {
+          "file": "keys/down-right-head.png",
+          "size": [
+            1312,
+            1199
+          ],
+          "sha256": "6e74df650e1001b75077c2ac472ec71aeccac89fd54fb9c7b1a19f7cccd48fa1",
+          "references": [
+            "hero.png:front:0,1",
+            "down-right-walk.png:top-right"
+          ],
+          "prompt": "Use case: precise-object-edit. A cel for a layered 2D Shiba RPG walk cycle, extracted HEAD ONLY, on truly transparent RGBA, one head, exactly two ears and two eyes and one nose. Reference A is the original approved frontal expression and colors; B shows the existing coat and character. Paint the same frontal head turning just 25 to 30 degrees toward screen RIGHT, with its gaze still coming TOWARD THE VIEWER. Camera is mainly in front, gently above. The original project's cardinal side art already has a strong near-profile; this new in-between head must have an unmistakably near-frontal silhouette. The left and right sides of the cheek contours must both be clearly visible all the way below the eyes. Insert the black nose well INSIDE the continuous cream mask, at about 61–64% of the full head width from the leftmost fur (center is 50%). Leave a large visible section of warm cream cheek between the nose and the outline on screen RIGHT. Draw two separate black eyes at either side of the nose, both visible, near eye on screen LEFT larger and more open, far eye on screen RIGHT at about 65–75% of its width; two distinct cream eyebrow lozenges and pale inner ears. No visible human-like eye whites. Big orange Shiba head, short wide muzzle with flat dark nose and stern lovable low brows, crisp deep navy pixel-game outline and warm cream cheeks. Keep the same stubby round chibi head with clean few-color clusters, silhouette and source proportions, not a realistic dog. Match the thick lower cheek outline, complete chin with clean continuous outside contour, stop at the underside of the chin. No torso, scarf, shoulders, body, neckerchief, collar, feet, cast shadow or debris anywhere. All hair/ears in frame with generous clear margin. It will be anchored onto the already drawn body with the real red scarf below, so show only its whole isolated head. Output only the single head sprite, no sheet, lettering, comparisons or accessories."
+        }
+      }
+    }
+  ]
+}
