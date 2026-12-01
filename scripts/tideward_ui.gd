@@ -255,16 +255,21 @@ func confirm_focus() -> void:
 	if not entry.is_empty() and entry.state == game.state:
 		game.activate(entry.action, entry.index)
 
-func click(viewport_point: Vector2) -> void:
-	keyboard_focus = false
+func button_at(viewport_point: Vector2) -> Dictionary:
 	var point: Vector2 = get_global_transform_with_canvas().affine_inverse() * viewport_point
 	for entry in buttons:
 		if entry.state == game.state and entry.rect.has_point(point):
 			var rect: Rect2 = entry.rect
 			if entry.get("circular", false) and rect.get_center().distance_to(point) > rect.size.x * 0.5:
 				continue
-			game.activate(entry.action, entry.index)
-			return
+			return entry
+	return {}
+
+func click(viewport_point: Vector2) -> void:
+	keyboard_focus = false
+	var entry := button_at(viewport_point)
+	if not entry.is_empty():
+		game.activate(entry.action, entry.index)
 
 func hp_bar(member: Dictionary, rect: Rect2, dark: bool = false) -> void:
 	var fraction := clampf(float(member.hp) / Data.max_hp(member), 0, 1)
