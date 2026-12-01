@@ -254,7 +254,13 @@
     "region": [],
     "road": "village-forest",
     "road_asset": "res://assets/generated/tideward/map_kit/lighting_repaint/roads/registered/forest-village-right.png",
-    "strip_index": 2
+    "strip_index": 2,
+    "transition": {
+      "master": "res://docs/tideward-scene-repaint/masters/village-forest-crossing.png",
+      "bounds": [736, 0, 416, 512],
+      "core_overlap": 32,
+      "blend_depth": 15
+    }
   },
   "to_forest_south": {
     "bounds": [

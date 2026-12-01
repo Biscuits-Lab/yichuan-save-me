@@ -227,7 +227,7 @@ const SITES := {
 	"forest": {
 		"cache": {"name": "巡林回传箱", "role": "检查路标", "pos": Vector2(614, 204), "color": Color("c5e698"), "idle": "回传箱已重新上线，路标指向赤页沙海。"},
 		"trail_sign": {"name": "巡林路碑", "role": "查看巡林路碑", "pos": Vector2(423, 213), "color": Color("c5e698"),
-			"idle": "沿土路往东是巡林回传箱。过南边的小桥是草场，脚步会惊动草丛里的伙伴。"},
+			"idle": "沿土路往东是巡林回传箱。过南边的小桥是草场，伙伴会在草丛边来回巡游。靠近一只，就能和它对战。"},
 	},
 	"relay": {
 		"coolant_valve": {"name": "冷却阀", "role": "检查冷却阀", "pos": Vector2(172, 192), "color": Color("a4e6dc")},
@@ -369,6 +369,20 @@ const HABITAT := {
 	"mine": Rect2(431, 302, 247, 103),
 	Inner.RELAY: Rect2(518, 324, 106, 37),
 }
+
+# Side clearings share the local species pool. Towns and the long road approaches stay clear.
+const WILD_CLEARINGS := {
+	"forest": [Rect2(454, 109, 246, 76), Rect2(467, 274, 214, 53), Rect2(124, 270, 160, 49)],
+	"desert": [Rect2(55, 264, 144, 46), Rect2(396, 361, 62, 65), Rect2(527, 184, 164, 54)],
+	"coast": [Rect2(542, 299, 123, 81), Rect2(207, 219, 70, 49)],
+	"mine": [Rect2(67, 293, 318, 49), Rect2(475, 211, 70, 61), Rect2(604, 194, 91, 75)],
+	Inner.RELAY: [Rect2(128, 202, 373, 28), Rect2(122, 300, 233, 59)],
+}
+
+static func habitat_patches(zone: String) -> Array:
+	if zone in Data.ZONES:
+		return [Data.ZONES[zone].area]
+	return [HABITAT[zone]] + WILD_CLEARINGS.get(zone, []) if zone in HABITAT else []
 
 static var _layouts: Dictionary = {}
 
@@ -512,7 +526,15 @@ static func town_at(map_id: String, point: Vector2) -> String:
 static func encounter_zone(map_id: String, point: Vector2) -> String:
 	if map_id == "office":
 		return Data.encounter_zone(point)
-	return map_id if HABITAT.has(map_id) and HABITAT[map_id].has_point(point) and town_at(map_id, point).is_empty() else ""
+	if map_id in HABITAT and town_at(map_id, point).is_empty():
+		if point.distance_squared_to(points(map_id)[WAYPOINT_SITE].pos) < 38.0 * 38.0:
+			return ""
+		if HABITAT[map_id].has_point(point):
+			return map_id
+		for patch: Rect2 in WILD_CLEARINGS[map_id]:
+			if patch.has_point(point):
+				return map_id
+	return ""
 
 static func habitat_of(id: String) -> String:
 	for map_id in WILD:

@@ -47,6 +47,8 @@ func press(code: Key) -> void:
 	root.push_input(event)
 	event.pressed = false
 	root.push_input(event)
+	if code == KEY_6 and game != null and game.state == game.State.BATTLE_CLOSING:
+		advance()
 
 func use_bag_item(code: Key) -> void:
 	press(code)
@@ -614,6 +616,7 @@ func test_campaign() -> void:
 		if game.state in [game.State.ENCOUNTER, game.State.BATTLE]:
 			advance()
 			press(KEY_6)
+			advance()
 			walk_to(step)
 	if not use_site("to_village_west"):
 		return
@@ -765,6 +768,7 @@ func test_nesting() -> void:
 	press(KEY_3)
 	check(game.coop.hens == 5 and game.bag.ball == balls and game.can_act(), "A full coop blocks another Milk Hen capture without spending a ball")
 	press(KEY_6)
+	advance()
 	game.begin_battle("moss", 3)
 	advance()
 	for move in range(2):
@@ -776,6 +780,7 @@ func test_nesting() -> void:
 			await snap("33-milk-hen-attack")
 		advance()
 	press(KEY_6)
+	advance()
 
 func test_egg_fusion(id: String) -> void:
 	var sample := RandomNumberGenerator.new()
@@ -868,27 +873,42 @@ func test_food() -> void:
 	advance()
 	check(game.boosts.get(leader.id, 0) == 0, "The attack consumes the soda bonus")
 	press(KEY_6)
+	advance()
 	check(Save.read(save_path).bag.soda == 0, "The battle checkpoint records used drinks")
 
 func seek_wild_partner(id: String, route: Array) -> bool:
-	navigate(route)
-	var point: Vector2 = game.player
-	var habitat: String = game.location
-	if not check(World.encounter_zone(habitat, point) == habitat, "The route leads to a walkable habitat for " + id):
-		return false
-	game.rng.seed = 641
-	for _attempt in range(150):
+	for point in route:
+		walk_to(point)
 		if game.state in [game.State.ENCOUNTER, game.State.BATTLE]:
 			advance()
 			if game.enemy.id == id:
 				return true
 			press(KEY_6)
-		game.player = point
+			advance()
+			walk_to(point)
+	if not meet_visible_patrol(game.location, id):
+		return false
+	advance()
+	return check(game.enemy.get("id") == id, "The species seen in the field enters battle")
+
+func meet_visible_patrol(habitat: String, species: String) -> bool:
+	# Wait away from the spawn sites and approach only the displayed individual.
+	for _cycle in range(600):
+		game.player = World.waypoint_arrival(game.location)
 		game.reset_trail()
-		game.zone = habitat
-		game.distance_to_encounter = 1.0
-		game.walk(Vector2.RIGHT, 0.025)
-	return check(false, "Repeated walking in the habitat can eventually encounter " + id)
+		game.walk(Vector2.ZERO, 0.05, 3.0)
+		game.walk(Vector2.ZERO, 0.05, 0.7)
+		for animal: Dictionary in game.wildlife.visible:
+			if animal.zone != habitat or animal.id != species:
+				continue
+			if habitat in World.HABITAT and not World.HABITAT[habitat].has_point(animal.point):
+				continue
+			game.player = animal.point
+			game.reset_trail()
+			game.walk(Vector2.ZERO, 0.01)
+			return check(game.state == game.State.ENCOUNTER, "The visible " + species + " opens its encounter")
+		game.walk(Vector2.ZERO, 0.05, game.Wildlife.LIFETIME.y + game.Wildlife.RESPAWN.y + 1.0)
+	return check(false, "Timed patrol replacements can produce " + species + " in " + habitat)
 
 func test_milk_mouse() -> void:
 	if not use_site("to_desert") or not reach_site("to_coast"):
@@ -936,6 +956,7 @@ func test_maodie() -> void:
 		if game.state in [game.State.ENCOUNTER, game.State.BATTLE]:
 			advance()
 			press(KEY_6)
+			advance()
 			walk_to(point)
 	if not use_site("to_mine"):
 		return
@@ -974,6 +995,7 @@ func test_partner_attacks(opponent: String, level: int, preview: String) -> void
 			await snap(preview)
 		advance()
 	press(KEY_6)
+	advance()
 
 func test_sidestep() -> void:
 	var hp: int = game.active_member().hp
@@ -993,23 +1015,16 @@ func test_sidestep() -> void:
 	check(game.can_act() and not game.can_sidestep(), "Sidestep is limited to once per battle")
 
 func test_new_pets() -> bool:
-	var floors := {"planning": Vector2(268, 160), "render": Vector2(567, 158), "qa": Vector2(470, 375)}
 	for zone in Data.ZONES:
 		var pool: Array = Data.ZONES[zone].pets
-		var remaining := pool.filter(func(id: String) -> bool: return game.member_index(id) < 0).size()
 		game.apply_supplies()
-		for i in range(remaining):
-			game.player = floors[zone]
-			game.reset_trail()
-			# Start inside the zone just before the next encounter step.
-			game.zone = zone
-			game.distance_to_encounter = 1.0
-			game.walk(Vector2.RIGHT, 0.04)
-			advance()
-			if not check(game.state == game.State.BATTLE and game.enemy.id in pool, "Walking in %s uses its encounter pool" % zone):
+		for id: String in pool:
+			if game.member_index(id) >= 0:
+				continue
+			if not meet_visible_patrol(zone, id):
 				return false
-			var id: String = game.enemy.id
-			if not check(game.member_index(id) < 0, "Unowned pets are prioritized"):
+			advance()
+			if not check(game.state == game.State.BATTLE and game.enemy.id == id, "The selected %s patrol uses its displayed species" % zone):
 				return false
 			game.enemy.hp = 1
 			press(KEY_3)
@@ -1052,6 +1067,7 @@ func run() -> void:
 	check(game.state == game.State.STARTER, "A new work order starts on Rhode's starter selection")
 	await snap("01-starters")
 	press(KEY_1)
+	game.wildlife.rng.seed = 508
 	check(game.active_member().id == "moss" and not Save.read(save_path).is_empty(), "A starter creates a valid independent save")
 	var movement := InputEventKey.new()
 	movement.physical_keycode = KEY_D
@@ -1086,8 +1102,8 @@ func run() -> void:
 	reach_site("ruoyu")
 	press(KEY_E)
 	check(game.note_speaker == "ruoyu" and not game.qa_passed, "Ruoyu requires a second companion before signing off")
-	reach_target(Vector2(302, 438), "", "qa")
-	check(game.state == game.State.ENCOUNTER and game.enemy.is_empty(), "Walking in the playtest zone first triggers a hidden encounter event")
+	meet_visible_patrol("qa", "tide")
+	check(game.state == game.State.ENCOUNTER and game.enemy.is_empty(), "A visible playtest partner starts the field encounter")
 	advance()
 	if not check(game.state == game.State.BATTLE and game.enemy.id == "tide", "Walking around the playtest lab triggers a coolant-newt encounter"):
 		finish()
@@ -1180,6 +1196,7 @@ func run() -> void:
 	await snap("12-pets-battle")
 	advance()
 	press(KEY_6)
+	advance()
 	press(KEY_TAB)
 	press(KEY_3)
 	check(game.active_member().id == "naiwa", "Naiwa can lead from the catalog")
@@ -1196,6 +1213,7 @@ func run() -> void:
 	check(game.sidestep == game.Sidestep.SPENT, "The attack after Sidestep consumes the counter bonus")
 	advance()
 	press(KEY_6)
+	advance()
 	press(KEY_TAB)
 	game.focus_catalog("doubao")
 	press(KEY_4)
@@ -1220,6 +1238,7 @@ func run() -> void:
 	await snap("14-naiwa-doubao")
 	advance()
 	press(KEY_6)
+	advance()
 	press(KEY_F5)
 	var saved: Dictionary = Save.read(save_path)
 	check(saved.get("released") == true, "The approved build persists to the saved work order")

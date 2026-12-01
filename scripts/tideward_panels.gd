@@ -430,7 +430,7 @@ func observations() -> void:
 			ui.right("%.2f%%" % row.percent, Vector2(x + 436, y + 6), 16, UI.TEXT)
 			ui.draw_line(Vector2(x, y + 32), Vector2(x + 437, y + 32), Color(UI.LINE, 0.45))
 	var levels := Encounters.levels(game.observation_zone, game.chapter)
-	ui.write("在%s走动时可能遇见伙伴，触发遭遇后按表抽取。" % World.WILD[game.observation_zone].name, Vector2(182, 567), 15, UI.MUTED)
+	ui.write("%s的巡游伙伴按表刷新。看准目标，再靠近它进入战斗。" % World.WILD[game.observation_zone].name, Vector2(182, 567), 15, UI.MUTED)
 	ui.right("等级  Lv.%d–%d" % [levels.x, levels.y], Vector2(1098, 567), 15, UI.MUTED)
 
 func surface_clear() -> void:

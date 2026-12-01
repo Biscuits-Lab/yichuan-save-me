@@ -25,6 +25,10 @@ const COAST_CONTACTS = preload("res://assets/generated/tideward/map_kit/coast_b0
 const BRIDGE_CONTACT = preload("res://assets/generated/tideward/map_kit/coast_b01_p22/bridge-contact.png")
 const BRIDGE_CAST = preload("res://assets/generated/tideward/map_kit/coast_b01_p22/bridge-cast.png")
 const FieldArt = preload("res://scripts/tideward_field_art.gd")
+const ENCOUNTER_INK = preload("res://assets/generated/tideward/encounter/ink-wipe.png")
+const INK_CELL := Vector2(480, 270)
+const INK_COLUMNS := 6
+const INK_FRAMES := 24
 const EnvironmentAnimation = preload("res://scripts/tideward_environment_animation.gd")
 const MapMotion = preload("res://scripts/tideward_map_motion.gd")
 const MapLayout = preload("res://scripts/tideward_map_layout.gd")
@@ -268,7 +272,7 @@ func _draw() -> void:
 		else:
 			draw_crossing()
 	else:
-		draw_exploration(state == game.State.EXPLORE)
+		draw_exploration(state in [game.State.EXPLORE, game.State.ENCOUNTER, game.State.FIELD_RETURN])
 
 	if state in [game.State.READ_BOOK, game.State.OBSERVATIONS]:
 		draw_rect(scene_bounds, Color("100f0a32"))
@@ -305,11 +309,19 @@ func _draw() -> void:
 				panels.surface_clear()
 			game.village_fx.draw_notice(self, {})
 		game.State.PAUSE, game.State.RESTART: panels.pause(state == game.State.RESTART)
-		game.State.ENCOUNTER: draw_encounter_event()
-		game.State.BATTLE:
+		game.State.ENCOUNTER, game.State.FIELD_RETURN:
+			draw_field_hud(location_name)
+			if state == game.State.ENCOUNTER:
+				draw_encounter_cue()
+			draw_encounter_ink()
+			buttons.clear()
+			return
+		game.State.BATTLE, game.State.BATTLE_CLOSING:
 			draw_battle_hud()
-			if game.clock < game.encounter_reveal_until:
-				draw_encounter_shutters((game.encounter_reveal_until - game.clock) / game.ENCOUNTER_REVEAL_TIME)
+			if state == game.State.BATTLE_CLOSING or game.encounter_reveal_until > 0.0:
+				draw_encounter_ink()
+				buttons.clear()
+				return
 		game.State.CROSSING:
 			draw_field_hud(location_name)
 			if boundary_cut:
@@ -365,9 +377,7 @@ func creature_atlas(id: String, evolved: bool = false) -> Texture2D:
 func creature_portrait(id: String, foot: Vector2, scale_factor: float, tint := Color.WHITE, evolved := false) -> void:
 	sprite(creature_atlas(id, evolved), 0 if evolved else Data.portrait_frame(id), foot, scale_factor, false, tint)
 
-func field_pet(id: String, frame: int, foot: Vector2, scale: float, facing: bool, light: Color, member_key := "") -> void:
-	var index: int = game.member_index(id if member_key.is_empty() else member_key)
-	var evolved: bool = index >= 0 and game.party[index].get("awakened", false)
+func field_pet(id: String, frame: int, foot: Vector2, scale: float, facing: bool, light: Color, evolved := false) -> void:
 	var key := id + "/evolved" if evolved else id
 	if key not in field_pet_art:
 		field_pet_art[key] = FieldArt.pet_sprite(creature_atlas(id, evolved))
@@ -701,6 +711,10 @@ func draw_exploration(labels: bool) -> void:
 			if item.draw_order != MapLayout.DrawOrder.GROUND:
 				item.tint *= office_a03.entity_tint(item.point)
 	collect_field_staff(location, game.room_id, Vector2.ZERO, items, focused_staff(nearby))
+	if outside and game.wildlife.visible_map == location:
+		for animal: Dictionary in game.wildlife.visible:
+			if field_camera.grow(36).has_point(animal.point):
+				items.append(animal)
 	draw_party(game.player, game.gait, game.walking, field_camera, items)
 	var area: Dictionary = game.residents.area(location, game.room_id)
 	var points: Dictionary = area.points
@@ -710,11 +724,26 @@ func draw_exploration(labels: bool) -> void:
 	var keep_clear: Array[Rect2] = []
 	var scale := actor_scale(field_camera, not outside)
 	if labels:
+		var closest_wild := {}
+		var best_distance := 95.0 * 95.0
+		for actor in items:
+			if actor.kind != "wild" or actor.opacity < 0.99:
+				continue
+			var foot := map_point(actor.point)
+			keep_clear.append(Rect2(foot - Vector2(16, 24) * scale, Vector2(32, 26) * scale))
+			var distance: float = actor.point.distance_squared_to(game.player)
+			if distance < best_distance:
+				best_distance = distance
+				closest_wild = actor
 		for id in area.actors:
 			var point: Vector2 = points[id].pos
 			if field_camera.grow(20).has_point(point):
 				var body := Vector2(maxf(field_staff_art[id].cell.x, 32.0), FieldArt.PERSON_HEIGHT) * scale
 				keep_clear.append(Rect2(map_point(point) - Vector2(body.x / 2.0, body.y), body).grow(2.0))
+		if not closest_wild.is_empty():
+			var rarity := Data.rarity(closest_wild.id)
+			var title := "野生 · %s　%s Lv.%d" % [Data.creature(closest_wild.id).name, rarity, closest_wild.level]
+			map_label(title, map_point(closest_wild.point) - Vector2(0, 25 * scale + 27), Data.RARITY_COLORS[rarity], keep_clear)
 	if labels and not speaker.is_empty() and nearby not in staff_art and not game.dialogue.presenting():
 		var foot: Vector2 = points[speaker].pos
 		if game.player.distance_to(foot) <= 146.0 and field_camera.grow(14).has_point(foot):
@@ -759,7 +788,7 @@ func draw_exploration(labels: bool) -> void:
 			var height := 74.0 if id == "nest" else (52.0 if spec.has("room") else 35.0)
 			marker(label, spec.pos, spec.color, height, keep_clear)
 	if labels and game.zone == "forest" and game.clock < game.meadow_hint_until:
-		map_label("草叶间有窸窣声", map_point(game.player) - Vector2(0, 84), World.WILD.forest.color, keep_clear)
+		map_label("靠近巡游的伙伴可进入战斗", map_point(game.player) - Vector2(0, 84), World.WILD.forest.color, keep_clear)
 	if not murmur.is_empty():
 		draw_murmur(murmur, murmur_head)
 
@@ -811,33 +840,29 @@ func field_staff(id: String, foot: Vector2, scale: float, ambient: Color, focuse
 		FieldArt.draw(self, art, pose + FieldArt.STAFF_POSES, foot, scale, FieldArt.FOCUS_INK)
 	FieldArt.draw(self, art, pose, foot, scale, ambient)
 
-func draw_encounter_event() -> void:
+func draw_encounter_cue() -> void:
 	var elapsed: float = game.ENCOUNTER_TIME - game.timer
-	var cue := smoothstep(0.0, 0.12, elapsed)
-	draw_rect(scene_bounds, Color(0.09, 0.06, 0.04, 0.15 * cue))
-	if elapsed < game.ENCOUNTER_CUE_TIME:
-		var head := map_point(game.player) - Vector2(0, FieldArt.PERSON_HEIGHT * actor_scale(field_camera, not game.room_id.is_empty()))
-		var tip := head - Vector2(0, 7.0 + roundf(10.0 * cue))
-		var size := Vector2(28, roundf(lerpf(22, 32, cue)))
-		var tag := Rect2((tip - Vector2(size.x / 2.0, size.y)).round(), size)
-		panel(tag, Color("f9d483"), Color("744122"))
-		centered("!", tag, 20, TEXT, true)
-	var cover: float = (elapsed - game.ENCOUNTER_CUE_TIME) / (game.ENCOUNTER_TIME - game.ENCOUNTER_CUE_TIME)
-	draw_encounter_shutters(cover)
+	var cue := 1.0 if game.dialogue.reduced_motion else smoothstep(0.0, 0.10, elapsed)
+	var head := map_point(game.player) - Vector2(0, FieldArt.PERSON_HEIGHT * actor_scale(field_camera, not game.room_id.is_empty()))
+	var tip := head - Vector2(0, 7.0 + roundf(7.0 * cue))
+	var size := Vector2(28, roundf(lerpf(24, 32, cue)))
+	var tag := Rect2((tip - Vector2(size.x / 2.0, size.y)).round(), size)
+	panel(tag, Color("f9d483"), Color("744122"))
+	centered("!", tag, 20, TEXT, true)
 
-func draw_encounter_shutters(cover: float) -> void:
+func draw_encounter_ink() -> void:
+	var cover: float = game.battle_ink_coverage()
 	if cover <= 0.0:
 		return
-	const BANDS := 10
-	var band_height := scene_bounds.size.y / BANDS
-	for i in range(BANDS):
-		var delay := float(i % 3) * 0.11
-		var amount := smoothstep(delay, 0.78 + delay, cover)
-		var width := minf(scene_bounds.size.x, ceilf(amount * scene_bounds.size.x / 8.0) * 8.0)
-		var left := scene_bounds.position.x if i % 2 == 0 else scene_bounds.end.x - width
-		var top := floorf(scene_bounds.position.y + i * band_height)
-		var bottom := ceilf(scene_bounds.position.y + (i + 1) * band_height)
-		draw_rect(Rect2(left, top, width, bottom - top), Color("1c1714"))
+	var reduced: bool = game.dialogue.reduced_motion
+	var frame := INK_FRAMES - 1 if reduced else roundi(cover * (INK_FRAMES - 1))
+	var origin := Vector2(frame % INK_COLUMNS, floori(float(frame) / INK_COLUMNS)) * INK_CELL
+	# Cover the whole window without stretching the circular seal on different aspect ratios.
+	var scale_to_fill := maxf(scene_bounds.size.x / INK_CELL.x, scene_bounds.size.y / INK_CELL.y)
+	var crop := scene_bounds.size / scale_to_fill
+	var region := Rect2(origin + (INK_CELL - crop) * 0.5, crop)
+	var opacity := smoothstep(0.0, 1.0, cover) if reduced else 1.0
+	draw_texture_rect_region(ENCOUNTER_INK, scene_bounds, region, Color(1, 1, 1, opacity))
 
 func draw_notice() -> void:
 	if game.dialogue.presenting() and not game.save_failed:
@@ -955,7 +980,18 @@ func draw_party(hero: Vector2, gait: float, moving: bool, camera: Rect2, people:
 				var step := 2 + int(actor.distance / PET_WALK_FRAME_DISTANCE + actor.phase) % 2
 				var pet_frame := step if actor.moving else int(idle >= 1.2 and idle < 1.4)
 				var hop: float = sin(PI * idle / 0.46) * actor.rest * 3.0 if not actor.moving and idle < 0.46 else 0.0
-				field_pet(actor.id, pet_frame, foot - Vector2(0, hop * scale), scale, actor.mirror, ambient, actor.get("member_key", actor.id))
+				var index: int = game.member_index(actor.get("member_key", actor.id))
+				var evolved: bool = index >= 0 and game.party[index].get("awakened", false)
+				field_pet(actor.id, pet_frame, foot - Vector2(0, hop * scale), scale, actor.mirror, ambient, evolved)
+			"wild":
+				var ink := ambient
+				if OfficeA03.applies(game.location, game.room_id):
+					ink *= office_a03.entity_tint(actor.point)
+				ink.a *= actor.opacity
+				var step := 2 + floori(actor.distance / PET_WALK_FRAME_DISTANCE) % 2
+				var idle := int(fposmod(game.wildlife.time - actor.born, 2.6) < 0.24)
+				contact(foot, 15.0, scale, 0.42 * actor.opacity)
+				field_pet(actor.id, step if actor.moving else idle, foot, scale, actor.mirror, ink)
 
 func draw_location_card(location: String, quest: Dictionary = {}) -> void:
 	const INSET_X := 13.0
@@ -1294,6 +1330,10 @@ func draw_battle_scene() -> void:
 	var player_foot := scene_bounds.position + (floor_spot - arena_crop.position) * (scene_bounds.size / arena_crop.size)
 	var command_height := 205.0 if Data.skill_count(player) >= 3 else 146.0
 	player_foot.y = minf(player_foot.y, scene_bounds.end.y - command_height)
+	if game.clock < game.encounter_reveal_until and not game.dialogue.reduced_motion:
+		var arrival := smoothstep(0.0, 1.0, game.battle_ink_coverage())
+		enemy_foot.x += 48.0 * arrival
+		player_foot.x -= 36.0 * arrival
 	draw_battler(opponent, enemy_foot, 1, scale_factor)
 	draw_battler(player, player_foot, 0, 3.08)
 

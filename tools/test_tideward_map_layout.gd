@@ -103,8 +103,8 @@ func walk_corner(map: String, room: String, start: Vector2, direction: Vector2, 
 	game.reset_trail()
 	var layout := World.layout(map, room)
 	var safe := true
+	game.wildlife.grace_until = game.wildlife.time + 2.0
 	for tick in hz:
-		game.distance_to_encounter = 1000000
 		var old_points := {}
 		for id in game.followers:
 			old_points[id] = game.followers[id].point

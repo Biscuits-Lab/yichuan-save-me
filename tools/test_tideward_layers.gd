@@ -208,11 +208,20 @@ func test_encounter_intro() -> void:
 	game.walk(Vector2.RIGHT, 0.025)
 	check(game.state == game.State.EXPLORE and game.zone == "forest" and game.meadow_hint_until > game.clock, "Entering the meadow shows a clue without stopping exploration")
 	await capture_frame("meadow-footsteps")
-	game.rng.seed = 641
-	game.distance_to_encounter = 1.0
+	game.walk(Vector2.ZERO, 0.05, 1.5)
+	var target := {}
+	for animal: Dictionary in game.wildlife.visible:
+		if animal.id not in game.seen and Data.SPECIES.find(animal.id) >= Data.STARTER_COUNT:
+			target = animal
+			break
+	if target.is_empty():
+		check(false, "A visible meadow patrol is available for the tutorial")
+		return
+	game.player = target.point
+	game.reset_trail()
 	var seen: Array = game.seen.duplicate()
-	game.walk(Vector2.RIGHT, 0.025)
-	check(game.state == game.State.ENCOUNTER and game.enemy.is_empty() and game.seen == seen, "Walking in the habitat triggers the event before identifying the opponent")
+	game.walk(Vector2.ZERO, 0.025)
+	check(game.state == game.State.ENCOUNTER and game.enemy.is_empty() and game.seen == seen, "Approaching a visible patrol triggers one event before recording the sighting")
 	var position: Vector2 = game.player
 	game.walk(Vector2.DOWN, 0.04)
 	for key in [KEY_E, KEY_I, KEY_ESCAPE, KEY_1, KEY_6]:
@@ -276,6 +285,7 @@ func run() -> void:
 	current_scene = game
 	game.set_process(false)
 	game.select_starter(0)
+	game.wildlife.rng.seed = 641
 	game.add_partner(Data.member("snow_king", 5))
 	game.add_partner(Data.member("naiwa", 4))
 	game.location = "forest"

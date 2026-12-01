@@ -1,0 +1,20 @@
+{
+  "name": "《未刊之路》战斗遭遇与退场",
+  "generator": "OpenAI 内置 ImageGen",
+  "masters": {
+    "masters/field-seal.png": "Use case: stylized-concept. One full-bleed 16:9 landscape print used for a very brief encounter transition in the painterly pixel RPG 《未刊之路》, The Unprinted Road. It is a flat impression pulled from a dark, worn field journal's printing block. Entire rectangular picture is uniformly covered from edge to edge by rich midnight petrol / blue-black ink, fibers and subdued dry-brushed grain. Quiet low-contrast lateral margins; no frame. In the exact middle a single confident antique brass-and-ochre woodcut seal: one unmistakable animal paw impression with one large pad and four small toe pads, leaning slightly forward; the paw enclosed only partially by two broken, hand-cut arcs reminiscent of a surveyor's compass and a bookbinder's pencil. Ink skips and slight nicks show through the stamp. It should read at 96 pixels. Emblem approximate 22% of image width and 52% of its height. The surrounding dark field may hold just a few almost invisible fine contour lines like a hand-etched topographic map, concentrated near the seal. Cinematic clear silhouette, very limited warm gold, faded flax and dark teal color palette, slight aged letterpress registration, no white flash. Aim for an atmospheric freshly stamped tracking mark discovered in a travel book. Flat 2D game artwork, front-on, no perspective, no letters / text / numbers / labels / fake writing / signatures / watermarks, no landscape illustration, no UI, no actual photograph of a journal or desk. This image is an opaque artwork texel plate; cover every border and corner with dark ink.",
+    "masters/brush-front.png": "Use case: stylized-concept. A horizontal 16:9 production grayscale transition matte, a real scanned edge of a dragged dry-brush ink proof on flat white paper. Only two materials, pitch black pigment and empty white paper, no lettering or illustration. The leftmost 33% of every scan line is solid uninterrupted pure BLACK to the edge; the rightmost 24% is untouched pure WHITE to the edge. In the middle is ONE approximately vertical, organic ragged leading edge of black ink running entirely from top to bottom, bristles advancing toward screen right. Give the advancing edge expressive horizontal streaks / tapered brush fingers, coherent zones of short and long bristle tips, and a few smaller feathered fibers, still readable when reduced to 480 by 270. The mean black boundary sweeps subtly diagonally from x=45% near the top to x=57% near the bottom. Do not add a separate blob, splash, decorative objects, frame, photograph shadow, paper texture or gradients in the two fully black/white regions. Top and bottom continue off the canvas uninterrupted. A crisp, artisanal dry ink dryproof masking plate, high contrast, orthographic sheet; it is used as a technical alpha mask for an animated opposing ink wipe, not a presentation."
+  },
+  "atlas": "assets/generated/tideward/encounter/ink-wipe.png",
+  "grid": {
+    "columns": 6,
+    "rows": 4,
+    "cell": [
+      480,
+      270
+    ],
+    "frames": 24
+  },
+  "bake": "python tools/bake_tideward_encounter.py",
+  "playback": "从两侧沿笔锋合拢，在完全遮挡的一帧切换场景，再倒序揭开。减少动态效果时淡入淡出同一枚金色爪印。"
+}

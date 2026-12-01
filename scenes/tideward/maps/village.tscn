@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/outdoor_village_edges_r07i/village-ground-no-fade.png" id="ground"]
 
-[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/lighting_repaint/joins/to_forest.png" id="join_to_forest"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/lighting_repaint/joins/to_forest-v2.png" id="join_to_forest"]
 
 [ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/lighting_repaint/joins/to_archive.png" id="join_to_archive"]
 
@@ -111,7 +111,7 @@ texture = SubResource("road_crop1")
 centered = false
 
 [node name="Road2" type="Sprite2D" parent="Roads"]
-position = Vector2(768, 0)
+position = Vector2(736, 0)
 texture = ExtResource("join_to_forest")
 centered = false
 

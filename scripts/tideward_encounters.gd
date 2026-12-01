@@ -18,6 +18,8 @@ static func phase(chapter: int) -> Dictionary:
 	return PHASES.back()
 
 static func levels(zone: String, chapter: int) -> Vector2i:
+	if zone in Data.ZONES:
+		return Data.ZONES[zone].levels
 	var span: Vector2i = World.WILD[zone].levels
 	if chapter == World.Chapter.FOREST:
 		span.y = mini(span.y, 3)
@@ -25,10 +27,11 @@ static func levels(zone: String, chapter: int) -> Vector2i:
 
 static func table(zone: String, chapter: int, inner_step: int) -> Array[Dictionary]:
 	var rows: Array[Dictionary] = []
-	if zone not in World.WILD or not World.map_open(zone, chapter, inner_step):
+	var office := zone in Data.ZONES
+	if not office and (zone not in World.WILD or not World.map_open(zone, chapter, inner_step)):
 		return rows
-	var habitat: Dictionary = World.WILD[zone]
-	var weights: Array = phase(chapter).weights.duplicate()
+	var habitat: Dictionary = Data.ZONES[zone] if office else World.WILD[zone]
+	var weights: Array = [68, 23, 8, 1] if office else phase(chapter).weights.duplicate()
 	var local_weights: Dictionary = habitat.get("weights", {})
 	var groups := [[], [], [], []]
 	for id in habitat.pets:

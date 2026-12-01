@@ -122,8 +122,8 @@ def main() -> None:
     fetch_template()
     build = ROOT / "build"
     build.mkdir(exist_ok=True)
-    exe = build / "windows-v0.13.3-preview.1/毅川救我.exe"
-    bundle = build / "毅川救我-v0.13.3-preview.1-未刊之路宠物觉醒-Windows-x64.zip"
+    exe = build / "windows-v0.13.3-preview.2/毅川救我.exe"
+    bundle = build / "毅川救我-v0.13.3-preview.2-未刊之路野外巡游-Windows-x64.zip"
     with tempfile.TemporaryDirectory(prefix=".windows-build-", dir=build) as staging:
         staged_exe = Path(staging) / exe.name
         run_godot(

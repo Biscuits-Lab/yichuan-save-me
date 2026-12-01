@@ -16,6 +16,7 @@ const Chronicle = preload("res://scripts/tideward_chronicle.gd")
 const Rooms = preload("res://scripts/tideward_rooms.gd")
 const Inner = preload("res://scripts/tideward_inner.gd")
 const Encounters = preload("res://scripts/tideward_encounters.gd")
+const Wildlife = preload("res://scripts/tideward_wildlife.gd")
 const Coop = preload("res://scripts/tideward_coop.gd")
 const Farm = preload("res://scripts/tideward_farm.gd")
 const Dialogue = preload("res://scripts/tideward_dialogue.gd")
@@ -24,7 +25,7 @@ const RecruitReveal = preload("res://scripts/tideward_recruit_reveal.gd")
 const ShopCounter = preload("res://scripts/tideward_shop_counter.gd")
 const Residents = preload("res://scripts/tideward_residents.gd")
 
-enum State { STARTER, EXPLORE, BATTLE, TEAM, PAUSE, RESTART, BAG, SHOP, COOP, CROSSING, DRAW, CARRY, WORLD_MAP, DOORWAY, INN_SERVICE, READ_BOOK, DIALOGUE, SURFACE_CLEAR, OBSERVATIONS, ENCOUNTER, FUSION, FARM_TRADE, WAYPOINT, SAVE_SLOTS, OPENING, ITEM_USE }
+enum State { STARTER, EXPLORE, BATTLE, TEAM, PAUSE, RESTART, BAG, SHOP, COOP, CROSSING, DRAW, CARRY, WORLD_MAP, DOORWAY, INN_SERVICE, READ_BOOK, DIALOGUE, SURFACE_CLEAR, OBSERVATIONS, ENCOUNTER, FUSION, FARM_TRADE, WAYPOINT, SAVE_SLOTS, OPENING, ITEM_USE, BATTLE_CLOSING, FIELD_RETURN }
 const RESERVE_PAGE_SIZE := 6
 const PET_ITEMS := ["supply", "boost", "level", "rank", "soda"]
 enum Sidestep { READY, ARMED, DODGING, COUNTER, SPENT }
@@ -44,9 +45,12 @@ const BOUNDARY_COVER_HOLD := 0.016
 const BOUNDARY_REVEAL := 0.21
 const DOOR_TIME := 0.34
 const FOLD_TIME := 0.62
-const ENCOUNTER_CUE_TIME := 0.28
-const ENCOUNTER_TIME := 0.66
-const ENCOUNTER_REVEAL_TIME := 0.24
+const ENCOUNTER_CUE_TIME := 0.22
+const INK_HOLD_TIME := 0.08
+const ENCOUNTER_TIME := ENCOUNTER_CUE_TIME + 0.43 + INK_HOLD_TIME
+const ENCOUNTER_REVEAL_TIME := INK_HOLD_TIME + 0.42
+const BATTLE_CLOSE_TIME := 0.32 + INK_HOLD_TIME
+const FIELD_REVEAL_TIME := INK_HOLD_TIME + 0.34
 const FOOD_ANIMATION_TIME := 1.8
 const DRAW_REVEAL_TIME := 0.54
 const TRAIL_SPACING := 4.0
@@ -130,7 +134,7 @@ var note_started := 0.0
 var note_speaker := ""
 var note_reward := ""
 var zone := ""
-var distance_to_encounter := 0.0
+var wildlife := Wildlife.new()
 var encounter_reveal_until := 0.0
 var meadow_hint_until := 0.0
 var capture_hint_pending := false
@@ -282,6 +286,7 @@ func advance_opening() -> void:
 
 func resume_save(saved: Dictionary, recovered: bool) -> void:
 	clear_village_feedback()
+	wildlife = Wildlife.new()
 	party.assign(saved.party)
 	carried.assign(saved.carried)
 	visited.assign(saved.visited)
@@ -339,7 +344,7 @@ func _process(delta: float) -> void:
 		village_fx.tick(delta)
 	dialogue.tick(delta)
 	if state == State.EXPLORE and not dialogue.blocks_walk():
-		walk(move_input(), minf(delta, 0.05))
+		walk(move_input(), minf(delta, 0.05), delta)
 		if state == State.EXPLORE:
 			residents.advance(minf(delta, 0.1), self)
 	else:
@@ -365,6 +370,7 @@ func select_starter(index: int) -> void:
 	if state != State.STARTER or index < 0 or index >= Data.STARTER_COUNT:
 		return
 	clear_village_feedback()
+	wildlife = Wildlife.new()
 	var id: String = Data.SPECIES[index]
 	party.assign([Data.member(id, 3)])
 	meadow_hint_until = 0.0
@@ -473,7 +479,7 @@ func move_input() -> Vector2:
 	var stick := Vector2(Input.get_joy_axis(p, JOY_AXIS_LEFT_X), Input.get_joy_axis(p, JOY_AXIS_LEFT_Y))
 	return stick.limit_length() if stick.length() >= 0.27 else Vector2.ZERO
 
-func walk(direction: Vector2, delta: float) -> void:
+func walk(direction: Vector2, delta: float, elapsed := -1.0) -> void:
 	if state != State.EXPLORE:
 		return
 	var before := player
@@ -501,18 +507,14 @@ func walk(direction: Vector2, delta: float) -> void:
 	walking = distance > 0.001
 	gait += distance
 	move_followers(delta)
-	if not walking:
-		return
 	var current_zone := World.encounter_zone(location, player) if room_id.is_empty() else ""
 	if current_zone != zone:
 		zone = current_zone
-		reset_encounter()
 		if zone == "forest" and meadow_hint_until == 0.0 and unfamiliar_meadow():
 			meadow_hint_until = clock + 2.5
-	if not zone.is_empty():
-		distance_to_encounter -= distance
-		if distance_to_encounter <= 0.0:
-			meet_encounter()
+	var contact := wildlife.advance(self, elapsed if elapsed >= 0.0 else delta)
+	if not contact.is_empty():
+		start_encounter(contact.id, contact.level)
 
 func try_walk_step(layout: MapLayout, step: Vector2) -> bool:
 	var next := player + step
@@ -532,37 +534,16 @@ func try_walk_step(layout: MapLayout, step: Vector2) -> bool:
 		return true
 	return false
 
-func reset_encounter() -> void:
-	distance_to_encounter = rng.randf_range(45.0, 70.0) if location == "office" else rng.randf_range(52.0, 110.0)
+func reset_encounter(after_battle := false) -> void:
+	zone = ""
+	wildlife.arrive(player if after_battle else Vector2.INF)
 
 func unfamiliar_meadow() -> bool:
 	return chapter == World.Chapter.FOREST and not seen.any(func(id: String) -> bool:
 		return id in World.WILD.forest.pets and Data.SPECIES.find(id) >= Data.STARTER_COUNT)
 
-func meet_encounter() -> void:
-	if zone in Data.ZONES:
-		var office_zone: Dictionary = Data.ZONES[zone]
-		start_encounter(choose_office_partner(office_zone.pets), rng.randi_range(office_zone.levels.x, office_zone.levels.y))
-		return
-	var id := Encounters.choose(Encounters.table(zone, chapter, inner_step), rng)
-	if id.is_empty():
-		reset_encounter()
-		return
-	var span := Encounters.levels(zone, chapter)
-	start_encounter(id, rng.randi_range(span.x, span.y))
-
 func start_encounter(id: String, level: int) -> void:
-	state = State.ENCOUNTER
-	walking = false
-	audio.sfx("start")
-	wait_for(ENCOUNTER_TIME, begin_battle.bind(id, level))
-
-func choose_office_partner(pool: Array) -> String:
-	if pool[0] not in seen:
-		return pool[0]
-	var unowned: Array = pool.filter(func(id: String) -> bool: return member_index(id) < 0)
-	var choices := pool if unowned.is_empty() else unowned
-	return choices[rng.randi_range(0, choices.size() - 1)]
+	begin_battle(id, level)
 
 func reset_trail() -> void:
 	trail.assign([player])
@@ -792,7 +773,7 @@ func tell(line: String, speaker: String = "") -> void:
 	if dialogue == null:
 		return
 	dialogue.clear()
-	if state == State.EXPLORE and not speaker.is_empty() and not line.is_empty():
+	if state in [State.EXPLORE, State.FIELD_RETURN] and not speaker.is_empty() and not line.is_empty():
 		var npc: Dictionary = field_points().get(speaker, Data.STAFF.get(speaker, {}))
 		if npc.has("name"):
 			var response := ""
@@ -1608,8 +1589,20 @@ func remove_new_partner(key: String, unseen: bool) -> void:
 		seen.erase(removed.id)
 
 func begin_battle(id: String, level: int, round_index: int = 0, story: bool = false, calibration: bool = false) -> void:
+	if state in [State.ENCOUNTER, State.BATTLE_CLOSING, State.FIELD_RETURN]:
+		return
+	walking = false
+	audio.sfx("start")
+	var enter := _enter_battle.bind(id, level, round_index, story, calibration)
+	if state == State.BATTLE:
+		close_battle_page(enter)
+	else:
+		state = State.ENCOUNTER
+		wait_for(ENCOUNTER_TIME, enter)
+
+func _enter_battle(id: String, level: int, round_index: int, story: bool, calibration: bool) -> void:
 	var from_encounter := state == State.ENCOUNTER
-	encounter_reveal_until = clock + ENCOUNTER_REVEAL_TIME if from_encounter else 0.0
+	encounter_reveal_until = clock + ENCOUNTER_REVEAL_TIME
 	enemy = Data.encounter_member(id, level)
 	battle_tactics = [{}, {}]
 	trial_round = round_index
@@ -1652,15 +1645,29 @@ func begin_battle(id: String, level: int, round_index: int = 0, story: bool = fa
 	elif location == "office" and chapter <= World.Chapter.FOREST and party.size() == 1 and recruitable_battle():
 		battle_detail = "它还很有精神。等体力降下来，捕获球会更容易奏效。"
 	audio.play_floor_music("server")
-	if not from_encounter:
-		audio.sfx("start")
-	wait_for(0.5, enable_commands)
+	wait_for(ENCOUNTER_REVEAL_TIME + 0.06, enable_commands)
+
+func close_battle_page(when_covered: Callable) -> void:
+	state = State.BATTLE_CLOSING
+	wait_for(BATTLE_CLOSE_TIME, when_covered)
+
+func battle_ink_coverage() -> float:
+	match state:
+		State.ENCOUNTER:
+			return clampf((ENCOUNTER_TIME - timer - ENCOUNTER_CUE_TIME) / (ENCOUNTER_TIME - ENCOUNTER_CUE_TIME - INK_HOLD_TIME), 0.0, 1.0)
+		State.BATTLE_CLOSING:
+			return clampf((BATTLE_CLOSE_TIME - timer) / (BATTLE_CLOSE_TIME - INK_HOLD_TIME), 0.0, 1.0)
+		State.BATTLE:
+			return clampf((encounter_reveal_until - clock) / (ENCOUNTER_REVEAL_TIME - INK_HOLD_TIME), 0.0, 1.0)
+		State.FIELD_RETURN:
+			return clampf(timer / (FIELD_REVEAL_TIME - INK_HOLD_TIME), 0.0, 1.0)
+	return 0.0
 
 func can_act() -> bool:
 	return state == State.BATTLE and timer == 0.0
 
 func battle_active() -> bool:
-	return state == State.BATTLE or team_in_battle or bag_in_battle
+	return state in [State.BATTLE, State.BATTLE_CLOSING] or team_in_battle or bag_in_battle
 
 func wild_battle() -> bool:
 	return trial_round == 0 and not chapter_battle and not inner_trial and not meme_battle()
@@ -1953,6 +1960,9 @@ func handle_knockout() -> void:
 	wait_for(1.15, return_to_camp)
 
 func return_to_camp() -> void:
+	close_battle_page(_recover_at_camp)
+
+func _recover_at_camp() -> void:
 	if Inner.contains(location):
 		location = Inner.ARCHIVE
 		player = Inner.PORTALS.fold_archive.inner.spawn
@@ -1960,7 +1970,7 @@ func return_to_camp() -> void:
 		facing = Vector2.UP
 		reset_trail()
 		apply_supplies()
-		end_battle("你和伙伴在倒页档案馆醒来。补给箱里还有一轮药剂，准备好后可以再出发。")
+		_return_to_field("你和伙伴在倒页档案馆醒来。补给箱里还有一轮药剂，准备好后可以再出发。")
 		return
 	var in_office := location == "office"
 	location = "office" if in_office else "village"
@@ -1971,10 +1981,9 @@ func return_to_camp() -> void:
 	reset_trail()
 	apply_supplies()
 	if in_office:
-		end_battle("设备检查过了，再试一次。", "jiahao")
+		_return_to_field("设备检查过了，再试一次。", "jiahao")
 	else:
-		end_battle("旅店照顾好了伙伴。补给已补足，可以继续外测。", "inn")
-	play_location_music()
+		_return_to_field("旅店照顾好了伙伴。补给已补足，可以继续外测。", "inn")
 
 func catch_chance() -> int:
 	return Combat.catch_chance(enemy, meme_battle()) if not enemy.is_empty() else 0
@@ -2061,7 +2070,11 @@ func award_battle_growth(amount: int) -> String:
 	return " · " + "、".join(notes) if not notes.is_empty() else ""
 
 func end_battle(result: String, speaker: String = "", reward: String = "") -> void:
-	state = State.EXPLORE
+	if state == State.BATTLE:
+		close_battle_page(_return_to_field.bind(result, speaker, reward))
+
+func _return_to_field(result: String, speaker: String = "", reward: String = "") -> void:
+	state = State.FIELD_RETURN
 	trial_round = 0
 	chapter_battle = false
 	inner_trial = false
@@ -2069,13 +2082,18 @@ func end_battle(result: String, speaker: String = "", reward: String = "") -> vo
 	partner_guard = ""
 	boosts.clear()
 	sidestep = Sidestep.READY
+	capture_hint_pending = false
 	enable_commands()
 	enemy.clear()
-	reset_encounter()
+	reset_encounter(true)
 	tell(result, speaker)
 	note_reward = reward
 	play_location_music()
 	checkpoint()
+	wait_for(FIELD_REVEAL_TIME, _resume_field)
+
+func _resume_field() -> void:
+	state = State.EXPLORE
 
 func toggle_bag() -> void:
 	if state == State.BAG:
