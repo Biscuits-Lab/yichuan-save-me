@@ -8,7 +8,9 @@ v0.8.0 扩展了伙伴收集 RPG。罗德派下外测委托后，毅川从归档
 
 ## 运行
 
-[浏览器在线玩](https://biscuits-lab.github.io/yichuan-save-me/)。点击「开始游戏」后可选地牢或像素旷野。网页存档保存在当前浏览器中。
+网页主菜单可以进入三种游戏模式。[浏览器在线玩](https://biscuits-lab.github.io/yichuan-save-me/)
+
+手机横屏可用触屏游玩，进度保存在当前浏览器中。[《未刊之路》独立网页版](https://biscuits-lab.github.io/yichuan-save-me/tideward/)
 
 当前 Windows 预览版为 v0.13.3-preview.1，EXE 可直接运行。ZIP 包含游戏、觉醒设计稿、说明和许可文件。此前已发布版本见 [v0.5.1 Windows 版](https://github.com/Biscuits-Lab/yichuan-save-me/releases/tag/v0.5.1)。
 

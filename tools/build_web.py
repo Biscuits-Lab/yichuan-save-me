@@ -2,6 +2,7 @@
 
 import argparse
 import io
+import os
 from pathlib import Path
 import re
 import shutil
@@ -33,15 +34,19 @@ def fetch_template() -> None:
         staged.replace(target)
 
 
-def stage_tideward(project: Path) -> None:
+def stage_tideward(project: Path) -> str:
     # Keep the Tideward resource tree, including maps and assets loaded by path at runtime.
-    for name in ("assets/generated/tideward", "assets/audio", "assets/fonts", "scenes/tideward", "web"):
+    for name in (
+        "assets/generated/tideward", "assets/tideward", "assets/ui/tideward-pet-book",
+        "assets/audio", "assets/fonts", "scenes/tideward", "web",
+    ):
         shutil.copytree(ROOT / name, project / name)
     shared = (
         "assets/icon.svg",
         "assets/generated/dungeon/cast.png",
         "assets/generated/dungeon/hero.png",
         "assets/generated/dungeon/jiahao.png",
+        "assets/ui/tideward-pet-stats.png",
         "scenes/tideward.tscn",
         "scripts/audio.gd",
         "scripts/gamepad.gd",
@@ -64,6 +69,9 @@ def stage_tideward(project: Path) -> None:
                 shutil.copy2(sidecar, target.with_name(target.name + suffix))
 
     config = (ROOT / "project.godot").read_text(encoding="utf-8")
+    version = re.search(r'^config/version="([a-zA-Z0-9.-]+)"$', config, re.MULTILINE)
+    if version is None:
+        raise RuntimeError("Missing project version for the standalone web export")
     for key, value in {
         "config/name": '"未刊之路"',
         "config/description": '"未刊之路 · 伙伴收集 RPG"',
@@ -75,19 +83,20 @@ def stage_tideward(project: Path) -> None:
     config = config.replace("[display]\n", "[display]\nwindow/dpi/allow_hidpi=false\n", 1)
     config += "\n[input_devices]\npointing/emulate_mouse_from_touch=false\n"
     (project / "project.godot").write_text(config, encoding="utf-8")
+    return version.group(1)
 
 
-def export_web(engine: Path, project: Path, output: Path, log_name: str) -> None:
+def export_web(engine: Path, project: Path, output: Path, log_name: str, basename: str = "index") -> None:
     output.mkdir(parents=True, exist_ok=True)
     run_godot(engine, ROOT / f".tools/{log_name}-import.log", "--path", str(project), "--import")
     if project != ROOT:
         check_title(engine, ROOT / f".tools/{log_name}-startup.log", "--path", str(project))
     run_godot(
         engine, ROOT / f".tools/{log_name}-export.log",
-        "--path", str(project), "--export-release", "Web", str(output / "index.html"),
+        "--path", str(project), "--export-release", "Web", str(output / f"{basename}.html"),
     )
     for suffix in ("html", "js", "wasm", "pck"):
-        exported = output / ("index." + suffix)
+        exported = output / f"{basename}.{suffix}"
         if not exported.is_file() or not exported.stat().st_size:
             raise RuntimeError(f"Missing Web export file: {exported}")
     licenses = output / "licenses"
@@ -95,6 +104,10 @@ def export_web(engine: Path, project: Path, output: Path, log_name: str) -> None
     shutil.copyfile(ROOT / "docs/licenses/Godot-MIT.txt", licenses / "Godot-MIT.txt")
     for font_license in (ROOT / "assets/fonts").glob("*-OFL.txt"):
         shutil.copyfile(font_license, licenses / font_license.name)
+    icon_license = ROOT / "assets/ui/tideward-pet-stats.LICENSE.txt"
+    shutil.copyfile(icon_license, licenses / icon_license.name)
+    if basename != "index":
+        (output / f"{basename}.html").replace(output / "index.html")
     print(f"Built: {output}", flush=True)
 
 
@@ -112,8 +125,11 @@ def main() -> None:
         export_web(engine, ROOT, output, "web")
     with tempfile.TemporaryDirectory(prefix="tideward-web-") as staging:
         project = Path(staging)
-        stage_tideward(project)
-        export_web(engine, project, output / "tideward", "tideward-web")
+        version = stage_tideward(project)
+        # Keep the page URL stable and give each release its own browser cache keys.
+        revision = os.environ.get("GITHUB_SHA", "")[:12]
+        release = f"{version}-{revision}" if re.fullmatch(r"[a-f0-9]{12}", revision) else version
+        export_web(engine, project, output / "tideward", "tideward-web", f"tideward-{release}")
 
 
 if __name__ == "__main__":
