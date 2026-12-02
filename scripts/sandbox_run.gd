@@ -65,7 +65,7 @@ var bold: Font
 var pixel: Font
 var hero_atlas: RefCounted
 var priest_atlas: RefCounted
-var enemy_atlas: RefCounted
+var art: RefCounted
 var audio: Node
 var adventure: RefCounted
 var fault: RefCounted
@@ -89,15 +89,21 @@ var last_reveal := Vector2i(-1, -1)
 var rng := RandomNumberGenerator.new()
 
 func _ready() -> void:
-	font = load("res://assets/fonts/NotoSansSC.ttf")
+	var base: Font = load("res://assets/fonts/NotoSansSC.ttf")
+	var weight: int = TextServerManager.get_primary_interface().name_to_tag("wght")
+	var regular := FontVariation.new()
+	regular.base_font = base
+	regular.variation_opentype = {weight:550}
+	font = regular
 	var heavy := FontVariation.new()
-	heavy.base_font = font
-	heavy.variation_opentype = {TextServerManager.get_primary_interface().name_to_tag("wght"):800}
+	heavy.base_font = base
+	heavy.variation_opentype = {weight:800}
 	bold = heavy
 	pixel = load("res://assets/fonts/PressStart2P.ttf")
-	hero_atlas = Atlas.new(load("res://assets/generated/dungeon/hero.png"), 4, 4, true)
+	art = preload("res://scripts/sandbox_art.gd").new()
+	hero_atlas = Atlas.new(art.texture("hero"), 4, 3)
+	hero_atlas.row_heights.fill(hero_atlas.row_heights[0])
 	priest_atlas = Atlas.new(load("res://assets/generated/sandbox/friday-priest.png"), 1, 1)
-	enemy_atlas = Atlas.new(load("res://assets/generated/dungeon/enemies.png"), 4, 4)
 	adventure = Adventure.new(self)
 	fault = Fault.new(self)
 	audio = Audio.new()
@@ -106,6 +112,10 @@ func _ready() -> void:
 	setup_input()
 	pointer = get_viewport().get_mouse_position()
 	camera = Camera2D.new()
+	camera.limit_left = 0
+	camera.limit_top = 0
+	camera.limit_right = Data.WIDTH * Data.TILE
+	camera.limit_bottom = Data.HEIGHT * Data.TILE
 	camera.zoom = Vector2.ONE * 1.2
 	camera.process_callback = Camera2D.CAMERA2D_PROCESS_PHYSICS
 	add_child(camera)
@@ -934,6 +944,8 @@ func notify(value: String) -> void:
 	message_time = 4.0
 
 func set_state(value: String) -> void:
+	if ui and ui.interface:
+		ui.interface.keyboard_focus = false
 	state = value
 	block_held_triggers()
 	if state != "playing":
@@ -1168,20 +1180,25 @@ func _unhandled_input(event: InputEvent) -> void:
 		gamepad_input(event)
 		return
 	if event is InputEventMouseMotion:
+		ui.interface.keyboard_focus = false
 		pointer = event.position
 		return
 	if event is InputEventMouseButton:
+		ui.interface.keyboard_focus = false
 		pointer = event.position
 		if event.button_index == MOUSE_BUTTON_LEFT:
 			if event.pressed and ui.click(pointer):
 				return
-			left_held = event.pressed and state == "playing"
+			left_held = event.pressed and state == "playing" and not ui.blocks_world(pointer)
 		elif event.button_index == MOUSE_BUTTON_RIGHT:
-			right_held = event.pressed and state == "playing"
+			right_held = event.pressed and state == "playing" and not ui.blocks_world(pointer)
 		elif event.pressed and state == "playing" and event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
 			selected = posmod(selected + (1 if event.button_index == MOUSE_BUTTON_WHEEL_DOWN else -1), Data.HOTBAR.size())
 		return
 	if not event is InputEventKey or not event.pressed or event.echo:
+		return
+	if state == "inventory" and ui.interface.navigate(event.keycode):
+		get_viewport().set_input_as_handled()
 		return
 	keyboard_shortcut(event.keycode)
 

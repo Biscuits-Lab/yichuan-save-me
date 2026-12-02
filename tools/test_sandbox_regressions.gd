@@ -176,8 +176,15 @@ func test_player_input_flow() -> void:
 	send_key(KEY_TAB)
 	await redraw()
 	check(game.state == "inventory", "Actual Tab input opens the crafting interface")
-	mouse(Vector2(1070, 402), MOUSE_BUTTON_LEFT, true)
-	mouse(Vector2(1070, 402), MOUSE_BUTTON_LEFT, false)
+	for action in ["recipe_select", "craft"]:
+		var matches: Array = game.ui.menu_entries().filter(func(e): return e.action == action and Data.RECIPES[e.index].id == "bench")
+		check(matches.size() == 1, "The workbench has a visible " + action + " action")
+		if matches.size() != 1:
+			return
+		var center: Vector2 = matches[0].rect.get_center()
+		mouse(center, MOUSE_BUTTON_LEFT, true)
+		mouse(center, MOUSE_BUTTON_LEFT, false)
+		await redraw()
 	check(game.count_item("bench") == 1 and game.count_item("wood") == 1, "Clicking the visible craft button creates a workbench and consumes wood")
 	send_key(KEY_TAB)
 	send_key(KEY_8)

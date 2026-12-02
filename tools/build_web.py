@@ -69,6 +69,8 @@ def stage_tideward(project: Path) -> str:
                 shutil.copy2(sidecar, target.with_name(target.name + suffix))
 
     config = (ROOT / "project.godot").read_text(encoding="utf-8")
+    # The standalone export opens Tideward directly.
+    config = re.sub(r'^LanSession="[^"]+"\n', "", config, count=1, flags=re.MULTILINE)
     version = re.search(r'^config/version="([a-zA-Z0-9.-]+)"$', config, re.MULTILINE)
     if version is None:
         raise RuntimeError("Missing project version for the standalone web export")

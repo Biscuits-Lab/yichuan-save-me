@@ -41,8 +41,9 @@ var recipe_page: int = 0
 func _init(owner: Node) -> void:
 	game = owner
 	structures = Structures.new(game)
-	atlases.dungeon = game.enemy_atlas
-	for entry in [["classic","res://assets/sprites/engine-enemies.png",4,4], ["expanded","res://assets/sprites/engine-enemies-expanded.png",4,4], ["wilds","res://assets/generated/dungeon/wilds-cast.png",4,4], ["shark","res://assets/generated/dungeon/big-shark.png",2,2], ["yamada","res://assets/generated/dungeon/yamada.png",2,2], ["heide","res://assets/generated/dungeon/heide-animations.png",8,4], ["cast","res://assets/generated/dungeon/cast.png",4,4], ["jiahao","res://assets/generated/dungeon/jiahao.png",2,1]]:
+	for group in game.art.CAST_SHEETS:
+		atlases[group] = Atlas.new(game.art.texture(group), 6, 4)
+	for entry in [["heide","res://assets/generated/dungeon/heide-animations.png",8,4], ["cast","res://assets/generated/dungeon/cast.png",4,4], ["jiahao","res://assets/generated/dungeon/jiahao.png",2,1]]:
 		atlases[entry[0]] = Atlas.new(load(entry[1]),entry[2],entry[3])
 	for id in Catalog.WEAPONS:
 		var path: String = "res://assets/generated/dungeon/icons/%s.png" % Catalog.ITEMS[id].get("icon","wand")
@@ -207,12 +208,16 @@ func hydrate(enemy: Dictionary) -> void:
 		if not enemy.has(key):
 			enemy[key] = defaults[key]
 
+func shield_raised(enemy: Dictionary) -> bool:
+	return enemy.kind == "p4" and fposmod(enemy.age, 3.2) < 1.8
+
 func damage_enemy(enemy: Dictionary, damage: float, source: Vector2, piercing: bool = false) -> void:
 	if not game.enemies.has(enemy) or enemy.get("dead",false):
 		return
 	hydrate(enemy)
-	if enemy.kind == "p4" and not piercing and fposmod(enemy.age,3.2) < 1.8 and (source.x - enemy.p.x) * enemy.facing > 0:
+	if shield_raised(enemy) and not piercing and (source.x - enemy.p.x) * enemy.facing > 0:
 		damage *= 0.2
+		enemy.block_until = enemy.age + 0.16
 		game.float_text("护盾",enemy.p - Vector2(0,40),Color("b4dae9"))
 	enemy.hp -= damage
 	enemy.flash = 0.15
@@ -323,6 +328,8 @@ func update_enemies(delta: float) -> void:
 			update_mob(enemy,delta)
 		var radius: float = 34 if enemy.boss_index >= 0 else 19
 		if (enemy.p - Vector2(0,radius)).distance_to(game.player - Vector2(0,18)) < radius + 12:
+			if enemy.spec.ai in ["walk", "fly"] and game.hurt_time <= 0:
+				enemy.release_until = enemy.age + 0.26
 			game.hurt(float(enemy.spec.damage) * (1.3 if hardmode() and enemy.boss_index < 0 else 1),enemy.p)
 
 func update_mob(enemy: Dictionary, delta: float) -> void:
@@ -376,6 +383,9 @@ func mob_attack(enemy: Dictionary) -> void:
 	elif ai in ["caster","fly_shoot"] and game.line_clear(game.cell_at(enemy.p - Vector2(0,15))):
 		for angle in [-0.18,0.0,0.18]:
 			shoot(enemy.p - Vector2(0,18),enemy.aim.rotated(angle) * 240,enemy.spec.damage,false)
+	else:
+		return
+	enemy.release_until = enemy.age + 0.30
 
 func update_boss(enemy: Dictionary, delta: float) -> void:
 	var phase: int = 1 if enemy.hp < enemy.max_hp * 0.5 else 0
@@ -415,6 +425,7 @@ func update_boss(enemy: Dictionary, delta: float) -> void:
 			boss_rumble("windup", enemy.p)
 
 func boss_attack(enemy: Dictionary, phase: int) -> void:
+	enemy.release_until = enemy.age + 0.42
 	enemy.attack += 1
 	var pattern: String = enemy.spec.pattern
 	var count: int = 8 + phase * 4

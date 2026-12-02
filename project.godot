@@ -9,6 +9,10 @@ run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.5", "GL Compatibility")
 config/icon="res://assets/icon.svg"
 
+[autoload]
+
+LanSession="*res://scripts/lan/session.gd"
+
 [display]
 window/size/viewport_width=1280
 window/size/viewport_height=720
@@ -31,3 +35,4 @@ driver/enable_input=false
 
 [debug]
 file_logging/enable_file_logging=false
+file_logging/enable_file_logging.pc=false

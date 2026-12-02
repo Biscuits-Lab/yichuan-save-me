@@ -76,35 +76,35 @@ const WEAPONS: Dictionary = {
 	"summon_staff":{"type":"summon","damage":26,"cooldown":1.0,"mana":18}
 }
 const ENEMIES: Dictionary = {
-	"slime":{"name":"故障软泥","ai":"hop","hp":35,"damage":10,"speed":85,"art":"dungeon","frame":0,"height":29},
-	"splitter":{"name":"分裂软泥","ai":"hop","hp":95,"damage":15,"speed":72,"art":"dungeon","frame":0,"height":48,"split":"minislime"},
-	"minislime":{"name":"碎片软泥","ai":"hop","hp":20,"damage":7,"speed":145,"art":"dungeon","frame":0,"height":20},
-	"charger":{"name":"蓄力机械虫","ai":"charge","hp":85,"damage":19,"speed":130,"art":"dungeon","frame":8,"height":40},
-	"dasher":{"name":"热修突袭者","ai":"charge","hp":65,"damage":17,"speed":195,"art":"dungeon","frame":8,"height":35},
-	"ranged":{"name":"晶体施法者","ai":"caster","hp":65,"damage":13,"speed":52,"art":"dungeon","frame":4,"height":38},
-	"wolf":{"name":"林间猎犬","ai":"wolf","hp":75,"damage":16,"speed":160,"art":"wilds","frame":8,"height":38},
-	"ropehead":{"name":"小绳头","ai":"caster","hp":105,"damage":18,"speed":85,"art":"wilds","frame":12,"height":43},
-	"ugs":{"name":"同步甲虫","ai":"walk","hp":45,"damage":11,"speed":92,"art":"classic","frame":0,"height":36},
-	"script":{"name":"空引用幽灵","ai":"fly","hp":55,"damage":13,"speed":95,"art":"classic","frame":4,"height":38},
-	"p4":{"name":"版本重甲卫","ai":"shield","hp":145,"damage":22,"speed":58,"art":"classic","frame":8,"height":48},
-	"shader":{"name":"编译火灵","ai":"hazard","hp":100,"damage":20,"speed":48,"art":"expanded","frame":0,"height":40},
-	"nanite":{"name":"浮空构造体","ai":"fly_shoot","hp":90,"damage":18,"speed":105,"art":"expanded","frame":2,"height":40},
-	"lumen":{"name":"流明灯蛾","ai":"ring","hp":130,"damage":21,"speed":100,"art":"expanded","frame":4,"height":42},
-	"ddc":{"name":"缓存拟态箱","ai":"hop","hp":175,"damage":23,"speed":125,"art":"expanded","frame":6,"height":40},
-	"gc":{"name":"回收菌怪","ai":"caster","hp":90,"damage":17,"speed":55,"art":"expanded","frame":8,"height":40},
-	"leak":{"name":"泄漏孢子","ai":"split","hp":125,"damage":18,"speed":75,"art":"expanded","frame":10,"height":43,"split":"minislime"},
-	"live":{"name":"热重载猎手","ai":"charge","hp":150,"damage":25,"speed":155,"art":"expanded","frame":12,"height":42},
-	"net":{"name":"延迟飞灵","ai":"fly_shoot","hp":130,"damage":21,"speed":115,"art":"expanded","frame":14,"height":39}
+	"slime":{"name":"故障软泥","ai":"hop","hp":35,"damage":10,"speed":85,"art":"field-creatures","frame":0,"height":29},
+	"splitter":{"name":"分裂软泥","ai":"hop","hp":95,"damage":15,"speed":72,"art":"field-creatures","frame":0,"palette":"ebadff","height":48,"split":"minislime"},
+	"minislime":{"name":"碎片软泥","ai":"hop","hp":20,"damage":7,"speed":145,"art":"field-creatures","frame":0,"palette":"a6edfb","height":20},
+	"charger":{"name":"蓄力机械虫","ai":"charge","hp":85,"damage":19,"speed":130,"art":"field-creatures","frame":6,"height":40},
+	"dasher":{"name":"热修突袭者","ai":"charge","hp":65,"damage":17,"speed":195,"art":"field-creatures","frame":6,"palette":"ff987d","height":35},
+	"ranged":{"name":"晶体施法者","ai":"caster","hp":65,"damage":13,"speed":52,"art":"field-creatures","frame":12,"height":38},
+	"wolf":{"name":"林间猎犬","ai":"wolf","hp":75,"damage":16,"speed":160,"art":"field-creatures","frame":18,"height":38},
+	"ropehead":{"name":"小绳头","ai":"caster","hp":105,"damage":18,"speed":85,"art":"ruin-creatures","frame":0,"height":43},
+	"ugs":{"name":"同步甲虫","ai":"walk","hp":45,"damage":11,"speed":92,"art":"ruin-creatures","frame":6,"height":36},
+	"script":{"name":"空引用幽灵","ai":"fly","hp":55,"damage":13,"speed":95,"art":"ruin-creatures","frame":12,"height":38},
+	"p4":{"name":"版本重甲卫","ai":"shield","hp":145,"damage":22,"speed":58,"art":"ruin-creatures","frame":18,"height":48},
+	"shader":{"name":"编译火灵","ai":"hazard","hp":100,"damage":20,"speed":48,"art":"deep-creatures","frame":0,"height":40},
+	"nanite":{"name":"浮空构造体","ai":"fly_shoot","hp":90,"damage":18,"speed":105,"art":"deep-creatures","frame":6,"height":40},
+	"lumen":{"name":"流明灯蛾","ai":"ring","hp":130,"damage":21,"speed":100,"art":"deep-creatures","frame":12,"height":42},
+	"ddc":{"name":"缓存拟态箱","ai":"hop","hp":175,"damage":23,"speed":125,"art":"deep-creatures","frame":18,"height":40},
+	"gc":{"name":"回收菌怪","ai":"caster","hp":90,"damage":17,"speed":55,"art":"wild-creatures","frame":0,"height":40},
+	"leak":{"name":"泄漏孢子","ai":"split","hp":125,"damage":18,"speed":75,"art":"wild-creatures","frame":6,"height":43,"split":"minislime"},
+	"live":{"name":"热重载猎手","ai":"charge","hp":150,"damage":25,"speed":155,"art":"wild-creatures","frame":12,"height":42},
+	"net":{"name":"延迟飞灵","ai":"fly_shoot","hp":130,"damage":21,"speed":115,"art":"wild-creatures","frame":18,"height":39}
 }
 const BOSSES: Array[Dictionary] = [
-	{"id":"gel_king","name":"故障凝胶王","kind":"brood","hp":650,"damage":19,"pattern":"slime","art":"dungeon","frame":0,"height":86,"drop":"royal_gel","amount":8,"biome":"any","requires":-1},
-	{"id":"wind_warden","name":"风暴哨卫","kind":"warden","hp":1000,"damage":23,"pattern":"eye","art":"dungeon","frame":4,"height":90,"drop":"feather","amount":8,"biome":"night","requires":0},
-	{"id":"tunnel_shark","name":"深渊大鲨鱼","kind":"shark","hp":1450,"damage":28,"pattern":"worm","art":"shark","frame":0,"height":92,"drop":"scale","amount":12,"biome":"corruption","requires":1},
-	{"id":"compiler_wall","name":"地狱构建之墙","kind":"boss","hp":2100,"damage":30,"pattern":"wall","art":"classic","frame":12,"height":130,"drop":"soul","amount":20,"biome":"underworld","requires":2},
-	{"id":"mechanical_core","name":"过载机械核心","kind":"warden","hp":2900,"damage":34,"pattern":"machine","art":"expanded","frame":2,"height":110,"drop":"core_fragment","amount":12,"biome":"any","requires":3},
-	{"id":"thorn_mother","name":"荆棘母体","kind":"brood","hp":3700,"damage":37,"pattern":"plant","art":"dungeon","frame":0,"height":115,"drop":"jungle_heart","amount":6,"biome":"jungle","requires":4},
-	{"id":"yamada","name":"山田 · 相扑横纲","kind":"yamada","hp":4400,"damage":40,"pattern":"sumo","art":"yamada","frame":0,"height":118,"drop":"sumo_token","amount":3,"biome":"any","requires":5},
-	{"id":"moon_planner","name":"杨梓亮 · 终焉策划","kind":"boss","hp":6000,"damage":43,"pattern":"final","art":"dungeon","frame":12,"height":130,"drop":"moon_fragment","amount":10,"biome":"any","requires":6}
+	{"id":"gel_king","name":"故障凝胶王","kind":"brood","hp":650,"damage":19,"pattern":"slime","art":"boss-early","frame":0,"height":86,"drop":"royal_gel","amount":8,"biome":"any","requires":-1},
+	{"id":"wind_warden","name":"风暴哨卫","kind":"warden","hp":1000,"damage":23,"pattern":"eye","art":"boss-early","frame":6,"height":90,"drop":"feather","amount":8,"biome":"night","requires":0},
+	{"id":"tunnel_shark","name":"深渊大鲨鱼","kind":"shark","hp":1450,"damage":28,"pattern":"worm","art":"boss-early","frame":12,"height":92,"drop":"scale","amount":12,"biome":"corruption","requires":1},
+	{"id":"compiler_wall","name":"地狱构建之墙","kind":"boss","hp":2100,"damage":30,"pattern":"wall","art":"boss-early","frame":18,"height":130,"drop":"soul","amount":20,"biome":"underworld","requires":2},
+	{"id":"mechanical_core","name":"过载机械核心","kind":"warden","hp":2900,"damage":34,"pattern":"machine","art":"boss-late","frame":0,"height":110,"drop":"core_fragment","amount":12,"biome":"any","requires":3},
+	{"id":"thorn_mother","name":"荆棘母体","kind":"brood","hp":3700,"damage":37,"pattern":"plant","art":"boss-late","frame":6,"height":115,"drop":"jungle_heart","amount":6,"biome":"jungle","requires":4},
+	{"id":"yamada","name":"山田 · 相扑横纲","kind":"yamada","hp":4400,"damage":40,"pattern":"sumo","art":"boss-late","frame":12,"height":118,"drop":"sumo_token","amount":3,"biome":"any","requires":5},
+	{"id":"moon_planner","name":"杨梓亮 · 终焉策划","kind":"boss","hp":6000,"damage":43,"pattern":"final","art":"boss-late","frame":18,"height":130,"drop":"moon_fragment","amount":10,"biome":"any","requires":6}
 ]
 const RECIPES: Array[Dictionary] = [
 	{"id":"platform","amount":4,"cost":{"wood":1},"station":0,"category":0,"desc":"可从下方穿过，按 S 向下穿越。"},

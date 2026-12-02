@@ -93,8 +93,10 @@ def write_bundle(exe: Path, bundle: Path) -> None:
         archive.write(exe, exe.name)
         archive.write(ROOT / "README.md", "README.md")
         for document in (
+            "lan-multiplayer.md",
             "sandbox-mode.md", "sandbox-self-check.md", "sandbox-adventure.md",
             "sandbox-priest-imagegen-prompt.txt", "sandbox-system-fault-imagegen.md",
+            "sandbox-wilderness-imagegen.json",
             "tideward-imagegen-prompts.json",
             "tideward-road-imagegen.json",
             "tideward-world-expansion-imagegen.json",

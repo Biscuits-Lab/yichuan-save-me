@@ -1,0 +1,151 @@
+"""Serve a Web export and its nearby WebSocket rooms on the same LAN."""
+from __future__ import annotations
+
+import argparse
+from functools import partial
+from http import HTTPStatus
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import ipaddress
+import json
+from pathlib import Path
+import re
+import socket
+from threading import Lock
+import time
+from urllib.parse import parse_qs, urlsplit
+
+
+# Shared with scripts/lan/discovery.gd. Only the directory uses UDP.
+DISCOVERY_PORTS = range(24760, 24768)
+TAG = "yichuan/rooms/1"
+
+
+def nearby_rooms() -> list[dict]:
+    rooms: dict[str, dict] = {}
+    with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as probe:
+        probe.bind(("", 0))
+        probe.setsockopt(socket.SOL_SOCKET, socket.SO_BROADCAST, 1)
+        for destination in ("255.255.255.255", "127.0.0.1"):
+            for port in DISCOVERY_PORTS:
+                try:
+                    probe.sendto((TAG + "?").encode("ascii"), (destination, port))
+                except OSError:
+                    continue
+        deadline = time.monotonic() + 0.45
+        while time.monotonic() < deadline and len(rooms) < 64:
+            probe.settimeout(max(0.001, deadline - time.monotonic()))
+            try:
+                packet, (ip, port) = probe.recvfrom(1025)
+            except TimeoutError:
+                break
+            except ConnectionResetError:
+                continue
+            if port not in DISCOVERY_PORTS or len(packet) > 1024:
+                continue
+            try:
+                room = json.loads(packet)
+            except (ValueError, RecursionError):
+                continue
+            if not isinstance(room, dict) or room.get("tag") != TAG or room.get("scheme") not in ("ws", "wss"):
+                continue
+            room_id = room.get("id")
+            if not isinstance(room_id, str) or not re.fullmatch("[a-f0-9]{16}", room_id):
+                continue
+            # A loopback reply identifies a host on the directory's own machine.
+            if room_id not in rooms or ipaddress.ip_address(ip).is_loopback:
+                rooms[room_id] = {**room, "address": ip}
+    return list(rooms.values())
+
+
+class Directory:
+    def __init__(self) -> None:
+        self.lock = Lock()
+        self.rooms: list[dict] = []
+        self.expires = 0.0
+
+    def for_client(self, client_ip: str, local_ip: str) -> list[dict]:
+        with self.lock:
+            if time.monotonic() >= self.expires:
+                self.rooms = nearby_rooms()
+                self.expires = time.monotonic() + 0.5
+            rooms = self.rooms
+        result = []
+        for room in rooms:
+            if ipaddress.ip_address(room["address"]).is_loopback:
+                if room.get("loopback_only") and not ipaddress.ip_address(client_ip).is_loopback:
+                    continue
+                room = {**room, "address": local_ip}
+            result.append(room)
+        return result
+
+
+class Handler(SimpleHTTPRequestHandler):
+    extensions_map = {**SimpleHTTPRequestHandler.extensions_map, ".wasm": "application/wasm"}
+
+    def do_GET(self) -> None:
+        url = urlsplit(self.path)
+        if url.path == "/lan-rooms.json":
+            try:
+                rooms = self.server.rooms.for_client(self.client_address[0], self.connection.getsockname()[0])
+            except OSError:
+                self.send_error(HTTPStatus.SERVICE_UNAVAILABLE)
+                return
+            body = json.dumps(rooms, ensure_ascii=False).encode("utf-8")
+            self.send_response(HTTPStatus.OK)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+        elif url.path in ("/", "/index.html") and "1" not in parse_qs(url.query).get("lan", []):
+            self.send_response(HTTPStatus.FOUND)
+            self.send_header("Location", url.path + "?" + (url.query + "&" if url.query else "") + "lan=1")
+            self.end_headers()
+        else:
+            super().do_GET()
+
+    def list_directory(self, path):
+        self.send_error(HTTPStatus.NOT_FOUND)
+        return None
+
+
+def share_addresses(bind: str) -> list[str]:
+    if bind != "0.0.0.0":
+        return [bind]
+    addresses = []
+    with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as route:
+        try:
+            route.setsockopt(socket.SOL_SOCKET, socket.SO_BROADCAST, 1)
+            route.connect(("255.255.255.255", DISCOVERY_PORTS.start))
+            addresses.append(route.getsockname()[0])
+        except OSError:
+            pass
+    try:
+        addresses.extend(item[4][0] for item in socket.getaddrinfo(socket.gethostname(), None, socket.AF_INET))
+    except OSError:
+        pass
+    available = [ip for ip in dict.fromkeys(addresses) if not ipaddress.ip_address(ip).is_loopback and ip != "0.0.0.0"]
+    return [ip for ip in available if not ipaddress.ip_address(ip).is_link_local] or available or ["127.0.0.1"]
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    nearby = Path(__file__).resolve().parent / "web"
+    parser.add_argument("--directory", type=Path, default=nearby if nearby.is_dir() else nearby.parent.parent / "build/web")
+    parser.add_argument("--port", type=int, default=8000)
+    parser.add_argument("--bind", default="0.0.0.0")
+    args = parser.parse_args()
+    if not (args.directory / "index.pck").is_file():
+        parser.error(f"No full Web export in {args.directory}")
+    with ThreadingHTTPServer((args.bind, args.port), partial(Handler, directory=str(args.directory))) as server:
+        server.rooms = Directory()
+        for ip in share_addresses(args.bind):
+            print(f"http://{ip}:{server.server_port}/?lan=1", flush=True)
+        try:
+            server.serve_forever()
+        except KeyboardInterrupt:
+            pass
+
+
+if __name__ == "__main__":
+    main()

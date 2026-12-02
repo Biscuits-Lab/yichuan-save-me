@@ -23,14 +23,8 @@ var item_slots: Array[Dictionary] = []
 var inventory_focus: Dictionary = {}
 var item_context: Dictionary = {}
 var pointer_position := Vector2(-1000, -1000)
-const TITLE_PAPER = preload("res://scripts/tideward_ui.gd")
-const TIDEWARD_DATA = preload("res://scripts/tideward_data.gd")
-const TITLE_VILLAGE = preload("res://assets/generated/tideward/village-title.png")
-const TITLE_PARTNERS := [
-	preload("res://assets/generated/tideward/naiwa.png"),
-	preload("res://assets/generated/tideward/monsters/snow-king.png"),
-	preload("res://assets/generated/tideward/monsters/luo-xiaohei.png"),
-]
+const ModeLibrary = preload("res://scripts/mode_library.gd")
+var library: ModeLibrary
 const BG := Color("101922")
 const PANEL := Color("182630")
 const LINE := Color("34464f")
@@ -51,6 +45,8 @@ const YANG_LASER_FRAMES: Array[Rect2] = [
 ]
 
 func _ready() -> void:
+	if surface == "ui":
+		library = ModeLibrary.new()
 	if surface != "world":
 		return
 	geometry_root = Node2D.new()
@@ -84,8 +80,7 @@ func _draw() -> void:
 		inventory_focus.clear()
 		item_context.clear()
 	if game.state == "title" or (game.state == "guide" and game.return_state == "title"):
-		draw_rect(Rect2(0, 0, 1280, 720), BG)
-		title_screen()
+		library.paint(self)
 	else:
 		hud()
 	if game.state not in ["title", "playing"]:
@@ -101,11 +96,11 @@ func _draw() -> void:
 		"paused", "dead", "won": ending_panel()
 		"guide": guide()
 		"cheats": cheats()
-	if game.pad.active and game.state not in ["playing", "ruoyu_unseal"]:
+	if (game.pad.active or game.state == "title" and library.keyboard_focus) and game.state not in ["playing", "ruoyu_unseal"]:
 		var focus: Dictionary = game.pad.focused(menu_entries(), menu_context())
 		if not focus.is_empty():
 			if game.state == "title":
-				TITLE_PAPER.paint_focus(self, focus.rect)
+				draw_rect(focus.rect.grow(2), ModeLibrary.BLUE, false, 2)
 			else:
 				draw_rect(focus.rect.grow(3), GOLD, false, 2.0)
 			if game.state not in ["title", "dialogue", "inventory"]:
@@ -696,86 +691,6 @@ func cover_art(rect: Rect2, broken: bool = false) -> void:
 		var piece := Rect2(destination.position + Vector2(destination.size.x * i / 3 + (i - 1) * damage * 2, (i % 2) * damage * 3), Vector2(destination.size.x / 3, destination.size.y))
 		draw_texture_rect_region(atlas.texture, piece, source, Color.WHITE.lerp(Color("a49b88"), damage * 0.2))
 
-func title_screen() -> void:
-	var paper = TITLE_PAPER
-	draw_rect(Rect2(0, 0, 1280, 720), paper.BG)
-	draw_line(Vector2(28, 22), Vector2(1252, 22), paper.LINE)
-	draw_line(Vector2(28, 84), Vector2(1252, 84), paper.LINE)
-	paper.paint_panel(self, Rect2(28, 41, 15, 22), paper.INSET, paper.MINT)
-	draw_rect(Rect2(31, 44, 3, 16), paper.MINT)
-	text("毅川救我", Vector2(56, 64), 29, paper.TEXT, true)
-	draw_line(Vector2(193, 41), Vector2(193, 65), paper.LINE)
-	text("主菜单", Vector2(211, 59), 17, paper.MUTED)
-	title_button(Rect2(1082, 34, 170, 39), "游玩指南", "guide", 0, false, game.pad.key("LB", "F1"))
-	var setup := Rect2(28, 100, 380, 544)
-	paper.paint_panel(self, setup, paper.PANEL, paper.LINE)
-	paper.paint_panel(self, setup.grow(-7), paper.PANEL, paper.INSET)
-	text("毅川救我", Vector2(57, 209), 65, paper.TEXT, true)
-	text("选择游戏模式", Vector2(59, 247), 21, paper.MUTED)
-	draw_line(Vector2(57, 384), Vector2(379, 384), paper.LINE)
-	text("地牢出发准备", Vector2(57, 415), 22, paper.TEXT, true)
-	text("初始武器", Vector2(57, 450), 15, paper.MUTED)
-	for i in range(4):
-		var weapon: Dictionary = game.Data.WEAPONS[i]
-		var rect := Rect2(57 + i * 81, 459, 76, 77)
-		title_button(rect, "", "weapon", i, false, "", game.selected_weapon == i)
-		item_icon(weapon.id, rect.position + Vector2(38, 29), 0.55)
-		center(weapon.name, rect.position + Vector2(38, 62), 14, paper.TEXT, game.selected_weapon == i)
-	text("难度", Vector2(57, 564), 15, paper.MUTED)
-	for i in range(game.Data.DIFFICULTIES.size()):
-		title_button(Rect2(57 + i * 115, 577, 103, 43), game.Data.DIFFICULTIES[i].name, "difficulty", i, false, "", game.difficulty == i)
-	title_mode(Rect2(426, 551, 407, 93), "动作地牢", "公主抢救计划", "开始地牢", "start", "" if game.pad.active else "Enter")
-	title_mode(Rect2(845, 551, 407, 93), "开放沙盒", "像素旷野", "进入沙盒", "sandbox", game.pad.key("Y", "B"))
-	title_rpg_feature()
-	draw_line(Vector2(28, 657), Vector2(1252, 657), paper.LINE)
-	text(game.pad.text("← → 选择地牢武器   ·   Enter 开始地牢   ·   C 进入 RPG   ·   B 进入沙盒", "方向键或摇杆选择   ·   {A} 确认   ·   {X} 进入 RPG   ·   {Y} 进入沙盒"), Vector2(28, 689), 14, paper.MUTED)
-	var version := "v" + str(ProjectSettings.get_setting("application/config/version"))
-	draw_string(game.font, Vector2(28, 689), version, HORIZONTAL_ALIGNMENT_RIGHT, 1224, 14, paper.MUTED)
-
-func title_rpg_feature() -> void:
-	var paper = TITLE_PAPER
-	var rect := Rect2(426, 100, 826, 438)
-	draw_texture_rect_region(TITLE_VILLAGE, rect, Rect2(0, 56, 768, rect.size.y * 768.0 / rect.size.x))
-	for i in range(31):
-		var opacity := lerpf(0.85, 0.0, smoothstep(0.0, 1.0, i / 30.0))
-		draw_rect(Rect2(rect.position.x + i * 22, rect.position.y, 22, rect.size.y), Color(0.12, 0.16, 0.13, opacity))
-	paper.trim_art(self, rect, paper.BG)
-	text("伙伴收集 RPG", Vector2(459, 163), 19, Color("e8ebc9"), true)
-	text(TIDEWARD_DATA.MODE_NAME, Vector2(455, 232), 55, paper.BRIGHT, true)
-	text("从归档村出发，追查外测断线，找回最早的路图。", Vector2(459, 270), 19, paper.BRIGHT)
-	var button_rect := Rect2(460, 306, 203, 49)
-	title_button(button_rect, "选择存档", "tideward", 0, true, game.pad.key("X", "C"))
-	var frame := int(game.clock * 2.3) % 2
-	for i in range(TITLE_PARTNERS.size()):
-		var width := [136.0, 210.0, 136.0][i] as float
-		var foot := Vector2([922, 1056, 1195][i], 506)
-		var dest := Rect2(foot - Vector2(width * 0.53, width * 0.68), Vector2(width, width * 88 / 112))
-		draw_texture_rect_region(TITLE_PARTNERS[i], dest, Rect2(frame * 112, 0, 112, 88))
-
-func title_mode(rect: Rect2, kind: String, name: String, label: String, action: String, shortcut: String) -> void:
-	var paper = TITLE_PAPER
-	paper.paint_panel(self, rect, paper.PANEL, paper.LINE)
-	text(kind, rect.position + Vector2(16, 31), 13, paper.MUTED, true)
-	text(name, rect.position + Vector2(16, 62), 21, paper.TEXT, true)
-	title_button(Rect2(rect.end.x - 164, rect.position.y + 25, 147, 42), label, action, 0, false, shortcut)
-
-func title_button(rect: Rect2, label: String, action: String, index: int, primary: bool, shortcut: String, selected: bool = false) -> void:
-	var paper = TITLE_PAPER
-	var hover: bool = not game.pad.active and rect.has_point(get_global_mouse_position())
-	var fill: Color = paper.MINT if primary else (paper.INSET if hover or selected else paper.PANEL)
-	paper.paint_panel(self, rect, fill, paper.MINT if primary or selected or hover else paper.LINE)
-	draw_line(rect.end - Vector2(rect.size.x - 5, 2), rect.end - Vector2(5, 2), Color(paper.TEXT, 0.17), 2)
-	if not label.is_empty():
-		var color: Color = paper.BRIGHT if primary else paper.TEXT
-		var width: float = game.bold.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x
-		var cap: float = (maxf(23, game.font.get_string_size(shortcut, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x + 10) + 9) if not shortcut.is_empty() else 0.0
-		var midpoint := rect.get_center()
-		center(label, midpoint + Vector2(-cap / 2, 6), 16, color, true)
-		if cap > 0:
-			var key := Rect2(midpoint.x + (width - cap) / 2 + 9, midpoint.y - 11, cap - 9, 22)
-			paper.paint_panel(self, key, fill, color)
-			center(shortcut, key.get_center() + Vector2(0, 4), 12, color)
-	buttons.append({"rect": rect, "action": action, "index": index, "state": game.state, "primary": action == "start"})
 
 func arena() -> void:
 	var player_p: Vector2 = game.render_position(game.player, game.previous_player)
@@ -1333,6 +1248,9 @@ func ending_panel() -> void:
 	button(Rect2(410, 547, 460, 43), "返回标题", "title")
 
 func guide() -> void:
+	if game.return_state == "title" and library.selected != "dungeon":
+		library.paint_help(self)
+		return
 	scrim()
 	box(Rect2(124, 63, 1032, 584), PANEL, LINE, 18)
 	micro("FIELD GUIDE / TOP-DOWN ROGUELITE", Vector2(163, 106), MINT)
@@ -1375,9 +1293,13 @@ func cheats() -> void:
 	button(Rect2(404, 514, 472, 44), "返回 · " + game.pad.key("B", "Home / Esc"), "close_cheats")
 
 func menu_context() -> String:
+	if game.state == "title":
+		return "library/" + library.selected
 	return game.state + ("/item" if not item_context.is_empty() else "")
 
 func menu_entries() -> Array[Dictionary]:
+	if game.state == "title":
+		return library.entries(game)
 	var entries: Array[Dictionary] = []
 	for entry in buttons:
 		if entry.state == game.state and (item_context.is_empty() or entry.action in ["menu_sell", "menu_fuse"]):
@@ -1387,6 +1309,8 @@ func menu_entries() -> Array[Dictionary]:
 	return entries
 
 func move_menu_focus(direction: Vector2) -> void:
+	if game.state == "title":
+		library.keyboard_focus = true
 	game.pad.move_focus(menu_entries(), menu_context(), direction)
 	queue_redraw()
 
@@ -1394,10 +1318,34 @@ func confirm_menu_focus() -> void:
 	var focus: Dictionary = game.pad.focused(menu_entries(), menu_context())
 	if focus.is_empty():
 		return
-	if focus.action == "item":
+	if game.state == "title":
+		library.keyboard_focus = true
+		activate_library_entry(focus)
+	elif focus.action == "item":
 		right_click(focus.rect.get_center())
 	else:
 		click(focus.rect.get_center())
+	queue_redraw()
+
+func show_library_mode(id: String, with_keys := false) -> void:
+	library.select_mode(id)
+	library.keyboard_focus = with_keys
+	game.pad.focus_context = ""
+	queue_redraw()
+
+func activate_library_entry(target: Dictionary) -> void:
+	match target.action:
+		"overview": show_library_mode("", library.keyboard_focus)
+		"mode_row", "mode_cover": show_library_mode(target.mode, library.keyboard_focus)
+		"play_mode":
+			match library.selected:
+				"dungeon": game.start_run()
+				"tideward": game.start_tideward()
+				"sandbox": game.start_sandbox()
+				"lan": game.open_lan_lobby()
+		"weapon": game.selected_weapon = target.index
+		"difficulty": game.difficulty = target.index
+		"guide": game.keyboard_shortcut(KEY_F1)
 	queue_redraw()
 
 func open_focused_item() -> void:
@@ -1412,8 +1360,10 @@ func move_pointer(p: Vector2) -> void:
 		return
 	if pointer_position != p:
 		inventory_focus.clear()
+		if game.state == "title":
+			library.keyboard_focus = false
 	pointer_position = p
-	if game.state in ["inventory", "treasure"]:
+	if game.state in ["title", "inventory", "treasure"]:
 		queue_redraw()
 
 func valid_item_slot(slot: Dictionary) -> bool:
@@ -1461,6 +1411,13 @@ func click(p: Vector2) -> void:
 			overlay.click(p)
 		return
 	pointer_position = p
+	if game.state == "title":
+		library.keyboard_focus = false
+		for target in menu_entries():
+			if target.rect.has_point(p):
+				activate_library_entry(target)
+				break
+		return
 	if game.state == "inventory" and not item_context.is_empty():
 		if not valid_item_slot(item_context):
 			reset_inventory_interaction()
@@ -1477,17 +1434,14 @@ func click(p: Vector2) -> void:
 		if entry.state != game.state or not entry.rect.has_point(p):
 			continue
 		match entry.action:
-			"sandbox": game.start_sandbox()
-			"tideward": game.start_tideward()
-			"weapon": game.selected_weapon = entry.index
-			"difficulty": game.difficulty = entry.index
-			"start", "restart": game.start_run()
-			"title": game.state = "title"
+			"restart": game.start_run()
+			"title", "confirm_title":
+				game.state = "title"
+				show_library_mode("")
 			"ask_title":
 				reset_inventory_interaction()
 				game.state = "confirm_title"
 			"cancel_title": game.state = "inventory"
-			"confirm_title": game.state = "title"
 			"guide":
 				game.return_state = game.state
 				game.state = "guide"

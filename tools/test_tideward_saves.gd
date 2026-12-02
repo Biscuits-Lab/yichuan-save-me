@@ -135,6 +135,7 @@ func run() -> void:
 	await settle()
 	await capture("title")
 	key(KEY_C)
+	key(KEY_ENTER)
 	await settle()
 	game = current_scene
 	if not check(game.scene_file_path.ends_with("tideward.tscn") and game.state == game.State.SAVE_SLOTS, "The normal title shortcut opens local slots"):

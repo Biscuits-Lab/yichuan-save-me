@@ -1054,9 +1054,11 @@ func run() -> void:
 	await settle()
 	await snap("00-title")
 	if capture_previews:
-		click_button(current_scene.view.overlay.buttons, "tideward")
+		click_button(current_scene.view.overlay.menu_entries(), "mode_cover")
+		click_button(current_scene.view.overlay.menu_entries(), "play_mode")
 	else:
 		press(KEY_C)
+		press(KEY_ENTER)
 	await settle()
 	game = current_scene
 	if not check(game.scene_file_path.ends_with("tideward.tscn"), "Title opens the new mode"):
@@ -1251,9 +1253,10 @@ func run() -> void:
 	invalid.store_var({"version": 999})
 	invalid.close()
 	gamepad_button(JOY_BUTTON_X)
+	gamepad_button(JOY_BUTTON_A)
 	await settle()
 	game = current_scene
-	check(game.scene_file_path.ends_with("tideward.tscn"), "The title shortcut opens the mode with a gamepad X event")
+	check(game.scene_file_path.ends_with("tideward.tscn"), "Gamepad selection and confirmation open the RPG")
 	check(game.state == game.State.EXPLORE and game.released and game.party.size() == office_partner_count and game.active_member().id == "doubao", "Re-entry restores the office roster and selected leader from the backup")
 	await test_campaign()
 	finish()

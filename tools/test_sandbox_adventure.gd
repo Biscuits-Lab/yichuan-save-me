@@ -80,7 +80,7 @@ func test_content_and_generation() -> void:
 		check(game.body_free(game.world.spawn), "Expanded terrain preserves safe spawn")
 	for kind in Catalog.ENEMIES:
 		var spec: Dictionary = Catalog.ENEMIES[kind]
-		check(game.adventure.atlases[spec.art].frames.size() > spec.frame, "Reused monster art has valid frame: " + kind)
+		check(game.adventure.atlases[spec.art].frames.size() >= spec.frame + 6, "Monster has a complete animation row: " + kind)
 	for id in Catalog.WEAPONS:
 		check(game.adventure.icons.has(id), "Reused weapon art exists: " + id)
 
@@ -418,45 +418,51 @@ func test_complete_progression() -> void:
 	check(game.world.tile(protected) == Data.Block.PLANK, "Migration cannot replace explored player construction")
 	game.save_path = PATH
 
-func test_ui() -> void:
-	game.state = "inventory"
-	for page in range(ceili(Data.ITEMS.size() / 25.0)):
-		game.adventure.inventory_page = page
-		game.ui.queue_redraw()
-		await process_frame
-		await process_frame
-		var entries: Array = game.ui.buttons.filter(func(e): return e.action == "equip")
-		check(entries.size() > 0 and entries.all(func(e): return Rect2(100,48,1080,614).encloses(e.rect)), "Inventory page has reachable item controls: %d" % page)
-	var item_index: int = Data.ITEMS.keys().find("iron_armor")
-	game.inventory.iron_armor = 1
-	game.adventure.inventory_page = item_index / 25
+func redraw_ui() -> void:
 	game.ui.queue_redraw()
 	await process_frame
 	await process_frame
-	var equip_buttons: Array = game.ui.buttons.filter(func(e): return e.action == "equip" and e.item == "iron_armor")
-	if equip_buttons.size() == 1:
-		game.ui.click(equip_buttons[0].rect.get_center())
-	check(equip_buttons.size() == 1 and game.adventure.armor == "iron_armor", "Actual inventory control equips an owned armor set")
+
+func click_ui(action: String, index := 0, item := "") -> bool:
+	for entry in game.ui.menu_entries():
+		if entry.action == action and entry.index == index and (item.is_empty() or entry.get("item", "") == item):
+			return game.ui.click(entry.rect.get_center())
+	return false
+
+func test_ui() -> void:
+	game.set_state("inventory")
+	game.inventory.iron_armor = 1
+	await redraw_ui()
+	check(click_ui("bag_filter", 1), "The inventory can open the full item catalog")
+	var ids: Array = Data.ITEMS.keys()
+	var per_page: int = game.ui.interface.BAG_SLOTS
+	var found: Array = []
+	for page in range(ceili(ids.size() / float(per_page))):
+		if page > 0:
+			check(click_ui("bag_page", 1), "The next inventory page is reachable")
+		await redraw_ui()
+		var entries: Array = game.ui.menu_entries().filter(func(e): return e.action == "inspect_item" and e.index >= 0)
+		var page_ids: Array = entries.map(func(e): return e.item)
+		found.append_array(page_ids)
+		check(page_ids == ids.slice(page * per_page, (page + 1) * per_page) and entries.all(func(e): return root.get_visible_rect().encloses(e.rect)), "Inventory page has reachable item controls: %d" % page)
+	check(found == ids, "Every catalog item is reachable exactly once")
+	var item_index := ids.find("iron_armor")
+	game.adventure.inventory_page = item_index / per_page
+	await redraw_ui()
+	check(click_ui("inspect_item", item_index, "iron_armor"), "An owned iron armor set can be inspected")
+	await redraw_ui()
+	check(click_ui("use_bag_item", 0, "iron_armor") and game.adventure.armor == "iron_armor", "The inspected armor set can be equipped from its detail panel")
 	game.recipe_category = 3
 	game.adventure.recipe_page = 1
-	game.ui.queue_redraw()
-	await process_frame
-	await process_frame
-	var categories: Array = game.ui.buttons.filter(func(e): return e.action == "category")
+	await redraw_ui()
+	var categories: Array = game.ui.menu_entries().filter(func(e): return e.action == "category")
 	check(categories.size() == 4, "All four crafting categories have buttons")
-	game.ui.click(categories[0].rect.get_center())
-	check(game.recipe_category == 0 and game.adventure.recipe_page == 0, "Category switch resets pagination")
-	game.state = "playing"
-	game.ui.queue_redraw()
-	await process_frame
-	await process_frame
-	game.ui.click(Vector2(90,377))
-	check(game.state == "journal", "Growth journal opens through actual HUD control")
-	game.ui.queue_redraw()
-	await process_frame
-	await process_frame
-	game.ui.click(Vector2(520,171))
-	check(game.ui.detail.journal_tab == 1, "Journal switches to bestiary")
+	check(click_ui("category", 0) and game.recipe_category == 0 and game.adventure.recipe_page == 0, "Category switch resets pagination")
+	game.set_state("playing")
+	await redraw_ui()
+	check(click_ui("journal") and game.state == "journal", "Growth journal opens through its HUD control")
+	await redraw_ui()
+	check(click_ui("journal_tab", 1) and game.ui.detail.journal_tab == 1, "Journal switches to bestiary")
 
 func test_events_fishing_and_survival() -> void:
 	game.start_world(701)

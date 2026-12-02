@@ -2153,8 +2153,14 @@ func start_sandbox() -> void:
 func start_tideward() -> void:
 	get_tree().change_scene_to_file("res://scenes/tideward.tscn")
 
+func open_lan_lobby() -> void:
+	if LanSession.available():
+		get_tree().change_scene_to_file(LanSession.LOBBY_SCENE)
+
 func _unhandled_input(event: InputEvent) -> void:
 	pad.observe(event)
+	if state == "title":
+		view.overlay.library.observe_input(event)
 	if event is InputEventJoypadButton or event is InputEventJoypadMotion:
 		gamepad_input(event)
 		return
@@ -2189,10 +2195,10 @@ func gamepad_input(event: InputEvent) -> void:
 			if state == "inventory":
 				view.overlay.open_focused_item()
 			elif state == "title":
-				start_tideward()
+				view.overlay.show_library_mode("tideward", true)
 		JOY_BUTTON_Y:
 			if state == "title":
-				start_sandbox()
+				view.overlay.show_library_mode("sandbox", true)
 			elif state == "shop":
 				refresh_shop()
 		JOY_BUTTON_LEFT_SHOULDER:
@@ -2229,6 +2235,7 @@ func keyboard_shortcut(code: int) -> void:
 		if state == "inventory" and view.dismiss_context():
 			return
 		match state:
+			"title": view.overlay.show_library_mode("", true)
 			"playing": toggle_inventory()
 			"paused", "npc": state = "playing"
 			"confirm_title": state = "inventory"
@@ -2245,16 +2252,15 @@ func keyboard_shortcut(code: int) -> void:
 	elif code == KEY_F and state == "playing":
 		deploy_turret()
 	elif state == "title":
-		if code == KEY_ENTER:
-			start_run()
-		elif code == KEY_B:
-			start_sandbox()
-		elif code == KEY_C:
-			start_tideward()
-		elif code in [KEY_LEFT, KEY_A]:
-			selected_weapon = posmod(selected_weapon - 1, 4)
-		elif code in [KEY_RIGHT, KEY_D]:
-			selected_weapon = (selected_weapon + 1) % 4
+		match code:
+			KEY_ENTER, KEY_KP_ENTER, KEY_SPACE: view.overlay.confirm_menu_focus()
+			KEY_C: view.overlay.show_library_mode("tideward", true)
+			KEY_B: view.overlay.show_library_mode("sandbox", true)
+			KEY_L: view.overlay.show_library_mode("lan", true)
+			KEY_UP, KEY_W: view.overlay.move_menu_focus(Vector2.UP)
+			KEY_DOWN, KEY_S: view.overlay.move_menu_focus(Vector2.DOWN)
+			KEY_LEFT, KEY_A: view.overlay.move_menu_focus(Vector2.LEFT)
+			KEY_RIGHT, KEY_D: view.overlay.move_menu_focus(Vector2.RIGHT)
 	elif state in ["dead", "won"] and code in [KEY_R, KEY_ENTER]:
 		start_run()
 	elif state == "paused" and code == KEY_ENTER:

@@ -20,6 +20,10 @@ def run_godot(executable: Path, log: Path, *args: str, timeout: int = 180) -> li
         )
     except (OSError, subprocess.SubprocessError) as error:
         raise RuntimeError(f"Godot failed. Log: {log}") from error
+    return read_checked_log(log)
+
+
+def read_checked_log(log: Path) -> list[str]:
     if not log.is_file():
         raise RuntimeError(f"Godot did not write its log: {log}")
     lines = log.read_text(encoding="utf-8", errors="replace").splitlines()
@@ -31,7 +35,17 @@ def run_godot(executable: Path, log: Path, *args: str, timeout: int = 180) -> li
 
 
 def check_title(executable: Path, log: Path, *args: str) -> None:
-    lines = run_godot(executable, log, *args, "--quit-after", "30", "--", "--check-startup", timeout=60)
+    # Use the game's default startup path, including its project logging settings.
+    command = [str(executable), "--headless", *args, "--quit-after", "30", "--", "--check-startup"]
+    try:
+        with log.open("wb") as output:
+            subprocess.run(
+                command, cwd=executable.parent, stdout=output, stderr=subprocess.STDOUT,
+                timeout=60, check=True,
+            )
+    except (OSError, subprocess.SubprocessError) as error:
+        raise RuntimeError(f"Godot startup failed. Log: {log}") from error
+    lines = read_checked_log(log)
     if TITLE_READY not in lines:
         raise RuntimeError(f"The main menu did not initialize. Log: {log}")
     print(f"Main menu initialized: {log.name}", flush=True)

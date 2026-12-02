@@ -180,10 +180,10 @@ func draw_enemy(enemy: Dictionary, at: Vector2, tint: Color) -> void:
 	atlas.draw(canvas, game.fault.enemy_frame(enemy), at, enemy.spec.height, enemy.facing, tint)
 
 func draw_fallen_hero() -> void:
-	var frame: Dictionary = game.hero_atlas.frames[0 if game.facing > 0 else 8]
+	var frame: Dictionary = game.hero_atlas.frames[0]
 	var height: float = game.hero_atlas.row_heights[0]
 	var scale: float = 44.0 / height
-	canvas.draw_set_transform(game.player + Vector2(0, -9), -1.48 * game.facing, Vector2.ONE * scale)
+	canvas.draw_set_transform(game.player + Vector2(0, -9), -1.48 * game.facing, Vector2(game.facing, 1.0) * scale)
 	canvas.draw_texture_rect_region(game.hero_atlas.texture, Rect2(-frame.anchor, frame.region.size), frame.region, Color("bcc3d2"))
 	canvas.draw_set_transform(Vector2.ZERO)
 

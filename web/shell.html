@@ -67,6 +67,14 @@
 		#start:focus-visible { outline: 2px solid #ffca80; outline-offset: 4px; }
 		#progress { width: 100%; margin-top: 1.5rem; accent-color: #85e0b9; }
 		#status { line-height: 1.5; }
+		#room-share {
+			box-sizing: border-box; width: min(32rem, 92vw); padding: 1.5rem;
+			color: #e6edf1; background: #1c2732; border: 1px solid #69d6bf; border-radius: 0.6rem;
+		}
+		#room-share::backdrop { background: rgb(0 0 0 / 60%); }
+		#room-share form { display: grid; gap: 0.8rem; }
+		#room-share input, #room-share button { padding: 0.6rem; font: inherit; }
+		#room-share input { min-width: 0; }
 	</style>
 </head>
 <body data-game="$GODOT_PROJECT_NAME">
@@ -75,7 +83,7 @@
 		<div class="launch-card">
 			<img class="game-icon" alt="" width="64" height="64">
 			<h1>$GODOT_PROJECT_NAME</h1>
-			<p class="modes combined">地牢冒险 · 像素旷野 · 未刊之路</p>
+			<p class="modes combined">未刊之路 · 公主抢救计划 · 像素旷野 · 蹦蹦炸弹</p>
 			<p class="modes mobile-hint">横屏游玩。按住场景空白处唤出摇杆，拖动移动，点右侧按钮交互。</p>
 			<button id="start" type="button">开始游戏</button>
 			<a class="tideward-link combined" href="./tideward/">手机玩《未刊之路》</a>
@@ -85,6 +93,16 @@
 		</div>
 	</main>
 	<div id="rotate-device" role="status">请横屏继续游玩</div>
+	<dialog id="room-share" aria-labelledby="room-share-label">
+		<form method="dialog">
+			<label id="room-share-label" for="room-invite">房间邀请</label>
+			<input id="room-invite" type="text" readonly>
+			<div>
+				<button id="copy-invite" type="button">复制邀请</button>
+				<button type="submit">完成</button>
+			</div>
+		</form>
+	</dialog>
 	<script src="$GODOT_URL"></script>
 	<script>
 		const launcher = document.querySelector("#launcher");
@@ -92,7 +110,35 @@
 		const status = document.querySelector("#status");
 		const progress = document.querySelector("#progress");
 		const canvas = document.querySelector("#canvas");
+		const share = document.querySelector("#room-share");
+		const invite = document.querySelector("#room-invite");
+		const copyInvite = document.querySelector("#copy-invite");
+		window.yichuanShareInvite = (value) => {
+			invite.value = value;
+			copyInvite.textContent = "复制邀请";
+			share.showModal();
+			invite.focus();
+			invite.select();
+			invite.scrollLeft = 0;
+		};
+		copyInvite.addEventListener("click", async () => {
+			invite.focus();
+			invite.select();
+			try {
+				if (navigator.clipboard) await navigator.clipboard.writeText(invite.value);
+				else if (!document.execCommand("copy")) throw new Error();
+				copyInvite.textContent = "已复制";
+			} catch {
+				copyInvite.textContent = "请复制已选文字";
+			}
+		});
+		share.addEventListener("close", () => canvas.focus());
 		const config = $GODOT_CONFIG;
+		const lanEntry = new URLSearchParams(location.search).get("lan") === "1" || location.hash.startsWith("#room=");
+		if (document.body.dataset.game === "毅川救我") start.textContent = lanEntry ? "进入联机大厅" : "打开游戏库";
+		const lanHttp = document.body.dataset.game === "毅川救我" && lanEntry &&
+			location.protocol === "http:" && !window.isSecureContext && !$GODOT_THREADS_ENABLED;
+		if (lanHttp) status.textContent = "局域网 HTTP 页面使用静音模式。";
 		document.querySelector(".game-icon").src = config.executable + ".icon.png";
 
 		start.addEventListener("click", async () => {
@@ -103,13 +149,22 @@
 				if (typeof Engine === "undefined") {
 					throw new Error("游戏脚本加载失败");
 				}
-				const missing = Engine.getMissingFeatures({ threads: $GODOT_THREADS_ENABLED });
+				let missing;
+				if (lanHttp) {
+					// The single-threaded LAN game uses WebSocket and the Dummy audio driver.
+					missing = [];
+					if (!Engine.isWebGLAvailable(2)) missing.push("WebGL 2");
+					if (!Engine.isFetchAvailable()) missing.push("Fetch");
+				} else {
+					missing = Engine.getMissingFeatures({ threads: $GODOT_THREADS_ENABLED });
+				}
 				if (missing.length) {
 					throw new Error("此浏览器缺少运行游戏所需的功能：" + missing.join("、"));
 				}
 				const engine = new Engine(config);
 				await engine.startGame({
 					canvas,
+					...(lanHttp ? { args: [...(config.args || []), "--audio-driver", "Dummy", "--", "--no-audio"] } : {}),
 					onProgress(loaded, total) {
 						if (total > 0) {
 							progress.max = total;

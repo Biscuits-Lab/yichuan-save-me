@@ -176,9 +176,10 @@ func run() -> void:
 		return
 	await screenshot("title")
 	key(KEY_C)
+	key(KEY_ENTER)
 	await settle(14)
 	game = current_scene
-	if not check(game.scene_file_path.ends_with("tideward.tscn") and game.state == game.State.SAVE_SLOTS, "C opened Tideward save slots"):
+	if not check(game.scene_file_path.ends_with("tideward.tscn") and game.state == game.State.SAVE_SLOTS, "Tideward library details opened the save slots"):
 		quit(1)
 		return
 	if "--opening-resume" in OS.get_cmdline_user_args():

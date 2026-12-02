@@ -155,11 +155,17 @@ func set_tile(c: Vector2i, value: int) -> void:
 	if not valid(c):
 		return
 	var index: int = c.y * WIDTH + c.x
+	var previous: int = tiles[index]
 	tiles[index] = value
 	if explored[index] != 0:
 		map_cells_changed[c] = true
-	var chunk := Vector2i(c.x / CHUNK, c.y / CHUNK)
-	dirty_chunks[chunk] = true
+	# Edges straddle two rows. A tree crown and its trunk can also cross a chunk boundary.
+	var reach := Vector2i(3, 15) if previous in [Block.WOOD, Block.LEAF] or value in [Block.WOOD, Block.LEAF] else Vector2i(0, 1)
+	var first := (c - reach).max(Vector2i.ZERO) / CHUNK
+	var last := (c + reach).min(Vector2i(WIDTH - 1, HEIGHT - 1)) / CHUNK
+	for cy in range(first.y, last.y + 1):
+		for cx in range(first.x, last.x + 1):
+			dirty_chunks[Vector2i(cx, cy)] = true
 	if value in [Block.TORCH, Block.BEACON]:
 		torch_cells[c] = true
 	else:
