@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/echo-spring.png" id="art"]
+[ext_resource type="Script" path="res://scripts/tideward_map_element.gd" id="element"]
+
+[node name="EchoSpring" type="Sprite2D"]
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("art")
+hframes = 2
+centered = false
+offset = Vector2(-56, -89)
+script = ExtResource("element")
+site_id = "echo_spring"
+site_offset = Vector2(0, 10)

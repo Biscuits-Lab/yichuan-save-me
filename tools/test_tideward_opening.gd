@@ -146,7 +146,7 @@ func play_new_order() -> void:
 	key(KEY_E)
 	await settle()
 	var grant := Save.read(path)
-	check(game.chapter == World.Chapter.FOREST and grant.chapter == World.Chapter.FOREST and int(grant.bag.level) == int(before.bag.level) + 1 and int(grant.bag.boost) == int(before.bag.boost) + 1, "Raya interaction granted the two intended items and changed chapter")
+	check(game.chapter == World.Chapter.BRIEFING and grant.bag == before.bag and game.expedition.current() == "M13", "Raya points to the tide marks; the two route investigations open the forest")
 	for _tap in 4:
 		if not game.dialogue.presenting():
 			break

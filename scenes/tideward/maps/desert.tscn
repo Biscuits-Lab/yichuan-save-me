@@ -1,7 +1,7 @@
 [gd_scene load_steps=26 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/outdoor_concept_r05/desert-ground.png" id="ground"]
-[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/lighting_repaint/joins/to_forest_south.png" id="join_to_forest_south"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/lighting_repaint/joins/to_forest_south-v2.png" id="join_to_forest_south"]
 
 [ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/lighting_repaint/joins/to_coast.png" id="join_to_coast"]
 
@@ -43,7 +43,7 @@ centered = false
 z_index = -4
 
 [node name="Road1" type="Sprite2D" parent="Roads"]
-position = Vector2(0, 512)
+position = Vector2(0, 486)
 texture = ExtResource("join_to_forest_south")
 centered = false
 
@@ -78,7 +78,7 @@ polygon = PackedVector2Array(535, 209, 548, 183, 565, 190, 593, 178, 610, 190, 6
 
 [node name="Floor6" type="Polygon2D" parent="Walkable"]
 color = Color(0.25, 0.89, 0.44, 0.36)
-polygon = PackedVector2Array(309, 268, 366, 276, 384, 301, 374, 325, 337, 325, 327, 346, 329, 372, 365, 378, 398, 364, 442, 357, 464, 371, 462, 404, 437, 432, 416, 452, 403, 480, 402, 512, 364, 512, 362, 461, 353, 443, 358, 415, 331, 396, 310, 372, 303, 342, 309, 308)
+polygon = PackedVector2Array(309, 268, 366, 276, 384, 301, 418, 307, 455, 308, 464, 315, 457, 325, 439, 332, 424, 340, 411, 350, 409, 359, 420, 359, 442, 357, 464, 371, 462, 404, 437, 432, 416, 452, 403, 480, 402, 512, 364, 512, 362, 461, 353, 443, 358, 415, 331, 396, 310, 372, 303, 342, 309, 308)
 
 [node name="SouthPassJunction" type="Polygon2D" parent="Walkable"]
 color = Color(0.25, 0.89, 0.44, 0.36)

@@ -3,8 +3,17 @@ extends RefCounted
 const STORE := "general_store"
 const INN := "inn_room"
 const ARCHIVE := "archive_hall"
+const COOP := "coop"
 const EXIT := "leave_room"
 const COLOR := Color("eec890")
+const STOREKEEPER := "路德维希"
+const INNKEEPER := "托莲娜"
+
+static func atlas_parent(room: String) -> String:
+	return "village" if room == COOP else ROSTER.get(room, {}).get("map", "")
+
+static func atlas_name(room: String) -> String:
+	return "鸡窝" if room == COOP else ROSTER[room].name
 
 # Door coordinates are on the exterior art. The south-facing threshold and
 # the walkable area use the corresponding interior art's coordinates.
@@ -13,14 +22,14 @@ const ROSTER := {
 		"name": "归档杂货铺", "map": "village", "front": Vector2(556, 198), "return": Vector2(555, 232),
 		"exit": Vector2(384, 466),
 		"points": {
-			"merchant": {"name": "阿棠", "role": "和阿棠交谈", "pos": Vector2(310, 237), "color": COLOR, "actor": true},
+			"merchant": {"name": STOREKEEPER, "role": "与%s交谈" % STOREKEEPER, "pos": Vector2(310, 237), "color": COLOR, "actor": true},
 		},
 	},
 	INN: {
 		"name": "归档旅店", "map": "village", "front": Vector2(198, 178), "return": Vector2(198, 218),
 		"exit": Vector2(384, 468),
 		"points": {
-			"inn": {"name": "栖禾", "role": "到旅店柜台登记", "pos": Vector2(249, 198), "color": COLOR, "actor": true},
+			"inn": {"name": INNKEEPER, "role": "到旅店柜台登记", "pos": Vector2(249, 198), "color": COLOR, "actor": true},
 		},
 	},
 	ARCHIVE: {

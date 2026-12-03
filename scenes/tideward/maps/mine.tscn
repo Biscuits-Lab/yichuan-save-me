@@ -1,11 +1,12 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=14 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/painted/ground/mine.png" id="ground"]
 [ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/lighting_repaint/joins/to_press.png" id="join_to_press"]
 
-[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/lighting_repaint/joins/to_coast_west.png" id="join_to_coast_west"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/lighting_repaint/joins/to_coast_west-v2.png" id="join_to_coast_west"]
 
 [ext_resource type="Script" path="res://scripts/tideward_map_element.gd" id="element"]
+[ext_resource type="PackedScene" path="res://scenes/tideward/echo_spring.tscn" id="echo_spring"]
 [ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/props/relay_hut.png" id="art_relay_hut"]
 [ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/props/servers.png" id="art_servers"]
 [ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/props/hoist.png" id="art_hoist"]
@@ -58,6 +59,9 @@ polygon = PackedVector2Array(346, 512, 347, 469, 355, 447, 367, 408, 388, 381, 4
 
 [node name="Elements" type="Node2D" parent="."]
 y_sort_enabled = true
+
+[node name="EchoSpring" parent="Elements" instance=ExtResource("echo_spring")]
+position = Vector2(438, 238)
 
 [node name="MineWatch" type="Sprite2D" parent="Elements"]
 z_index = 1

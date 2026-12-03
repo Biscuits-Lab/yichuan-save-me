@@ -1,14 +1,16 @@
 extends RefCounted
 
-const EDGE := 0.23
-const DYE := 0.43
-const IMPACT := 0.64
-const DARK_IN := 0.72
-const DARK_HOLD := 0.86
-const GOLD_BREAK := 1.20
-const CARD_RISE := 1.40
-const DARK_OUT := 3.36
-const LIGHT_BACK := 3.94
+const Data = preload("res://scripts/tideward_data.gd")
+const Entrance = preload("res://scripts/tideward_recruit_entrance.gd")
+const LIFT := 0.20
+const FLIP := 0.16
+const DEAL := 0.78
+const RESULT_SETTLE := 0.28
+const DARK_IN := 1.0
+const DARK_HOLD := 1.14
+const GOLD_BREAK := 1.02
+const DARK_OUT := 2.28
+const LIGHT_BACK := 2.65
 const LEGEND := 4
 const EPIC := 3
 
@@ -18,34 +20,112 @@ const QUILL_SOUND = preload("res://assets/audio/recruit/quill.wav")
 const LOW_BELL = preload("res://assets/audio/recruit/low-bell.wav")
 const SUNBREAK_SOUND = preload("res://assets/audio/recruit/sunbreak.wav")
 
-# All visual and audio cues use time since this paid draw was committed.
+# Times on the card clock exclude the legend's character entrance.
 const STYLES := {
 	"常见": {
 		"rank": 1, "tint": Color("afcf9d"), "light": Color("deebbd"), "cloth": Color("304c3a"),
-		"shake": 1.6, "stamp": 0.76, "portrait": 0.85, "paint": 0.85, "painted": 0.98, "end": 1.04,
+		"hover": 0.12, "impact": 0.53, "shake": 1.6, "stamp": 0.56,
+		"portrait": 0.57, "paint": 0.57, "painted": 0.68, "leave": 0.86, "end": 1.08,
 		"chord": preload("res://assets/audio/recruit/common.wav"),
 	},
 	"稀有": {
 		"rank": 2, "tint": Color("84bbeb"), "light": Color("b6e6ff"), "cloth": Color("243e5a"),
-		"shake": 3.0, "stamp": 0.81, "portrait": 0.94, "paint": 0.94, "painted": 1.15, "end": 1.23,
+		"hover": 0.26, "impact": 0.68, "shake": 3.0, "stamp": 0.73,
+		"portrait": 0.78, "paint": 0.78, "painted": 0.94, "leave": 1.22, "end": 1.45,
 		"chord": preload("res://assets/audio/recruit/rare.wav"),
 	},
 	"史诗": {
 		"rank": 3, "tint": Color("cc98e7"), "light": Color("edd3ff"), "cloth": Color("503456"),
-		"shake": 4.8, "stamp": 0.90, "portrait": 0.99, "paint": 1.37, "painted": 2.02, "end": 2.12,
+		"hover": 0.44, "impact": 0.86, "shake": 4.8, "stamp": 0.91,
+		"portrait": 0.93, "paint": 1.13, "painted": 1.62, "leave": 1.91, "end": 2.15,
 		"chord": preload("res://assets/audio/recruit/epic.wav"),
 	},
 	"传说": {
 		"rank": 4, "tint": Color("ffc75c"), "light": Color("ffdf91"), "cloth": Color("613619"),
-		"shake": 7.0, "stamp": 1.54, "portrait": 1.72, "paint": 2.27, "painted": 3.18, "end": 4.02,
+		"hover": 0.64, "impact": 1.02, "shake": 7.0, "stamp": 1.17,
+		"portrait": 1.20, "paint": 1.23, "painted": 1.62, "leave": 2.29, "end": 2.65,
 		"chord": preload("res://assets/audio/recruit/legendary.wav"),
 	},
 }
 
+const SOUNDS := {"turn": TURN_SOUND, "press": PRESS_SOUND, "quill": QUILL_SOUND, "bell": LOW_BELL, "sunbreak": SUNBREAK_SOUND}
+
+var clips: Array[Dictionary] = []
+var cues: Array[Dictionary] = []
+var cards_end := 0.0
+var duration := 0.0
+var result_chord: AudioStream
 var player: AudioStreamPlayer
 var orchestra: AudioStreamPlaybackPolyphonic
 
-func begin_audio(host: Node, style: Dictionary, reduced: bool) -> void:
+static func flip_start(style: Dictionary) -> float:
+	return LIFT + float(style.hover)
+
+func prepare(ids: Array[String]) -> void:
+	clear()
+	cards_end = DEAL if ids.size() > 1 else 0.0
+	var best := 0
+	for id in ids:
+		var rarity := Data.rarity(id)
+		var style: Dictionary = STYLES[rarity]
+		var profile: Dictionary = Entrance.PROFILES.get(id, {}) if style.rank == LEGEND else {}
+		var entrance_time := float(profile.get("duration", 0.0))
+		var clip := {
+			"id": id, "rarity": rarity, "style": style, "start": cards_end,
+			"end": cards_end + float(style.end) + entrance_time,
+			"entrance_time": entrance_time,
+		}
+		clips.append(clip)
+		add_card_cues(clip, profile)
+		cards_end = clip.end
+		if int(style.rank) > best:
+			best = style.rank
+			result_chord = style.chord
+	duration = cards_end + (RESULT_SETTLE if ids.size() > 1 else 0.0)
+	cues.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.time < b.time)
+
+func sample(age: float) -> Dictionary:
+	for index in clips.size():
+		var clip := clips[index]
+		if age < float(clip.start) or age >= float(clip.end):
+			continue
+		var local := age - float(clip.start)
+		var entrance_age := local - flip_start(clip.style)
+		var entrance_time := float(clip.entrance_time)
+		return {"index": index, "card_age": local - clampf(entrance_age, 0.0, entrance_time),
+			"entrance_age": entrance_age if entrance_age >= 0.0 and entrance_age < entrance_time else -1.0}
+	return {}
+
+func clear() -> void:
+	stop_audio()
+	clips.clear()
+	cues.clear()
+	cards_end = 0.0
+	duration = 0.0
+	result_chord = null
+
+func add_card_cues(clip: Dictionary, profile: Dictionary) -> void:
+	var style: Dictionary = clip.style
+	var start := float(clip.start)
+	var after_entrance := start + float(clip.entrance_time)
+	var edge := flip_start(style)
+	add_cue(start + 0.04, TURN_SOUND, 0.43)
+	for cue: Array in profile.get("cues", []):
+		var sound: AudioStream = STYLES[cue[1]].chord if STYLES.has(cue[1]) else SOUNDS[cue[1]]
+		add_cue(start + edge + float(cue[0]) * float(clip.entrance_time), sound, cue[2], cue[3])
+	add_cue(after_entrance + edge + 0.025, TURN_SOUND, 0.72, 1.22)
+	add_cue(after_entrance + float(style.impact), PRESS_SOUND, 0.46 + 0.038 * int(style.rank))
+	if style.rank == LEGEND:
+		add_cue(after_entrance + DARK_IN, LOW_BELL, 0.54)
+		add_cue(after_entrance + GOLD_BREAK + 0.05, SUNBREAK_SOUND, 0.78)
+	if style.rank >= EPIC:
+		add_cue(after_entrance + float(style.paint), QUILL_SOUND, 0.44)
+	add_cue(after_entrance + float(style.painted), style.chord, 0.64)
+
+func add_cue(time: float, sound: AudioStream, volume: float, pitch := 1.0) -> void:
+	cues.append({"time": time, "sound": sound, "volume": linear_to_db(volume), "pitch": pitch})
+
+func begin_audio(host: Node, resolved := false) -> void:
 	if DisplayServer.get_name() == "headless" or "--no-audio" in OS.get_cmdline_user_args():
 		return
 	if not is_instance_valid(player):
@@ -58,30 +138,20 @@ func begin_audio(host: Node, style: Dictionary, reduced: bool) -> void:
 	stop_audio()
 	player.play()
 	orchestra = player.get_stream_playback() as AudioStreamPlaybackPolyphonic
-	if reduced:
-		orchestra.play_stream(style.chord, 0.0, -3.0)
-	else:
-		orchestra.play_stream(TURN_SOUND)
+	if resolved and result_chord and orchestra:
+		orchestra.play_stream(result_chord, 0.0, -3.0)
 
 func stop_audio() -> void:
 	orchestra = null
 	if is_instance_valid(player):
 		player.stop()
 
-func tick_audio(previous: float, age: float, style: Dictionary) -> void:
-	if not orchestra:
+func tick_audio(previous: float, age: float) -> void:
+	if not orchestra or age - previous > 0.25:
 		return
-	var rank: int = style.rank
-	if previous < IMPACT and age >= IMPACT:
-		orchestra.play_stream(PRESS_SOUND, 0.0, -8.0 + rank * 1.5, 1.15 - rank * 0.075)
-	if rank == LEGEND and previous < DARK_HOLD and age >= DARK_HOLD:
-		orchestra.play_stream(LOW_BELL)
-	if rank == LEGEND and previous < GOLD_BREAK and age >= GOLD_BREAK:
-		orchestra.play_stream(SUNBREAK_SOUND)
-	if rank >= EPIC and previous < style.paint and age >= style.paint:
-		orchestra.play_stream(QUILL_SOUND, 0.0, -3, 1.0 if rank == EPIC else 0.83)
-	if previous < style.painted and age >= style.painted:
-		orchestra.play_stream(style.chord)
+	for cue in cues:
+		if previous < float(cue.time) and age >= float(cue.time):
+			orchestra.play_stream(cue.sound, 0.0, cue.volume, cue.pitch)
 
 static func impulse(elapsed: float, duration: float, strength: float) -> Vector2:
 	if elapsed < 0 or elapsed >= duration:
@@ -90,16 +160,12 @@ static func impulse(elapsed: float, duration: float, strength: float) -> Vector2
 	return Vector2(cos(elapsed * 76), sin(elapsed * 59 + 0.6) * 0.57) * strength * falloff
 
 static func shake(style: Dictionary, age: float) -> Vector2:
-	var offset := impulse(age - IMPACT, 0.12 + 0.035 * style.rank, style.shake)
-	if style.rank == LEGEND:
-		offset += impulse(age - DARK_HOLD, 0.31, 8.0)
-		offset += impulse(age - GOLD_BREAK, 0.27, 9.0)
-	return offset
+	return impulse(age - float(style.impact), 0.12 + 0.035 * int(style.rank), style.shake)
 
 static func darkness(style: Dictionary, age: float) -> float:
 	if style.rank != LEGEND:
 		return 0.0
-	return smoothstep(DARK_IN, DARK_HOLD, age) * (1.0 - smoothstep(DARK_OUT, LIGHT_BACK, age))
+	return smoothstep(DARK_IN, DARK_HOLD, age) * (1.0 - smoothstep(DARK_OUT, LIGHT_BACK, age)) * 0.78
 
 static func star(ui: Node2D, at: Vector2, size: float, color: Color) -> void:
 	if size < 0.75:
@@ -119,14 +185,15 @@ static func arc_stroke(ui: Node2D, at: Vector2, radius: Vector2, angle: float, s
 
 # The flourishes follow the card's silhouette. Their scale is measured in folio pixels.
 static func flourishes(ui: Node2D, at: Vector2, style: Dictionary, age: float) -> void:
-	if age < DYE or age >= style.end:
+	var edge := flip_start(style) + FLIP
+	if age < edge or age >= style.end:
 		return
 	var rank: int = style.rank
 	var light: Color = style.light
-	var bloom := smoothstep(DYE, IMPACT + 0.13, age)
+	var bloom := smoothstep(edge, float(style.impact) + 0.13, age)
 	var fade := 1.0 - smoothstep(style.painted - 0.08, style.end, age)
 	var intensity := bloom * fade
-	var spread := smoothstep(IMPACT, style.painted, age)
+	var spread := smoothstep(style.impact, style.painted, age)
 	var radius := Vector2(145, 197) + Vector2(16, 24) * spread
 	if rank >= 2:
 		for side in 2:
@@ -197,32 +264,5 @@ static func paint_portrait(ui: Node2D, atlas: Texture2D, source: Rect2, mask: Te
 		band = Rect2(left, source.size.y * (1 - fill), right - left, source.size.y * fill)
 		if band.has_area():
 			ui.draw_texture_rect_region(atlas, Rect2(rect.position + band.position * scale, band.size * scale), Rect2(source.position + band.position, band.size))
-
-static func banner(ui: Node2D, origin: Vector2, scale: float, label: String, style: Dictionary, age: float, grain: Texture2D) -> void:
-	if age < style.stamp:
-		return
-	var rank: int = style.rank
-	var beat := clampf((age - style.stamp) / 0.29, 0, 1)
-	var land := smoothstep(0, 0.60, beat)
-	var pop := lerpf(0.67, 1.0, land) + 0.15 * sin(PI * beat)
-	var base := Vector2(148 - 26 * (1 - land), 152 + 19 * (1 - land))
-	ui.draw_set_transform(origin + base * scale, -0.055 * (1 - beat), Vector2.ONE * pop * scale)
-	var light: Color = style.light
-	var cloth: Color = style.cloth
-	var hem := PackedVector2Array([Vector2(-108,-48), Vector2(103,-48), Vector2(91,0), Vector2(103,48), Vector2(-108,48), Vector2(-100,0)])
-	ui.draw_colored_polygon(hem, Color(cloth.darkened(0.25), 0.98))
-	var weave := Rect2(grain.get_size() * 0.28, grain.get_size() * 0.4)
-	ui.draw_texture_rect_region(grain, Rect2(-97, -40, 178, 80), weave, Color(cloth.lightened(0.15), 0.36))
-	var border := PackedVector2Array([Vector2(-100,-43),Vector2(95,-43),Vector2(84,0),Vector2(95,43),Vector2(-100,43)])
-	ui.draw_polyline(border, Color(light,0.82), 1.6, true)
-	for sign_y in [-1, 1]:
-		ui.draw_line(Vector2(-98, sign_y*38), Vector2(-68, sign_y*38), Color(light,0.55), 1, true)
-	var size := 45 + rank * 5
-	ui.centered(label, Rect2(-94, -51, 179, 74), size, light, true)
-	ui.draw_line(Vector2(-58, 30), Vector2(-26,30), Color(light,0.66), 1.2, true)
-	ui.draw_line(Vector2(24, 30), Vector2(56,30), Color(light,0.66), 1.2, true)
-	for index in rank:
-		star(ui, Vector2((index - (rank - 1)*0.5)*11 - 1, 30), 4.3, light)
-	ui.draw_set_transform(origin, 0, Vector2.ONE * scale)
 
 

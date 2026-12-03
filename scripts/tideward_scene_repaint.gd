@@ -86,7 +86,7 @@ func place(area: String, item: Dictionary, map_origin: Vector2, owns_shadows: bo
 		if spec[4]:
 			object_shadows(area, item, map_origin, spec, visible, FURNITURE_MASKS if placed_furniture else MASKS)
 		elif texture.resource_path.get_file().begins_with("wall_"):
-			wall_contact(item, spec, visible)
+			wall_contact(item, spec, visible, FURNITURE_MASKS if placed_furniture else MASKS)
 	visible.append(item)
 
 func as_rect(values: Array) -> Rect2:
@@ -105,13 +105,13 @@ func add_shadow(item: Dictionary, suffix: String, uv: Array, transform: Transfor
 		"passage":Layout.Passage.PASSABLE, "footprint":[],
 	})
 
-func wall_contact(item: Dictionary, spec: Array, visible: Array[Dictionary]) -> void:
+func wall_contact(item: Dictionary, spec: Array, visible: Array[Dictionary], masks: Texture2D) -> void:
 	var rect: Rect2 = item.rect
 	var pose: Transform2D = item.pose
 	var along := pose.x * rect.size.x
 	var under := pose.y.normalized() * 5.0
 	var start := pose * Vector2(rect.position.x, rect.end.y) - under * 0.53
-	add_shadow(item, "/base", spec[3], Transform2D(along, under, start), Color(0.13, 0.12, 0.16, 0.36), visible)
+	add_shadow(item, "/base", spec[3], Transform2D(along, under, start), Color(0.13, 0.12, 0.16, 0.36), visible, masks)
 
 func object_shadows(area: String, item: Dictionary, map_origin: Vector2, spec: Array, visible: Array[Dictionary], masks: Texture2D) -> void:
 	var source: Rect2 = item.source

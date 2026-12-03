@@ -100,14 +100,25 @@ def write_bundle(exe: Path, bundle: Path) -> None:
             "tideward-world-expansion-imagegen.json",
             "tideward-interiors-imagegen.json",
             "tideward-inner-world-imagegen.json",
+            "tideward-echo-spring-imagegen.json",
             "tideward-monster-sources.json",
+            "tideward-skill-growth.md",
+            "tideward-group-npcs.md",
+            "tideward-loopy.md",
             "tideward-trending-meme-sources.json",
             "references/tideward/yellow-chick-suspect.png",
         ):
             archive.write(ROOT / "docs" / document, "docs/" + document)
         for license_path in (ROOT / "assets/fonts").glob("*-OFL.txt"):
             archive.write(license_path, "licenses/" + license_path.name)
+        for license_path in (ROOT / "assets/ui/tideward-atlas").glob("OFL-*.txt"):
+            archive.write(license_path, "licenses/" + license_path.name)
+        for design in sorted((ROOT / "docs/tideward-awakening").iterdir()):
+            if design.suffix in {".md", ".json", ".png"}:
+                archive.write(design, design.relative_to(ROOT))
+        archive.write(ROOT / "assets/tideward/awakening.json", "assets/tideward/awakening.json")
         archive.write(ROOT / "docs/licenses/Godot-MIT.txt", "licenses/Godot-MIT.txt")
+        archive.write(ROOT / "assets/ui/tideward-pet-stats.LICENSE.txt", "licenses/tideward-pet-stats.LICENSE.txt")
 
 
 def main() -> None:
@@ -115,8 +126,8 @@ def main() -> None:
     fetch_template()
     build = ROOT / "build"
     build.mkdir(exist_ok=True)
-    exe = build / "windows-v0.13.2-preview.1/毅川救我.exe"
-    bundle = build / "毅川救我-v0.13.2-preview.1-未刊之路序章-Windows-x64.zip"
+    exe = build / "windows-v0.14.0-preview.3/毅川救我.exe"
+    bundle = build / "毅川救我-v0.14.0-preview.3-未刊之路探索扩充-Windows-x64.zip"
     with tempfile.TemporaryDirectory(prefix=".windows-build-", dir=build) as staging:
         staged_exe = Path(staging) / exe.name
         run_godot(
@@ -124,6 +135,10 @@ def main() -> None:
             "--path", str(ROOT), "--export-release", "Windows Desktop", str(staged_exe),
         )
         check_title(staged_exe, ROOT / ".tools/check-export-startup.log")
+        run_godot(
+            staged_exe, ROOT / ".tools/check-export-tideward.log",
+            "res://scenes/tideward.tscn", "--quit-after", "10",
+        )
         staged_bundle = Path(staging) / bundle.name
         write_bundle(staged_exe, staged_bundle)
         exe.parent.mkdir(exist_ok=True)

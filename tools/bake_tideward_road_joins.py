@@ -69,18 +69,56 @@ def bake_side(side, other, core, road, neighbor):
     return Image.fromarray(np.rint(result).clip(0, 255).astype(np.uint8))
 
 
+def place_transition(base, side, owner, master):
+    patch = owner["transition"]
+    overlap = patch["core_overlap"]
+    dx, dy = side["dir"]
+    sx, sy, sw, sh = side["bounds"]
+    bounds = (sx - max(0, dx) * overlap, sy - max(0, dy) * overlap,
+              sw + abs(dx) * overlap, sh + abs(dy) * overlap)
+    size = (round(base.width * bounds[2] / sw), round(base.height * bounds[3] / sh))
+    x, y = coordinates(bounds, size)
+    cx, cy = side["core_edge"]
+    depth = (x - cx) * dx + (y - cy) * dy
+    core = depth < 0
+    base_pixels = sample(np.asarray(base), side["bounds"], x, y)
+    # Both halves sample one painting in the owner's map space.
+    x += owner["edge"][0] - side["edge"][0]
+    y += owner["edge"][1] - side["edge"][1]
+    # The fade begins inside the map so its original edge can't turn into a band.
+    ex, ey = owner["edge"]
+    lateral = (y - ey) * dx - (x - ex) * dy
+    reach = 1 + 0.11 * np.sin(lateral / 28) + 0.07 * np.sin(lateral / 11)
+    coverage = 1 - feather(depth + overlap, overlap + patch["blend_depth"] * reach)
+    weight = coverage[:, :, None]
+    paint = sample(master, patch["bounds"], x, y)
+    result = np.where(core[:, :, None], paint, base_pixels * (1 - weight) + paint * weight)
+    result[:, :, 3] = np.where(core, coverage * 255, 255)
+    return Image.fromarray(np.rint(result).astype(np.uint8))
+
+
 def main():
     sides = json.loads(INPUTS.read_text(encoding="utf8"))
-    cores, roads = {}, {}
+    cores, roads, transitions = {}, {}, {}
     for key, side in sides.items():
         if side["location"] not in cores:
             cores[side["location"]] = bands(read_image(side["core_asset"]), side["core_rect"])
         roads[key] = bands(read_image(side["road_asset"], side["region"]), side["bounds"])
+        if "transition" in side:
+            patch = side["transition"]
+            size = tuple(map(int, patch["bounds"][2:]))
+            master = read_image(patch["master"]).resize(size, Image.Resampling.LANCZOS)
+            transitions[key] = np.asarray(master)
     OUTPUT.mkdir(parents=True, exist_ok=True)
     for key, side in sides.items():
-        other = side["other"]
-        art = bake_side(side, sides[other], cores[side["location"]], roads[key], roads[other])
-        art.save(OUTPUT / (key + ".png"), optimize=True)
+        other_key = side["other"]
+        art = bake_side(side, sides[other_key], cores[side["location"]], roads[key], roads[other_key])
+        owner = key if key in transitions else other_key
+        filename = key + ".png"
+        if owner in transitions:
+            art = place_transition(art, side, sides[owner], transitions[owner])
+            filename = key + "-v2.png"
+        art.save(OUTPUT / filename, optimize=True)
 
 
 if __name__ == "__main__":

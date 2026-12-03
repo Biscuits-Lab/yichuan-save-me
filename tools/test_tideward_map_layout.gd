@@ -22,9 +22,17 @@ func check(condition: bool, message: String) -> void:
 
 func validate_area(layout: Layout, id: String) -> void:
 	if Rooms.ROSTER.has(id):
-		check(layout.texture != null and layout.texture.get_size() == layout.texture_rect.size
+		check(layout.texture != null and layout.texture.get_size() == layout.texture_rect.size * 2.0
 			and layout.texture_rect.encloses(layout.exit_region)
 			and World.area_bounds(Rooms.ROSTER[id].map, id) == layout.texture_rect, "Room ground and doorway align for " + id)
+		for key in layout.elements:
+			var item: Dictionary = layout.elements[key]
+			if item.texture == null or not item.texture.resource_path.contains("/texel-scale/"):
+				continue
+			var pose: Transform2D = item.pose
+			var extent: Vector2 = item.rect.size * Vector2(pose.x.length(), pose.y.length())
+			var error: Vector2 = (item.source.size - extent).abs()
+			check(error.x <= 0.51 and error.y <= 0.51, "Painted texels keep world scale on %s/%s" % [id, key])
 	else:
 		var source_size := World.MAP_SIZE * 2.0 if id in ["office", "village", "relay", "desert", "inner_relay"] else World.MAP_SIZE
 		check(layout.texture != null and layout.texture.get_size() == source_size and layout.texture_rect.is_equal_approx(World.MAP_BOUNDS),
@@ -79,12 +87,60 @@ func test_forest() -> void:
 	var arch: Image = forest.elements.TrailArch.texture.get_image()
 	check(arch.get_pixel(arch.get_width() / 2, arch.get_height() * 0.83).a < 0.1, "The arch opening has transparent pixels")
 
+func test_desert_oasis_trail() -> void:
+	var desert := World.layout("desert")
+	check(desert.segment_clear(Vector2(448, 318), Vector2(375, 368)),
+		"The visible sand path east of the oasis connects to the southern trail")
+	check(desert.segment_clear(Vector2(346, 350), Vector2(405, 350)),
+		"The open shoulder between the two oasis trails is walkable")
+	check(not desert.walkable(Vector2(425, 296)) and not desert.walkable(Vector2(466, 351)),
+		"The central sandstone and the roadside boulder still block movement")
+
 func snap(name: String) -> void:
 	for _frame in range(4):
 		await process_frame
 	await RenderingServer.frame_post_draw
 	var image := root.get_texture().get_image()
 	check(image.save_png("res://output/previews/map-layout-" + name + ".png") == OK, "Rendered " + name)
+
+func walk_corner(map: String, room: String, start: Vector2, direction: Vector2, hz: int) -> void:
+	game.location = map
+	game.room_id = room
+	game.state = game.State.EXPLORE
+	game.player = start
+	game.facing = direction
+	game.reset_trail()
+	var layout := World.layout(map, room)
+	var safe := true
+	game.wildlife.grace_until = game.wildlife.time + 2.0
+	for tick in hz:
+		var old_points := {}
+		for id in game.followers:
+			old_points[id] = game.followers[id].point
+		var before: Vector2 = game.player
+		game.walk(direction, 1.0 / hz)
+		safe = safe and layout.walkable(game.player) and before.distance_to(game.player) <= game.WALK_SPEED / hz + 0.01
+		for id in old_points:
+			safe = safe and layout.segment_clear(old_points[id], game.followers[id].point)
+	check(safe, "%s %s at %d Hz stays on the floor with both companions" % [map, start, hz])
+
+func test_corner_routes() -> void:
+	game.party.assign([Data.member("moss", 3), Data.member("tide", 3)])
+	game.carried.assign(["moss", "tide"])
+	for hz in [30, 60, 120]:
+		for x in [315, 347]:
+			walk_corner("forest", "", Vector2(x, 211), Vector2.UP, hz)
+			check(game.player.y < 155 and game.followers.moss.point.y < 178 and game.followers.tide.point.y < 192,
+				"Both sides of the arch admit the entire party at %d Hz, x=%d" % [hz, x])
+		walk_corner("village", Rooms.STORE, Vector2(393, 303), Vector2.UP, hz)
+		check(game.player.y < 251 and game.followers.moss.point.y < 278, "The party rounds the shop counter at %d Hz" % hz)
+		walk_corner("village", Rooms.STORE, Vector2(298, 303), Vector2.UP, hz)
+		check(absf(game.player.x - 298) < 0.01 and game.player.y >= 281, "Straight into the counter remains blocked at %d Hz" % hz)
+		walk_corner("forest", "", Vector2(493, 391), Vector2.RIGHT, hz)
+		check(game.player.x < 506.5 and absf(game.player.y - 391) < 0.01, "No corner assistance through a bridge rail at %d Hz" % hz)
+		walk_corner("desert", "", Vector2(370, 310), Vector2.DOWN, hz)
+		check(game.player.y > 420 and game.followers.moss.point.y > 374 and game.followers.tide.point.y > 374,
+			"The entire party walks south past the oasis junction at %d Hz" % hz)
 
 func run() -> void:
 	for map in World.LOCATIONS:
@@ -99,6 +155,7 @@ func run() -> void:
 		"The village square joins the southern lane by the nest")
 	check(World.layout("desert").segment_clear(Vector2(382, 294), Vector2(382, 304)),
 		"The open desert junction connects to the southern passage")
+	test_desert_oasis_trail()
 	var render := DisplayServer.get_name() != "headless"
 	if render:
 		DirAccess.make_dir_recursive_absolute("res://output/previews")
@@ -123,6 +180,7 @@ func run() -> void:
 	game.reset_trail()
 	game.walk(Vector2.RIGHT, 0.36)
 	check(game.player.x < 506.5 and game.player.x > 500.0, "A long frame cannot skip a bridge rail")
+	test_corner_routes()
 	if render:
 		for example in [
 			["forest-arch", "forest", "", Vector2(332, 179)],

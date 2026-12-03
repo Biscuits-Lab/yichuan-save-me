@@ -1,0 +1,116 @@
+{
+  "generator": "Codex built-in imagegen",
+  "reference": "Each page uses the four corresponding base sprites in reading order from tideward_view.gd. Snow King uses its configured portrait frame.",
+  "pages": [
+    {
+      "sheet": "plate-01.png",
+      "species": [
+        "moss",
+        "ember",
+        "tide",
+        "naiwa"
+      ],
+      "prompt": "Use case: stylized-concept. Make one art-director evolution model sheet, square canvas, precisely 2 columns × 2 rows. The four figures in the reference are the four BASE forms in reading order. Paint the four distinct EVOLVED forms only, in corresponding positions. Each is a separate full-body 3/4 view facing screen-left, feet visible, centered with very generous gutters and equal scale. Match the supplied game's pixel-art language: clear stepped pixel clusters at roughly 80 visible pixels per creature height, warm charcoal outlines and restrained highlights. Maintain each original's face, proportions, colors, species and iconic prop; build new shape and action into the silhouette so evolution reads at handheld size. Warm pale ivory uniform background, like a clean bestiary art proof. No letters, numbers, captions, divider lines, border, logos, environments, shadows from nearby subjects, or extra figures. No blending across cells. Exactly these four EVOLVED designs: Upper left: three large overlapping folded mint paper panels on turtle shell, ivory page marker, broad horizontal shield silhouette. Upper right: second pair of short ember-orange wings, amber furnace-window markings, bright cream fluffy chest. Lower left: paired pale aqua gill fans, two large water beads in the crook of its curled tail, low pebble silhouette. Lower right: broad red drum belt around yellow frog belly, short tasselled wrist beaters, powerful bare legs and the same frog eyes."
+    },
+    {
+      "sheet": "plate-02.png",
+      "species": [
+        "nailong",
+        "naidan",
+        "naidou",
+        "milk_hen"
+      ],
+      "prompt": "Use case: stylized-concept. Make one art-director evolution model sheet, square canvas, precisely 2 columns × 2 rows. The four figures in the reference are the four BASE forms in reading order. Paint the four distinct EVOLVED forms only, in corresponding positions. Each is a separate full-body 3/4 view facing screen-left, feet visible, centered with very generous gutters and equal scale. Match the supplied game's pixel-art language: clear stepped pixel clusters at roughly 80 visible pixels per creature height, warm charcoal outlines and restrained highlights. Maintain each original's face, proportions, colors, species and iconic prop; build new shape and action into the silhouette so evolution reads at handheld size. Warm pale ivory uniform background, like a clean bestiary art proof. No letters, numbers, captions, divider lines, border, logos, environments, shadows from nearby subjects, or extra figures. No blending across cells. Exactly these four EVOLVED designs: Upper left: three low clay-tile back fins and a cream ceramic belly breastplate, round yellow baby dragon. Upper right: yellow egg nestled in a broad three-leaf folded paper eggshell cradle, unbroken round top and original green eyes. Lower left: round yellow milk bean on two tiny feet with two frosted blue seed leaves emerging from crown, icy toe caps. Lower right: golden hen with long inward-curving brood feathers forming a nest around the flank, coral comb unchanged."
+    },
+    {
+      "sheet": "plate-03.png",
+      "species": [
+        "niulai",
+        "banana_cat",
+        "shiba",
+        "apple_cat"
+      ],
+      "prompt": "Use case: stylized-concept. Make one art-director evolution model sheet, square canvas, precisely 2 columns × 2 rows. The four figures in the reference are the four BASE forms in reading order. Paint the four distinct EVOLVED forms only, in corresponding positions. Each is a separate full-body 3/4 view facing screen-left, feet visible, centered with very generous gutters and equal scale. Match the supplied game's pixel-art language: clear stepped pixel clusters at roughly 80 visible pixels per creature height, warm charcoal outlines and restrained highlights. Maintain each original's face, proportions, colors, species and iconic prop; build new shape and action into the silhouette so evolution reads at handheld size. Warm pale ivory uniform background, like a clean bestiary art proof. No letters, numbers, captions, divider lines, border, logos, environments, shadows from nearby subjects, or extra figures. No blending across cells. Exactly these four EVOLVED designs: Upper left: stocky orange biped bull with capped copper horns, blocky dark forehoof bracers like rail sleepers. Upper right: tearful cat in banana costume, two long folded-back peel sails spreading behind its neck, keep exposed face. Lower left: watchful seated shiba inu with crossed paws, rolled station pennant at curled tail, broad rust-red wind collar. Lower right: red apple cat with raised frosted ridges girdling the apple body, overlapping green leaf crest."
+    },
+    {
+      "sheet": "plate-04.png",
+      "species": [
+        "gpt_princess",
+        "doubao",
+        "milk_mouse",
+        "skate_cat"
+      ],
+      "prompt": "Use case: stylized-concept. Make one art-director evolution model sheet, square canvas, precisely 2 columns × 2 rows. The four figures in the reference are the four BASE forms in reading order. Paint the four distinct EVOLVED forms only, in corresponding positions. Each is a separate full-body 3/4 view facing screen-left, feet visible, centered with very generous gutters and equal scale. Match the supplied game's pixel-art language: clear stepped pixel clusters at roughly 80 visible pixels per creature height, warm charcoal outlines and restrained highlights. Maintain each original's face, proportions, colors, species and iconic prop; build new shape and action into the silhouette so evolution reads at handheld size. Warm pale ivory uniform background, like a clean bestiary art proof. No letters, numbers, captions, divider lines, border, logos, environments, shadows from nearby subjects, or extra figures. No blending across cells. Exactly these four EVOLVED designs: Upper left: mint-haired crowned princess, sheaf-like sheet-metal paper skirt, oversized golden square document seal, same hairstyle. Upper right: short brunette bob and black shirt, belt-mounted accordion rack of three cream reply cards like a handheld keyboard. Lower left: golden long-eared courier mouse with split insulated satchel, sturdy flap and a brass bell, keep long ears and snout. Lower right: white skateboarding cat in tan bucket hat with two blue ice runners built under its short orange skateboard."
+    },
+    {
+      "sheet": "plate-05.png",
+      "species": [
+        "maodie",
+        "keycap_cat",
+        "rest_capybara",
+        "cone_goose"
+      ],
+      "prompt": "Use case: stylized-concept. Make one art-director evolution model sheet, square canvas, precisely 2 columns × 2 rows. The four figures in the reference are the four BASE forms in reading order. Paint the four distinct EVOLVED forms only, in corresponding positions. Each is a separate full-body 3/4 view facing screen-left, feet visible, centered with very generous gutters and equal scale. Match the supplied game's pixel-art language: clear stepped pixel clusters at roughly 80 visible pixels per creature height, warm charcoal outlines and restrained highlights. Maintain each original's face, proportions, colors, species and iconic prop; build new shape and action into the silhouette so evolution reads at handheld size. Warm pale ivory uniform background, like a clean bestiary art proof. No letters, numbers, captions, divider lines, border, logos, environments, shadows from nearby subjects, or extra figures. No blending across cells. Exactly these four EVOLVED designs: Upper left: round ginger cat body with eight separate little white legs, two bright orange side wheels flanking the body. Upper right: orange tabby in navy scarf with a little folding keyboard whose ends fan into a white and a gray oversized key. Lower left: resting brown capybara, broad rolled reed mat with paired green bamboo floats tied beside flank. Lower right: white goose with orange traffic vest and two broad orange-white chevron flag-shaped wingtips crossed behind."
+    },
+    {
+      "sheet": "plate-06.png",
+      "species": [
+        "dramatic_prairie_dog",
+        "sneeze_panda",
+        "slice_rat",
+        "pop_mouth_cat"
+      ],
+      "prompt": "Use case: stylized-concept. Make one art-director evolution model sheet, square canvas, precisely 2 columns × 2 rows. The four figures in the reference are the four BASE forms in reading order. Paint the four distinct EVOLVED forms only, in corresponding positions. Each is a separate full-body 3/4 view facing screen-left, feet visible, centered with very generous gutters and equal scale. Match the supplied game's pixel-art language: clear stepped pixel clusters at roughly 80 visible pixels per creature height, warm charcoal outlines and restrained highlights. Maintain each original's face, proportions, colors, species and iconic prop; build new shape and action into the silhouette so evolution reads at handheld size. Warm pale ivory uniform background, like a clean bestiary art proof. No letters, numbers, captions, divider lines, border, logos, environments, shadows from nearby subjects, or extra figures. No blending across cells. Exactly these four EVOLVED designs: Upper left: prairie dog with red neckerchief and hinged over-shoulder lookout mirror, caught in an exaggerated turn. Upper right: sitting black-and-white panda with doubled teal bellows bib and short bamboo tubes tucked at its sides. Lower left: small brown mouse hauling a triangular pizza slice on a short wooden oven peel, curled tail bracing the crust. Lower right: grey-and-white cat with a round open pop mouth, twin bell-shaped cheek tufts and a small circular sound collar."
+    },
+    {
+      "sheet": "plate-07.png",
+      "species": [
+        "belly_seal",
+        "dance_roach",
+        "party_kakapo",
+        "spin_raccoon"
+      ],
+      "prompt": "Use case: stylized-concept. Make one art-director evolution model sheet, square canvas, precisely 2 columns × 2 rows. The four figures in the reference are the four BASE forms in reading order. Paint the four distinct EVOLVED forms only, in corresponding positions. Each is a separate full-body 3/4 view facing screen-left, feet visible, centered with very generous gutters and equal scale. Match the supplied game's pixel-art language: clear stepped pixel clusters at roughly 80 visible pixels per creature height, warm charcoal outlines and restrained highlights. Maintain each original's face, proportions, colors, species and iconic prop; build new shape and action into the silhouette so evolution reads at handheld size. Warm pale ivory uniform background, like a clean bestiary art proof. No letters, numbers, captions, divider lines, border, logos, environments, shadows from nearby subjects, or extra figures. No blending across cells. Exactly these four EVOLVED designs: Upper left: round spotted grey seal with drum-rim belly ridges, double teal tail tassels, lifted flipper. Upper right: goggled chestnut dancing roach with two offset flared wing tails and striped conducting antenna tips. Lower left: moss-green kakapo with big plum headphones, brass tempo dials on earcups, one orange-tipped conducting wing. Lower right: masked raccoon riding an upright-rimmed small wooden turntable, ringed tail curving into a concentric shield."
+    },
+    {
+      "sheet": "plate-08.png",
+      "species": [
+        "shout_goat",
+        "wrong_way_penguin",
+        "happy_cat",
+        "jerry_mouse"
+      ],
+      "prompt": "Use case: stylized-concept. Make one art-director evolution model sheet, square canvas, precisely 2 columns × 2 rows. The four figures in the reference are the four BASE forms in reading order. Paint the four distinct EVOLVED forms only, in corresponding positions. Each is a separate full-body 3/4 view facing screen-left, feet visible, centered with very generous gutters and equal scale. Match the supplied game's pixel-art language: clear stepped pixel clusters at roughly 80 visible pixels per creature height, warm charcoal outlines and restrained highlights. Maintain each original's face, proportions, colors, species and iconic prop; build new shape and action into the silhouette so evolution reads at handheld size. Warm pale ivory uniform background, like a clean bestiary art proof. No letters, numbers, captions, divider lines, border, logos, environments, shadows from nearby subjects, or extra figures. No blending across cells. Exactly these four EVOLVED designs: Upper left: white goat with curled horns opening into two short brass bell mouths, old bell and dark red scarf. Upper right: traveling black-and-white penguin with split blue arrow-scarf, rolled map and backward-curving ice skates. Lower left: happy grey-and-white jumping cat wearing a hinged miniature gold window-frame backpack, front paws raised. Lower right: brown large-eared Jerry mouse holding a broad triangular cheese wedge with folded-card edge protectors and belt loop."
+    },
+    {
+      "sheet": "plate-09.png",
+      "species": [
+        "tom_cat",
+        "moo_calf",
+        "hachiware_cat",
+        "yellow_chick"
+      ],
+      "prompt": "Use case: stylized-concept. Make one art-director evolution model sheet, square canvas, precisely 2 columns × 2 rows. The four figures in the reference are the four BASE forms in reading order. Paint the four distinct EVOLVED forms only, in corresponding positions. Each is a separate full-body 3/4 view facing screen-left, feet visible, centered with very generous gutters and equal scale. Match the supplied game's pixel-art language: clear stepped pixel clusters at roughly 80 visible pixels per creature height, warm charcoal outlines and restrained highlights. Maintain each original's face, proportions, colors, species and iconic prop; build new shape and action into the silhouette so evolution reads at handheld size. Warm pale ivory uniform background, like a clean bestiary art proof. No letters, numbers, captions, divider lines, border, logos, environments, shadows from nearby subjects, or extra figures. No blending across cells. Exactly these four EVOLVED designs: Upper left: grey-blue Tom cat with crossed white paws, two broad padded navy forearm cuffs, curved tail and original expression. Upper right: sleepy black-and-white calf with twin squat straw shoulder pads around its old brass bell collar. Lower left: tearful soft grey-and-white little cat with shiny huge worried eyes, clasping a folded cream letter bound with muted red cord. Lower right: suspicious yellow chick with red cheeks, pale green proofing book opened wide with three long page tabs."
+    },
+    {
+      "sheet": "plate-10.png",
+      "species": [
+        "qq_yellow_face",
+        "elegant_penguin",
+        "fire_fan_inspector",
+        "chiikawa_cloud"
+      ],
+      "prompt": "Use case: stylized-concept. Make one art-director evolution model sheet, square canvas, precisely 2 columns × 2 rows. The four figures in the reference are the four BASE forms in reading order. Paint the four distinct EVOLVED forms only, in corresponding positions. Each is a separate full-body 3/4 view facing screen-left, feet visible, centered with very generous gutters and equal scale. Match the supplied game's pixel-art language: clear stepped pixel clusters at roughly 80 visible pixels per creature height, warm charcoal outlines and restrained highlights. Maintain each original's face, proportions, colors, species and iconic prop; build new shape and action into the silhouette so evolution reads at handheld size. Warm pale ivory uniform background, like a clean bestiary art proof. No letters, numbers, captions, divider lines, border, logos, environments, shadows from nearby subjects, or extra figures. No blending across cells. Exactly these four EVOLVED designs: Upper left: round golden bean-faced emoticon with two little hands holding a hinged half-mask fan above its eyes, tiny black feet. Upper right: sunglasses-wearing black-and-white penguin in fitted short tails, long tie and silver frosted stemmed goblet. Lower left: brown high-ponytail inspector, vermilion folding fan with three outer feather-ribs, small tool belt and boots. Lower right: tiny round white Chiikawa with blush and green field vest, pennant pole ending in small amber mine lantern."
+    },
+    {
+      "sheet": "plate-11.png",
+      "species": [
+        "chiikawa_hachiware",
+        "snow_king",
+        "luo_xiaohei",
+        "heixiu"
+      ],
+      "prompt": "Use case: stylized-concept. Make one art-director evolution model sheet, square canvas, precisely 2 columns × 2 rows. The four figures in the reference are the four BASE forms in reading order. Paint the four distinct EVOLVED forms only, in corresponding positions. Each is a separate full-body 3/4 view facing screen-left, feet visible, centered with very generous gutters and equal scale. Match the supplied game's pixel-art language: clear stepped pixel clusters at roughly 80 visible pixels per creature height, warm charcoal outlines and restrained highlights. Maintain each original's face, proportions, colors, species and iconic prop; build new shape and action into the silhouette so evolution reads at handheld size. Warm pale ivory uniform background, like a clean bestiary art proof. No letters, numbers, captions, divider lines, border, logos, environments, shadows from nearby subjects, or extra figures. No blending across cells. Exactly these four EVOLVED designs: Upper left: cheerful blue-and-white Hachiware cat with mint jacket, satchel opening in fan of three colored paper waymarkers. Upper right: white snowman king with simple white crown and red cape, original ice-cream-cone scepter encased in a translucent pale-blue bell dome. Lower left: small black cat with pale green inner ears and large light eyes, long tail splitting into two different sized leaf-shaped shadows. Lower right: single black orb creature with two pale crescent eyes and two smaller overlapping solid black silhouette lobes attached behind like a bounce trail."
+    }
+  ]
+}

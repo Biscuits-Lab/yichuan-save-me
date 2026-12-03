@@ -26,11 +26,12 @@ static func light(map_id: String, room_id: String) -> Color:
 		return ROOM_LIGHT.get(room_id, Color("fbe2c6"))
 	return AREA_LIGHT.get(map_id, Color("fff6e7"))
 
-static func hero_sprite(source: Texture2D) -> Dictionary:
+static func hero_sprite(source: Texture2D, diagonals: Texture2D = null) -> Dictionary:
 	var atlas := Atlas.new(source, 4, 4, true)
 	var cell: Vector2i = Vector2i(atlas.frames[0].region.size)
 	var anchor: Vector2 = atlas.frames[0].anchor + Vector2.DOWN
-	return pixel_sheet(source.get_image(), cell, 4, 4, PERSON_HEIGHT / atlas.row_heights[0], anchor)
+	var extra := diagonals.get_image() if diagonals != null else null
+	return pixel_sheet(source.get_image(), cell, 4, 4, PERSON_HEIGHT / atlas.row_heights[0], anchor, extra)
 
 static func pet_sprite(source: Texture2D) -> Dictionary:
 	var image := source.get_image()
@@ -41,13 +42,15 @@ static func pet_sprite(source: Texture2D) -> Dictionary:
 	var anchor := Vector2(body.get_center().x, body.end.y) if body.has_area() else Vector2(59, 75)
 	return pixel_sheet(image, PET_CELL, 4, 1, height / maxf(body.size.y, 1.0), anchor)
 
-static func pixel_sheet(source: Image, source_cell: Vector2i, columns: int, rows: int, ratio: float, anchor: Vector2) -> Dictionary:
+static func pixel_sheet(source: Image, source_cell: Vector2i, columns: int, rows: int, ratio: float, anchor: Vector2, extra: Image = null) -> Dictionary:
 	var cell := Vector2i((Vector2(source_cell) * ratio).round())
-	var sheet := Image.create_empty(columns * cell.x, rows * cell.y, false, Image.FORMAT_RGBA8)
-	for y in rows:
+	var total_rows := rows if extra == null else rows * 2
+	var sheet := Image.create_empty(columns * cell.x, total_rows * cell.y, false, Image.FORMAT_RGBA8)
+	for y in total_rows:
+		var page := source if y < rows else extra
 		for x in columns:
 			var grid := Vector2i(x, y)
-			var sprite := source.get_region(Rect2i(grid * source_cell, source_cell))
+			var sprite := page.get_region(Rect2i(Vector2i(x, y % rows) * source_cell, source_cell))
 			sample(sprite, cell)
 			sheet.blit_rect(sprite, Rect2i(Vector2i.ZERO, cell), grid * cell)
 	return {

@@ -14,9 +14,9 @@
 [ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/indoor_r01/archive_hall/south_open_stone_frame.png" id="indoor_6"]
 [ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/indoor_r01/archive_hall/south_recessed_stone_crown.png" id="indoor_7"]
 
-[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/indoor_grounds/furniture/reading_desk.png" id="furn_reading_desk"]
 [ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/indoor_grounds/furniture/map_drawers.png" id="furn_map_drawers"]
 [ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/indoor_grounds/furniture/book_cart.png" id="furn_book_cart"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/indoor_grounds/texel-scale/reading_desk_76x40.png" id="texel_reading_desk_76x40"]
 
 [node name="ArchiveHall" type="Node2D"]
 texture_filter = 1
@@ -24,6 +24,7 @@ texture_filter = 1
 [node name="Ground" type="Sprite2D" parent="."]
 z_index = -4
 position = Vector2(-320, -52)
+scale = Vector2(0.5, 0.5)
 texture = ExtResource("ground")
 centered = false
 
@@ -759,13 +760,13 @@ draw_order = 1
 [node name="WestReadingDesk" type="Sprite2D" parent="Elements"]
 z_index = 1
 position = Vector2(-61, 297)
-scale = Vector2(0.431818, 0.208333)
-texture = ExtResource("furn_reading_desk")
+scale = Vector2(1, 0.9999984)
+texture = ExtResource("texel_reading_desk_76x40")
 centered = false
-offset = Vector2(-88, -185.28)
+offset = Vector2(-38, -38.6)
 script = ExtResource("element")
 passage = 2
-footprints = Array[PackedVector2Array]([PackedVector2Array(-77.44001, -76.800067, 77.44001, -76.800067, 77.44001, 4.800004, -77.44001, 4.800004)])
+footprints = Array[PackedVector2Array]([PackedVector2Array(-33.4400043, -16.000014, 33.4400043, -16.000014, 33.4400043, 1.0000008, -33.4400043, 1.0000008)])
 draw_order = 1
 
 [node name="WestIndex" type="Sprite2D" parent="Elements"]
@@ -795,11 +796,11 @@ draw_order = 1
 [node name="EastReadingDesk" type="Sprite2D" parent="Elements"]
 z_index = 1
 position = Vector2(560, 337)
-scale = Vector2(0.431818, 0.208333)
-texture = ExtResource("furn_reading_desk")
+scale = Vector2(1, 0.9999984)
+texture = ExtResource("texel_reading_desk_76x40")
 centered = false
-offset = Vector2(-88, -185.28)
+offset = Vector2(-38, -38.6)
 script = ExtResource("element")
 passage = 2
-footprints = Array[PackedVector2Array]([PackedVector2Array(-77.439978, -76.8, 77.439978, -76.8, 77.439978, 4.8, -77.439978, 4.8)])
+footprints = Array[PackedVector2Array]([PackedVector2Array(-33.4399905, -16, 33.4399905, -16, 33.4399905, 1, -33.4399905, 1)])
 draw_order = 1

@@ -1,0 +1,39 @@
+{
+  "generator": "OpenAI ImageGen built-in",
+  "reference": "assets/generated/tideward/waypoint.png",
+  "layers": [
+    {
+      "file": "flame-keys.png",
+      "transparent_background": true,
+      "prompt": "Use case: stylized-concept. Production transparent pixel-art VFX animation atlas for a single existing object in the Chinese 16-bit overhead RPG 未刊之路. Use the attached tiny upright circular portal as a geometry and pixel-art reference only. Output ONLY its separate magical fire effects on real transparent RGBA. WIDE 2:1 sheet, exactly FOUR evenly spaced columns by TWO evenly spaced rows, eight independent square cells. Keep all cells and alpha gutters equal. In EVERY cell the invisible rim is a near-perfect front-facing circle centred at exactly (50%, 53%) of that cell, with diameter 52% of the cell. The interior hole at that circle remains completely transparent. The ring is standing upright like the reference; gravity is down and the flames rise up.\nTop four cells show successive cyclic key poses of a UNREGISTERED warm amber pilot flame. An almost transparent, thin broken garland of low honey-orange flame licks clings to the rim all the way around it, at times only a few jagged amber pixels. Occasional short curling, butter-yellow tips. Understated, close and dim; largely see-through. Bottom four cells show successive cyclic key poses of the REGISTERED spectral blue/cyan flame. Its turquoise roots cling to precisely that same circle, with two or three taller asymmetric S-curving blue tongues wafting above it, smaller curling wisps hugging the sides and lower rim. Sapphire shadows, saturated turquoise body, pale icy-cyan tips. A beautiful lively, airy silhouette about 20–30 percent larger than the warm fire; let the tongues develop, coil, split, and fall away across the four phases. The iron hardware will be composited separately. Keep the same fixed circular emitter in every phase, varying the outline and motion of individual licks. Readable, deliberate stepped pixel clusters and fine transparent edges, not flat line icons. Only fire, smoke-light and sparse tiny sparks, on true alpha. Empty inside each ring, empty around the sprites. No pedestal, stone, brass, metallic rim, scenery, text, labels, borders or gridlines. No broad mist or uniform heavy halo. All eight flames fully contained in their cells."
+    },
+    {
+      "file": "aether.png",
+      "transparent_background": false,
+      "prompt": "Use case: stylized-concept. A square, edge-to-edge, fully opaque 2D game material for the inside of a tiny magic portal in the Chinese 16-bit pixel RPG 未刊之路. Paint a turbulent mysterious liquid aether viewed face-on. Deep petrol-blue and midnight cobalt depths, three or four broad curved interlocking currents, an off-centre dark knot, a second eddy that curls against the first, luminous teal veins folding into each other, a few short pale-cyan glints. The motion suggested is slow churning and folding across the membrane, not streaks radiating out. Clear irregular S curves and asymmetric negative space; the main forms must read when reduced to a 30-pixel disc. Hand-placed pixel clusters in a restrained 16-bit palette, painterly pixel-art like a beautiful small SNES overworld spell. Full-bleed abstract texture on every edge, no border, no appliance, no ring, no stone, no flames, no letters, no checkerboard, no stars or space photograph, no perfectly concentric spiral stripes or white central blast. The game will mask this texture to the opening and animate its currents."
+    },
+    {
+      "file": "ember-keys.png",
+      "transparent_background": true,
+      "prompt": "Use case: stylized-concept. Create one transparent production VFX sprite atlas for the small center of a dormant portal in the 16-bit Chinese RPG 未刊之路. Square canvas. EXACTLY four frames arranged on an evenly spaced 2 by 2 grid with generous completely transparent gutters. Each frame shows the SAME single floating ember spirit flame, at the same physical scale, rooted at x=50%, y=76% of its own cell; its swaying tip reaches roughly 24% of the cell height. The flame occupies about 40% of the cell width. Cyclic sequence in reading order, like an animator's four key poses: a curious long flame leans left, rises and splits at the tip, curls softly right while a new tongue peels up the left, and folds back across the heart. A fine secondary ribbon follows the main tongue. An elegant upward S-shape, a softly glowing apricot body, honey-orange and warm coral at its tapered edges, a slim buttery-gold inner lick, small negative-space breaks between tongues. Luminous and translucent, airy like a small will-o'-the-wisp, with well defined pixel clusters, an immediately readable silhouette even at 18 pixels tall. No face or creature. The very brightest golden line takes only a small part of the whole. Paint only the flame itself. True transparent RGBA background and transparent cut-outs, avoid a dark or colored square behind anything. No portal ring, stone, torches, ground, icons, broad halo, sparks far outside the flame, text, numbers, dividers, or framing. Keep all four flame roots aligned and the silhouettes unclipped."
+    }
+  ],
+  "atlas": "assets/generated/tideward/waypoint-flames.png",
+  "baker": "tools/bake_tideward_waypoint.py",
+  "layout": {
+    "cell": [
+      74,
+      92
+    ],
+    "columns": 8,
+    "frames_per_state": 48,
+    "states": [
+      "unregistered",
+      "registered"
+    ],
+    "foot": [
+      37,
+      92
+    ]
+  }
+}

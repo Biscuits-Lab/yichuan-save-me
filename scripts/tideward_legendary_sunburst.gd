@@ -9,12 +9,7 @@ var halo: GradientTexture2D
 var shafts: ArrayMesh
 
 static func focus(age: float) -> float:
-	return smoothstep(Reveal.DARK_HOLD, Reveal.GOLD_BREAK + 0.08, age) * (1.0 - smoothstep(Reveal.DARK_OUT, Reveal.LIGHT_BACK, age))
-
-static func card_zoom(age: float) -> float:
-	var rise := clampf((age - Reveal.CARD_RISE) / 0.36, 0.0, 1.0)
-	var land := 1.0 - pow(1.0 - rise, 3.0)
-	return (1.0 + 0.31 * focus(age)) * (land + 0.075 * sin(PI * rise))
+	return smoothstep(Reveal.GOLD_BREAK, Reveal.GOLD_BREAK + 0.22, age) * (1.0 - smoothstep(Reveal.DARK_OUT, Reveal.LIGHT_BACK, age))
 
 func prepare_light() -> void:
 	var falloff := Gradient.new()
@@ -77,7 +72,7 @@ func draw(ui: Node2D, surface: Rect2, pivot: Vector2, scale: float, age: float, 
 	ui.draw_set_transform(pivot, 0, Vector2.ONE * scale)
 	var t := age - Reveal.GOLD_BREAK
 	if t < 0.0:
-		var opening := smoothstep(Reveal.DARK_HOLD, Reveal.GOLD_BREAK, age)
+		var opening := smoothstep(Reveal.DARK_IN, Reveal.GOLD_BREAK, age)
 		var width := 25.0 + 105.0 * opening
 		glow(ui, Vector2(width * 1.8, 6.0 + 8.0 * opening), Color(HONEY, curtain * 0.55))
 		ui.draw_line(Vector2(-width * 0.52, 1.2), Vector2(width * 0.48, -1.2), Color(IVORY, curtain), 1.4, true)

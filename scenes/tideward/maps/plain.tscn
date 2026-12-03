@@ -1,0 +1,52 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/tideward_map_element.gd" id="element"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/plain_pilot/valley.webp" id="ground"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/plain_pilot/trails.webp" id="trails"]
+[ext_resource type="PackedScene" path="res://assets/generated/tideward/map_kit/plain_pilot/walkable.tscn" id="floor"]
+[ext_resource type="PackedScene" path="res://assets/generated/tideward/map_kit/plain_pilot/dressing.tscn" id="dressing"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/expedition21/residents0.png" id="art1"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/waypoint.png" id="art_waypoint"]
+
+[node name="Expeditionplain" type="Node2D"]
+
+[node name="Ground" type="Sprite2D" parent="."]
+scale = Vector2(0.666666667, 0.666666667)
+centered = false
+texture = ExtResource("ground")
+
+[node name="Walkable" parent="." instance=ExtResource("floor")]
+
+[node name="Elements" parent="." instance=ExtResource("dressing")]
+
+[node name="Roads" type="Node2D" parent="Elements"]
+
+[node name="WornTrails" type="Sprite2D" parent="Elements/Roads"]
+position = Vector2(0, -1)
+scale = Vector2(0.666666667, 0.666666667)
+centered = false
+offset = Vector2(0, 1.5)
+texture = ExtResource("trails")
+script = ExtResource("element")
+draw_order = 0
+
+[node name="NPCplain4" type="Sprite2D" parent="Elements"]
+position = Vector2(289, 462)
+scale = Vector2(0.40909, 0.40909)
+texture = ExtResource("art1")
+offset = Vector2(0, -44)
+script = ExtResource("element")
+
+[node name="Waypoint" type="Sprite2D" parent="Elements"]
+z_index = 1
+position = Vector2(145, 395)
+scale = Vector2(0.875, 0.875)
+texture = ExtResource("art_waypoint")
+centered = false
+offset = Vector2(-25, -64)
+script = ExtResource("element")
+passage = 2
+draw_order = 1
+footprints = Array[PackedVector2Array]([PackedVector2Array(-14.85714, -10.28571, 14.85714, -10.28571, 14.85714, 2.28571, -14.85714, 2.28571)])
+site_id = "waypoint"
+site_offset = Vector2(0, 0)

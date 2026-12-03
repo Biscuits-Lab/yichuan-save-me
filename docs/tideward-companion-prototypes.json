@@ -1,0 +1,1150 @@
+{
+  "reference_checked": "2026-12-02",
+  "canvas": {
+    "columns": 4,
+    "cell_width": 112,
+    "cell_height": 88,
+    "base_rows": 3,
+    "awakened_rows": 4,
+    "anchor": [
+      59,
+      75
+    ]
+  },
+  "companions": [
+    {
+      "id": "court_cockerel",
+      "prototype": "鸡哥小黑子",
+      "game_name": "鸡哥小黑子",
+      "source_title": "B 站「验证码」的篮球小黑鸡表情",
+      "source_page": "https://www.bilibili.com/read/cv20998248/",
+      "imagegen_prompt": "Create a BRAND NEW transparent sprite atlas for the indie storybook RPG Tideward. Output in a strict grid of exactly FOUR sprites per row and exactly SEVEN rows on a portrait transparent canvas. 28 independent drawings in a well-aligned matrix of 4×7. Each cell has one complete depiction of this same companion with its required props. All sprites face screen left in a three-quarter view, and the feet share a stable floor level within each row. Keep transparent empty gutters on all 4 sides of every drawing, no crops. No lettering, labels, graphic lines, shadows, colored backdrop, texture behind characters, or swatches. Mildly pixel-friendly crisp edges, rich flat color shapes with hand-painted cel shading, warm soft lighting and restrained hues. Read the attached prototype for visual cues, then use this ORIGINAL game design and its prop and palette instructions: a short round yellow chick, apricot beak and reddish circle cheeks, dense dark gray M-parted bob parted right in the center, dark charcoal tunic with two pale overall straps, an unmistakable orange basketball with two black curved lines tucked visibly under its wing, a little rooster tail and visible tan claws. Preserve the exact combination of haircut, dark outfit and basketball in the attached meme.. First 3 rows in original form: row 1 lively idle with subtle weight shifts; row 2 windup to release for roll the practice ball in and lunge shoulder-first left; row 3 windup to release for heat the practice ball and flick a short amber rebound at left. Last 4 rows in ONE coherent awakened variant: silver shoulder pads with gold court stripes and a copper rim over the practice ball. Row 4 awakened idle; row 5 awakened windup to release for roll the practice ball in and lunge shoulder-first left; row 6 awakened windup to release for heat the practice ball and flick a short amber rebound at left; row 7 distinct awakened skill ending in recovery (三拍撞线), interpreted as 肩带亮起三道球场金线，压低翅膀后带球侧冲。. Each action row uses 2 anticipations then 2 action/recovery frames. All output is a freshly drawn single independent cutout per cell. Render deliberately small effects with the pose as the focal point.",
+      "reference_image": "https://i0.hdslb.com/bfs/archive/6a3b8e5b4b9b4261c9a0a034fcb3f433092839c2.jpg",
+      "reference_input_sha256": "368b972e879d9489f3545e5f412d2362fbae57ec0107b0b0d9cb8d00cea68a60",
+      "assets": {
+        "base": "assets/generated/tideward/monsters/court_cockerel.png",
+        "awakened": "assets/generated/tideward/awakened/court_cockerel.png"
+      },
+      "appearance": "银护肩展开成小翅片，橙球多一圈暖铜边。中分短发、黑衣背带和鸡爪仍是醒目的轮廓。"
+    },
+    {
+      "id": "fold_guard_dog",
+      "prototype": "刀盾狗",
+      "game_name": "刀盾狗",
+      "source_title": "「我的刀盾」持刀持盾版",
+      "source_page": "https://knowyourmeme.com/photos/3227581-drog-wo-de-dao-dun-cheems-frog",
+      "imagegen_prompt": "Draw ONE transparent professional RPG sprite atlas for the original indie RPG Tideward. 4 columns by 7 rows, LEFT-TO-RIGHT 4 frames per every row, exactly 28 individual complete sprites. Image taller than wide, transparent rectangular canvas, generous evenly spaced empty gutters between all cells. Every frame includes just ONE full character with both props, same size and aligned on the horizontal floor line in that row. No boxes, lines, labels, ground, background, shadows, cast effects, or swatches. Read the attached prototype image first. Base character: one rounded ochre Shiba Inu head flows straight into a plump squat buff frog torso, no separate dog shoulders or neck. Cream cheeks and belly, side-eye smile, short splayed frog feet. SCREEN LEFT: a broad silver kitchen-style blade with a dark grip. SCREEN RIGHT: a dark bronze kite shield with gold edges and circular boss. The bare golden-tan belly nearly touches the ground. Read the attached '我的刀盾' meme for the body, scale and prop silhouette. Render a freshly hand-painted interpretation with no labels or lettering.. All facing three-quarters toward screen left, clean storybook gouache, crisp mildly pixel-friendly edges, earthy fantasy game palette. Rows 1 through 3 use that base character: row 1 lively idle and breathing; row 2 knife attack (draw the same broad kitchen blade back and sweep it forward, the kite shield stays out); row 3 shield bracing (raise the same bronze kite shield while bracing on short splayed frog toes, leave the raised knife visible). Rows 4 through 7 use the awakened variation: keep the squat golden frog torso and Shiba face; turn the knife into a scalloped pearl-edged tiered silver blade and the shield into a bronze three-layer kite with a pale green central boss; subtle moss cord and gold edging; the full short, wide bare belly and limbs must still be visible. Row 4 awakened idle; row 5 knife attack; row 6 shield-up defensive stance; row 7 pull the shield close and rest behind its rim, knife still held. For each action row first 2 columns = anticipation, last 2 columns = release and recover. Strong movement across each row and stable face, palette and floor anchored short webbed feet. A knife and a shield are always present.",
+      "reference_image": "https://dl-file.cyberlink.com/web/content/dog_doing_3fed67ce9a.jpg",
+      "reference_input_sha256": "65f58ebeaee1cf2192c7dc242ecc192111ee557c8de985aa6a612624ea7c8ea8",
+      "assets": {
+        "base": "assets/generated/tideward/monsters/fold_guard_dog.png",
+        "awakened": "assets/generated/tideward/awakened/fold_guard_dog.png"
+      },
+      "appearance": "宽面刀多了贝母状叠刃，鸢盾外沿分为三层，中央嵌浅绿铆钉。柴犬脸和贴地蛤蟆肚保留。"
+    },
+    {
+      "id": "ink_mask_panda",
+      "prototype": "龙图表情熊猫头",
+      "game_name": "龙图表情包熊猫头",
+      "source_title": "熊猫头龙图的遮眉斜视版",
+      "source_page": "https://memecub.com/zh/meme/a9z9plov4q0q",
+      "imagegen_prompt": "Create a BRAND NEW transparent sprite atlas for the indie storybook RPG Tideward. Output in a strict grid of exactly FOUR sprites per row and exactly SEVEN rows on a portrait transparent canvas. 28 independent drawings in a well-aligned matrix of 4×7. Each cell has one complete depiction of this same companion with its required props. All sprites face screen left in a three-quarter view, and the feet share a stable floor level within each row. Keep transparent empty gutters on all 4 sides of every drawing, no crops. No lettering, labels, graphic lines, shadows, colored backdrop, texture behind characters, or swatches. Mildly pixel-friendly crisp edges, rich flat color shapes with hand-painted cel shading, warm soft lighting and restrained hues. Read the attached prototype for visual cues, then use this ORIGINAL game design and its prop and palette instructions: compact cream-and-black panda mask spirit with bowl-like head, two round black ears, hand-drawn half-shut sidelong gaze, uneven puckered lip and black mitten-like paw pulled across the brow diagonally as in the reference; dark indigo felt, tiny brush. Draw a fictional inky expression with shaped linework and pale paper, entirely freshly painted.. First 3 rows in original form: row 1 lively idle with subtle weight shifts; row 2 windup to release for pull its black paw across the brow, side-eye then lean in comically for one shoulder bump left; row 3 windup to release for send one small curved ink stamp left. Last 4 rows in ONE coherent awakened variant: two slate paper edges unfold into angled cheek panels, a round persimmon stamp hangs on its indigo felt. Row 4 awakened idle; row 5 awakened windup to release for pull its black paw across the brow, side-eye then lean in comically for one shoulder bump left; row 6 awakened windup to release for send one small curved ink stamp left; row 7 distinct awakened skill ending in recovery (墨脸回折), interpreted as 先把笑脸翻到背后，回过身时盖出一枚歪斜墨印。. Each action row uses 2 anticipations then 2 action/recovery frames. All output is a freshly drawn single independent cutout per cell. Render deliberately small effects with the pose as the focal point.",
+      "reference_image": "https://gpic.code-nav.cn/memecub/public/a9z9plov4q0q.jpg",
+      "reference_input_sha256": "ce5cd3556fb53a6adc0d3a0641aafcc9f6be2a748f3e63bb285b3f8519670b2c",
+      "assets": {
+        "base": "assets/generated/tideward/monsters/ink_mask_panda.png",
+        "awakened": "assets/generated/tideward/awakened/ink_mask_panda.png"
+      },
+      "appearance": "墨脸两侧折出深灰纸边，靛布前多一枚柿红印章。它抬起黑爪遮眉侧眼。"
+    },
+    {
+      "id": "pod_slinger",
+      "prototype": "豌豆射手",
+      "game_name": "豌豆射手",
+      "source_title": "初代《植物大战僵尸》单发豌豆射手实机画面",
+      "source_page": "https://steamcommunity.com/sharedfiles/filedetails/?id=1898275331",
+      "imagegen_prompt": "Draw exactly ONE 2D transparent animation atlas of one companion in a PERFECT regular 4 COLUMN by 7 ROW grid on a portrait transparent canvas. It must show exactly 28 separate full-body poses. Truly empty wide gutters horizontally and vertically, no captions, borders, background, shadow, or cell lines. One entire figure per cell with consistent low foot line, equal character height and consistent left-faced three-quarter game view. Stylized matte painted pixel-friendly 2D storybook sprites, clear shaded color shapes and strong silhouette at 53 pixels tall. ROWS 1 to 3 use this BASE design: One original little pea pod launcher plant. Read the base screenshot for the sharply clear anatomy: a bright-green nearly circular pea bulb head facing left with one broad round integrated short tubular trumpet muzzle exactly at head height. One clearly legible tiny dark oblong eye on the side. Thin visibly curved green plant stem goes down to two pale and two longer olive green low leaves as the entire lower body. No humanoid legs, clothing, collar, mouth separate from muzzle, scoop, bowl, or hand-held instrument. Paint an independent new pea seedling with a distinctive pale yellow-green inner ridge to an asymmetrical oval muzzle, one tiny pea-green bud folded backward above an angled blade leaf and distinct folded long ground leaves. Body pose and hemisphere from the reference, freshly painted silhouette and details. ROWS 4 to 7 use this AWAKENED design: Preserve the round green pod, continuous trumpet mouth, bent stem, and clear splayed plant leaves, with an extra fine lime coil close to its neck and a thin pale rim on the trumpet. Small effects. Animation order: row 1 idle, blink, left step, right step; row 2 two anticipation poses then physical attack and recovery; row 3 two anticipations then distinct second move and recover; row 4 awake corresponding idle and walk; row 5 awake physical move; row 6 awake second move; row 7 new awake action. R2 lower head toward left then lift for a short head-bump, R3 draw the nozzle back in, hold, spit one green non-luminous pea just left of nozzle, return. R7 distinctive short bent stem and low pea spit with the plant leaf moving. Always exactly four complete distinct cells in every row. Same artist, stable scale, clear edges.\n\nOrientation edit applied to the generated sheet:\nThis transparent twenty-eight-frame Tideward plant atlas is the exact edit target. Produce the technically corrected animation atlas. Preserve its new original plant design (green pea globe with eyes, single tube muzzle, stem, grounded leaves, normal and pale-green awakened mask) and its gaming paint style. Important visual correction: In EVERY sprite the integrated circular tube opening must be on screen LEFT, to the LEFT of its eye and its bulb, pointing horizontally to the LEFT. The tiny back bud must be on screen RIGHT opposite the mouth. Turn the plant the other way without reversing cell order or color. Only on the release frame of row 3, row 6 and row 7 put one small detached green pea directly ahead of the opening on screen LEFT; in all other cells show only the body. One intact full left-facing plant per cell, none facing right. Exact 4 columns × 7 rows, twenty-eight total, clear horizontal and vertical empty gutters. Preserve rows 1-3 as regular, rows 4-7 awakened (light rim, pale curled new leaf), and retain the step, head bump and nozzle windup/release timing. True alpha, no backdrop, drop shadows, lettering or graphics.",
+      "reference_image": "https://images.steamusercontent.com/ugc/758220551901652468/101EB2C9C16E51B6114DA6B874A248E8021D3BBF/",
+      "reference_input_sha256": "a9ee72777b3573fe13af634301ab95591c6d5c8e2a422f296c215e67de09a6fa",
+      "assets": {
+        "base": "assets/generated/tideward/monsters/pod_slinger.png",
+        "awakened": "assets/generated/tideward/awakened/pod_slinger.png"
+      },
+      "appearance": "豆荚头戴上橄榄绿盔，四联喷口朝前吐出一串短促的豌豆弹。",
+      "awakening_review": {
+        "name": "机枪豌豆射手",
+        "checked": "2026-12-02",
+        "same_appearance": false,
+        "comparison_notes": "初代原作图鉴核对贴地叶片、细茎和豆嘴。觉醒参照橄榄绿头盔与四联喷口。",
+        "references": [
+          {
+            "description": "初代游戏图鉴单发豌豆射手",
+            "source_page": "https://steamcommunity.com/sharedfiles/filedetails/?id=1898275331",
+            "reference_image": "https://images.steamusercontent.com/ugc/758220551901652468/101EB2C9C16E51B6114DA6B874A248E8021D3BBF/",
+            "reference_input_sha256": "23780a6aa49db8447cbf896f503cc5b8e8c6bc60bec425bf2157233c12dd5bf6"
+          },
+          {
+            "description": "初代游戏图鉴 Gatling Pea",
+            "source_page": "https://akamai.cdn.ea.com/eadownloads/u/f/manuals/GAME-PVZ/en_US_readme.html",
+            "reference_image": "https://plantsvszombies.wiki.gg/images/Gatling_Pea1.png",
+            "reference_input_sha256": "a2447e1dbf7669986c9c1df2e8ee13f82cee86338e0f0bc033576905b5146766"
+          },
+          {
+            "description": "初代实机机枪豌豆",
+            "source_page": "https://plantsvszombies.wiki.gg/wiki/Gatling_Pea_(PvZ)",
+            "reference_image": "https://plantsvszombies.wiki.gg/images/Gatling_Pea.png",
+            "reference_input_sha256": "de64cfbf6cc7fd7e6bd5a82e26066952aa55339b441fda5c84688af31e35bc73"
+          }
+        ],
+        "imagegen_prompt": "Correct the direction of a newly illustrated indie game sprite atlas. The first input is the project's normal form and THE DIRECTION GUIDE: nozzle on the screen LEFT edge of head. The second is a draft of the original evolved character with the proper olive shell helmet, curled leaf base and short bundle of 4 clustered silver pea tubes; it has a rendering error, tube bundle at screen-right. Paint a fresh correction so the muzzle tip is unequivocally on screen LEFT of both eyes and the crown extends toward screen RIGHT in ALL frames. Imagine the plant looking at the left edge of the canvas; we see the side of its face and only a little of the LEFT round muzzle. Reference 3 shows accessory vocabulary only. Use original matte painted botanical rendering, a shell-like helmet with asymmetric lower band and distinct copper bolt, springy thin stem, two planted leaf lobes. Do not copy a reference image's pixels, markings, or specific illustration. One plant only.\n\nGenuinely transparent RGBA exactly 4 equally spaced columns and 4 equally spaced rows, exactly 16 sprites, one complete drawing of the same plant facing LEFT per cell. One fixed camera and anchor, two real transparent gutters between poses and away from edges. No text, ground, boxes, prop extras, or visual effects OUTSIDE the body. No detached projectiles at either side in any tile; the real battle system already renders the attack. Clear full silhouette and four very short barrel bores as one tiny cluster. The front ends point to left, the back of the helmet to right. Row 1 inactive normal / eyes blink / near leaf shuffle / far leaf shuffle. Row 2 stem bends backward / brace / green head sweeps LEFT to contact / settle. Row 3 tense aim / muzzle tilted a little low / four clustered tips recoil with tiny lit bore / return. Row 4 lean back while lowering nozzle / tension / compact rapid multi-tube recoil with little muzzle light INSIDE the nozzle / return. Each cell individually completed, centred, never duplicate the default pose.",
+        "generated_source_sha256": "9174901f0c1d1e1cc6dd3538a37710de4504f03cea654f1b7239b5dfe54397ce",
+        "guide_images": [
+          {
+            "file": "pod_slinger.png",
+            "sha256": "169a1a833d212138b7c1054173e7fe868dfba53b2e851ff003d2eaa85a2c7bdd"
+          },
+          {
+            "file": "pod-direction-draft.png",
+            "sha256": "9886f7793f4da5d893c33d8cbf8ba9b2bd3e9e1a56ff35458866ca29bc761fb0"
+          },
+          {
+            "file": "gatling-asset.png",
+            "sha256": "a2447e1dbf7669986c9c1df2e8ee13f82cee86338e0f0bc033576905b5146766"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sun_lantern_bloom",
+      "prototype": "向日葵",
+      "game_name": "向日葵",
+      "source_title": "初代游戏图鉴 Sunflower",
+      "source_page": "https://akamai.cdn.ea.com/eadownloads/u/f/manuals/GAME-PVZ/en_US_readme.html",
+      "imagegen_prompt": "Production sprite atlas for an independent 2D RPG. Exactly 4 columns × 7 rows of equal cells, 28 full character drawings on true transparent RGBA. Invisible evenly spaced grid, generous clear gutters between every tile. One actor and its integral prop per cell. Fixed scale, left-facing side or 3/4 view, same grounded baseline in every tile. No grid marks, labels, letters, boxes, panels, shadows, scenery, source UI, cropped objects or wandering effects. Painted matte storybook 2D sprite with compact silhouette and crisp details, legible at 112×88 per frame. Use input for the listed ideas, proportions and color vocabulary. Newly illustrated non-identical shapes, markings, pose and prop detailing. Visual reference is the first garden-defense game, sunflower Almanac and twin bloom. Design a genuinely original smiling sun garden flower companion with a broad golden-brown round oat-ochre flower disk, two simple vertical dark seed eyes and small curving friendly smile. A clear thick sunburst halo of original layered bright buttery petals, do not reproduce exact petal number or pose. Thin springlike green stalk and two broad low leaves form the base, with a small lighter growth fold in one leaf, no humanoid legs, no cloth, lamp, pot or bucket. On the last four rows, the SAME plant sprouts TWO separate smiling sunflower disks side by side, one a little taller, with distinct petal rings; the two slim stems converge into a common base and the leaf lobes stay planted. Same palette and proportions. Keep both complete heads visible with unobscured faces in every evolved tile. Row1 single flower idle, blink, two leaf shuffles. Row2 single windup, tension, leaf sweep, settle. Row3 single curling stem then face shifts then compact sunburst then recover. Row4 two-headed idle, blink in one head, two leaf shuffles. Row5 two heads lean back in two preparations, leaf sweep, recover. Row6 two heads sway, dip, small warm sun flash, recover. Row7 two heads lean in, bend away, release a close warm protective circle, settle. One cutout per tile and keep floors clear.",
+      "reference_image": "https://plantsvszombies.wiki.gg/images/Sunflower1.png",
+      "reference_input_sha256": "5dc3af99bd2ea4114e7c4594c28a6fdb0088093323823e65231de88dfadaeead",
+      "assets": {
+        "base": "assets/generated/tideward/monsters/sun_lantern_bloom.png",
+        "awakened": "assets/generated/tideward/awakened/sun_lantern_bloom.png"
+      },
+      "appearance": "共用贴地叶片的两支细茎各托一张圆花脸，两朵金黄花冠一起聚出护光。",
+      "awakening_review": {
+        "name": "双头向日葵",
+        "checked": "2026-12-02",
+        "same_appearance": false,
+        "comparison_notes": "初代游戏中常态是一张圆花脸和一圈黄瓣。双头版从共用叶片处分成两根细茎，分别托住两张圆花脸。",
+        "references": [
+          {
+            "description": "初代游戏图鉴 Sunflower",
+            "source_page": "https://akamai.cdn.ea.com/eadownloads/u/f/manuals/GAME-PVZ/en_US_readme.html",
+            "reference_image": "https://plantsvszombies.wiki.gg/images/Sunflower1.png",
+            "reference_input_sha256": "5dc3af99bd2ea4114e7c4594c28a6fdb0088093323823e65231de88dfadaeead"
+          },
+          {
+            "description": "初代游戏图鉴 Twin Sunflower",
+            "source_page": "https://plantsvszombies.wiki.gg/wiki/Twin_Sunflower_(PvZ)",
+            "reference_image": "https://plantsvszombies.wiki.gg/images/Twin_Sunflower1.png?cecffe",
+            "reference_input_sha256": "266753a45bf8ca328a21e80459e9003e1e71d5b852e9b3402ac17e801e9599fe"
+          },
+          {
+            "description": "初代双头向日葵实机",
+            "source_page": "https://plantsvszombies.wiki.gg/wiki/Twin_Sunflower_(PvZ)",
+            "reference_image": "https://plantsvszombies.wiki.gg/images/Twin-Sunflower.png?8e7678",
+            "reference_input_sha256": "9a8d8dc47152f91813c834d03e3bdd2b3aea084ba074ae93e69e5d9f76047f42"
+          }
+        ],
+        "imagegen_prompt": "Production sprite atlas for an independent 2D RPG. Exactly 4 columns × 7 rows of equal cells, 28 full character drawings on true transparent RGBA. Invisible evenly spaced grid, generous clear gutters between every tile. One actor and its integral prop per cell. Fixed scale, left-facing side or 3/4 view, same grounded baseline in every tile. No grid marks, labels, letters, boxes, panels, shadows, scenery, source UI, cropped objects or wandering effects. Painted matte storybook 2D sprite with compact silhouette and crisp details, legible at 112×88 per frame. Use input for the listed ideas, proportions and color vocabulary. Newly illustrated non-identical shapes, markings, pose and prop detailing. Visual reference is the first garden-defense game, sunflower Almanac and twin bloom. Design a genuinely original smiling sun garden flower companion with a broad golden-brown round oat-ochre flower disk, two simple vertical dark seed eyes and small curving friendly smile. A clear thick sunburst halo of original layered bright buttery petals, do not reproduce exact petal number or pose. Thin springlike green stalk and two broad low leaves form the base, with a small lighter growth fold in one leaf, no humanoid legs, no cloth, lamp, pot or bucket. On the last four rows, the SAME plant sprouts TWO separate smiling sunflower disks side by side, one a little taller, with distinct petal rings; the two slim stems converge into a common base and the leaf lobes stay planted. Same palette and proportions. Keep both complete heads visible with unobscured faces in every evolved tile. Row1 single flower idle, blink, two leaf shuffles. Row2 single windup, tension, leaf sweep, settle. Row3 single curling stem then face shifts then compact sunburst then recover. Row4 two-headed idle, blink in one head, two leaf shuffles. Row5 two heads lean back in two preparations, leaf sweep, recover. Row6 two heads sway, dip, small warm sun flash, recover. Row7 two heads lean in, bend away, release a close warm protective circle, settle. One cutout per tile and keep floors clear.",
+        "generated_source_sha256": "f5147edd7672c63ff8e3baf78e50c654da50d8e7bdbedba58f4ec4be247f2d49",
+        "guide_images": [
+          {
+            "file": "sun-asset.png",
+            "sha256": "5dc3af99bd2ea4114e7c4594c28a6fdb0088093323823e65231de88dfadaeead"
+          },
+          {
+            "file": "twin.png",
+            "sha256": "266753a45bf8ca328a21e80459e9003e1e71d5b852e9b3402ac17e801e9599fe"
+          },
+          {
+            "file": "twin-game.png",
+            "sha256": "9a8d8dc47152f91813c834d03e3bdd2b3aea084ba074ae93e69e5d9f76047f42"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wind_fan_finch",
+      "prototype": "王者荣耀小乔",
+      "game_name": "小乔",
+      "source_title": "默认小乔选人实机与已确认的双丸子头粉扇新稿",
+      "source_page": "https://www.bilibili.com/video/BV1EkgAzmEaD/?t=7",
+      "imagegen_prompt": "Draw exactly ONE 2D transparent animation atlas of one companion in a PERFECT regular 4 COLUMN by 7 ROW grid on a portrait transparent canvas. It must show exactly 28 separate full-body poses. Truly empty wide gutters horizontally and vertically, no captions, borders, background, shadow, or cell lines. One entire figure per cell with consistent low foot line, equal character height and consistent left-faced three-quarter game view. Stylized matte painted pixel-friendly 2D storybook sprites, clear shaded color shapes and strong silhouette at 53 pixels tall. ROWS 1 to 3 use this BASE design: The supplied full-body pink fan dancer is the actual newly approved original game companion design. Faithfully turn OUR supplied preview into in-game animation. Preserve her recognizable silver-lavender separated double round buns tied by deep raspberry loops, blunt fringe and face, extremely large berry pink folding fan with plum ribs and a pale blossom branch held out to one side, limb proportions, pale cross-collar, pink sleeves, apricot peony sash, short burgundy pleated hem, cream stockings and low magenta shoes. Her big head including the round buns is about half of her height. Keep the large fan visible without covering face or buns, same color and flower design across poses. Preserve independent costume and all colors. Angle toward screen left three-quarter view. ROWS 4 to 7 use this AWAKENED design: Exactly the same childlike round head, silver-lavender two buns, pink clothing and oversized pink fan. Add only a delicate leaf-like ivory trim around fan's outside rim and a muted rose-gold double clasp on sash, two tiny pink tassels below the fan pivot. Same style and pose scale. Animation order: row 1 idle, blink, left step, right step; row 2 two anticipation poses then physical attack and recovery; row 3 two anticipations then distinct second move and recover; row 4 awake corresponding idle and walk; row 5 awake physical move; row 6 awake second move; row 7 new awake action. R2 wrist tilts the fan down, wind-up, tap left with folded fixed grip, relax. R3 open the oversized fan, one small pink wind sweep close to paper edge toward left, settle. R7 distinct awakened high raised fan pose with two small flower flecks close to the fan, recover. Keep both buns visible. Always exactly four complete distinct cells in every row. Same artist, stable scale, clear edges.",
+      "reference_image": "https://n.sinaimg.cn/sinacn/20170802/8758-fyiphwc5287091.png",
+      "reference_input_sha256": "20cb9516ea7f77398908e67b45636d8c1a0a48cecee9011060332e2daec28b97",
+      "assets": {
+        "base": "assets/generated/tideward/monsters/wind_fan_finch.png",
+        "awakened": "assets/generated/tideward/awakened/wind_fan_finch.png"
+      },
+      "appearance": "银灰侧分发搭配深靛羽饰。乌蓝羽扇从身前展开，冰蓝裙边随着羽旋扬起。",
+      "awakening_review": {
+        "name": "天鹅小乔",
+        "checked": "2026-12-02",
+        "same_appearance": false,
+        "comparison_notes": "参考为皮肤栏实选「天鹅之梦」的深色站姿。银灰侧分刘海、靛蓝羽饰、身前张开的深色羽扇与冰蓝芭蕾裙边是比例和配色的依据。",
+        "references": [
+          {
+            "description": "《王者荣耀》选角皮肤栏点中天鹅之梦",
+            "source_page": "https://www.dvg.cn/news/100413.html",
+            "reference_image": "https://sourcenb.dvg.cn/main/pic/131809256589819904/1181288456-2782012471.webp",
+            "reference_input_sha256": "f92a5d09c696fc1548c3403a77ebea9d285ab50d17628ba436005c45b91efdea"
+          },
+          {
+            "description": "《王者荣耀》英雄页面天鹅之梦已穿戴实机",
+            "source_page": "https://www.9game.cn/wzry/10070806.html",
+            "reference_image": "https://media.9game.cn/gamebase/ieu-gdc-pre-process/images/20240428/3/19/ed5523c393755b46145acd6b904dc5c2.jpg",
+            "reference_input_sha256": "1f603fdef3d1a3164a6fef260df996f8437177c2cd856b69f1c9dd821872828a"
+          }
+        ],
+        "imagegen_prompt": "Create a fresh ORIGINAL sprite design for the current independent game's swan-themed dancer. First two references are the actual game character/skin selector's default BLACK SWAN standing model, selected Swan Dream. Use the cropped first reference to read only the underlying visual cues and posture, and last reference from our own game to retain the youthful cute compact proportions. Do not recreate the source character model, exact garment ornament, distinctive source prop, background, game assets or UI. Preserve the overall concept: silver-gray hair with clearly side-swept short bangs, little tidy low rolled hair behind the ears, compact upward indigo plume hairpiece on one side, luminous pale collar, dark inky navy and violet swan feather shoulder and fitted overdress with a distinct bright ICE CYAN flared ballet skirt EDGE below it. Clear dark skirt above it, never a white or lavender all-over dress. Feet visible, simple dark crossed ankle straps. Cute chibi game design around 2.5 heads high, slightly wide head and expressive open eyes, modest torso. Compact swan-inspired prop vocabulary held in FRONT with the hands: a single original articulated fan with two hinged dark feather lobes, each broader at the ends and with slate-blue cyan edge shading, held as a pair of spread wings above the waist in the first stand pose. Its distinct rounded jade clasp visibly joins the two lobes at the ivory wrist sleeves. This is a handheld fan, never huge bird wings rooted in back. Two distinct fan lobes strongly visible across her body but leave her face, icy hem and feet visible. Outfit and color palette stay in the black swan registers in all tile poses. Render entirely fresh hand-painted matte 2D in our stylized game look, bright face with clear identity but NO exact official design or graphic.\nDeliver a TRUE alpha transparent PNG 4 columns by 4 rows, 16 complete independent sprite poses, no clip, generous gutters, exactly one character and joint fan per tile, fixed framing, constant left-facing front-three-quarter angle, grounded consistent foot baseline. Rows in order: (1) open-eye dark-wing display front neutral, blink with slight fan shift, near foot small dance step, far foot step. (2) two short poised close fan windups, strike forward with its dark outer edge, recover. (3) rotate folded fan in and around across torso twice for anticipation, half-open fan sweeps icy air left and returns; dark feathers stay prominent. (4) two prep poses, a stronger dark winglike double fan sweep with only a few small dark feathers close, finish. Four distinctive poses per row, feet, head ornament, and all fan tips completely within each invisible tile. No graphics, labels, shadows outside sprites, scenery, reference UI, copies of the reference image or second figure.",
+        "generated_source_sha256": "0cd24e121d6d1674dc446d5563420c2261fbc387f580dd9ed2782a11f6e08944",
+        "guide_images": [
+          {
+            "file": "qiao-selection-model.png",
+            "sha256": "fd9afe84cbddba7654cf2622fa58f03a54850cd8c1a4ff493682dbbbf96fa660"
+          },
+          {
+            "file": "qiao-selected-interface.png",
+            "sha256": "5e981a4e197eb5f42c3b389413fd00db8963d1ae07536aa1e2850d0989dae5c9"
+          },
+          {
+            "file": "wind_fan_finch.png",
+            "sha256": "8164f8a63e4f597d873d818b896473fa1507617e254862cc6cb9792888424fa1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bold_brow_painter",
+      "prototype": "蜡笔小新",
+      "game_name": "野原新之助",
+      "source_title": "《蜡笔小新》官方角色图",
+      "source_page": "https://www.shinchan-app.jp/about/index2.php",
+      "imagegen_prompt": "Create a BRAND NEW transparent sprite atlas for the indie storybook RPG Tideward. Output in a strict grid of exactly FOUR sprites per row and exactly SEVEN rows on a portrait transparent canvas. 28 independent drawings in a well-aligned matrix of 4×7. Each cell has one complete depiction of this same companion with its required props. All sprites face screen left in a three-quarter view, and the feet share a stable floor level within each row. Keep transparent empty gutters on all 4 sides of every drawing, no crops. No lettering, labels, graphic lines, shadows, colored backdrop, texture behind characters, or swatches. Mildly pixel-friendly crisp edges, rich flat color shapes with hand-painted cel shading, warm soft lighting and restrained hues. Read the attached prototype for visual cues, then use this ORIGINAL game design and its prop and palette instructions: chibi apprentice with very thick expressive arched black brows, wide sideways cheeks and rounded side grin, compact black short cap of hair, a clay-red high neck shirt under a slate blue patch apron, yellow short breeches and an oversized blunt wax pencil; squat dancing proportions and compact tan shoes; honor the attached bold cheeks and eyebrows in original watercolor drawing.. First 3 rows in original form: row 1 lively idle with subtle weight shifts; row 2 windup to release for brow up and blunt pencil-end jab left; row 3 windup to release for trace a short amber wax arc left. Last 4 rows in ONE coherent awakened variant: two clay-red cuffs, copper pencil cap and a dark indigo half-apron with one ochre pocket. Row 4 awakened idle; row 5 awakened windup to release for brow up and blunt pencil-end jab left; row 6 awakened windup to release for trace a short amber wax arc left; row 7 distinct awakened skill ending in recovery (划线加拍), interpreted as 蜡笔划出第三道斜线，再用笔尾轻轻加上一拍。. Each action row uses 2 anticipations then 2 action/recovery frames. All output is a freshly drawn single independent cutout per cell. Render deliberately small effects with the pose as the focal point.",
+      "reference_image": "https://www.shinchan-app.jp/images/about/img_character01.png",
+      "reference_input_sha256": "74cc2e6ad4b31e52926a36021c86e2b9965ddf7f2bb0754c4f70090d34d456f7",
+      "assets": {
+        "base": "assets/generated/tideward/monsters/bold_brow_painter.png",
+        "awakened": "assets/generated/tideward/awakened/bold_brow_painter.png"
+      },
+      "appearance": "低贴的短黑发顺着头顶和后脑的弧线。野原新之助握着蓝色两轮脚踏车的车把向前踩。",
+      "awakening_review": {
+        "name": "脚踏车野原新之助",
+        "checked": "2026-12-02",
+        "same_appearance": false,
+        "comparison_notes": "骑车剧照和角色设定图都用贴着头部的黑发轮廓，向额头压低的刘海与圆后脑都清楚可见。修正 16 帧的头发，并校对两轮脚踏车和骑行姿态。",
+        "references": [
+          {
+            "description": "《光荣的烤肉之路》电影骑行剧照",
+            "source_page": "https://www.imdb.com/title/tt1149379/mediaviewer/rm811638530/",
+            "reference_image": "https://m.media-amazon.com/images/M/MV5BODk5OThmODAtMmY1ZC00MzE3LWJlMzctZDJjZTRmY2NiOTVhXkEyXkFqcGc%40._V1_FMjpg_UX1000_.jpg",
+            "reference_input_sha256": "6eb28dea4cd7c9c8a5600c213da600a9ae6084223c79aea298ffbb6a560a9b4b"
+          },
+          {
+            "description": "《蜡笔小新》官方角色图",
+            "source_page": "https://www.shinchan-app.jp/about/index2.php",
+            "reference_image": "https://www.shinchan-app.jp/images/about/img_character01.png",
+            "reference_input_sha256": "678d79be9c7ec26f7616be645b4405152435127c79fb2c2995e035938a0b029f"
+          }
+        ],
+        "imagegen_prompt": "Perform a tightly scoped correction to the first image, the existing ORIGINAL storybook RPG bicyclist's game atlas. Correct the black/plum hair in all 16 frames. The second and third images are research references for the hairline and contour only, not to copy proprietary art or composition. The youth has a low short close-cropped coal-black cap of hair painted directly against the round scalp, a smooth continuous slightly oval crown, and a clean rounded rear of head only just covering the upper neck. The small angled bangs point DOWN into the forehead but do not project beyond the scalp; short sideburn follows the temple. The entire TOP AND BACK OF THE HEAD is an uninterrupted round outline in all motion frames. Remove the wind-blown points at the back and all hair protrusions. No upward tufts, forked back spikes, quiff, lock above the scalp, anime windblown hair, or helmets. Preserve the game's independent facial illustration with heavy curved brows, plump cheek, low nose and expression. Keep current rider's red shirt and ochre shorts, the small blue steel step-through bicycle with exactly two round tires and simple cream rims, pressing pedals with two feet, and same left-facing three-quarter poses, foot baseline and width. Two wheels and the whole head fully visible in every cell.\n\nProduction artwork on TRUE alpha transparent RGBA canvas. EXACTLY four columns and four rows with equal cell spacing and transparent gutters; exactly 16 complete drawings, same framing throughout. Frame order follows first image: row 1 relaxed seated idle, blink, near-foot pedal stroke, far-foot stroke. Row 2 two low leaning anticipations, little controlled front wheel lift, follow through. Row 3 lean back and further compress, brief kick with compact wheel movement, return. Row 4 two tucked riding poses, short seated sprint with a tiny late motion stroke, recovery. All frames face screen LEFT. Same dimensions and scale throughout. Draw painted low-resolution cell clusters with crispy containment. No references' exact frames, text, background, scene, grid lines, or border.",
+        "generated_source_sha256": "520373400d51a54a68c6e000431af40b77bbaf0dc2eb73caeb0d32ad34eb7d36",
+        "guide_images": [
+          {
+            "file": "bold_brow_painter.png",
+            "sha256": "a92a81fd5aafe627f510e3d3c9e2d5ced75be2a6a151788eac66c7d2e588cc62"
+          },
+          {
+            "file": "shin-bike-side.jpg",
+            "sha256": "6eb28dea4cd7c9c8a5600c213da600a9ae6084223c79aea298ffbb6a560a9b4b"
+          },
+          {
+            "file": "shin-base.png",
+            "sha256": "678d79be9c7ec26f7616be645b4405152435127c79fb2c2995e035938a0b029f"
+          }
+        ]
+      }
+    },
+    {
+      "id": "snowmail_pup",
+      "prototype": "小白",
+      "game_name": "小白",
+      "source_title": "双叶社《蜡笔小新》小白角色图鉴",
+      "source_page": "https://manga-shinchan.com/character/shiro",
+      "imagegen_prompt": "Create production animation artwork on true transparency for a custom Godot 2D game companion. Reference image 1 (manga publisher) is for anatomy, silhouette and facial placement. References 2 and 3 (frames of the character's cotton-candy trick in the original animated show, respectively fully tucked and beginning to unfold) are for the physical gesture and shape only. Draw fresh independent in-game animation poses, with your own contour strokes and slightly different gesture spacing. Do not copy the shot's perspective, scenery, dark purple long directional cast shadow, preview grid or ground strokes. The user explicitly asks not to add visual volume. It is a very flat clean vintage cel cartoon, with a uniform white fill across the entire character and thin smooth dark charcoal linework. No shading, shadow, gradient, fur texture, cheek blush, three-dimensional costume, collar or rendering. Plain white remains opaque. Use a single consistent scale and line weight for both forms. No backdrop whatsoever, transparent only, no text or borders.\n\nDraw exactly FOUR columns and SEVEN rows, evenly spaced as a vertical sheet. Every column/row slot contains exactly one separate animation frame, total 28 small distinct poses. Reserve global margins and wide transparent gutters, no sprite overlap, center each pose in its own equal cell, with the lowest edge at the same height in each cell. All facing screen left in a slight side-front view. Same fixed framing for all rows.\n\nInitial form (rows 1 through 3): same low horizontal stance as the reference, the head is horizontally oval, slightly irregular at the edges, wider than the height of the whole leg. Very small black dot eyes and a short dark nose-mouth mark spaced on the wide face. Little limp drooping ears hugging either side of the face. Head leads well in front of a smaller narrow low body, white neck and small back only, four short slim legs (two nearer, two behind, spaced like a small quadruped, no fifth leg), tiny slim backward/upward curved tail. Do not make the body tall, over-round or expanded. Subtle motion applied only to limbs, head and tail. No big eyes, pupils, cheeks, head accessory, eyelashes or thick plush limbs. Row 1 = calm stand, blink with feet grounded, walk step left, walk step right. Row 2 = lean back, lower head to prepare a playful nose nudge, nudge forward with nose kept close to the floor, return to the calm stance. Row 3 = turn head in, turn head out with ear motion, nose forward with only two short soft cyan wind dashes beside it (visually clear and compact, no loose disconnected ball), stand again.\n\nCotton form (rows 4 through 7): the SAME little dog curls its legs underneath and brings head into its body in the source trick. Outline becomes a small slightly broad rounded pebble shape, about 1.15 to 1.3 times wider than high, clearly smaller than the standing pose in both dimensions. Flat completely white again with a single outline, all four legs tucked, tucked tail, face hidden in full tuck. No draw-on face on the curl, except as it emerges in transitional action. It must be a compact, legless original-trick curl, with a shallow contour at the lower edge to indicate the tucked head. Thick volume, balls with light or shadow, pillows, cotton cloud scallops and puffed-up fur are forbidden. Row 4 = snug neutral tuck, slight squash settle, small roll lean left, small roll lean right. Row 5 = wind up back, nearly flat crouch, small rolling shove to the left, settle back in the tucked shape. Row 6 = subtle twisting tuck, brief head crease emerging, two little cyan cold wind strokes close to the front edge, settle back in the tucked shape. Row 7 = face peeks slightly out of the curl, head tucks back in, short rolling release with a single fine curved slate motion line close to silhouette, neutral tuck. This is an animation sprite source, do not add unrelated drawings or any effects outside the specified cells.",
+      "reference_image": "https://manga-shinchan.com/characters/images/7/main001.png",
+      "reference_input_sha256": "c6f0e3037b994d193c380a0b789b4da21a166819f5861d6ffcb79d76c2d617f6",
+      "assets": {
+        "base": "assets/generated/tideward/monsters/snowmail_pup.png",
+        "awakened": "assets/generated/tideward/awakened/snowmail_pup.png"
+      },
+      "appearance": "小白收起四肢和尾巴，把脸藏进紧凑的白色轮廓，展开时才露出垂耳和小圆眼。",
+      "awakening_review": {
+        "name": "棉花糖小白",
+        "checked": "2026-12-02",
+        "same_appearance": false,
+        "comparison_notes": "常态参照漫画的横向头形、窄躯干、垂耳、短腿和小卷尾。觉醒以原作动画的收身、藏脸和展开动作核对。两套图统一缩放，以白色平涂和深色细轮廓表现。棉花糖待机的宽、高和实色面积均小于常态。",
+        "references": [
+          {
+            "description": "双叶社小白角色图鉴的四足站姿",
+            "source_page": "https://manga-shinchan.com/character/shiro",
+            "reference_image": "https://manga-shinchan.com/characters/images/7/main001.png",
+            "reference_input_sha256": "c6f0e3037b994d193c380a0b789b4da21a166819f5861d6ffcb79d76c2d617f6"
+          },
+          {
+            "description": "原作动画的小白棉花糖特技，收腿藏脸",
+            "source_page": "https://www.bilibili.com/video/BV1364y1Q7hf/?t=147",
+            "frame_time_seconds": 148.25,
+            "reference_input_sha256": "c5bb1ffda632ef42bbfbfbe85ffa4f77eb5dfbcf6af676339f690eaa07ce86a6"
+          },
+          {
+            "description": "同一镜头的小白开始展开，头部从轮廓下缘露出",
+            "source_page": "https://www.bilibili.com/video/BV1364y1Q7hf/?t=149",
+            "frame_time_seconds": 149.75,
+            "reference_input_sha256": "0ed4ec6b9506341a3924b9a5d6e935ba5fede1be041dc4b4af17323302084999"
+          }
+        ],
+        "imagegen_prompt": "Create production animation artwork on true transparency for a custom Godot 2D game companion. Reference image 1 (manga publisher) is for anatomy, silhouette and facial placement. References 2 and 3 (frames of the character's cotton-candy trick in the original animated show, respectively fully tucked and beginning to unfold) are for the physical gesture and shape only. Draw fresh independent in-game animation poses, with your own contour strokes and slightly different gesture spacing. Do not copy the shot's perspective, scenery, dark purple long directional cast shadow, preview grid or ground strokes. The user explicitly asks not to add visual volume. It is a very flat clean vintage cel cartoon, with a uniform white fill across the entire character and thin smooth dark charcoal linework. No shading, shadow, gradient, fur texture, cheek blush, three-dimensional costume, collar or rendering. Plain white remains opaque. Use a single consistent scale and line weight for both forms. No backdrop whatsoever, transparent only, no text or borders.\n\nDraw exactly FOUR columns and SEVEN rows, evenly spaced as a vertical sheet. Every column/row slot contains exactly one separate animation frame, total 28 small distinct poses. Reserve global margins and wide transparent gutters, no sprite overlap, center each pose in its own equal cell, with the lowest edge at the same height in each cell. All facing screen left in a slight side-front view. Same fixed framing for all rows.\n\nInitial form (rows 1 through 3): same low horizontal stance as the reference, the head is horizontally oval, slightly irregular at the edges, wider than the height of the whole leg. Very small black dot eyes and a short dark nose-mouth mark spaced on the wide face. Little limp drooping ears hugging either side of the face. Head leads well in front of a smaller narrow low body, white neck and small back only, four short slim legs (two nearer, two behind, spaced like a small quadruped, no fifth leg), tiny slim backward/upward curved tail. Do not make the body tall, over-round or expanded. Subtle motion applied only to limbs, head and tail. No big eyes, pupils, cheeks, head accessory, eyelashes or thick plush limbs. Row 1 = calm stand, blink with feet grounded, walk step left, walk step right. Row 2 = lean back, lower head to prepare a playful nose nudge, nudge forward with nose kept close to the floor, return to the calm stance. Row 3 = turn head in, turn head out with ear motion, nose forward with only two short soft cyan wind dashes beside it (visually clear and compact, no loose disconnected ball), stand again.\n\nCotton form (rows 4 through 7): the SAME little dog curls its legs underneath and brings head into its body in the source trick. Outline becomes a small slightly broad rounded pebble shape, about 1.15 to 1.3 times wider than high, clearly smaller than the standing pose in both dimensions. Flat completely white again with a single outline, all four legs tucked, tucked tail, face hidden in full tuck. No draw-on face on the curl, except as it emerges in transitional action. It must be a compact, legless original-trick curl, with a shallow contour at the lower edge to indicate the tucked head. Thick volume, balls with light or shadow, pillows, cotton cloud scallops and puffed-up fur are forbidden. Row 4 = snug neutral tuck, slight squash settle, small roll lean left, small roll lean right. Row 5 = wind up back, nearly flat crouch, small rolling shove to the left, settle back in the tucked shape. Row 6 = subtle twisting tuck, brief head crease emerging, two little cyan cold wind strokes close to the front edge, settle back in the tucked shape. Row 7 = face peeks slightly out of the curl, head tucks back in, short rolling release with a single fine curved slate motion line close to silhouette, neutral tuck. This is an animation sprite source, do not add unrelated drawings or any effects outside the specified cells.",
+        "generated_source_sha256": "c3e2bfd8ec8c9cd17956a6f2bcfb835292a912ea2828dc623bb8bc88d6cf82c5",
+        "guide_images": [
+          {
+            "file": "base-shiro-manga.png",
+            "sha256": "c6f0e3037b994d193c380a0b789b4da21a166819f5861d6ffcb79d76c2d617f6"
+          },
+          {
+            "file": "cotton-folded-original.png",
+            "sha256": "c5bb1ffda632ef42bbfbfbe85ffa4f77eb5dfbcf6af676339f690eaa07ce86a6"
+          },
+          {
+            "file": "cotton-unfolding-original.png",
+            "sha256": "0ed4ec6b9506341a3924b9a5d6e935ba5fede1be041dc4b4af17323302084999"
+          }
+        ]
+      }
+    },
+    {
+      "id": "starclip_hatchling",
+      "prototype": "小葵",
+      "game_name": "小葵",
+      "source_title": "《蜡笔小新》官方角色图",
+      "source_page": "https://www.shinchan-app.jp/about/index2.php",
+      "imagegen_prompt": "Create a BRAND NEW transparent sprite atlas for the indie storybook RPG Tideward. Output in a strict grid of exactly FOUR sprites per row and exactly SEVEN rows on a portrait transparent canvas. 28 independent drawings in a well-aligned matrix of 4×7. Each cell has one complete depiction of this same companion with its required props. All sprites face screen left in a three-quarter view, and the feet share a stable floor level within each row. Keep transparent empty gutters on all 4 sides of every drawing, no crops. No lettering, labels, graphic lines, shadows, colored backdrop, texture behind characters, or swatches. Mildly pixel-friendly crisp edges, rich flat color shapes with hand-painted cel shading, warm soft lighting and restrained hues. Read the attached prototype for visual cues, then use this ORIGINAL game design and its prop and palette instructions: a tiny crawling chibi child with one prominent orange spiral curl rising above two little loops of orange hair, very large dark eyes, canary yellow playsuit with plum seams, cream bib, turquoise star hairclip and a pearly bead hugged in one hand. Match attached wide crawling posture and head curl, hand paint fresh shapes.. First 3 rows in original form: row 1 lively idle with subtle weight shifts; row 2 windup to release for clutch the bead and toddle into a small bump left; row 3 windup to release for tip the star clip forward and flash one small golden star. Last 4 rows in ONE coherent awakened variant: golden capelet with a mother-of-pearl bead clasp and two folded star patches. Row 4 awakened idle; row 5 awakened windup to release for clutch the bead and toddle into a small bump left; row 6 awakened windup to release for tip the star clip forward and flash one small golden star; row 7 distinct awakened skill ending in recovery (亮扣护心), interpreted as 将大珠抱到胸前，托起绕住前臂的小星弧。. Each action row uses 2 anticipations then 2 action/recovery frames. All output is a freshly drawn single independent cutout per cell. Render deliberately small effects with the pose as the focal point.",
+      "reference_image": "https://www.shinchan-app.jp/images/about/img_character04.png",
+      "reference_input_sha256": "ab46d97b089099da2c8f87bb2b83d422abfce76be986a4683451fa7632115f2a",
+      "assets": {
+        "base": "assets/generated/tideward/monsters/starclip_hatchling.png",
+        "awakened": "assets/generated/tideward/monsters/starclip_hatchling.png"
+      },
+      "appearance": "小葵把原形抱着的圆珠护在身前，额前卷发和星夹随动作摇晃。",
+      "awakening_review": {
+        "name": "超级小葵",
+        "checked": "2026-12-02",
+        "same_appearance": true,
+        "comparison_notes": "核对额前卷发、黄色连身衣和爬行姿态，觉醒复用游戏原形。",
+        "references": [
+          {
+            "description": "《蜡笔小新》官方原形角色图",
+            "source_page": "https://www.shinchan-app.jp/about/index2.php",
+            "reference_image": "https://www.shinchan-app.jp/images/about/img_character04.png",
+            "reference_input_sha256": "2d9f03649d3e23f88ea958ebc74989cc4e09bd3fe59b9829f78d9a97ff357b72"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ricepaper_trainee",
+      "prototype": "正男",
+      "game_name": "正男",
+      "source_title": "《蜡笔小新》官方角色图",
+      "source_page": "https://www.shinchan-app.jp/about/index2.php",
+      "imagegen_prompt": "Create a BRAND NEW transparent sprite atlas for the indie storybook RPG Tideward. Output in a strict grid of exactly FOUR sprites per row and exactly SEVEN rows on a portrait transparent canvas. 28 independent drawings in a well-aligned matrix of 4×7. Each cell has one complete depiction of this same companion with its required props. All sprites face screen left in a three-quarter view, and the feet share a stable floor level within each row. Keep transparent empty gutters on all 4 sides of every drawing, no crops. No lettering, labels, graphic lines, shadows, colored backdrop, texture behind characters, or swatches. Mildly pixel-friendly crisp edges, rich flat color shapes with hand-painted cel shading, warm soft lighting and restrained hues. Read the attached prototype for visual cues, then use this ORIGINAL game design and its prop and palette instructions: timid rice-paper apprentice with an exposed perfectly round rice-ball-like face and near-bald scalp under a forehead-length mint band without a full hood, high thin worried eyebrows, mint work shorts over linen, open round mouth and green top, carries a rice fan folded like a triangle and tiny side bag. First 3 rows in original form: row 1 lively idle with subtle weight shifts; row 2 windup to release for hug the rice sack and gently bump left; row 3 windup to release for unfold the cream rice paper screen and brace. Last 4 rows in ONE coherent awakened variant: padded cream shoulder folds, wider reed-bordered fan and a jade rice-knot buckle. Row 4 awakened idle; row 5 awakened windup to release for hug the rice sack and gently bump left; row 6 awakened windup to release for unfold the cream rice paper screen and brace; row 7 distinct awakened skill ending in recovery (), interpreted as 把饭团袋背带缩短，肩背加厚软层。. Each action row uses 2 anticipations then 2 action/recovery frames. All output is a freshly drawn single independent cutout per cell. Render deliberately small effects with the pose as the focal point.",
+      "reference_image": "https://www.shinchan-app.jp/images/about/img_character08.png",
+      "reference_input_sha256": "939e952621a2de5d28aa79a503e10759b374840b7cb89b1bb234295f86d771cf",
+      "assets": {
+        "base": "assets/generated/tideward/monsters/ricepaper_trainee.png",
+        "awakened": "assets/generated/tideward/monsters/ricepaper_trainee.png"
+      },
+      "appearance": "正男沿用原来的发型、衣着和手中的米纸扇。",
+      "awakening_review": {
+        "name": "超级正男",
+        "checked": "2026-12-02",
+        "same_appearance": true,
+        "comparison_notes": "核对圆头、疏短发和幼儿比例，觉醒复用游戏原形。",
+        "references": [
+          {
+            "description": "《蜡笔小新》官方原形角色图",
+            "source_page": "https://www.shinchan-app.jp/about/index2.php",
+            "reference_image": "https://www.shinchan-app.jp/images/about/img_character08.png",
+            "reference_input_sha256": "1e54ffd085d4d1ea892cc90245c1a2c19251018bf9586510165cc60c4650890e"
+          }
+        ]
+      }
+    },
+    {
+      "id": "blue_quill_pupil",
+      "prototype": "风间",
+      "game_name": "风间",
+      "source_title": "《蜡笔小新》官方角色图",
+      "source_page": "https://www.shinchan-app.jp/about/index2.php",
+      "imagegen_prompt": "Create a BRAND NEW transparent sprite atlas for the indie storybook RPG Tideward. Output in a strict grid of exactly FOUR sprites per row and exactly SEVEN rows on a portrait transparent canvas. 28 independent drawings in a well-aligned matrix of 4×7. Each cell has one complete depiction of this same companion with its required props. All sprites face screen left in a three-quarter view, and the feet share a stable floor level within each row. Keep transparent empty gutters on all 4 sides of every drawing, no crops. No lettering, labels, graphic lines, shadows, colored backdrop, texture behind characters, or swatches. Mildly pixel-friendly crisp edges, rich flat color shapes with hand-painted cel shading, warm soft lighting and restrained hues. Read the attached prototype for visual cues, then use this ORIGINAL game design and its prop and palette instructions: very neat chibi scholar with a sharply swept indigo wedge of hair, distinct thin eyebrows, wide rounded cheeks, ivory coat with indigo broad lapels and blue knickers, small plum neck bow, oversized blue quill and clipboard; a recognizable silhouette in hand-painted original art. First 3 rows in original form: row 1 lively idle with subtle weight shifts; row 2 windup to release for raise the clipboard and touch left with its corner; row 3 windup to release for flick one saturated blue paper dart left. Last 4 rows in ONE coherent awakened variant: copper nib cuffs, three split indigo quill feathers and a wax tab on the folio. Row 4 awakened idle; row 5 awakened windup to release for raise the clipboard and touch left with its corner; row 6 awakened windup to release for flick one saturated blue paper dart left; row 7 distinct awakened skill ending in recovery (挑扣拆签), interpreted as 铜笔尖对准缝线，专挑盾片扣合处下手。. Each action row uses 2 anticipations then 2 action/recovery frames. All output is a freshly drawn single independent cutout per cell. Render deliberately small effects with the pose as the focal point.",
+      "reference_image": "https://www.shinchan-app.jp/images/about/img_character06.png",
+      "reference_input_sha256": "79feba392072eec05a2529ebe750b3f0fbce64dd0ed32ae9630b8cd513e767a7",
+      "assets": {
+        "base": "assets/generated/tideward/monsters/blue_quill_pupil.png",
+        "awakened": "assets/generated/tideward/monsters/blue_quill_pupil.png"
+      },
+      "appearance": "风间用原来的蓝笔对准扣边，趁空隙向前挑。",
+      "awakening_review": {
+        "name": "超级风间",
+        "checked": "2026-12-02",
+        "same_appearance": true,
+        "comparison_notes": "核对翘起的蓝黑发、蓝衣和角色身份，觉醒复用游戏原形。",
+        "references": [
+          {
+            "description": "《蜡笔小新》官方原形角色图",
+            "source_page": "https://www.shinchan-app.jp/about/index2.php",
+            "reference_image": "https://www.shinchan-app.jp/images/about/img_character06.png",
+            "reference_input_sha256": "45351e264bcdd8be15ab815d49328c4a31c96d7d04d8b480801e280834b76a24"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ribbon_puppeteer",
+      "prototype": "妮妮",
+      "game_name": "妮妮",
+      "source_title": "《蜡笔小新》官方角色图",
+      "source_page": "https://www.shinchan-app.jp/about/index2.php",
+      "imagegen_prompt": "Create a BRAND NEW transparent sprite atlas for the indie storybook RPG Tideward. Output in a strict grid of exactly FOUR sprites per row and exactly SEVEN rows on a portrait transparent canvas. 28 independent drawings in a well-aligned matrix of 4×7. Each cell has one complete depiction of this same companion with its required props. All sprites face screen left in a three-quarter view, and the feet share a stable floor level within each row. Keep transparent empty gutters on all 4 sides of every drawing, no crops. No lettering, labels, graphic lines, shadows, colored backdrop, texture behind characters, or swatches. Mildly pixel-friendly crisp edges, rich flat color shapes with hand-painted cel shading, warm soft lighting and restrained hues. Read the attached prototype for visual cues, then use this ORIGINAL game design and its prop and palette instructions: short chibi puppeteer with red-orange hair tied in one round high side bun and one smaller pigtail that kicks sideways, triangle red ties, rounded determined eyes, shell-pink neck capelet and a dusky rose and beige apron, distinctive cream rabbit hand puppet with long padded ears. First 3 rows in original form: row 1 lively idle with subtle weight shifts; row 2 windup to release for duck with the rabbit puppet then bop left with its head; row 3 windup to release for swing a short cinnamon ribbon curl left. Last 4 rows in ONE coherent awakened variant: plum cape with ruffled cinnamon hem and quilted orange ear patches on the same cream puppet. Row 4 awakened idle; row 5 awakened windup to release for duck with the rabbit puppet then bop left with its head; row 6 awakened windup to release for swing a short cinnamon ribbon curl left; row 7 distinct awakened skill ending in recovery (回偶顶线), interpreted as 把布兔倒提，收线后顺着力道回顶。. Each action row uses 2 anticipations then 2 action/recovery frames. All output is a freshly drawn single independent cutout per cell. Render deliberately small effects with the pose as the focal point.",
+      "reference_image": "https://www.shinchan-app.jp/images/about/img_character07.png",
+      "reference_input_sha256": "d9800b78d609a9b0ca5a2f20471f3f0e501d9e5a9e287cd745ed7769f649afd3",
+      "assets": {
+        "base": "assets/generated/tideward/monsters/ribbon_puppeteer.png",
+        "awakened": "assets/generated/tideward/monsters/ribbon_puppeteer.png"
+      },
+      "appearance": "妮妮操纵原来的兔偶向前推，布耳随动作抖动。",
+      "awakening_review": {
+        "name": "超级妮妮",
+        "checked": "2026-12-02",
+        "same_appearance": true,
+        "comparison_notes": "核对双侧发束和粉衣的原著辨识点，觉醒复用游戏原形和兔偶。",
+        "references": [
+          {
+            "description": "《蜡笔小新》官方原形角色图",
+            "source_page": "https://www.shinchan-app.jp/about/index2.php",
+            "reference_image": "https://www.shinchan-app.jp/images/about/img_character07.png",
+            "reference_input_sha256": "d367bbe258103697b02c820e63287794240d556f5cef7d28f433db3a9d26d588"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pebble_ponderer",
+      "prototype": "阿呆",
+      "game_name": "阿呆",
+      "source_title": "《蜡笔小新》官方角色图",
+      "source_page": "https://www.shinchan-app.jp/about/index2.php",
+      "imagegen_prompt": "Create a BRAND NEW transparent sprite atlas for the indie storybook RPG Tideward. Output in a strict grid of exactly FOUR sprites per row and exactly SEVEN rows on a portrait transparent canvas. 28 independent drawings in a well-aligned matrix of 4×7. Each cell has one complete depiction of this same companion with its required props. All sprites face screen left in a three-quarter view, and the feet share a stable floor level within each row. Keep transparent empty gutters on all 4 sides of every drawing, no crops. No lettering, labels, graphic lines, shadows, colored backdrop, texture behind characters, or swatches. Mildly pixel-friendly crisp edges, rich flat color shapes with hand-painted cel shading, warm soft lighting and restrained hues. Read the attached prototype for visual cues, then use this ORIGINAL game design and its prop and palette instructions: quiet chibi stone collector with taller long exposed egglike oval head, sparse uneven black fringe at the top, sleepy dot eyes and a single little drop-shaped pale mark under his nose, soft mustard short shirt with warm clay-gray hood vest, green shorts and a smooth gray-green pebble in both palms. First 3 rows in original form: row 1 lively idle with subtle weight shifts; row 2 windup to release for gently flick a rounded gray pebble left; row 3 windup to release for raise a thick pebble as a small guard. Last 4 rows in ONE coherent awakened variant: river-stone lapel weights and a dark green carrying sash with an extra smooth pebble. Row 4 awakened idle; row 5 awakened windup to release for gently flick a rounded gray pebble left; row 6 awakened windup to release for raise a thick pebble as a small guard; row 7 distinct awakened skill ending in recovery (叠卵石歇气), interpreted as 把两枚鹅卵石交叠在胸前，低头歇一拍。. Each action row uses 2 anticipations then 2 action/recovery frames. All output is a freshly drawn single independent cutout per cell. Render deliberately small effects with the pose as the focal point.",
+      "reference_image": "https://www.shinchan-app.jp/images/about/img_character09.png",
+      "reference_input_sha256": "ea2fcf291560b685c3a9b6f8f06aed95c759d01e7556edf249739d5359e43283",
+      "assets": {
+        "base": "assets/generated/tideward/monsters/pebble_ponderer.png",
+        "awakened": "assets/generated/tideward/monsters/pebble_ponderer.png"
+      },
+      "appearance": "原形的头发、衣着和手中的圆石接着使用。",
+      "awakening_review": {
+        "name": "超级阿呆",
+        "checked": "2026-12-02",
+        "same_appearance": true,
+        "comparison_notes": "电视朝日角色表与原作门户核对头型、简短发丝和沉静表情，觉醒复用游戏原形。",
+        "references": [
+          {
+            "description": "《蜡笔小新》官方原形角色图",
+            "source_page": "https://www.shinchan-app.jp/about/index2.php",
+            "reference_image": "https://www.shinchan-app.jp/images/about/img_character09.png",
+            "reference_input_sha256": "aff953fa104f8afd7b6336179b735a1f9dad9bd6d04cff7c518e0e41138d9b21"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pocket_bell_cat",
+      "prototype": "哆啦A梦",
+      "game_name": "哆啦A梦",
+      "source_title": "VIZ 授权品牌页的哆啦A梦角色图",
+      "source_page": "https://cpg.viz.com/character/doraemon",
+      "imagegen_prompt": "Create a BRAND NEW transparent sprite atlas for the indie storybook RPG Tideward. Output in a strict grid of exactly FOUR sprites per row and exactly SEVEN rows on a portrait transparent canvas. 28 independent drawings in a well-aligned matrix of 4×7. Each cell has one complete depiction of this same companion with its required props. All sprites face screen left in a three-quarter view, and the feet share a stable floor level within each row. Keep transparent empty gutters on all 4 sides of every drawing, no crops. No lettering, labels, graphic lines, shadows, colored backdrop, texture behind characters, or swatches. Mildly pixel-friendly crisp edges, rich flat color shapes with hand-painted cel shading, warm soft lighting and restrained hues. Read the attached prototype for visual cues, then use this ORIGINAL game design and its prop and palette instructions: round dusty sky-blue mechanical cat companion without visible ears, pale cream circular cheek plate with dark drawn whiskers, dark red round nose, a small bronze compass bell, canvas crossbody tool pocket at belly; two stump legs. Keep the round top without triangles and huge open smile. Paint in original segmented metal with fabric details.. First 3 rows in original form: row 1 lively idle with subtle weight shifts; row 2 windup to release for brace then tap with the bronze chest bell; row 3 windup to release for shake a compact ivory gear from the pouch toward left. Last 4 rows in ONE coherent awakened variant: a wide ochre pouch flap with clockwork compartments, a pale ring of round copper rivets around the earless head and thicker brushed teal joints. Row 4 awakened idle; row 5 awakened windup to release for brace then tap with the bronze chest bell; row 6 awakened windup to release for shake a compact ivory gear from the pouch toward left; row 7 distinct awakened skill ending in recovery (回收套件), interpreted as 把散开的零件吸回前袋，顺手补进一枚新铜扣。. Each action row uses 2 anticipations then 2 action/recovery frames. All output is a freshly drawn single independent cutout per cell. Render deliberately small effects with the pose as the focal point.",
+      "reference_image": "https://images.squarespace-cdn.com/content/v1/66902ae96f05fa6d8fa56cc0/dc8e1f0a-be92-4f1a-979e-aa09e7842f3c/doraemon_011-2x.png?format=750w",
+      "reference_input_sha256": "e59e830f6b5b7afd90a6640bfc8bc0f3959f73f1f22ccbe48f49d7100c33eb36",
+      "assets": {
+        "base": "assets/generated/tideward/monsters/pocket_bell_cat.png",
+        "awakened": "assets/generated/tideward/awakened/pocket_bell_cat.png"
+      },
+      "appearance": "蓝白圆脸配红鼻和铃铛，一只手套进短灰蓝空气炮并朝前推出气环。",
+      "awakening_review": {
+        "name": "空气炮哆啦A梦",
+        "checked": "2026-12-02",
+        "same_appearance": false,
+        "comparison_notes": "VIZ 正面体形核对无耳圆头、蓝白脸、红鼻与铃铛，万代南梦宫授权画面核对手臂套入的灰蓝开口筒。",
+        "references": [
+          {
+            "description": "VIZ 官方角色页",
+            "source_page": "https://cpg.viz.com/character/doraemon",
+            "reference_image": "https://images.squarespace-cdn.com/content/v1/66902ae96f05fa6d8fa56cc0/dc8e1f0a-be92-4f1a-979e-aa09e7842f3c/doraemon_011-2x.png?format=750w",
+            "reference_input_sha256": "acc7f6422ec89fe3753057f700c8c431367f5060caa54fd92501ca6a65164a30"
+          },
+          {
+            "description": "万代南梦宫空气炮授权主图",
+            "source_page": "https://bandainamco-am.co.jp/am/vg/doraemon-kukiho/",
+            "reference_image": "https://bandainamco-am.co.jp/am/vg/doraemon-kukiho/images/top/main.webp",
+            "reference_input_sha256": "52ef3183fd6a03503171f443bb0503b4b88105bd8d053a3867a1603f958ce69b"
+          },
+          {
+            "description": "万代南梦宫空气炮手持方式",
+            "source_page": "https://bandainamco-am.co.jp/am/vg/doraemon-kukiho/",
+            "reference_image": "https://bandainamco-am.co.jp/am/vg/doraemon-kukiho/images/top/img_howto_01.webp",
+            "reference_input_sha256": "6a57cae747f238b4f68ecf541e5d0ac516897066954b9bcc599f0184472594a8"
+          }
+        ],
+        "imagegen_prompt": "Production sprite atlas for an independent 2D RPG. Exactly 4 columns × 4 rows of equal cells, 16 full character drawings on true transparent RGBA. Invisible evenly spaced grid, generous clear gutters between every tile. One actor and its integral prop per cell. Fixed scale, left-facing side or 3/4 view, same grounded baseline in every tile. No grid marks, labels, letters, boxes, panels, shadows, scenery, source UI, cropped objects or wandering effects. Painted matte storybook 2D sprite with compact silhouette and crisp details, legible at 112×88 per frame. Use input for the listed ideas, proportions and color vocabulary. Newly illustrated non-identical shapes, markings, pose and prop detailing. The first reference is the publisher's famous round blue, earless gadget cat. The others show the officially licensed Air Cannon: short dark slate blue-gray open-mouthed tapered cylinder, with darker round bore and attached cuff. Create an independent cozy RPG character inspired by a rounded earless blue gadget cat, effectively a two-head-high bipedal barrel with a broad off-white face panel, little white oval feet, original eye/cheek contours, red button nose, a small round gold-neck-latch and a white belly pouch. New gouache texture, original fit and proportions, no tracing. ONE original gray-blue open nozzle with slightly flared steel rim mounted around the NEAR hand and wrist, large enough to read even in idle, leaving the OTHER white hand visibly free. The arm goes INTO the cuff; never draw a separate visible third hand, grip, conventional weapon stock or second tube. Prop stays physically attached to same wrist for all 16 frames. Row1 idle open, blink, near step, far step with nozzle kept low. Row2 two drawn back anticipations and short bump with other shoulder, then settle. Row3 lower nozzle to gather air, brace, small transparent pale aqua puff directly adjacent to mouth ring, recover. Row4 raise sleeve, plant both feet, clearly compress and send one small ring of air to LEFT, let cuff settle. A different silhouette in each movement. Only compact effects that fit in same cell.",
+        "generated_source_sha256": "a74ab8a0e1850de614696509e1747ad1ffe4aef18bd7526b18cbe6f298fd3541",
+        "guide_images": [
+          {
+            "file": "dora-base.png",
+            "sha256": "acc7f6422ec89fe3753057f700c8c431367f5060caa54fd92501ca6a65164a30"
+          },
+          {
+            "file": "air-bandai-3.png",
+            "sha256": "52ef3183fd6a03503171f443bb0503b4b88105bd8d053a3867a1603f958ce69b"
+          },
+          {
+            "file": "air-bandai-6.png",
+            "sha256": "6a57cae747f238b4f68ecf541e5d0ac516897066954b9bcc599f0184472594a8"
+          }
+        ]
+      }
+    },
+    {
+      "id": "nightledger_mage",
+      "prototype": "哈利波特",
+      "game_name": "哈利波特",
+      "source_title": "官方电影档案的哈利·波特正面照",
+      "source_page": "https://www.harrypotter.com/features/harry-potter-101-harry-ron-and-hermione",
+      "imagegen_prompt": "Create a BRAND NEW transparent sprite atlas for the indie storybook RPG Tideward. Output in a strict grid of exactly FOUR sprites per row and exactly SEVEN rows on a portrait transparent canvas. 28 independent drawings in a well-aligned matrix of 4×7. Each cell has one complete depiction of this same companion with its required props. All sprites face screen left in a three-quarter view, and the feet share a stable floor level within each row. Keep transparent empty gutters on all 4 sides of every drawing, no crops. No lettering, labels, graphic lines, shadows, colored backdrop, texture behind characters, or swatches. Mildly pixel-friendly crisp edges, rich flat color shapes with hand-painted cel shading, warm soft lighting and restrained hues. Read the attached prototype for visual cues, then use this ORIGINAL game design and its prop and palette instructions: story-painted chibi wizard apprentice with thick unruly dark brown fringe, round brass spectacles easily read at tiny sprite scale, small angular brow mark, teal hood pulled back over a dark ink-blue wool coat, tan neckband, old ivory ledger and thin pointed reed wand. Keep spectacles, tousled fringe and a youthful oval jaw from the film image, use a fresh silhouette and avoid portraits, logos, or photorealism.. First 3 rows in original form: row 1 lively idle with subtle weight shifts; row 2 windup to release for lift the book spine then nudge forward to left; row 3 windup to release for use the reed stylus to send a short ember ribbon left. Last 4 rows in ONE coherent awakened variant: deep aubergine shoulder mantle, luminous amber ledger clasp and two cream book tabs. Row 4 awakened idle; row 5 awakened windup to release for lift the book spine then nudge forward to left; row 6 awakened windup to release for use the reed stylus to send a short ember ribbon left; row 7 distinct awakened skill ending in recovery (烛页合签), interpreted as 半合账本，把页缝余焰顺着细笔尖一点送出去。. Each action row uses 2 anticipations then 2 action/recovery frames. All output is a freshly drawn single independent cutout per cell. Render deliberately small effects with the pose as the focal point.",
+      "reference_image": "https://contentful.harrypotter.com/usf1vwtuqyxm/6fjvdemYmo7kJ2V5P5Xqhc/1fc2b0b396123f891e858069e00d0d2b/hp-f6-harry-at-great-hall-table-web-fact-file-image.jpg",
+      "reference_input_sha256": "1bce79edbb09c359a4271da84c4c459299b6dcef41c5eff6e965fdafce216d9c",
+      "assets": {
+        "base": "assets/generated/tideward/monsters/nightledger_mage.png",
+        "awakened": "assets/generated/tideward/awakened/nightledger_mage.png"
+      },
+      "appearance": "肩披换成深茄紫，账簿多两条米白书签和琥珀搭扣。圆镜、乱发和细杖保留。"
+    },
+    {
+      "id": "trailbell_fox",
+      "prototype": "塞尔达传说林克",
+      "game_name": "林克",
+      "source_title": "任天堂《旷野之息》蓝衣弓手林克 amiibo",
+      "source_page": "https://www.nintendo.com/en-gb/Hardware/amiibo-/amiibo-details/Link-Archer--1125629.html",
+      "imagegen_prompt": "Create ONE complete original transparent 2D storybook RPG companion sprite sheet in a PERFECTLY REGULAR MATRIX of exactly 4 columns and exactly 7 rows (28 character images, no extra poses). Portrait canvas. Even spacing both axes and visible wide truly empty gutters, one entire figure per cell, no border or scenery. All poses in left-facing three-quarter view, same face/scale and consistent bottom foot height in each row. No letter, logo, captions, grid lines, checkerboard, ground plane, glow behind the character, environment or shadow. Study the attached reference and preserve the identifying proportions and face location, independently draw the figure and original visual details. Crisp 2D matte storybook paint with broad legible color shapes, limited small details for 55px-tall output. BASE DESIGN FOR ROWS 1, 2 AND 3: Make a new small HUMAN male wilderness archer for Tideward, using the official Breath of the Wild blue-tunic archer figure only to inspect human proportions, light hair, blue torso, ears, bow and quiver. Youthful human face and little pointed ears, golden sandy swept hair with short tied nape lock, small neck, about 3.6 to 4 heads high (not a bobblehead), slim normal two-armed two-legged figure. Clear full body, ash-blue asymmetric field tunic with two simple home-made cream offset stitch lines, oatmeal undersleeves, tan belt, short brown boots, compact quiver. A handmade amber short recurved bow remains in hand. Original tunic seams and asymmetrical cream cuff, unique asymmetric wrap hem and a tiny bronze bell on a moss cord tied to quiver. No Hylian insignia, exact game costume, tail, muzzle, animal face or hood. No other held equipment in base. AWAKENED DESIGN FOR ROWS 4, 5, 6 AND 7: Same pointed-ear human adventurer, same face, light hair, blue silhouette and carry height. Rich indigo-blue field tunic with two thin warm cream strips on the lower side, a tiny moss cord on the quiver, small almond wooden forearm guard with a single inaccurate abstract leaf seam and same amber bow. No green costume or species change. Pose order across the 4 columns: R1 idle eyes open, blink, left foot lifted, right foot lifted. R2 short physical attack wind-up 1, wind-up 2, release, recover. R3 different elemental or guard move anticipation 1, anticipation 2, release, recover. R4 awakened idle eyes open, blink, left step, right step. R5 repeat same short physical attack on the awakened shape. R6 awakened second move. R7 unique awakened technique. R2 near step, swing bow grip short and return. R3 visible raising bow, pulling bowstring, firing a small arrow left, recovering. R7 lift small wooden forearm guard to brace, two windups then stance and return. Effects kept close to the body and all limbs/gear stay in their own cell. First 3 rows all use the one base design; last 4 all use the one evolved design. Verify count is exactly twenty-eight, four complete cutouts on each of seven equally spaced lines.",
+      "reference_image": "https://www.nintendo.com/eu/media/images/05_packshots/amiibo_1/CI_Amiibo_Zelda_Link1_image510h.jpg",
+      "reference_input_sha256": "b91ee33f6888439caeb1027802a3fe32392f01f25fd9ca2f11afc7ac7c037362",
+      "assets": {
+        "base": "assets/generated/tideward/monsters/trailbell_fox.png",
+        "awakened": "assets/generated/tideward/awakened/trailbell_fox.png"
+      },
+      "appearance": "白发和面纹配浅蓝战衣、深色胸甲，林克抬起双锋长刃护住身前。",
+      "awakening_review": {
+        "name": "灾厄林克",
+        "checked": "2026-12-02",
+        "same_appearance": false,
+        "comparison_notes": "在《旷野之息》实机装备菜单核对白发、面纹、浅蓝衣片、深色胸甲和长靴。",
+        "references": [
+          {
+            "description": "《旷野之息》鬼神套实机装备画面",
+            "source_page": "https://www.gamespot.com/articles/check-out-this-majoras-mask-armor-in-zelda-breath-/1100-6451319/",
+            "reference_image": "https://gamespot.com/a/uploads/original/1534/15343359/3255389-2017062710224058.jpg",
+            "reference_input_sha256": "e47f1233c9fd881525c08455931a7822481cc07714c9972218871847eaa6f971"
+          },
+          {
+            "description": "《旷野之息》鬼神套实机视频",
+            "source_page": "https://www.youtube.com/watch?v=RLsaqnMvoDo",
+            "reference_image": "https://i.ytimg.com/vi/RLsaqnMvoDo/maxresdefault.jpg",
+            "reference_input_sha256": "9387e8fb881a5831de53eb4ed787d102814e4f7ca760b2aeb367fdd04db1a668"
+          },
+          {
+            "description": "任天堂《旷野之息》蓝衣弓箭林克",
+            "source_page": "https://www.nintendo.com/en-gb/Hardware/amiibo-/amiibo-details/Link-Archer--1125629.html",
+            "reference_image": "https://www.nintendo.com/eu/media/images/05_packshots/amiibo_1/CI_Amiibo_Zelda_Link1_image510h.jpg",
+            "reference_input_sha256": "9f35f80249e704438daea4cef92e06f4a67e8554277da249c5bb62c0bc9e2bd5"
+          }
+        ],
+        "imagegen_prompt": "Production sprite atlas for an independent 2D RPG. Exactly 4 columns × 4 rows of equal cells, 16 full character drawings on true transparent RGBA. Invisible evenly spaced grid, generous clear gutters between every tile. One actor and its integral prop per cell. Fixed scale, left-facing side or 3/4 view, same grounded baseline in every tile. No grid marks, labels, letters, boxes, panels, shadows, scenery, source UI, cropped objects or wandering effects. Painted matte storybook 2D sprite with compact silhouette and crisp details, legible at 112×88 per frame. Use input for the listed ideas, proportions and color vocabulary. Newly illustrated non-identical shapes, markings, pose and prop detailing. The first reference is the game inventory screenshot with the complete Fierce Deity armor on the right. Use a distinct original chibi human elf warden in the independent illustrated RPG. White swept hair, pointed ears, pale calm eyes with original small slate and red zigzag facial paint, light ice-blue tunic edges under dark ancient chest plating with original interlocking gold and teal curls, two pale gray leggings visibly separated, dark worn cuffs, warm brown tall boots, tapered back flaps. About 2.65 heads tall to read like our existing blue archer. Keep shoulder layers recognizably armor, not a blue travel shirt or hood. Add a compact original ultramarine field bow in hand, matching our archer's actual normal attacks, and a modest visible split pale-cyan crescent-edged blade in back that suggests the reference weapon without replicating exact design. Exactly one person and well-grounded. Rows1 open eye, blink, alternating grounded archer steps. Row2 pull bow grip toward the torso, prepare, short bow-grip draw-cut to LEFT, settle. Row3 raise bow, strain half bend, release one stylized small blue light shot, settle. Row4 support bow at side, draw crescent blade across chest with two preparation poses, low warding brace and little cool shield arc, return. Do not duplicate any attack frame or copy official marks, costume pattern, mechanics or interfaces.",
+        "generated_source_sha256": "190391c3badf547af31cd43a69121dda1c6af3995746a29a3e77743e232acc7c",
+        "guide_images": [
+          {
+            "file": "link-fierce-game.jpg",
+            "sha256": "e47f1233c9fd881525c08455931a7822481cc07714c9972218871847eaa6f971"
+          },
+          {
+            "file": "link-fierce.jpg",
+            "sha256": "9387e8fb881a5831de53eb4ed787d102814e4f7ca760b2aeb367fdd04db1a668"
+          },
+          {
+            "file": "link-archer.jpg",
+            "sha256": "9f35f80249e704438daea4cef92e06f4a67e8554277da249c5bb62c0bc9e2bd5"
+          }
+        ]
+      }
+    },
+    {
+      "id": "redclay_scout",
+      "prototype": "塞尔达传说波克布林",
+      "game_name": "波克布林",
+      "source_title": "任天堂 波克布林 amiibo",
+      "source_page": "https://www.nintendo.com/en-gb/Hardware/amiibo-/amiibo-details/Bokoblin-1173404.html",
+      "imagegen_prompt": "Create a BRAND NEW transparent sprite atlas for the indie storybook RPG Tideward. Output in a strict grid of exactly FOUR sprites per row and exactly SEVEN rows on a portrait transparent canvas. 28 independent drawings in a well-aligned matrix of 4×7. Each cell has one complete depiction of this same companion with its required props. All sprites face screen left in a three-quarter view, and the feet share a stable floor level within each row. Keep transparent empty gutters on all 4 sides of every drawing, no crops. No lettering, labels, graphic lines, shadows, colored backdrop, texture behind characters, or swatches. Mildly pixel-friendly crisp edges, rich flat color shapes with hand-painted cel shading, warm soft lighting and restrained hues. Read the attached prototype for visual cues, then use this ORIGINAL game design and its prop and palette instructions: original low brick-red clay boar scout with ears spreading far to either side, short rounded tusks, broad pale uplifted snout and worn saffron felt vest, quadruped with clay feet and carries a hollow wooden noise clapper mounted at chest with ties rather than a weapon. Composition emphasizes low horizontal profile, translucent purple clay eyes and clay glaze; original new silhouette.. First 3 rows in original form: row 1 lively idle with subtle weight shifts; row 2 windup to release for lower its snout then butt gently against the clapper toward left; row 3 windup to release for clack the wooden faces and flick a tiny orange spark left. Last 4 rows in ONE coherent awakened variant: ochre wood collar rim, gold clapper latch and deep clay leather apron. Row 4 awakened idle; row 5 awakened windup to release for lower its snout then butt gently against the clapper toward left; row 6 awakened windup to release for clack the wooden faces and flick a tiny orange spark left; row 7 distinct awakened skill ending in recovery (三扣鸣板), interpreted as 先敲两下木扣，第三下肩头跟着往前一撞。. Each action row uses 2 anticipations then 2 action/recovery frames. All output is a freshly drawn single independent cutout per cell. Render deliberately small effects with the pose as the focal point.",
+      "reference_image": "https://www.nintendo.com/eu/media/images/05_packshots/amiibo_1/CI16_Amiibo_TheLegendOfZeldaBreathOfTheWild_Bokoblin_image510h.jpg",
+      "reference_input_sha256": "65337e4ae08688be72f83865177fb7c06f4baab75e933bd50bc5eececf6e04e1",
+      "assets": {
+        "base": "assets/generated/tideward/monsters/redclay_scout.png",
+        "awakened": "assets/generated/tideward/awakened/redclay_scout.png"
+      },
+      "appearance": "皮肤变为银灰色，额头、耳缘和前臂长出紫纹，额前的短角更突出。保留宽耳、圆鼻和铜边木响板。",
+      "awakened_reference": {
+        "source_title": "《塞尔达传说 旷野之息》白银波克布林实机截图",
+        "source_page": "https://touriantourist.blogspot.com/2017/05/breath-of-wild-golden-enemies.html",
+        "reference_image": "https://4.bp.blogspot.com/-sxiNdIpebIY/WQowDxgP80I/AAAAAAAAGKM/QnzUAH4fuK86I4xpx24BukYrpWo55nf0gCLcB/s1600/botw_miiversescreen_silver_bokoblin.jpg",
+        "imagegen_prompt": "Edit reference image 1 into the SILVER AWAKENED palette and material variant of the same original short fantasy boar goblin in the indie game Tideward. Reference image 1, the transparent 4 by 4 project atlas, is the exact EDIT TARGET and determines all sixteen sprite poses, broad ear shape, short squat body, hand-held round clapper, chunky sprite proportions, facing direction and registration. Reference image 2, an on-screen Breath of the Wild battle capture, is ONLY a color motif reference for light silver skin and violet markings. Follow image 1 geometry and illustration style closely. Replace the existing rust-brown head and exposed body with bright but matte pale silver-gray skin, cool gray shadows, a few bold dusty-purple triangular curls along brow, ear rims, shoulders and forearms, and one short curved ivory horn at the forehead. The ears keep their horizontal wingspan, with muted violet shading inside. Retain its original large round snout, tiny tusks, stout proportions, expressive eyes and short limbs. Keep the bronze-rimmed round wooden clapper in the same hand, with its little amber sparks where present in image 1. Preserve its own small leather shoulder gear and light wraps. Use only the silver and purple palette ideas from image 2. This must look like the same original game sprite as image 1 after a distinct evolution, with clean painterly 2D cutout edges and strong color read at a sprite height of 54 pixels. Keep a strict 4 columns by 4 rows across all 16 sprites with generous fully clear gutters, one whole creature per equally sized cell, all in the same left-biased three-quarter view and foot scale. Timing reading order row 1 four idles, row 2 clapper backswing, crouch and strike, row 3 clapper sparks wind-up and release, row 4 shoulder-lowered follow-up and recovery. Retain each pose from the input arrangement. Full body and both ears visible in all sixteen cells, no merged/cross-cell items. Truly transparent background, no floor, drop shadow, outlines around cells, text, numbers, watermark, unrelated elements or extra objects.",
+        "reference_input_sha256": "557a8bc3882d9139ee46f741506ff5d30732e97c02203b388ef0c7b961123680"
+      }
+    },
+    {
+      "id": "rivet_automaton",
+      "prototype": "王者荣耀鲁班七号",
+      "game_name": "鲁班七号",
+      "source_title": "腾讯 鲁班七号资料",
+      "source_page": "https://pvp.qq.com/web201605/herodetail/112.shtml",
+      "imagegen_prompt": "Create a BRAND NEW transparent sprite atlas for the indie storybook RPG Tideward. Output in a strict grid of exactly FOUR sprites per row and exactly SEVEN rows on a portrait transparent canvas. 28 independent drawings in a well-aligned matrix of 4×7. Each cell has one complete depiction of this same companion with its required props. All sprites face screen left in a three-quarter view, and the feet share a stable floor level within each row. Keep transparent empty gutters on all 4 sides of every drawing, no crops. No lettering, labels, graphic lines, shadows, colored backdrop, texture behind characters, or swatches. Mildly pixel-friendly crisp edges, rich flat color shapes with hand-painted cel shading, warm soft lighting and restrained hues. Read the attached prototype for visual cues, then use this ORIGINAL game design and its prop and palette instructions: a chestnut wood clockwork puppet with trapezoid cabinet head, two charcoal rivet eyes, brass wind-up key on back, indigo work apron, off-white folding ruler; square-jointed wrists and flat feet. First 3 rows in original form: row 1 lively idle with subtle weight shifts; row 2 windup to release for snap a folding ruler shut and tap left; row 3 windup to release for turn its wind-up key and ping a small amber rivet left. Last 4 rows in ONE coherent awakened variant: broad amber shoulder sockets, copper spool at hip and larger pale folding ruler. Row 4 awakened idle; row 5 awakened windup to release for snap a folding ruler shut and tap left; row 6 awakened windup to release for turn its wind-up key and ping a small amber rivet left; row 7 distinct awakened skill ending in recovery (), interpreted as 背部装上铜簧，折尺上的小铰链更坚实。. Each action row uses 2 anticipations then 2 action/recovery frames. All output is a freshly drawn single independent cutout per cell. Render deliberately small effects with the pose as the focal point.",
+      "reference_image": "https://game.gtimg.cn/images/yxzj/img201606/skin/hero-info/112/112-bigskin-1.jpg",
+      "reference_input_sha256": "d4ecbd79077360213a702d7b8e204128f49f55a776b8b41a853230620d231b15",
+      "assets": {
+        "base": "assets/generated/tideward/monsters/rivet_automaton.png",
+        "awakened": "assets/generated/tideward/awakened/rivet_automaton.png"
+      },
+      "appearance": "琥珀色面罩罩住机关人的脸，银白航天服配暗红衬片和发蓝光的仪表。",
+      "awakening_review": {
+        "name": "太空鲁班七号",
+        "checked": "2026-12-02",
+        "same_appearance": false,
+        "comparison_notes": "腾讯皮肤列表第 5 款实际名为「星空梦想」。核对琥珀面罩、银白航天服和腕侧蓝色仪器。",
+        "references": [
+          {
+            "description": "腾讯《王者荣耀》鲁班七号「星空梦想」",
+            "source_page": "https://pvp.qq.com/web201605/herodetail/112.shtml",
+            "reference_image": "https://game.gtimg.cn/images/yxzj/img201606/skin/hero-info/112/112-bigskin-5.jpg",
+            "reference_input_sha256": "22ea85052d9b091f512695a7956a2212fde218da64d960318541fcbb9852dff5"
+          }
+        ],
+        "imagegen_prompt": "Deliver one production game sprite atlas on genuine transparent RGBA, exactly 4 equally spaced columns × 4 equally spaced rows. 16 distinct fully visible drawings, one and only one complete actor per cell, always in fixed left-facing 3/4 view, one body size and grounded baseline. Invisible grid evenly covers canvas; generous transparent gutters inside each tile. No board, grid, captions, UI, wardrobe changes between rows within a form, logos, backdrops, ground plane, or large effects. Warm matte hand-painted 2D indie storybook sprite, clean edges at 112×88 per frame. Use references only for described proportions and design vocabulary; invent distinct non-identical illustration, costume detailing, prop construction and poses. Reference is the official astronaut splash; use its generic small astronaut/robot silhouette and the amber visor with twin upward helmet lugs, off-white/silver suit, red center and chunky boots as reference. Draw an original squat friendly mechanical space ranger in the same game, ~2 heads tall, spherical ivory helmet with two small rounded triangular sensor lugs, translucent amber visor with a small visible friendly copper face, oval cyan side hinges, ivory suit with cherry seams and dark rubber joints, compact slate-blue exploration pack. Independent shapes of visor, chest, lugs, and prop, original little star-map work instrument: a folding navy and silver gauge with a cyan aperture, small attached wrist spool (never a detached other robot). Suit and amber visor make astronaut readable at sprite scale. Legs and boots must stay visible. Exactly one character and two hands. Rows: 1 idle open, blink, short near step, short far step, holding gauge. 2 closed gauge draw back, swing, clean short contact, settle. 3 point and unfold measuring instrument, tension, release one compact warm fastener spark, recover. 4 visor leans forward, toggles instrument, a small blue tool pulse, settles. No logos, weapon realism, or background object. Distinct anticipation and release for each action.",
+        "generated_source_sha256": "b1d662aec3ea8ef796ec9b95778f405553def6e3cb3eaa71c2fcb8190ef974ac",
+        "guide_images": [
+          {
+            "file": "luban-space.jpg",
+            "sha256": "22ea85052d9b091f512695a7956a2212fde218da64d960318541fcbb9852dff5"
+          }
+        ],
+        "sheet_selection": {
+          "columns_per_row": [
+            4,
+            5,
+            5,
+            5
+          ],
+          "columns_packed_in_each_row": [
+            [
+              1,
+              2,
+              3,
+              4
+            ],
+            [
+              1,
+              2,
+              3,
+              4
+            ],
+            [
+              1,
+              2,
+              4,
+              5
+            ],
+            [
+              1,
+              2,
+              3,
+              5
+            ]
+          ]
+        }
+      },
+      "skill_art_review": {
+        "skills": [
+          "鲨嘴炮",
+          "无敌鲨嘴炮"
+        ],
+        "checked": "2026-12-02",
+        "comparison_notes": "对照原皮和星空梦想实机画面的掏炮、抬平、开火和收炮顺序。沿用项目角色比例，重新绘制两种鲨口造型和各自的炮口闪光。两套图集只替换一号招所在的第二行。觉醒后同一技能格自动升级。",
+        "animation_row": 4,
+        "imagegen_prompt": "Create exactly two action rows for an original Godot 2D hand-painted storybook RPG companion. Use the two project-owned sprite crops as edit targets and keep their character design extremely consistent. Input 1: the current base puppet, head and body design, costume, posture and size. Input 2: the same project's awakened astronaut, including its amber faceplate, pointed helmet sensors, blue side pivots and blue backpack, burgundy front seams and short white boots. Input 3: captured gameplay demonstrating the physical move of taking out and raising a handheld cartoon cannon. Input 4: captured gameplay of a silver-suit variation showing a blue-white shot and recoil. Input 5: the original icon only to identify the quick fin-shaped projectile silhouette and the direction of the wake; no replication of the icon, gameplay screenshots or existing game weapon meshes. Invent a distinct playful mechanism for our original current sprites. Draw fresh actions in the first two inputs' established slightly pixel-friendly warm matte illustrated style. Soft focused cel highlights, readable large forms at a 112-by-88 pixel runtime cell.\n\nOUTPUT: strictly four columns by two rows on transparent background, exactly eight independent poses. No visible grid, no gutters containing any marks, no shadows on the ground, no props outside the poses, no colored backdrop, text, position guides, repeated poses, floating bullets beyond each cell, extra limbs, muzzle pointed at viewer or cutoffs. Generous even blank gutters per cell. Both rows have the same scale of the body. Stable ground position and two clearly visible feet. All eight face screen left in the same left-facing 3/4 view as the existing sprites. Single full-body character per frame. Poses never overlap. Put the character in the same place across each row, the floor line stays still while the arms work. Proportions, head shape, eyes, hair/visored face, materials, costume colors, back pack and shoes belong to the two input project sprites, not the actual game footage.\n\nBoth rows depict the same unmistakable action: 1 left hand twists back and grips a handle behind the hip, fore-end just emerging from behind the body, muzzle pointing low diagonally (the cannon was stowed). 2 pulls it fully out and levels the wide cartoon shark-shaped barrel to the left, braced with both hands. 3 with barrel at the same height, one visible single shot from the open muzzle, slight shoulder recoil, small readable pale flash plus a very short stylized finned rocket tip right next to the open muzzle pointing left, not a long beam, feet planted. 4 recovers, lowering and drawing the weapon back toward its holster, no continuing shot or effect. Each pose has visibly different arm positions. No conventional gun silhouette, military detailing, violence on screen, target character, long pipes, giant flash obstructing the hands or head. The muzzle shape reads as a small playful shark head with a single curved fin and an open simple two-tone mouth, supported from underneath. Limit this oversized toy-like prop to about half the character's body height in width, not heavy enough to cover the face, about forearm height. There are no additional tools in the hands.\n\nTop row ONLY ordinary base puppet from input 1: chocolate-brown round segmented cap with brass/gold fittings, warm tan face dark dot eyes, brown sleeves, indigo tabard, bronze shoes, tiny rear brown mechanism. The original project's cannon uses original warm brass casing, caramel red shark-mouth rim, one small brass fin and a warm ivory-orange single muzzle flash. Bottom row ONLY same awakened astronaut from input 2, same amber face and white suit proportions without a change of silhouette except for natural arm action. Its matching prop uses original ivory metal armor, a cyan side light and a cool blue-white flash with a short cyan wake. Both weapons have the same clearly readable shark-mouth motif so viewers see the upgrade. Generate transparent artwork only as one compact landscape 4-by-2 atlas.",
+        "generated_source_sha256": "32a945f53a2d10130b85e3de42ea1f7a33405f5529be77b2bd2461efdad6a553",
+        "references": [
+          {
+            "role": "项目现有常态形象",
+            "file": "regular-project-appearance.png",
+            "reference_input_sha256": "4579c19f94801f9aa4680084c602518f09fd3d62d5abbd4f77b895f572f9c171",
+            "form": "常态"
+          },
+          {
+            "role": "项目现有太空形象",
+            "file": "upgraded-project-appearance.png",
+            "reference_input_sha256": "42fa8a0da751cab76b3bed6f9e8ed8c83d47593ebb5adf938132cb52b671e28a",
+            "form": "觉醒"
+          },
+          {
+            "role": "原皮实际掏炮动作",
+            "file": "regular-original-attack.png",
+            "reference_input_sha256": "2691e65b0dc315ac284f13de77dae00d32dbd5a24d5d19bbb2343ee4d68dbbe2",
+            "form": "常态",
+            "source_page": "https://www.bilibili.com/video/BV1nA411c7or/?t=453",
+            "frame_time_seconds": 453.625
+          },
+          {
+            "role": "星空梦想实际架炮和蓝白开火",
+            "file": "upgraded-original-attack.png",
+            "reference_input_sha256": "7ddfacbb5f0ca664f2e937d3d508c18b61ed46330d5ca0d16864c2b2763b843b",
+            "form": "觉醒",
+            "source_page": "https://www.bilibili.com/video/BV1FV411V7oh/?p=77&t=90",
+            "frame_time_seconds": 90.95
+          },
+          {
+            "role": "腾讯英雄页原技能图标，核对弹体轮廓与尾焰方向",
+            "file": "official-skill-icon.png",
+            "reference_input_sha256": "bab653f908c150860c4255839adf51d861a5e8f686b8b55b2494189343b5142a",
+            "form": "两套",
+            "source_page": "https://pvp.qq.com/web201605/herodetail/112.shtml",
+            "reference_image": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/112/11220.png"
+          }
+        ]
+      }
+    },
+    {
+      "id": "burr_hedgehog",
+      "prototype": "阴阳师茨球",
+      "game_name": "茨球",
+      "source_title": "《阴阳师》经典白茨球图",
+      "source_page": "https://yys.163.com/",
+      "appearance": "白绒圆身、红角与斜抱竹枝的姿势保留。竹枝添了嫩绿芽，角根比原来更暖。",
+      "imagegen_prompt": "Create ONE complete original transparent 2D storybook RPG companion sprite sheet in a PERFECTLY REGULAR MATRIX of exactly 4 columns and exactly 7 rows (28 character images, no extra poses). Portrait canvas. Even spacing both axes and visible wide truly empty gutters, one entire figure per cell, no border or scenery. All poses in left-facing three-quarter view, same face/scale and consistent bottom foot height in each row. No letter, logo, captions, grid lines, checkerboard, ground plane, glow behind the character, environment or shadow. Study the attached reference and preserve the identifying proportions and face location, independently draw the figure and original visual details. Crisp 2D matte storybook paint with broad legible color shapes, limited small details for 55px-tall output. BASE DESIGN FOR ROWS 1, 2 AND 3: An original round fuzzy white bamboo-dwelling spirit for Tideward, taking shape and proportion references from the selected official round Ibaraki ball design. Single snow-white almost circular fuzzy body reads much bigger than its very short paws. Two small tapered dark vermilion horns off-axis to the sides (one lower, opposite one further up), two near-horizontal dark eyes, tiny curved mouth and modest salmon cheek spots. A twig of angular muted ochre bamboo is held diagonally by its stubby paws, rising just outside the right side of the circle and about one body length. Distinguish an independently designed white spirit with slightly uneven scalloped fur rhythm, two side ash flecks at the outer tufts and three blunt matte bamboo leaves in a fresh arrangement. Classic icon-read as a white ball with red pointed horns and bamboo. No pink/purple hedgehog spines, pointy snout, curled ram horn, wicker basket, outfit, long legs, or copying the reference image. AWAKENED DESIGN FOR ROWS 4, 5, 6 AND 7: Same white round fur body, two red pointed horns, half-closed dark eyes, small pink cheeks, diagonal bamboo stem. Warmer red horn tips with a narrow warm rose band toward the base and a couple of muted jade rolled shoots on the bamboo. Hold the branch tightly. Pose order across the 4 columns: R1 idle eyes open, blink, left foot lifted, right foot lifted. R2 short physical attack wind-up 1, wind-up 2, release, recover. R3 different elemental or guard move anticipation 1, anticipation 2, release, recover. R4 awakened idle eyes open, blink, left step, right step. R5 repeat same short physical attack on the awakened shape. R6 awakened second move. R7 unique awakened technique. R2 shift branch back, turn toward left, short bamboo tap and recover. R3 small branch lift, gathering one short pale leaf, flick and recover. R7 distinct low spin with the branch and one tight bamboo leaf swirl, settle. Effects kept close to the body and all limbs/gear stay in their own cell. First 3 rows all use the one base design; last 4 all use the one evolved design. Verify count is exactly twenty-eight, four complete cutouts on each of seven equally spaced lines.",
+      "reference_image": "https://patchwiki.biligame.com/images/yys/7/72/k52mya51uu6ikcegn2rw3jmmw74bh3a.png",
+      "reference_input_sha256": "c821e94daf1b0a3fb0ccbeb9bf73beaef074443d81f019ffd5468ad67bf73e4c",
+      "assets": {
+        "base": "assets/generated/tideward/monsters/burr_hedgehog.png",
+        "awakened": "assets/generated/tideward/awakened/burr_hedgehog.png"
+      }
+    },
+    {
+      "id": "buoy_otter",
+      "prototype": "nexon皮蛋",
+      "game_name": "皮蛋",
+      "source_title": "《跑跑卡丁车》默认皮蛋正面实机截图",
+      "source_page": "https://image.9game.cn/2019/7/13/87844536.jpg",
+      "imagegen_prompt": "Draw exactly ONE 2D transparent animation atlas of one companion in a PERFECT regular 4 COLUMN by 7 ROW grid on a portrait transparent canvas. It must show exactly 28 separate full-body poses. Truly empty wide gutters horizontally and vertically, no captions, borders, background, shadow, or cell lines. One entire figure per cell with consistent low foot line, equal character height and consistent left-faced three-quarter game view. Stylized matte painted pixel-friendly 2D storybook sprites, clear shaded color shapes and strong silhouette at 53 pixels tall. ROWS 1 to 3 use this BASE design: One original blue rain-suit child racer in an early Chinese arcade chibi proportion. Compare to supplied front-facing classic blue helmet figure for proportions: large smooth sky-blue round helmet takes up about half of total height, compact human cream face visible in a broad opening, two upright dark eyes, cheek markings, small nose, tiny short human torso, white mitten gloves and blue stubby shoes. Use an independently designed waterwork safety bonnet with one curved panel seam sweeping down only on one side, a short asymmetric side vent, medium cyan collar, deep cobalt short-sleeve overalls with pale yellow rain zipper, original round mitten shape and wide rounded boot soles. Tiny dock safety clip at waist; no large float ring, tail, animal body, pointy ears, lettering, logo, racing car or copying exact model. ROWS 4 to 7 use this AWAKENED design: Strong blue-domed helmet and compact body, add a turquoise translucent curved inset seam behind ear and warm ivory boot cuffs. The face, white gloves, helmet gap and small silhouette stay the same. Animation order: row 1 idle, blink, left step, right step; row 2 two anticipation poses then physical attack and recovery; row 3 two anticipations then distinct second move and recover; row 4 awake corresponding idle and walk; row 5 awake physical move; row 6 awake second move; row 7 new awake action. R2 race-crouch, step and give a mitten shoulder bump left then return. R3 hands tuck and send one compact aqua bubble left. R7 distinct low rush with small short water curls near boots, recover. Always exactly four complete distinct cells in every row. Same artist, stable scale, clear edges.",
+      "reference_image": "https://image.9game.cn/2019/7/13/87844536.jpg",
+      "reference_input_sha256": "bb6470b093d628615a8682afb52bf6051d1b5dbf8cdd9f63fdb2b35ba90ea52a",
+      "assets": {
+        "base": "assets/generated/tideward/monsters/buoy_otter.png",
+        "awakened": "assets/generated/tideward/awakened/buoy_otter.png"
+      },
+      "appearance": "圆蓝头盔、圆脸和白手套保留，头盔侧片透出青色，短靴边多了一道浅色翻边。"
+    },
+    {
+      "id": "tiderig_hare",
+      "prototype": "nexon黑妞",
+      "game_name": "黑妞",
+      "source_title": "黑妞默认车手截屏",
+      "source_page": "https://www.9game.cn/paopaokadingche1/3107754.html",
+      "imagegen_prompt": "Draw ONE original transparent 2D sprite atlas for the Tideward indie RPG. Grid MUST be exactly 4 evenly spaced columns by 7 evenly spaced rows, one full standing sprite per cell, exactly 28 distinct animations poses, all facing to the left, three quarter view. Row and column gutters must be visibly wide and clear. No graphics behind sprites, no checker pattern, no ground or panels, no letters. Read attached prototype imagery to understand the underlying visual motif, then paint this original creature: original small warm gray rabbit rigging apprentice with two cork-tipped ears, deep dark fringe, saffron quilted head wrap and little dark collar, short butter-yellow sailor cape and tan deck boots. A chalk-red rope is tied around a little triangular marine float. Broad off-white mittens. Use the photo reference for the bright golden round head-cushion color and dark cut fringe only. Create the rabbit face and float rig from scratch.. Rich modest fairytale matte paint, gently pixel-friendly edges and recognizable silhouettes. Rows 1 to 3 are all the same base model. R1 four subtle idle poses. R2 rotate a triangular float and bump left with its padded edge, with two anticipation silhouettes then two release poses. R3 stretch the red cord and brace behind the marker, with two anticipation silhouettes then two release poses. Rows 4 to 7 are the same awakened variation: deep amber rope yoke, slate blue marker ribs and two mitten clasps made of pale cork. R4 awakened idle, R5 first move, R6 second move, R7 awakened 双绳回靠, interpreted as 红绳左右各拉一段，把三角浮标靠在胸前。. Keep pose, size, species, palette, key props and aligned feet coherent; no off-cell object.",
+      "reference_image": "https://image.9game.cn/2019/5/9/75271500.jpg",
+      "reference_input_sha256": "067dfd2b1c011ea44a328b8016060200d0a2eeac85651c2ba23127d5068301c5",
+      "assets": {
+        "base": "assets/generated/tideward/monsters/tiderig_hare.png",
+        "awakened": "assets/generated/tideward/awakened/tiderig_hare.png"
+      },
+      "appearance": "淡金头巾下沿加了厚琥珀绳套，三角浮标多一圈青灰护条。"
+    },
+    {
+      "id": "gauge_froglit",
+      "prototype": "nexon小乖",
+      "game_name": "小乖",
+      "source_title": "小乖经典形象图",
+      "source_page": "https://x.com/dizzidizni/status/1620238243844464640",
+      "imagegen_prompt": "Draw ONE original transparent 2D sprite atlas for the Tideward indie RPG. Grid MUST be exactly 4 evenly spaced columns by 7 evenly spaced rows, one full standing sprite per cell, exactly 28 distinct animations poses, all facing to the left, three quarter view. Row and column gutters must be visibly wide and clear. No graphics behind sprites, no checker pattern, no ground or panels, no letters. Read attached prototype imagery to understand the underlying visual motif, then paint this original creature: original wee young frog measuring tides, off-white hood with two pale rounded bumps, leaf-green wide strip over the brow, a little amber round mouthpiece, wide oval eyes and flattened cheek folds. Short green rain-specked body, olive waders, uses a square transparent teal gauge tube with a cream tick strip. Get the character's white and green cap motif and small round gold detail from prototype, invent the frog's identity and equipment.. Rich modest fairytale matte paint, gently pixel-friendly edges and recognizable silhouettes. Rows 1 to 3 are all the same base model. R1 four subtle idle poses. R2 hold its square gauge down then light blunt tap left, with two anticipation silhouettes then two release poses. R3 tip the blue gauge and spill a compact wave left, with two anticipation silhouettes then two release poses. Rows 4 to 7 are the same awakened variation: gold-olive hood with ecru seam tape and a wider tide gauge inside a jade wrap. R4 awakened idle, R5 first move, R6 second move, R7 awakened , interpreted as 水尺外裹了一圈软皮，抱紧后能站得更稳。. Keep pose, size, species, palette, key props and aligned feet coherent; no off-cell object.",
+      "reference_image": "https://pbs.twimg.com/media/Fnw-DKEXgAAPbmp.jpg",
+      "reference_input_sha256": "bcfa35c7eface9261bacb5445b5510585b7354b3c1b74fbf1feb8822da77af8f",
+      "assets": {
+        "base": "assets/generated/tideward/monsters/gauge_froglit.png",
+        "awakened": "assets/generated/tideward/awakened/gauge_froglit.png"
+      },
+      "appearance": "浅色圆帽换成带米白缝线的橄榄罩衫，方潮管加宽并套上玉绿防滑布。"
+    },
+    {
+      "id": "brick_bell_mole",
+      "prototype": "马里奥",
+      "game_name": "马里奥",
+      "source_title": "任天堂经典马里奥 amiibo",
+      "source_page": "https://www.nintendo.com/us/amiibo/detail/mario-amiibo-super-mario-series/",
+      "reference_image": "https://assets.nintendo.com/image/upload/f_png/amiibo/Super%20Mario/mario-amiibo-super-mario-series",
+      "imagegen_prompt": "Draw exactly ONE 2D transparent animation atlas of one companion in a PERFECT regular 4 COLUMN by 7 ROW grid on a portrait transparent canvas. It must show exactly 28 separate full-body poses. Truly empty wide gutters horizontally and vertically, no captions, borders, background, shadow, or cell lines. One entire figure per cell with consistent low foot line, equal character height and consistent left-faced three-quarter game view. Stylized matte painted pixel-friendly 2D storybook sprites, clear shaded color shapes and strong silhouette at 53 pixels tall. ROWS 1 to 3 use this BASE design: Original portly mustached boiler keeper in an independent fantasy RPG. The reference informs the red hat, human bulb nose and dark crescent mustache, blue bib-trousers with two round warm buttons, warm red shirt, white large work gloves and brown shoes. Fit short human proportions with broad face and limbs, roughly 2.8 heads high, strong stable broad stance. Independently cut a deep coral steam-fitter cap with short angular brim, one small offset cream copper rivet and simple stitched crown fold, keep no logo or letter. Blue overalls with one diagonal leg pocket, handmade short brass loop spanner on one hand, tucked pale orange neck band and blocky boots. Different facial curve, clothing seams and tool silhouette from reference. No exact Nintendo costume, labeled cap, mushroom, floor, podium or artwork tracing. ROWS 4 to 7 use this AWAKENED design: Red cap stays red with one narrow pale copper brim band. Still the short round nose, mustache, red top and deep indigo-blue bib with two ivory round buttons. Tool changes to a small amber-copper crescent spanner, sleeve cuffs are a little brighter. Animation order: row 1 idle, blink, left step, right step; row 2 two anticipation poses then physical attack and recovery; row 3 two anticipations then distinct second move and recover; row 4 awake corresponding idle and walk; row 5 awake physical move; row 6 awake second move; row 7 new awake action. R2 adjust footing, lift then swing short spanner left, recover. R3 crouch, rising step, one small amber fuse spark at spanner, return. R7 compact two-step hammer tap and settle, tool close to body. Always exactly four complete distinct cells in every row. Same artist, stable scale, clear edges.",
+      "reference_input_sha256": "ee4df7166be4537029e8a626b24e1743931113bdb475c484081204c19897bb64",
+      "assets": {
+        "base": "assets/generated/tideward/monsters/brick_bell_mole.png",
+        "awakened": "assets/generated/tideward/awakened/brick_bell_mole.png"
+      },
+      "appearance": "红帽加了一道铜沿，蓝背带裤和白手套依然清楚。扳手换成小巧的铜柄。"
+    },
+    {
+      "id": "petal_puff",
+      "prototype": "星之卡比",
+      "game_name": "卡比",
+      "source_title": "任天堂《探索发现》常态卡比",
+      "source_page": "https://www.nintendo.com/jp/switch/arzga/town/index.html",
+      "reference_image": "https://www.nintendo.com/jp/switch/arzga/assets/img/town/chara_modal_5_1.png",
+      "imagegen_prompt": "Production sprite atlas for an independent 2D RPG. Exactly 4 columns × 7 rows of equal cells, 28 full character drawings on true transparent RGBA. Invisible evenly spaced grid, generous clear gutters between every tile. One actor and its integral prop per cell. Fixed scale, left-facing side or 3/4 view, same grounded baseline in every tile. No grid marks, labels, letters, boxes, panels, shadows, scenery, source UI, cropped objects or wandering effects. Painted matte storybook 2D sprite with compact silhouette and crisp details, legible at 112×88 per frame. Use input for the listed ideas, proportions and color vocabulary. Newly illustrated non-identical shapes, markings, pose and prop detailing. The 2004 handheld play screen shows a round pink character with the large bright Master sword, no cap. Design a new rose-pink round puff ally for a cozy indie storybook game, simple soft oblate clean globe, two tiny broadly rounded lobes for arms, two low ruby-red oval feet, small oval cheek patches, original warm rosy shading, dark mauve-teal elongated eyes and small different expression and proportions. The TOP is completely smooth all the way around in ALL 28 sprites, bare round pink dome: no hair, curl, crest, stars attached, crown, bow, cap, halo or bump. A little side facing left with both eyes, low planted feet. First 12 drawings have purely bare round puff with no accessories. Last 16 drawings have otherwise identical bald dome and are physically holding a large gold toy-like enchanted sword with one small deep red stone on its independently designed oval guard, ornate short curved hilt and original faceted blade. Nothing on the head of the puff. Rows1 idle with neutral and blinking then near and far stepping poses. Row2 curl into a breathless body bump with two anticipations then release and recovery. Row3 two cheeks-inflating poses, tiny star breath, recover. Row4 sword held visibly toward the ground, neutral/blink/near step/far step. Row5 holding sword into two windups, forward sword-body sweep, settle. Row6 raise gold blade and close eyes, tense, compact warm spark release and recover. Row7 windup twice, swept gold sword angled up-left with a tiny short arc, recovery. Ensure grip visibly held, no sword duplication, keep tip inside cell.",
+      "reference_input_sha256": "33f68360384dc47d2a9cd75c7c5cfc9779a4d5794fae94186d2de0170d8f4049",
+      "assets": {
+        "base": "assets/generated/tideward/monsters/petal_puff.png",
+        "awakened": "assets/generated/tideward/awakened/petal_puff.png"
+      },
+      "appearance": "光滑粉色圆身和红短脚旁举起一把带红色剑格宝石的金剑。",
+      "awakening_review": {
+        "name": "万能剑卡比",
+        "checked": "2026-12-02",
+        "same_appearance": false,
+        "comparison_notes": "常态核对《探索发现》圆身无发的轮廓。万能剑参考《镜之大迷宫》实机，金刃、红色剑格宝石、没有剑士帽。",
+        "references": [
+          {
+            "description": "任天堂《探索发现》常态卡比",
+            "source_page": "https://www.nintendo.com/jp/switch/arzga/town/index.html",
+            "reference_image": "https://www.nintendo.com/jp/switch/arzga/assets/img/town/chara_modal_5_1.png",
+            "reference_input_sha256": "33f68360384dc47d2a9cd75c7c5cfc9779a4d5794fae94186d2de0170d8f4049"
+          },
+          {
+            "description": "《镜之大迷宫》万能剑实机姿态",
+            "source_page": "https://wikirby.com/wiki/Master",
+            "reference_image": "https://patchwiki.biligame.com/images/kirby/9/98/6nzxxrujzn8w7ht41gy4qklo4o72ytm.png",
+            "reference_input_sha256": "7a7b5055e8f96f8d83cf06d282d3764ba7effbe6abee74a54b02540f0785cc73"
+          },
+          {
+            "description": "《镜之大迷宫》万能剑实机战斗",
+            "source_page": "https://www.youtube.com/watch?v=Ip1NksY0yKA",
+            "reference_image": "https://i.ytimg.com/vi/Ip1NksY0yKA/hqdefault.jpg",
+            "reference_input_sha256": "01676537ea92e9ba53eafb5573fdabcd139a806e6923252e190f3e1be19cd8a4"
+          }
+        ],
+        "imagegen_prompt": "Production sprite atlas for an independent 2D RPG. Exactly 4 columns × 7 rows of equal cells, 28 full character drawings on true transparent RGBA. Invisible evenly spaced grid, generous clear gutters between every tile. One actor and its integral prop per cell. Fixed scale, left-facing side or 3/4 view, same grounded baseline in every tile. No grid marks, labels, letters, boxes, panels, shadows, scenery, source UI, cropped objects or wandering effects. Painted matte storybook 2D sprite with compact silhouette and crisp details, legible at 112×88 per frame. Use input for the listed ideas, proportions and color vocabulary. Newly illustrated non-identical shapes, markings, pose and prop detailing. The 2004 handheld play screen shows a round pink character with the large bright Master sword, no cap. Design a new rose-pink round puff ally for a cozy indie storybook game, simple soft oblate clean globe, two tiny broadly rounded lobes for arms, two low ruby-red oval feet, small oval cheek patches, original warm rosy shading, dark mauve-teal elongated eyes and small different expression and proportions. The TOP is completely smooth all the way around in ALL 28 sprites, bare round pink dome: no hair, curl, crest, stars attached, crown, bow, cap, halo or bump. A little side facing left with both eyes, low planted feet. First 12 drawings have purely bare round puff with no accessories. Last 16 drawings have otherwise identical bald dome and are physically holding a large gold toy-like enchanted sword with one small deep red stone on its independently designed oval guard, ornate short curved hilt and original faceted blade. Nothing on the head of the puff. Rows1 idle with neutral and blinking then near and far stepping poses. Row2 curl into a breathless body bump with two anticipations then release and recovery. Row3 two cheeks-inflating poses, tiny star breath, recover. Row4 sword held visibly toward the ground, neutral/blink/near step/far step. Row5 holding sword into two windups, forward sword-body sweep, settle. Row6 raise gold blade and close eyes, tense, compact warm spark release and recover. Row7 windup twice, swept gold sword angled up-left with a tiny short arc, recovery. Ensure grip visibly held, no sword duplication, keep tip inside cell.",
+        "generated_source_sha256": "68b3003fd7c5440f46b6698e3c2cabbd05430e4029fae314dccc61c24e99aed1",
+        "guide_images": [
+          {
+            "file": "kirby-base-new.png",
+            "sha256": "33f68360384dc47d2a9cd75c7c5cfc9779a4d5794fae94186d2de0170d8f4049"
+          },
+          {
+            "file": "kirby-master.png",
+            "sha256": "7a7b5055e8f96f8d83cf06d282d3764ba7effbe6abee74a54b02540f0785cc73"
+          },
+          {
+            "file": "kirby-master-game.jpg",
+            "sha256": "01676537ea92e9ba53eafb5573fdabcd139a806e6923252e190f3e1be19cd8a4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "golden_morsel",
+      "prototype": "吃豆人",
+      "game_name": "吃豆人",
+      "source_title": "1995 年 PlayStation《Namco Museum Vol. 1》吃豆人实机",
+      "source_page": "https://www.mobygames.com/game/3613/namco-museum-vol-1/screenshots/playstation/",
+      "reference_image": "https://cdn.mobygames.com/screenshots/10677749-namco-museum-vol-1-playstation-pac-man.jpg",
+      "imagegen_prompt": "Draw exactly ONE 2D transparent animation atlas of one companion in a PERFECT regular 4 COLUMN by 7 ROW grid on a portrait transparent canvas. It must show exactly 28 separate full-body poses. Truly empty wide gutters horizontally and vertically, no captions, borders, background, shadow, or cell lines. One entire figure per cell with consistent low foot line, equal character height and consistent left-faced three-quarter game view. Render whole sheet as crisp 2D pixel sprite art only, flat limited mustard-yellow, sunflower, cream and warm orange pixel clusters, hard stair-stepped edges. ROWS 1 to 3 use this BASE design: One original small yellow disc-shaped 1990s arcade chomping creature. Inspect the supplied 1995 2D pixel screenshot for yellow disc and clear 60-degree V-mouth proportions, loop-style mouth opening. Face screen LEFT. Design a subtly flattened octagonal lemon-yellow disc with wide cutout wedge opening like jaws, one small dark apricot/teal single square eye one pixel cluster above the cutting wedge and two narrow orange flat steps along the tucked lower edge. These unique details plus fresh outline proportions distinguish the character from the reference graphic. Absolutely no humanoid legs, arms, clothing, hat, bag, robot, screws, shading gradients, black background, neon maze, scanlines, UI, words, or direct recreation of the original sprite. Each disc is complete and roughly as tall as wide. ROWS 4 to 7 use this AWAKENED design: Same left-facing yellow round disc and wide geometric opening, same one dark pixel eye, slightly richer golden edges, one small ivory pixel crescent along upper rim. Do not add any legs, gear or clothing. Animation order: row 1 idle, blink, left step, right step; row 2 two anticipation poses then physical attack and recovery; row 3 two anticipations then distinct second move and recover; row 4 awake corresponding idle and walk; row 5 awake physical move; row 6 awake second move; row 7 new awake action. R1 relaxed small angular opening, blink/half-open, wide opening, mid opening. R2 short bite cycle with two widely open distinct angular wedge profiles then a snap shut and reopen. R3 small single gold crumb directly adjacent to the mouth in one release frame, distinct open-close timing. R4 awake idle micro poses. R5 awakened bite. R6 quick chomp with crumb. R7 charge, widest open, one compact yellow pulse, settle. The disc remains centered, open/closed must be readable and not repeated identical frames. Always exactly four complete distinct cells in every row. Same artist, stable scale, clear edges.",
+      "reference_input_sha256": "1cb6f29271ad5469c1b99a96a7037abe057d7b64bcfdf9f3797400ec68eb8691",
+      "assets": {
+        "base": "assets/generated/tideward/monsters/golden_morsel.png",
+        "awakened": "assets/generated/tideward/awakened/golden_morsel.png"
+      },
+      "appearance": "经典缺口圆盘由亮黄、青蓝和品红像素组成，在张合时变换色块。",
+      "awakening_review": {
+        "name": "无敌吃豆人",
+        "checked": "2026-12-02",
+        "same_appearance": false,
+        "comparison_notes": "常态保留指定的 1995 年 2D 游戏形态。彩色形态参考《PAC-MAN BATTLE ROYALE》官方的多玩家色板，并以《ARRANGEMENT》校验复古像素块。彩色觉醒为项目内配色。",
+        "references": [
+          {
+            "description": "1995 年 PlayStation 合集实机",
+            "source_page": "https://www.mobygames.com/game/3613/namco-museum-vol-1/screenshots/playstation/403817/",
+            "reference_image": "https://cdn.mobygames.com/screenshots/10677749-namco-museum-vol-1-playstation-pac-man.jpg",
+            "reference_input_sha256": "25e698cfe098e4e2b15dbf43e1ecfec6c130c87161ae39da9d34a84a77dac6c3"
+          },
+          {
+            "description": "万代南梦宫《BATTLE ROYALE》官方实机",
+            "source_page": "https://pacmusplus.pacman.com/title/",
+            "reference_image": "https://pacmusplus.pacman.com/images/title/ss_battle-royale_02.jpg",
+            "reference_input_sha256": "73716492170b6bcabc44a30829cc3873712640c4d65cd10deb9def4bc7408d38"
+          },
+          {
+            "description": "万代南梦宫《ARRANGEMENT》官方实机",
+            "source_page": "https://pacmusplus.pacman.com/title/",
+            "reference_image": "https://pacmusplus.pacman.com/images/title/ss_arrangement_ac_01.jpg",
+            "reference_input_sha256": "cfc1addfba74bd45b85810f99bf40fd120d9737825eded758ede1684b6448977"
+          }
+        ],
+        "imagegen_prompt": "Production sprite atlas for an independent 2D RPG. Exactly 4 columns × 4 rows of equal cells, 16 full character drawings on true transparent RGBA. Invisible evenly spaced grid, generous clear gutters between every tile. One actor and its integral prop per cell. Fixed scale, left-facing side or 3/4 view, same grounded baseline in every tile. No grid marks, labels, letters, boxes, panels, shadows, scenery, source UI, cropped objects or wandering effects. Strongly stepped low-detail 1990s 16-bit flat 2D pixel clusters, crisp raster edges, no perspective or smooth 3D bevel. Use input for the listed ideas, proportions and color vocabulary. Newly illustrated non-identical shapes, markings, pose and prop detailing. Reference one for the very compact 1995 2D arcade disc and chomping wedge, reference two for the player's distinct magenta, blue, red and yellow colors in a later museum version, reference three for vibrant retro palette. Draw an independent palette variation embodying energized arcade power-up, not reproduce the original game's sprite or any screen UI. In ALL 16 cells draw only one geometric stepped flat almost circular chomp shape, its triangular mouth opens toward LEFT, NO torso or feet or arms or straps, no hat, no scenery, no floating face. Build the round shape from visibly multi-colored 16-bit palette pixel areas instead of a plain yellow body: rich sunny core/spark with very visible cyan and plum-magenta broad blocks inside the edge, different color arrangement pulses across cells but hold same silhouette. Use a new tiny cutout stair-step on the lower tip and slightly angled flat heel for originality. Exactly four rows each with distinct narrowing and reopening wedge actions: row1 mid open, narrow open, medium wide, small open; row2 wide preparation, lean or compress, close wedge toward self, small rebound; row3 tense wide, tense narrow, compact pixel spark at opening, recovery; row4 double preparation with shifted colors, clear wide rapid chomp with two attached short channel pixels, settle. Some mouth almost closed but the face remains a chomp disk, nothing outside class. No ghost characters or trails spilling out of tile.",
+        "generated_source_sha256": "96d0d2e829394b557b2b9925561a7b3c1bcbe499a884e4f44fa72224639c7d6c",
+        "guide_images": [
+          {
+            "file": "pac-1995.jpg",
+            "sha256": "25e698cfe098e4e2b15dbf43e1ecfec6c130c87161ae39da9d34a84a77dac6c3"
+          },
+          {
+            "file": "pac-color.jpg",
+            "sha256": "73716492170b6bcabc44a30829cc3873712640c4d65cd10deb9def4bc7408d38"
+          },
+          {
+            "file": "pac-arcade.jpg",
+            "sha256": "cfc1addfba74bd45b85810f99bf40fd120d9737825eded758ede1684b6448977"
+          }
+        ]
+      }
+    },
+    {
+      "id": "apricot_courier",
+      "prototype": "瓦豆鲁迪",
+      "game_name": "瓦豆鲁迪",
+      "source_title": "任天堂《星之卡比 探索发现》 · 瓦豆鲁迪小镇的普通居民",
+      "source_page": "https://www.nintendo.com/jp/switch/arzga/town/index.html",
+      "reference_image": "https://www.nintendo.com/jp/switch/arzga/assets/img/town/chara_title_1.png",
+      "imagegen_prompt": "Create ORIGINAL game sprite artwork, a silent round apricot-colored town helper in an independent illustrated woodland RPG. The two attached inputs show the ordinary townspeople in Nintendo's Kirby and the Forgotten Land (the official town page character art and a real colosseum plaza gameplay screenshot). Read them ONLY as references for a nearly spherical torso, how low the feet sit, soft orange/yellow colors, the large warm cream face area, and arm dimensions with different poses. Invent a genuinely distinct new hand-painted companion illustration and original poses. No tracing, copied texture, exact face/resting pose, official artwork, game locations or UI.\n\nOUTPUT GEOMETRY IS ESSENTIAL: one true-transparent RGBA sprite sheet with exactly FOUR evenly spaced columns and SEVEN evenly spaced rows, exactly 28 tiles, each tile the same width and height. Prefer a portrait canvas roughly 2:3; make the invisible grid cover the entire canvas. Every tile has one subject only. Keep a clean empty transparent border within every tile. All subjects align to the same central axis and foot baseline at approximately 84% of their tile height. A little left-facing three-quarter view, two eyes visible. Do not add any labels, guide lines, panels, backdrop, tiles, lettering, drop shadow outside a cell, or other objects between cells.\n\nDESIGN: Low, softly flattened round unbroken apricot-red silhouette, just slightly wider than tall, full upper dome with absolutely no crest or hairpiece. Two tiny round mitten nubs attached low on its sides, with no finger separations. Short, slim, flattened saffron pill-shaped feet almost flush to the ground, no ankles or boots. Large pale butter-cream face panel that follows the lower half of the rounded body, with a broad lower chin and a gentle asymmetrical scallop along one side, distinct from the input. Two individually drawn little muted dark brown vertical tapered eyes with modest pinpoint glints, two sparse subtle dots of blush on each side, no large mouth. Highlight on upper left and a warm terracotta lower occlusion color, rendered in matte textured, hand-painted storybook game art rather than the source's toy-like 3D. At an individual 112 by 88 px display, read as an orange and cream round little person, never a plant, hedgehog, or someone in a costume. No horns, headwear, bandana, hood, spear, robe, rope, knots, belt, scarf, leafy appendages or boots. Similar face and proportions in all frames.\n\nThe sheet will be cut directly into the game's real animation rows. EXACT FOUR distinct drawings in each row, no extra rows, consistent body volume and face. At this scale let arms and foot placement carry all pose changes. Read rows left to right.\n\nROW 1 - BASE IDLE AND FIELD STEPS: (1) open-eye neutral standing; (2) very subtle weight shift and soft partial blink; (3) small near-foot step; (4) small far-foot step. Both stepping frames have open eyes and only tiny arm swing.\nROW 2 - BASE SHORT BODY BUMP: (1) body squats down a little, arms sweep back; (2) lean back on rear foot anticipating the bump; (3) launch forward with a slightly oblong body leaning left and one arm bracing; (4) front foot plants and body rises to a small follow through. No projectile, all poses distinct.\nROW 3 - BASE BRACE: (1) arms begin lifting toward cream face panel and feet spread; (2) hands tucked near cheeks, lowered body; (3) both visible arms firmly brace low in front and feet plant in place; (4) relax arms and recover. Keep the round torso compact; guard reads by posture alone.\nROW 4 - AWAKENED IDLE AND FIELD STEPS: for the remaining rows retain the face, shapes and proportions exactly as in normal. A little brighter apricot orange, lighter butter yellow feet, a thin painterly gold crescent on the outer near flank like lamp light. These four drawings are the same types of action as row 1.\nROW 5 - AWAKENED SHORT BODY BUMP: corresponding four poses from row 2. Different amount of arm swing, no projectile. Keep ground beneath both feet clear.\nROW 6 - AWAKENED BRACE: corresponding four poses from row 3. Compact two-handed brace. No weapon or costume.\nROW 7 - AWAKENED UNIQUE WARM-LIGHT GUARD: (1) tiny hands gather in front; (2) lower into a hard brace; (3) lean into it with a small low apricot shield-light crescent very close to near arm, small enough to fit the cell and keep the face visible; (4) release. Maintain distinct poses throughout. Keep the gold light separate from the eyes.",
+      "reference_input_sha256": "12df503f812916edfb278e3c8a81d738c1061ec3efdb462f7987216a1a821c9a",
+      "assets": {
+        "base": "assets/generated/tideward/monsters/apricot_courier.png",
+        "awakened": "assets/generated/tideward/awakened/apricot_courier.png"
+      },
+      "appearance": "瓦豆鲁迪一手握住红白伞，压低伞沿挡在圆身前。",
+      "gameplay_reference_image": "https://www.nintendo.com/jp/switch/arzga/assets/img/town/img_modal_4_1.jpg",
+      "ratio_notes": "立绘用于核对宽奶油脸、竖眼和腮红位置。竞技场门前的普通居民用于复核站姿下的圆身、低位小手、贴地扁黄脚和无尖角的头顶。",
+      "gameplay_reference_input_sha256": "836ee20833a3a7323aa52568747290c8c8e34a3b3035ae5e1efe3a90d261935f",
+      "imagegen_source_sha256": "784d062dd015292f1dbd6a5b4e4bd3b75cb85c7affe27680c030debb464e3a22",
+      "awakening_review": {
+        "name": "雨伞瓦豆鲁迪",
+        "checked": "2026-12-02",
+        "same_appearance": false,
+        "comparison_notes": "《探索发现》沿用普通小镇居民比例。伞的红白拼片和蓝握柄参照《新星同盟》的雨伞瓦豆鲁迪。",
+        "references": [
+          {
+            "description": "《新星同盟》雨伞瓦豆鲁迪原作立绘",
+            "source_page": "https://wikirby.com/wiki/File:KSA_Parasol_Waddle_Dee_Artwork.png",
+            "reference_image": "https://cdn.wikirby.com/e/e4/KSA_Parasol_Waddle_Dee_Artwork.png",
+            "reference_input_sha256": "4168651df82912d645da7f3413480364b013c66c91a06d4f98f38039640da5cd"
+          },
+          {
+            "description": "任天堂《探索发现》普通小镇居民",
+            "source_page": "https://www.nintendo.com/jp/switch/arzga/town/index.html",
+            "reference_image": "https://www.nintendo.com/jp/switch/arzga/assets/img/town/chara_title_1.png",
+            "reference_input_sha256": "12df503f812916edfb278e3c8a81d738c1061ec3efdb462f7987216a1a821c9a"
+          }
+        ],
+        "imagegen_prompt": "Deliver one production game sprite atlas on genuine transparent RGBA, exactly 4 equally spaced columns × 4 equally spaced rows. 16 distinct fully visible drawings, one and only one complete actor per cell, always in fixed left-facing 3/4 view, one body size and grounded baseline. Invisible grid evenly covers canvas; generous transparent gutters inside each tile. No board, grid, captions, UI, wardrobe changes between rows within a form, logos, backdrops, ground plane, or large effects. Warm matte hand-painted 2D indie storybook sprite, clean edges at 112×88 per frame. Use references only for described proportions and design vocabulary; invent distinct non-identical illustration, costume detailing, prop construction and poses. First input is our existing original apricot companion atlas. Preserve its smooth whole round apricot body, broad cream patch with asymmetric edge, two small dark vertical eyes, low short round arms and almost flush pancake-shaped yellow feet. Other inputs help understand how a classic round town creature carries a small canopy; create an ORIGINAL parasol atop it with alternating pale pearl cloth and soft deep coral cotton panels, a little brass bead finial and muted blue curled handle held by its near arm. The umbrella roof and stem must be clear, in proportion: canopy width about 0.95 to 1.06 times body width and no oversized vertical space; entire shape must fit within a compact 112×88 frame at crop. Do not place crown or hair on the character itself. Ground it in all poses. Same umbrella always present, no star emblem, same independent painted face and stance from first image. Row1 open-eye idle, partial blink, short step near and far foot. Row2 two anticipation poses plus small short bump and settle holding umbrella low to the side. Row3 point umbrella forward, tuck near arm, lower under canopy into ordinary guard, recover. Row4 two preparation poses and firm canopy held front as a small shield, faint compact air ripple near the canopy rim, release. Each of the four action poses distinct without crop. No background.",
+        "generated_source_sha256": "ad1761a4a3ed5c66491443fda8ae089efc6c57466e7deee5427f1fa5f591e7ef",
+        "guide_images": [
+          {
+            "file": "apricot_courier.png",
+            "sha256": "14bbe290a068fa26c4544eabe69af68f54a2017952b722d61668b8998df9e208"
+          },
+          {
+            "file": "parasol-dee.png",
+            "sha256": "4168651df82912d645da7f3413480364b013c66c91a06d4f98f38039640da5cd"
+          },
+          {
+            "file": "waddle-base.png",
+            "sha256": "12df503f812916edfb278e3c8a81d738c1061ec3efdb462f7987216a1a821c9a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "luo_xiaohei",
+      "prototype": "小黑",
+      "game_name": "小黑",
+      "source_title": "电视动画《罗小黑战记》角色",
+      "source_page": "https://luoxiaohei-movie.com/tv/character/",
+      "reference_image": "https://luoxiaohei-movie.com/tv/assets/img/chara_01.jpg",
+      "assets": {
+        "base": "assets/generated/tideward/monsters/luo-xiaohei.png",
+        "awakened": "assets/generated/tideward/monsters/luo-xiaohei.png"
+      },
+      "appearance": "觉醒沿用猫形态，小黑的长尾、耳形和浅绿眼睛在战斗中照常呈现。",
+      "awakening_review": {
+        "name": "环尾夜巡小黑",
+        "checked": "2026-12-02",
+        "same_appearance": true,
+        "comparison_notes": "原作猫形的黑身、耳形、长尾和亮眼。觉醒直接读同一原形素材。",
+        "references": [
+          {
+            "description": "电视动画《罗小黑战记》角色",
+            "source_page": "https://luoxiaohei-movie.com/tv/character/",
+            "reference_image": "https://luoxiaohei-movie.com/tv/assets/img/chara_01.jpg",
+            "reference_input_sha256": "4be4f28597577e5361730ae2f7ebc9839e5b9f490f729d874835dd22fa84af8f"
+          }
+        ]
+      }
+    },
+    {
+      "id": "heixiu",
+      "prototype": "嘿咻",
+      "game_name": "嘿咻",
+      "source_title": "《罗小黑战记》官方电影角色剧照",
+      "source_page": "https://luoxiaohei-movie.com/1st/character/",
+      "reference_image": "https://luoxiaohei-movie.com/assets/img/character/photo_01-3.jpg",
+      "assets": {
+        "base": "assets/generated/tideward/monsters/heixiu.png",
+        "awakened": "assets/generated/tideward/monsters/heixiu.png"
+      },
+      "appearance": "一颗只有两只浅色眼睛的小黑团压低，再向前弹起。",
+      "awakening_review": {
+        "name": "叠影嘿咻",
+        "checked": "2026-12-02",
+        "same_appearance": true,
+        "comparison_notes": "电影画面核对尾巴分身是单颗小黑团，有两只浅色眼睛。觉醒保持单团。",
+        "references": [
+          {
+            "description": "《罗小黑战记》官方电影角色剧照",
+            "source_page": "https://luoxiaohei-movie.com/1st/character/",
+            "reference_image": "https://luoxiaohei-movie.com/assets/img/character/photo_01-3.jpg",
+            "reference_input_sha256": "cc82b1ecc131c79cdd9bd394a95980aaaf6c290d5e3a354ce74cf77972232d13"
+          }
+        ]
+      }
+    },
+    {
+      "id": "chiikawa_cloud",
+      "prototype": "ちいかわ",
+      "game_name": "ちいかわ",
+      "source_title": "Chiikawa 官方三人组",
+      "source_page": "https://www.chiikawaofficial.com/characters",
+      "reference_image": "https://images.squarespace-cdn.com/content/v1/6670add926f2a64cd00fb0e7/79c73550-1408-45d2-8d8f-ca17f8b5bc3c/trio.png",
+      "assets": {
+        "base": "assets/generated/tideward/monsters/chiikawa-cloud.png",
+        "awakened": "assets/generated/tideward/monsters/chiikawa-cloud.png"
+      },
+      "appearance": "进化形象沿用原形的小圆耳、粉颊和检修旗。",
+      "awakening_review": {
+        "name": "灯旗ちいかわ",
+        "checked": "2026-12-02",
+        "same_appearance": true,
+        "comparison_notes": "官方三人合照核对为浅粉腮、白圆身和小圆耳的吉伊。游戏觉醒直接沿用常态。",
+        "references": [
+          {
+            "description": "Chiikawa 官方三人组",
+            "source_page": "https://www.chiikawaofficial.com/characters",
+            "reference_image": "https://images.squarespace-cdn.com/content/v1/6670add926f2a64cd00fb0e7/79c73550-1408-45d2-8d8f-ca17f8b5bc3c/trio.png",
+            "reference_input_sha256": "9c7b0ebf6ecd25dcde68aecc609e1d375244a190f6ba1d4b7484e714d30c2429"
+          }
+        ]
+      }
+    },
+    {
+      "id": "chiikawa_hachiware",
+      "prototype": "ハチワレ",
+      "game_name": "ハチワレ",
+      "source_title": "Chiikawa 官方三人组",
+      "source_page": "https://www.chiikawaofficial.com/characters",
+      "reference_image": "https://images.squarespace-cdn.com/content/v1/6670add926f2a64cd00fb0e7/79c73550-1408-45d2-8d8f-ca17f8b5bc3c/trio.png",
+      "assets": {
+        "base": "assets/generated/tideward/monsters/hachiware-cat.png",
+        "awakened": "assets/generated/tideward/monsters/hachiware-cat.png"
+      },
+      "appearance": "蓝白面纹和原来的挎包一起保留，击掌后把路签收回。",
+      "awakening_review": {
+        "name": "三签ハチワレ",
+        "checked": "2026-12-02",
+        "same_appearance": true,
+        "comparison_notes": "官方三人合照核对为蓝白分区和尖耳的小八。游戏觉醒直接沿用常态。",
+        "references": [
+          {
+            "description": "Chiikawa 官方三人组",
+            "source_page": "https://www.chiikawaofficial.com/characters",
+            "reference_image": "https://images.squarespace-cdn.com/content/v1/6670add926f2a64cd00fb0e7/79c73550-1408-45d2-8d8f-ca17f8b5bc3c/trio.png",
+            "reference_input_sha256": "9c7b0ebf6ecd25dcde68aecc609e1d375244a190f6ba1d4b7484e714d30c2429"
+          }
+        ]
+      }
+    },
+    {
+      "id": "chiikawa_usagi",
+      "prototype": "乌萨奇（うさぎ）",
+      "game_name": "乌萨奇",
+      "source_title": "Chiikawa 官方乌萨奇单人角色图",
+      "source_page": "https://www.chiikawaofficial.com/characters/#usagi",
+      "reference_image": "https://images.squarespace-cdn.com/content/v1/6670add926f2a64cd00fb0e7/5e8cf75b-774f-49b6-9765-2c3bd74f0443/characters+USAGI+phonetic+and+name+copy.png?format=750w",
+      "reference_input_sha256": "2c7b9a9e1975e57c18b7c48a2dc9fdb8ad8654141976b17c24776a4c01bce374",
+      "assets": {
+        "base": "assets/generated/tideward/monsters/chiikawa-usagi.png",
+        "awakened": "assets/generated/tideward/monsters/chiikawa-usagi.png"
+      },
+      "imagegen_prompt": "Create an independent original game companion sprite for a cozy narrative RPG: a bouncy tiny custard-colored long-eared creature. First image is the publisher's character sheet crop for basic proportions and expression vocabulary. Second image establishes this reference is the yellow long-eared member alongside two companions. Draw ONLY our new one original creature with a distinct drawn face, curves and shading, never tracing or copying an existing illustration, stroke, prop or pose. Keep a recognizable big round head flowing into a much smaller tapering body of the same muted warm buttercream, exactly two small rounded upright ears very close together with blush pink cores, ears about 40% as high as the head-and-body portion. Give the near ear a subtle outward bend. Two round calm dark warm-brown eyes with very tiny ink glints, subtle rising curved eyebrows, soft blush pink cheeks with tiny asymmetric stipples, a little bright open smile with rounded lower lip. Two mitten-nub arms flush against the sides and two very short rounded feet at the bottom, no legs extending beneath the body. Body and face are one continuous simple silhouette. No clothes, collar, bow, fur tufts, teeth, whiskers, props or other creatures. Rich but restrained butter, pale pink and charcoal pastel-colored matte illustration with clean stepped edges, a few original soft warm shadow planes. Stay legible at 58 pixels tall. Face slightly left with both eyes and both ears visible.\nDELIVER TRUE TRANSPARENT RGBA production atlas on an evenly spaced 4-column by 3-row invisible grid, exactly 12 fully contained ORIGINAL drawings. One subject on every cell, consistent size, camera and grounded baseline, visible feet with generous transparent gutters. Pose assignments left to right. Row 1 eye-open normal, quick blink, near-foot short grounded hop-step, far-foot short grounded hop-step. Row 2 crouch and ears back, deeper anticipation with rounded fists drawn in, energetic lunge to screen left with short near foot forward, recoil. Row 3 lean back briefly, small crouch with fists hugging body and tall ears focused ahead, short grounded stomp and a minimal close oval of warm air, relax. Different motion silhouette in each cell, ear shape present in all 12 cells. No panels, ground plane, captions, accessories, outlines around tiles, watermark, shadows, or lighting background.",
+      "appearance": "浅黄的圆身和两只粉芯长耳沿用原形，短脚蓄力后接着向前一跃。",
+      "awakening_review": {
+        "name": "活力乌萨奇",
+        "checked": "2026-12-02",
+        "same_appearance": true,
+        "comparison_notes": "官方单人图与三人图一致，米黄色圆身、紧挨的粉芯长耳、粉腮和短手脚是主辨识特征。觉醒使用同一图集。",
+        "references": [
+          {
+            "description": "Chiikawa 官方乌萨奇单人角色图",
+            "source_page": "https://www.chiikawaofficial.com/characters/#usagi",
+            "reference_image": "https://images.squarespace-cdn.com/content/v1/6670add926f2a64cd00fb0e7/5e8cf75b-774f-49b6-9765-2c3bd74f0443/characters+USAGI+phonetic+and+name+copy.png?format=750w",
+            "reference_input_sha256": "2c7b9a9e1975e57c18b7c48a2dc9fdb8ad8654141976b17c24776a4c01bce374"
+          },
+          {
+            "description": "Chiikawa 官方三人图",
+            "source_page": "https://www.chiikawaofficial.com/characters",
+            "reference_image": "https://images.squarespace-cdn.com/content/v1/6670add926f2a64cd00fb0e7/79c73550-1408-45d2-8d8f-ca17f8b5bc3c/trio.png",
+            "reference_input_sha256": "9c7b0ebf6ecd25dcde68aecc609e1d375244a190f6ba1d4b7484e714d30c2429"
+          }
+        ],
+        "imagegen_prompt": "Create an independent original game companion sprite for a cozy narrative RPG: a bouncy tiny custard-colored long-eared creature. First image is the publisher's character sheet crop for basic proportions and expression vocabulary. Second image establishes this reference is the yellow long-eared member alongside two companions. Draw ONLY our new one original creature with a distinct drawn face, curves and shading, never tracing or copying an existing illustration, stroke, prop or pose. Keep a recognizable big round head flowing into a much smaller tapering body of the same muted warm buttercream, exactly two small rounded upright ears very close together with blush pink cores, ears about 40% as high as the head-and-body portion. Give the near ear a subtle outward bend. Two round calm dark warm-brown eyes with very tiny ink glints, subtle rising curved eyebrows, soft blush pink cheeks with tiny asymmetric stipples, a little bright open smile with rounded lower lip. Two mitten-nub arms flush against the sides and two very short rounded feet at the bottom, no legs extending beneath the body. Body and face are one continuous simple silhouette. No clothes, collar, bow, fur tufts, teeth, whiskers, props or other creatures. Rich but restrained butter, pale pink and charcoal pastel-colored matte illustration with clean stepped edges, a few original soft warm shadow planes. Stay legible at 58 pixels tall. Face slightly left with both eyes and both ears visible.\nDELIVER TRUE TRANSPARENT RGBA production atlas on an evenly spaced 4-column by 3-row invisible grid, exactly 12 fully contained ORIGINAL drawings. One subject on every cell, consistent size, camera and grounded baseline, visible feet with generous transparent gutters. Pose assignments left to right. Row 1 eye-open normal, quick blink, near-foot short grounded hop-step, far-foot short grounded hop-step. Row 2 crouch and ears back, deeper anticipation with rounded fists drawn in, energetic lunge to screen left with short near foot forward, recoil. Row 3 lean back briefly, small crouch with fists hugging body and tall ears focused ahead, short grounded stomp and a minimal close oval of warm air, relax. Different motion silhouette in each cell, ear shape present in all 12 cells. No panels, ground plane, captions, accessories, outlines around tiles, watermark, shadows, or lighting background.",
+        "generated_source_sha256": "d7bfef305edd68e95d5d11c5fd4845a722bd5fff9d136fb1a53385e39f39eec3",
+        "guide_images": [
+          {
+            "file": "usagi-fullbody.png",
+            "sha256": "b002d51ff169d5110504656fd44cc190c2c6bb3546cb6a2b7b6156a87fe7f753"
+          },
+          {
+            "file": "chiikawa-trio.png",
+            "sha256": "9c7b0ebf6ecd25dcde68aecc609e1d375244a190f6ba1d4b7484e714d30c2429"
+          }
+        ],
+        "atlas_trim": "4 列 3 行，112 × 88。裁切时清理不超过 5 像素的独立透明边缘散点，脚底锚点 y=75。"
+      }
+    }
+  ]
+}

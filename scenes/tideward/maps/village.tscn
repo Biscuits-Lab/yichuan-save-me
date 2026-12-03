@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/outdoor_village_edges_r07i/village-ground-no-fade.png" id="ground"]
 
-[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/lighting_repaint/joins/to_forest.png" id="join_to_forest"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/lighting_repaint/joins/to_forest-v2.png" id="join_to_forest"]
 
 [ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/lighting_repaint/joins/to_archive.png" id="join_to_archive"]
 
@@ -111,7 +111,7 @@ texture = SubResource("road_crop1")
 centered = false
 
 [node name="Road2" type="Sprite2D" parent="Roads"]
-position = Vector2(768, 0)
+position = Vector2(736, 0)
 texture = ExtResource("join_to_forest")
 centered = false
 
@@ -168,17 +168,9 @@ polygon = PackedVector2Array(339, 320, 420, 321, 397, 345, 353, 356, 339, 345)
 color = Color(0.25, 0.89, 0.44, 0.36)
 polygon = PackedVector2Array(345, 330, 365, 347, 351, 379, 333, 409, 332, 457, 308, 473, 291, 471, 297, 444, 291, 413, 289, 377, 314, 360, 334, 351)
 
-[node name="FarmTerraceUpper" type="Polygon2D" parent="Walkable"]
+[node name="FarmTerraces" type="Polygon2D" parent="Walkable"]
 color = Color(0.25, 0.89, 0.44, 0.36)
-polygon = PackedVector2Array(146, 366, 314, 366, 314, 398, 146, 398)
-
-[node name="FarmTerraceMiddle" type="Polygon2D" parent="Walkable"]
-color = Color(0.25, 0.89, 0.44, 0.36)
-polygon = PackedVector2Array(145, 402, 319, 402, 319, 434, 145, 434)
-
-[node name="FarmTerraceLower" type="Polygon2D" parent="Walkable"]
-color = Color(0.25, 0.89, 0.44, 0.36)
-polygon = PackedVector2Array(157, 439, 324, 439, 324, 473, 157, 473)
+polygon = PackedVector2Array(146, 366, 314, 366, 314, 402, 319, 402, 319, 439, 324, 439, 324, 473, 157, 473, 157, 439, 145, 439, 145, 402, 146, 402)
 
 [node name="Elements" type="Node2D" parent="."]
 y_sort_enabled = true

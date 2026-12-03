@@ -10,7 +10,7 @@ const Coop = preload("res://scripts/tideward_coop.gd")
 const Supplies = preload("res://scripts/tideward_supplies.gd")
 
 var game: Node
-var save_path := "res://.tools/tideward-test-%d.save" % Time.get_ticks_usec()
+var save_path := "user://tideward-test-%d-%d.save" % [OS.get_process_id(), Time.get_ticks_usec()]
 var capture_previews := false
 var checks := 0
 var failures := 0
@@ -47,6 +47,16 @@ func press(code: Key) -> void:
 	root.push_input(event)
 	event.pressed = false
 	root.push_input(event)
+	if code == KEY_6 and game != null and game.state == game.State.BATTLE_CLOSING:
+		advance()
+
+func use_bag_item(code: Key) -> void:
+	press(code)
+	if not check(game.state == game.State.ITEM_USE, "Selecting a bag item opens confirmation"):
+		return
+	game.activate("confirm_item")
+	if game.state == game.State.BAG:
+		press(KEY_ESCAPE)
 
 func click(point: Vector2) -> void:
 	var event := InputEventMouseButton.new()
@@ -76,7 +86,7 @@ func advance() -> void:
 		game._process(game.timer + 0.001)
 	check(false, "A battle turn must settle")
 
-func walk_to(goal: Vector2) -> void:
+func walk_to(goal: Vector2, travelling := false) -> void:
 	if game.dialogue.presenting():
 		press(KEY_BACKSPACE)
 	for i in range(220):
@@ -84,6 +94,11 @@ func walk_to(goal: Vector2) -> void:
 		if offset.length() < 0.15 or game.state != game.State.EXPLORE:
 			return
 		game.walk(offset.normalized(), minf(0.04, offset.length() / game.WALK_SPEED))
+		if travelling and game.state == game.State.ENCOUNTER:
+			advance()
+			if game.can_act() and game.can_flee():
+				press(KEY_6)
+				advance()
 	check(false, "The path is blocked going to " + str(goal))
 
 func navigate(waypoints: Array) -> void:
@@ -342,14 +357,14 @@ func reach_target(target: Vector2, id: String = "", allow_zone: String = "") -> 
 				cell = previous[cell]
 			steps.reverse()
 			for step in steps:
-				walk_to(Vector2(step))
+				walk_to(Vector2(step), allow_zone.is_empty())
 			if id.is_empty():
 				return check(game.player.distance_to(target) <= 4.0 or (not allow_zone.is_empty() and game.state == game.State.ENCOUNTER), "Walk to the test point " + str(target))
 			return check(game.interaction() == id, "The playable route reaches " + id)
 		for direction in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
 			var next: Vector2i = cell + direction * 4
 			var point := Vector2(next)
-			var zone := World.encounter_zone(location, point) if room.is_empty() else ""
+			var zone := Data.encounter_zone(point) if location == "office" and room.is_empty() else ""
 			if not previous.has(next) and game.field_segment_clear(layout, Vector2(cell), point) and zone in ["", allow_zone, initial_zone]:
 				previous[next] = cell
 				frontier.append(next)
@@ -395,18 +410,25 @@ func test_items_and_briefing() -> void:
 	check(game.location == "village" and game.note.contains("菈雅"), "The forest exit directs a new player to the briefing")
 	if not use_site(Rooms.STORE) or not use_site("merchant"):
 		return
-	check(game.room_id == Rooms.STORE and game.state == game.State.SHOP, "The shopkeeper opens the price board at the indoor counter")
+	check(game.room_id == Rooms.STORE and game.dialogue.active, "The shopkeeper starts the counter interaction")
+	game._process(0.95)
 	await snap("16-village-shop")
+	press(KEY_T)
+	check(game.state == game.State.SHOP, "The trade choice opens the goods shelf")
 	var cash: int = game.coins
 	press(KEY_5)
 	check(game.coins == cash and game.bag.rank == 0, "An unaffordable scroll does not consume coins")
 	press(KEY_1)
+	check(game.coins == cash and game.state == game.State.TRADE_CONFIRM, "Selecting goods leaves the balance unchanged until confirmation")
+	game.activate("confirm_trade")
 	check(game.coins == cash - Data.ITEMS.ball.price and game.bag.ball == Data.PROBE_SUPPLY + 1, "A purchase collects the right price and gives one item")
 	press(KEY_PAGEDOWN)
 	check(game.item_page == 1 and game.item_rows() == Data.FOOD_ITEMS, "Page Down opens the food shelf")
 	await snap("34-food-shop")
 	press(KEY_1)
+	game.activate("confirm_trade")
 	check(game.coins == cash - Data.ITEMS.ball.price - Data.ITEMS.meal.price and game.bag.meal == 2, "The food shelf purchases one meal at its listed price")
+	press(KEY_ESCAPE)
 	press(KEY_ESCAPE)
 	if not use_site(Rooms.EXIT) or not use_site(Rooms.INN) or not use_site("inn"):
 		return
@@ -422,7 +444,13 @@ func test_items_and_briefing() -> void:
 	check(game.state == game.State.BAG, "Keypad zero opens the field bag")
 	await snap("18-field-bag")
 	press(KEY_4)
-	check(game.active_member().level == 4 and game.bag.level == 0 and Save.read(save_path).party[0].level == 4, "The level scroll advances the leader and checkpoints")
+	press(KEY_ESCAPE)
+	var previous := Save.read(save_path)
+	check(game.state == game.State.BAG and game.bag.level == 1 and not previous.is_empty() and previous.bag.level == 1 and previous.party[previous.lead].level == 3, "Canceling the scroll keeps the item and the saved level")
+	use_bag_item(KEY_4)
+	var saved := Save.read(save_path)
+	check(game.active_member().level == 4 and game.bag.level == 0 and not saved.is_empty() and saved.party[saved.lead].level == 4 and saved.bag.level == 0, "The level scroll advances the leader and checkpoints both changes")
+	check(game.state == game.State.EXPLORE and saved.get("chapter") == World.Chapter.FOREST, "Leaving the bag resumes exploration with the forest route unlocked")
 
 func fight_story(preview: String, boost: bool = false) -> void:
 	advance()
@@ -442,7 +470,7 @@ func fight_story(preview: String, boost: bool = false) -> void:
 		check(game.state == game.State.BAG and game.bag_in_battle, "The bag shows combat consumables")
 		if preview.begins_with("20"):
 			await snap("21-battle-bag")
-		press(KEY_2)
+		use_bag_item(KEY_2)
 		advance()
 		check(game.bag.boost == count - 1 and game.turn == turn + 1 and game.attack_damage(0) == damage + Data.BOOST_POWER, "A boost consumes one turn and increases the attack preview")
 	var boosted_attacks := 0
@@ -493,7 +521,7 @@ func test_campaign() -> void:
 	if not check(game.chapter == World.Chapter.OASIS and game.bag.level == 1, "Winning against Niulai unlocks the desert and awards a scroll"):
 		return
 	press(KEY_I)
-	press(KEY_4)
+	use_bag_item(KEY_4)
 	if not walk_through("to_desert"):
 		return
 	if capture_previews:
@@ -517,7 +545,7 @@ func test_campaign() -> void:
 	var leader: Dictionary = game.active_member()
 	var before := Data.damage(leader, Data.member("ember", 4), 0)
 	press(KEY_I)
-	press(KEY_5)
+	use_bag_item(KEY_5)
 	check(leader.rank == 1 and game.bag.rank == 0 and Data.damage(leader, Data.member("ember", 4), 0) == before + 2, "The enhancement scroll permanently adds two base damage")
 	if not use_site("to_coast"):
 		return
@@ -532,7 +560,7 @@ func test_campaign() -> void:
 	if not check(game.chapter == World.Chapter.MINE and game.bag.level == 1, "The lighthouse battle advances the story"):
 		return
 	press(KEY_I)
-	press(KEY_4)
+	use_bag_item(KEY_4)
 	if not use_site("to_mine"):
 		return
 	await snap("26-mine")
@@ -562,13 +590,7 @@ func test_campaign() -> void:
 	press(KEY_ESCAPE)
 	if not use_site("to_forest"):
 		return
-	var arrival: Dictionary = World.GATES.to_village_west
-	walk_to(Vector2(arrival.core_edge.x + 34, game.player.y))
-	var meadow_route := [
-		Vector2(154, 278), Vector2(235, 257), Vector2(322, 240), Vector2(418, 240),
-		Vector2(457, 260), Vector2(490, 316), Vector2(489, 371), Vector2(489, 427),
-	]
-	if not seek_wild_partner("milk_hen", meadow_route + [Vector2(614, 433)]):
+	if not seek_wild_partner("milk_hen"):
 		return
 	advance()
 	await snap("29-milk-hen-encounter")
@@ -583,21 +605,17 @@ func test_campaign() -> void:
 	check(first_deadline >= first_capture + Coop.LAY_INTERVAL and first_deadline <= Coop.now() + Coop.LAY_INTERVAL, "The first hen starts a fixed laying interval")
 	var members: int = game.party.size()
 	var carried: Array = game.carried.duplicate()
-	if not seek_wild_partner(Coop.HEN, []):
+	if not seek_wild_partner(Coop.HEN):
 		return
 	game.enemy.hp = 1
 	press(KEY_3)
 	advance()
-	if not check(game.coop.hens == 2 and game.bag.ball == balls - 2 and game.party.size() == members and game.carried == carried, "A second wild Milk Hen can be captured and waits in the coop without duplicating the party"):
+	var captured: Dictionary = game.party.back()
+	if carried.size() < Data.CARRY_LIMIT:
+		carried.append(Data.member_key(captured))
+	if not check(game.coop.hens == 2 and game.bag.ball == balls - 2 and game.party.size() == members + 1 and game.carried == carried and captured.id == Coop.HEN and Data.member_key(captured) != Coop.HEN, "The second captured Milk Hen joins the roster as a separate individual"):
 		return
 	check(Save.read(save_path).coop.hens == 2 and game.coop.ready_at[0] == first_deadline and game.coop.ready_at[1] == 0, "Repeated captures save without resetting the active nest or starting a locked one")
-	meadow_route.reverse()
-	for step in meadow_route:
-		walk_to(step)
-		if game.state in [game.State.ENCOUNTER, game.State.BATTLE]:
-			advance()
-			press(KEY_6)
-			walk_to(step)
 	if not use_site("to_village_west"):
 		return
 	await test_nesting()
@@ -748,6 +766,7 @@ func test_nesting() -> void:
 	press(KEY_3)
 	check(game.coop.hens == 5 and game.bag.ball == balls and game.can_act(), "A full coop blocks another Milk Hen capture without spending a ball")
 	press(KEY_6)
+	advance()
 	game.begin_battle("moss", 3)
 	advance()
 	for move in range(2):
@@ -759,6 +778,7 @@ func test_nesting() -> void:
 			await snap("33-milk-hen-attack")
 		advance()
 	press(KEY_6)
+	advance()
 
 func test_egg_fusion(id: String) -> void:
 	var sample := RandomNumberGenerator.new()
@@ -828,7 +848,7 @@ func test_food() -> void:
 	press(KEY_I)
 	press(KEY_PAGEDOWN)
 	check(game.item_rows() == Data.FOOD_ITEMS, "The field bag can open its food section")
-	press(KEY_1)
+	use_bag_item(KEY_1)
 	check(leader.hp == 4 + Data.MEAL_RECOVERY and second.hp == Data.max_hp(second) and game.bag.meal == 1, "A meal heals the whole party up to each member's cap")
 	check(Save.read(save_path).bag.meal == 1 and game.food_frame() == 0, "The meal saves the new stock and begins the eating animation")
 	game._process(0.7)
@@ -841,7 +861,7 @@ func test_food() -> void:
 	var hp: int = leader.hp
 	press(KEY_I)
 	check(game.item_rows() == Data.BATTLE_ITEMS, "The battle bag offers soda and healing, with the meal in the field bag")
-	press(KEY_3)
+	use_bag_item(KEY_3)
 	check(leader.hp == hp + Data.SODA_RECOVERY and game.bag.soda == 0 and game.food_frame() == 4, "Drinking soda heals the leader, spends one item and animates")
 	game._process(0.57)
 	await snap("36-drinking")
@@ -851,32 +871,36 @@ func test_food() -> void:
 	advance()
 	check(game.boosts.get(leader.id, 0) == 0, "The attack consumes the soda bonus")
 	press(KEY_6)
+	advance()
 	check(Save.read(save_path).bag.soda == 0, "The battle checkpoint records used drinks")
 
-func seek_wild_partner(id: String, route: Array) -> bool:
-	navigate(route)
-	var point: Vector2 = game.player
-	var habitat: String = game.location
-	if not check(World.encounter_zone(habitat, point) == habitat, "The route leads to a walkable habitat for " + id):
+func seek_wild_partner(id: String) -> bool:
+	if not meet_visible_patrol(game.location, id):
 		return false
-	game.rng.seed = 641
-	for _attempt in range(150):
-		if game.state in [game.State.ENCOUNTER, game.State.BATTLE]:
-			advance()
-			if game.enemy.id == id:
-				return true
-			press(KEY_6)
-		game.player = point
+	advance()
+	return check(game.enemy.get("id") == id, "The species seen in the field enters battle")
+
+func meet_visible_patrol(habitat: String, species: String) -> bool:
+	# Wait at a safe landmark and approach the actual visible individual wherever it appears.
+	for _cycle in range(600):
+		game.player = World.waypoint_arrival(game.location)
 		game.reset_trail()
-		game.zone = habitat
-		game.distance_to_encounter = 1.0
-		game.walk(Vector2.RIGHT, 0.025)
-	return check(false, "Repeated walking in the habitat can eventually encounter " + id)
+		game.walk(Vector2.ZERO, 0.05, 3.0)
+		game.walk(Vector2.ZERO, 0.05, 0.7)
+		for animal: Dictionary in game.wildlife.visible:
+			if animal.zone != habitat or animal.id != species:
+				continue
+			game.player = animal.point
+			game.reset_trail()
+			game.walk(Vector2.ZERO, 0.01)
+			return check(game.state == game.State.ENCOUNTER, "The visible " + species + " opens its encounter")
+		game.walk(Vector2.ZERO, 0.05, game.Wildlife.LIFETIME.y + game.Wildlife.RESPAWN.y + 1.0)
+	return check(false, "Timed patrol replacements can produce " + species + " in " + habitat)
 
 func test_milk_mouse() -> void:
 	if not use_site("to_desert") or not reach_site("to_coast"):
 		return
-	if not seek_wild_partner("milk_mouse", [Vector2(683, 260), Vector2(678, 285), Vector2(568, 290)]):
+	if not seek_wild_partner("milk_mouse"):
 		return
 	advance()
 	await snap("37-milk-mouse")
@@ -887,10 +911,9 @@ func test_milk_mouse() -> void:
 	check(game.member_index("milk_mouse") >= 0 and game.bag.ball == count - 1 and "milk_mouse" in Save.read(save_path).seen, "Milk Mouse joins the team and catalog when captured")
 
 func test_skate_cat() -> void:
-	walk_to(Vector2(game.player.x, 264))
 	if not use_site("to_coast"):
 		return
-	if not seek_wild_partner("skate_cat", [Vector2(160, 286), Vector2(178, 306), Vector2(180, 330), Vector2(220, 344), Vector2(181, 360)]):
+	if not seek_wild_partner("skate_cat"):
 		return
 	advance()
 	await snap("40-skate-cat")
@@ -914,15 +937,9 @@ func test_skate_cat() -> void:
 
 func test_maodie() -> void:
 	game.set_process(false)
-	for point in [Vector2(180, 330), Vector2(178, 292)]:
-		walk_to(point)
-		if game.state in [game.State.ENCOUNTER, game.State.BATTLE]:
-			advance()
-			press(KEY_6)
-			walk_to(point)
 	if not use_site("to_mine"):
 		return
-	if not seek_wild_partner("maodie", [Vector2(415, 289), Vector2(459, 292), Vector2(467, 321), Vector2(631, 332)]):
+	if not seek_wild_partner("maodie"):
 		return
 	advance()
 	await snap("42-maodie")
@@ -957,6 +974,7 @@ func test_partner_attacks(opponent: String, level: int, preview: String) -> void
 			await snap(preview)
 		advance()
 	press(KEY_6)
+	advance()
 
 func test_sidestep() -> void:
 	var hp: int = game.active_member().hp
@@ -976,23 +994,16 @@ func test_sidestep() -> void:
 	check(game.can_act() and not game.can_sidestep(), "Sidestep is limited to once per battle")
 
 func test_new_pets() -> bool:
-	var floors := {"planning": Vector2(268, 160), "render": Vector2(567, 158), "qa": Vector2(470, 375)}
 	for zone in Data.ZONES:
 		var pool: Array = Data.ZONES[zone].pets
-		var remaining := pool.filter(func(id: String) -> bool: return game.member_index(id) < 0).size()
 		game.apply_supplies()
-		for i in range(remaining):
-			game.player = floors[zone]
-			game.reset_trail()
-			# Start inside the zone just before the next encounter step.
-			game.zone = zone
-			game.distance_to_encounter = 1.0
-			game.walk(Vector2.RIGHT, 0.04)
-			advance()
-			if not check(game.state == game.State.BATTLE and game.enemy.id in pool, "Walking in %s uses its encounter pool" % zone):
+		for id: String in pool:
+			if game.member_index(id) >= 0:
+				continue
+			if not meet_visible_patrol(zone, id):
 				return false
-			var id: String = game.enemy.id
-			if not check(game.member_index(id) < 0, "Unowned pets are prioritized"):
+			advance()
+			if not check(game.state == game.State.BATTLE and game.enemy.id == id, "The selected %s patrol uses its displayed species" % zone):
 				return false
 			game.enemy.hp = 1
 			press(KEY_3)
@@ -1009,7 +1020,6 @@ func isolate_save(node: Node) -> void:
 
 func run() -> void:
 	capture_previews = DisplayServer.get_name() != "headless"
-	DirAccess.make_dir_recursive_absolute("res://.tools")
 	if capture_previews:
 		DirAccess.make_dir_recursive_absolute("res://output/previews")
 	node_added.connect(isolate_save)
@@ -1035,6 +1045,7 @@ func run() -> void:
 	check(game.state == game.State.STARTER, "A new work order starts on Rhode's starter selection")
 	await snap("01-starters")
 	press(KEY_1)
+	game.wildlife.rng.seed = 508
 	check(game.active_member().id == "moss" and not Save.read(save_path).is_empty(), "A starter creates a valid independent save")
 	var movement := InputEventKey.new()
 	movement.physical_keycode = KEY_D
@@ -1069,8 +1080,8 @@ func run() -> void:
 	reach_site("ruoyu")
 	press(KEY_E)
 	check(game.note_speaker == "ruoyu" and not game.qa_passed, "Ruoyu requires a second companion before signing off")
-	reach_target(Vector2(302, 438), "", "qa")
-	check(game.state == game.State.ENCOUNTER and game.enemy.is_empty(), "Walking in the playtest zone first triggers a hidden encounter event")
+	meet_visible_patrol("qa", "tide")
+	check(game.state == game.State.ENCOUNTER and game.enemy.is_empty(), "A visible playtest partner starts the field encounter")
 	advance()
 	if not check(game.state == game.State.BATTLE and game.enemy.id == "tide", "Walking around the playtest lab triggers a coolant-newt encounter"):
 		finish()
@@ -1130,7 +1141,9 @@ func run() -> void:
 			break
 		var member: Dictionary = game.active_member()
 		var can_finish: bool = Data.damage(member, game.enemy, 1) >= game.enemy.hp
-		press(KEY_4 if game.bag.supply > 0 and member.hp <= 10 and not can_finish else KEY_2)
+		var try_potion: bool = game.bag.supply == Data.KIT_SUPPLY and member.hp < Data.max_hp(member)
+		var low_hp: bool = game.bag.supply > 0 and member.hp <= 10 and not can_finish
+		press(KEY_4 if try_potion or low_hp else KEY_2)
 		advance()
 	check(game.state == game.State.EXPLORE and game.released and game.bag.supply < Data.KIT_SUPPLY, "Two review wins approve the build and the supply potion is usable")
 	await snap("08-approved")
@@ -1163,6 +1176,7 @@ func run() -> void:
 	await snap("12-pets-battle")
 	advance()
 	press(KEY_6)
+	advance()
 	press(KEY_TAB)
 	press(KEY_3)
 	check(game.active_member().id == "naiwa", "Naiwa can lead from the catalog")
@@ -1179,6 +1193,7 @@ func run() -> void:
 	check(game.sidestep == game.Sidestep.SPENT, "The attack after Sidestep consumes the counter bonus")
 	advance()
 	press(KEY_6)
+	advance()
 	press(KEY_TAB)
 	game.focus_catalog("doubao")
 	press(KEY_4)
@@ -1203,6 +1218,7 @@ func run() -> void:
 	await snap("14-naiwa-doubao")
 	advance()
 	press(KEY_6)
+	advance()
 	press(KEY_F5)
 	var saved: Dictionary = Save.read(save_path)
 	check(saved.get("released") == true, "The approved build persists to the saved work order")

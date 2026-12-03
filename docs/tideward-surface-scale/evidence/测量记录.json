@@ -1,0 +1,1085 @@
+{
+  "captureVersion": "0.13.3-preview.1",
+  "worldSample": [
+    128,
+    56
+  ],
+  "playerHeight": {
+    "field": 32,
+    "room": 37.12
+  },
+  "areas": {
+    "general_store": [
+      {
+        "label": "室内地板",
+        "material": "橡木板",
+        "area": "general_store",
+        "frame": "general_store-floor",
+        "position": [
+          335,
+          306
+        ]
+      },
+      {
+        "label": "门外地面",
+        "material": "铺石街面",
+        "area": "general_store",
+        "frame": "general_store-door",
+        "position": [
+          203,
+          475
+        ]
+      }
+    ],
+    "village": [
+      {
+        "label": "实际室外地图",
+        "material": "村庄铺石广场",
+        "area": "village",
+        "frame": "general_store-outside",
+        "position": [
+          450,
+          222
+        ]
+      },
+      {
+        "label": "实际室外地图",
+        "material": "村庄铺石广场",
+        "area": "village",
+        "frame": "inn_room-outside",
+        "position": [
+          179,
+          223
+        ]
+      },
+      {
+        "label": "实景地面",
+        "material": "村口铺石",
+        "area": "village",
+        "frame": "village-field",
+        "position": [
+          307,
+          244
+        ]
+      }
+    ],
+    "inn_room": [
+      {
+        "label": "室内地板",
+        "material": "旧木板",
+        "area": "inn_room",
+        "frame": "inn_room-floor",
+        "position": [
+          335,
+          311
+        ]
+      },
+      {
+        "label": "门外地面",
+        "material": "铺石街面",
+        "area": "inn_room",
+        "frame": "inn_room-door",
+        "position": [
+          225,
+          476
+        ]
+      }
+    ],
+    "archive_hall": [
+      {
+        "label": "室内地板",
+        "material": "青灰石板",
+        "area": "archive_hall",
+        "frame": "archive_hall-floor",
+        "position": [
+          272,
+          278
+        ]
+      },
+      {
+        "label": "门外地面",
+        "material": "石砌前庭",
+        "area": "archive_hall",
+        "frame": "archive_hall-door",
+        "position": [
+          215,
+          473
+        ]
+      }
+    ],
+    "archive": [
+      {
+        "label": "实际室外地图",
+        "material": "档案广场",
+        "area": "archive",
+        "frame": "archive_hall-outside",
+        "position": [
+          163,
+          238
+        ]
+      },
+      {
+        "label": "实际室外地图",
+        "material": "档案广场",
+        "area": "archive",
+        "frame": "chart_store-outside",
+        "position": [
+          463,
+          236
+        ]
+      },
+      {
+        "label": "实景地面",
+        "material": "版本档案馆铺石",
+        "area": "archive",
+        "frame": "archive-field",
+        "position": [
+          310,
+          238
+        ]
+      }
+    ],
+    "chart_store": [
+      {
+        "label": "室内地板",
+        "material": "浅石砖",
+        "area": "chart_store",
+        "frame": "chart_store-floor",
+        "position": [
+          316,
+          273
+        ]
+      },
+      {
+        "label": "门外地面",
+        "material": "门前石路",
+        "area": "chart_store",
+        "frame": "chart_store-door",
+        "position": [
+          321,
+          481
+        ]
+      }
+    ],
+    "forest_hut": [
+      {
+        "label": "室内地板",
+        "material": "松木板",
+        "area": "forest_hut",
+        "frame": "forest_hut-floor",
+        "position": [
+          330,
+          284
+        ]
+      },
+      {
+        "label": "门外地面",
+        "material": "林地小径",
+        "area": "forest_hut",
+        "frame": "forest_hut-door",
+        "position": [
+          321,
+          479
+        ]
+      }
+    ],
+    "forest": [
+      {
+        "label": "实际室外地图",
+        "material": "林间路与草边",
+        "area": "forest",
+        "frame": "forest_hut-outside",
+        "position": [
+          569,
+          223
+        ]
+      }
+    ],
+    "relay_room": [
+      {
+        "label": "室内地板",
+        "material": "深色木板",
+        "area": "relay_room",
+        "frame": "relay_room-floor",
+        "position": [
+          332,
+          288
+        ]
+      },
+      {
+        "label": "门外地面",
+        "material": "苔石小径",
+        "area": "relay_room",
+        "frame": "relay_room-door",
+        "position": [
+          320,
+          480
+        ]
+      }
+    ],
+    "relay": [
+      {
+        "label": "实际室外地图",
+        "material": "巡线站石场",
+        "area": "relay",
+        "frame": "relay_room-outside",
+        "position": [
+          333,
+          229
+        ]
+      },
+      {
+        "label": "实景地面",
+        "material": "雾杉巡线站苔石场地",
+        "area": "relay",
+        "frame": "relay-field",
+        "position": [
+          324,
+          251
+        ]
+      }
+    ],
+    "desert_tent": [
+      {
+        "label": "室内地板",
+        "material": "编席",
+        "area": "desert_tent",
+        "frame": "desert_tent-floor",
+        "position": [
+          322,
+          322
+        ]
+      },
+      {
+        "label": "门外地面",
+        "material": "门外沙地与脚印",
+        "area": "desert_tent",
+        "frame": "desert_tent-door",
+        "position": [
+          309,
+          474
+        ]
+      }
+    ],
+    "desert": [
+      {
+        "label": "实际室外地图",
+        "material": "沙海道旁",
+        "area": "desert",
+        "frame": "desert_tent-outside",
+        "position": [
+          569,
+          143
+        ]
+      }
+    ],
+    "lighthouse_room": [
+      {
+        "label": "室内地板",
+        "material": "盐蚀灰石",
+        "area": "lighthouse_room",
+        "frame": "lighthouse_room-floor",
+        "position": [
+          311,
+          251
+        ]
+      },
+      {
+        "label": "门外地面",
+        "material": "海港铺石",
+        "area": "lighthouse_room",
+        "frame": "lighthouse_room-door",
+        "position": [
+          243,
+          488
+        ]
+      }
+    ],
+    "coast": [
+      {
+        "label": "实际室外地图",
+        "material": "海湾沙岸与潮水",
+        "area": "coast",
+        "frame": "lighthouse_room-outside",
+        "position": [
+          583,
+          153
+        ]
+      }
+    ],
+    "mine_watch": [
+      {
+        "label": "室内地板",
+        "material": "深色岩板",
+        "area": "mine_watch",
+        "frame": "mine_watch-floor",
+        "position": [
+          328,
+          278
+        ]
+      },
+      {
+        "label": "门外地面",
+        "material": "矿道碎石",
+        "area": "mine_watch",
+        "frame": "mine_watch-door",
+        "position": [
+          316,
+          487
+        ]
+      }
+    ],
+    "mine": [
+      {
+        "label": "实际室外地图",
+        "material": "矿洞土路",
+        "area": "mine",
+        "frame": "mine_watch-outside",
+        "position": [
+          66,
+          259
+        ]
+      }
+    ],
+    "office": [
+      {
+        "label": "实景地面",
+        "material": "工位灰砖",
+        "area": "office",
+        "frame": "office-field",
+        "position": [
+          49,
+          145
+        ]
+      }
+    ],
+    "press": [
+      {
+        "label": "实景地面",
+        "material": "工场石板",
+        "area": "press",
+        "frame": "press-field",
+        "position": [
+          325,
+          251
+        ]
+      }
+    ],
+    "inner_archive": [
+      {
+        "label": "实景地面",
+        "material": "档案台基",
+        "area": "inner_archive",
+        "frame": "inner_archive-field",
+        "position": [
+          312,
+          259
+        ]
+      }
+    ],
+    "inner_press": [
+      {
+        "label": "实景地面",
+        "material": "临水石台",
+        "area": "inner_press",
+        "frame": "inner_press-field",
+        "position": [
+          313,
+          267
+        ]
+      }
+    ],
+    "inner_relay": [
+      {
+        "label": "实景地面",
+        "material": "雨地碎砾",
+        "area": "inner_relay",
+        "frame": "inner_relay-field",
+        "position": [
+          324,
+          260
+        ]
+      }
+    ]
+  },
+  "frames": {
+    "archive-field": {
+      "camera": [
+        34.0,
+        78.125,
+        700.0,
+        393.75
+      ],
+      "hero": [
+        384.0,
+        275.0
+      ],
+      "sourcePackIdentical": true,
+      "sourceRgbSha256": "2fb84378833cc60ddbebf9013af3b6aaae5941401acd36bede05f219150905de"
+    },
+    "archive_hall-door": {
+      "camera": [
+        32.0,
+        160.0,
+        704.0,
+        396.0
+      ],
+      "hero": [
+        384.0,
+        451.0
+      ],
+      "sourcePackIdentical": true,
+      "sourceRgbSha256": "de0fbf26fe91c739daa628cf01b1e6bc175a7a7107b131a695d023f07b0ab113"
+    },
+    "archive_hall-floor": {
+      "camera": [
+        46.0,
+        105.0,
+        704.0,
+        396.0
+      ],
+      "hero": [
+        398.0,
+        303.0
+      ],
+      "sourcePackIdentical": true,
+      "sourceRgbSha256": "4f9fd210d113e067422fac740a6d7e8a0a1ab2d1e753499c37052ed65ef2566c"
+    },
+    "archive_hall-outside": {
+      "camera": [
+        0.0,
+        19.125,
+        700.0,
+        393.75
+      ],
+      "hero": [
+        197.0,
+        216.0
+      ],
+      "sourcePackIdentical": true,
+      "sourceRgbSha256": "de471cb299e62e7c934855b389303753ea0c6f59f7855d7d1be7a15f626b4185"
+    },
+    "chart_store-door": {
+      "camera": [
+        32.0,
+        156.0,
+        704.0,
+        396.0
+      ],
+      "hero": [
+        384.0,
+        456.0
+      ],
+      "sourcePackIdentical": true,
+      "sourceRgbSha256": "712ab5f04bab8ef09c0cd9d2566067b42d2a658b3e45f973b8137c97bd10a189"
+    },
+    "chart_store-floor": {
+      "camera": [
+        45.0,
+        107.0,
+        704.0,
+        396.0
+      ],
+      "hero": [
+        397.0,
+        305.0
+      ],
+      "sourcePackIdentical": true,
+      "sourceRgbSha256": "bab91d51c185ad47000918e644327f5899138dfb79261168473c4fc9f31d7f3e"
+    },
+    "chart_store-outside": {
+      "camera": [
+        68.0,
+        23.125,
+        700.0,
+        393.75
+      ],
+      "hero": [
+        543.0,
+        220.0
+      ],
+      "sourcePackIdentical": true,
+      "sourceRgbSha256": "a7c351eaf8cbad7d3061f81f3e0b937e47a366a86fd7e7dbafd2749d29581fb7"
+    },
+    "coast-field": {
+      "camera": [
+        103.0,
+        89.125,
+        700.0,
+        393.75
+      ],
+      "hero": [
+        453.0,
+        286.0
+      ],
+      "sourcePackIdentical": true,
+      "sourceRgbSha256": "354a87785aa6de40f0e6321264f9d605c3521eb54b344c720773a9a76d59c483"
+    },
+    "desert-field": {
+      "camera": [
+        46.0,
+        56.125,
+        700.0,
+        393.75
+      ],
+      "hero": [
+        396.0,
+        253.0
+      ],
+      "sourcePackIdentical": true,
+      "sourceRgbSha256": "9a4bef6a21eae4fe9f2646a030b7eb9053ce4594e069257dbb9cde313720beee"
+    },
+    "desert_tent-door": {
+      "camera": [
+        32.0,
+        138.0,
+        704.0,
+        396.0
+      ],
+      "hero": [
+        384.0,
+        456.0
+      ],
+      "sourcePackIdentical": true,
+      "sourceRgbSha256": "e9a32c0ec1f5754e0a6032aac125d40123b6cf176f4d13244393ffcdd5d3b96b"
+    },
+    "desert_tent-floor": {
+      "camera": [
+        30.0,
+        138.0,
+        704.0,
+        396.0
+      ],
+      "hero": [
+        382.0,
+        344.0
+      ],
+      "sourcePackIdentical": true,
+      "sourceRgbSha256": "8a10700b42a4098636f22b4c81e257a4ca8cd79818b6bcabf2d9ee6af199c4a4"
+    },
+    "desert_tent-outside": {
+      "camera": [
+        296.0,
+        0.0,
+        700.0,
+        393.75
+      ],
+      "hero": [
+        646.0,
+        130.0
+      ],
+      "sourcePackIdentical": true,
+      "sourceRgbSha256": "6bb06d6ee4e0129bb16a1185039631384a6ff3b2847d37775f63c827bcc1b0a2"
+    },
+    "forest-field": {
+      "camera": [
+        7.0,
+        91.125,
+        700.0,
+        393.75
+      ],
+      "hero": [
+        357.0,
+        288.0
+      ],
+      "sourcePackIdentical": true,
+      "sourceRgbSha256": "32359f3ca07779ec57eadf5fb272c33207f5acfe052633085adf52a457c19502"
+    },
+    "forest_hut-door": {
+      "camera": [
+        32.0,
+        152.0,
+        704.0,
+        396.0
+      ],
+      "hero": [
+        384.0,
+        456.0
+      ],
+      "sourcePackIdentical": true,
+      "sourceRgbSha256": "48a50c9af8d3d6cc247f4f0470622cfe12384a2a124f471deb290de1b82f6bca"
+    },
+    "forest_hut-floor": {
+      "camera": [
+        33.0,
+        112.0,
+        704.0,
+        396.0
+      ],
+      "hero": [
+        385.0,
+        310.0
+      ],
+      "sourcePackIdentical": true,
+      "sourceRgbSha256": "88172a3780228a2d9fe90f07d36129a2dfb2a0c87b8c1d4c1e08da81f7b8358f"
+    },
+    "forest_hut-outside": {
+      "camera": [
+        315.0,
+        6.125,
+        700.0,
+        393.75
+      ],
+      "hero": [
+        665.0,
+        203.0
+      ],
+      "sourcePackIdentical": true,
+      "sourceRgbSha256": "3d1787c75e7f510c6ad1f478d26cf0b6d1243b39cc13fc985a3a058b9ae3d8e0"
+    },
+    "general_store-door": {
+      "camera": [
+        32.0,
+        148.0,
+        704.0,
+        396.0
+      ],
+      "hero": [
+        384.0,
+        456.0
+      ],
+      "sourcePackIdentical": true,
+      "sourceRgbSha256": "4039670c33981ee74812bf8b0a74964168bae73242fb28c2f01119a4bd8047bd"
+    },
+    "general_store-floor": {
+      "camera": [
+        34.0,
+        132.0,
+        704.0,
+        396.0
+      ],
+      "hero": [
+        386.0,
+        330.0
+      ],
+      "sourcePackIdentical": true,
+      "sourceRgbSha256": "a861d3fa83ef6d9669fde4af00319cc13c79d11f0dd4883e695d1be6db3ae241"
+    },
+    "general_store-outside": {
+      "camera": [
+        205.0,
+        35.125,
+        700.0,
+        393.75
+      ],
+      "hero": [
+        555.0,
+        232.0
+      ],
+      "sourcePackIdentical": true,
+      "sourceRgbSha256": "eb8e858ffc4146dfbf8e028a112453e73d9f0be20333b9f761208e221a1e7af6"
+    },
+    "inn_room-door": {
+      "camera": [
+        32.0,
+        164.0,
+        704.0,
+        396.0
+      ],
+      "hero": [
+        384.0,
+        456.0
+      ],
+      "sourcePackIdentical": true,
+      "sourceRgbSha256": "e64b4bc2d70fe907e9625267f482562411d908f0b5b32077b9e92f51b88ce5a0"
+    },
+    "inn_room-floor": {
+      "camera": [
+        30.0,
+        112.0,
+        704.0,
+        396.0
+      ],
+      "hero": [
+        382.0,
+        310.0
+      ],
+      "sourcePackIdentical": true,
+      "sourceRgbSha256": "0a402104e2dc6c1b8282f3ba0b9a48eab507bb72e45abb350afd2fcc66a547c7"
+    },
+    "inn_room-outside": {
+      "camera": [
+        0.0,
+        21.125,
+        700.0,
+        393.75
+      ],
+      "hero": [
+        198.0,
+        218.0
+      ],
+      "sourcePackIdentical": true,
+      "sourceRgbSha256": "b9a3a554f056ddb339b33bf30f4db94a1bd732e3a02388d59895c9785d0ba3d0"
+    },
+    "inner_archive-field": {
+      "camera": [
+        2.0,
+        61.125,
+        700.0,
+        393.75
+      ],
+      "hero": [
+        352.0,
+        258.0
+      ],
+      "sourcePackIdentical": true,
+      "sourceRgbSha256": "9687de1e299be268e52f6a6ad19bf033b9c375f63b34291287867b2d835c4b09"
+    },
+    "inner_press-field": {
+      "camera": [
+        2.0,
+        77.125,
+        700.0,
+        393.75
+      ],
+      "hero": [
+        352.0,
+        274.0
+      ],
+      "sourcePackIdentical": true,
+      "sourceRgbSha256": "1fc883bfada6f667f1579c69085c80362bb25513b6ae5bb2c4a430a7e8ea6418"
+    },
+    "inner_relay-field": {
+      "camera": [
+        2.0,
+        65.125,
+        700.0,
+        393.75
+      ],
+      "hero": [
+        352.0,
+        262.0
+      ],
+      "sourcePackIdentical": true,
+      "sourceRgbSha256": "484b2efc08138c0ea941c2eb59943cfa86f2416d02e07d2e12131df4f525b208"
+    },
+    "lighthouse_room-door": {
+      "camera": [
+        28.0,
+        164.0,
+        704.0,
+        396.0
+      ],
+      "hero": [
+        380.0,
+        456.0
+      ],
+      "sourcePackIdentical": true,
+      "sourceRgbSha256": "c526fbaedbcaad6c6b296a87992f5778889afd176040040fd381ac2b5e48ae76"
+    },
+    "lighthouse_room-floor": {
+      "camera": [
+        30.0,
+        112.0,
+        704.0,
+        396.0
+      ],
+      "hero": [
+        382.0,
+        310.0
+      ],
+      "sourcePackIdentical": true,
+      "sourceRgbSha256": "f3001afb6bfdf59020b51fa771c63d646ee6d8902dffc2adee11d3eee57b239a"
+    },
+    "lighthouse_room-outside": {
+      "camera": [
+        321.0,
+        0.0,
+        700.0,
+        393.75
+      ],
+      "hero": [
+        671.0,
+        167.0
+      ],
+      "sourcePackIdentical": true,
+      "sourceRgbSha256": "09be257c1ffba75823a736af719706234007e79772ab02b3c029fe2ae9a98157"
+    },
+    "mine-field": {
+      "camera": [
+        -6.0,
+        80.125,
+        700.0,
+        393.75
+      ],
+      "hero": [
+        344.0,
+        277.0
+      ],
+      "sourcePackIdentical": true,
+      "sourceRgbSha256": "d1081fc2e920029cb83e6e70180f89638e73d6794db26744399271005d209910"
+    },
+    "mine_watch-door": {
+      "camera": [
+        32.0,
+        156.0,
+        704.0,
+        396.0
+      ],
+      "hero": [
+        384.0,
+        456.0
+      ],
+      "sourcePackIdentical": true,
+      "sourceRgbSha256": "c2501e4f83090e313ef7d900d6c505bf1f229ea1f412561baa1f572f831dd6f7"
+    },
+    "mine_watch-floor": {
+      "camera": [
+        31.0,
+        110.0,
+        704.0,
+        396.0
+      ],
+      "hero": [
+        383.0,
+        308.0
+      ],
+      "sourcePackIdentical": true,
+      "sourceRgbSha256": "aadb7bba0542b151344be3b9051bd4dde39e93d8e355e3985c5e7fbf3b44dbfe"
+    },
+    "mine_watch-outside": {
+      "camera": [
+        -253.0,
+        94.125,
+        700.0,
+        393.75
+      ],
+      "hero": [
+        97.0,
+        291.0
+      ],
+      "sourcePackIdentical": true,
+      "sourceRgbSha256": "1bb9fd9aafbbe83390143db4e9348d05a953fcec8163e06414daf1bc86d26299"
+    },
+    "office-field": {
+      "camera": [
+        0.0,
+        40.5,
+        496.0,
+        279.0
+      ],
+      "hero": [
+        223.0,
+        180.0
+      ],
+      "sourcePackIdentical": true,
+      "sourceRgbSha256": "5c27a3e2157074b7e8fa7490d12919043bdb433913be9c1c7a356b49ba0673a3"
+    },
+    "press-field": {
+      "camera": [
+        19.0,
+        84.125,
+        700.0,
+        393.75
+      ],
+      "hero": [
+        369.0,
+        281.0
+      ],
+      "sourcePackIdentical": true,
+      "sourceRgbSha256": "f30941d5914a6e024d856bdc1ef7df74745ce52599056f6cbef0c6c0e121f303"
+    },
+    "relay-field": {
+      "camera": [
+        45.0,
+        75.125,
+        700.0,
+        393.75
+      ],
+      "hero": [
+        395.0,
+        272.0
+      ],
+      "sourcePackIdentical": true,
+      "sourceRgbSha256": "355f0f1508362f9e9bf4b5741d9dd30fbfdfee9574b33407c2a822915f07ef85"
+    },
+    "relay_room-door": {
+      "camera": [
+        32.0,
+        156.0,
+        704.0,
+        396.0
+      ],
+      "hero": [
+        384.0,
+        456.0
+      ],
+      "sourcePackIdentical": true,
+      "sourceRgbSha256": "983f5d0b2edb4d3ab483555588fcd1166e484dc2e6ba9a5eb230902527153cdc"
+    },
+    "relay_room-floor": {
+      "camera": [
+        37.0,
+        111.0,
+        704.0,
+        396.0
+      ],
+      "hero": [
+        389.0,
+        309.0
+      ],
+      "sourcePackIdentical": true,
+      "sourceRgbSha256": "c5d7798da28827044746c9237f9f00deb86047f2c8dd35dcd0c6ff54f7acef9c"
+    },
+    "relay_room-outside": {
+      "camera": [
+        52.0,
+        7.125,
+        700.0,
+        393.75
+      ],
+      "hero": [
+        402.0,
+        204.0
+      ],
+      "sourcePackIdentical": true,
+      "sourceRgbSha256": "e547c4581a7b1b35d31d6292f1b02bc30b786d5ed56f9c98b611a0eb0b01cc22"
+    },
+    "village-field": {
+      "camera": [
+        20.0,
+        70.125,
+        700.0,
+        393.75
+      ],
+      "hero": [
+        370.0,
+        267.0
+      ],
+      "sourcePackIdentical": true,
+      "sourceRgbSha256": "c12e0770faeae4cbbd99844859ca8e936b624e03d8ec3544f5b23ec73659fea9"
+    }
+  },
+  "probes": [
+    {
+      "label": "图版库室内石砖",
+      "area": "chart_store",
+      "start": [
+        316,
+        292
+      ],
+      "axis": "x",
+      "before": [
+        12,
+        59.5
+      ],
+      "after": [
+        32,
+        58
+      ],
+      "unit": "world unit",
+      "beforeIntervals": [
+        47.5
+      ],
+      "afterIntervals": [
+        26
+      ]
+    },
+    {
+      "label": "回声航标塔门外铺石",
+      "area": "lighthouse_room",
+      "start": [
+        243,
+        513
+      ],
+      "axis": "x",
+      "before": [
+        30,
+        78
+      ],
+      "after": [
+        57.5,
+        82.5
+      ],
+      "unit": "world unit",
+      "beforeIntervals": [
+        48
+      ],
+      "afterIntervals": [
+        25.0
+      ]
+    },
+    {
+      "label": "档案广场室外路石",
+      "area": "archive",
+      "start": [
+        310,
+        263
+      ],
+      "axis": "x",
+      "before": [
+        43.5,
+        78
+      ],
+      "after": [
+        68,
+        80.5
+      ],
+      "unit": "world unit",
+      "beforeIntervals": [
+        34.5
+      ],
+      "afterIntervals": [
+        12.5
+      ]
+    },
+    {
+      "label": "归档杂货铺室内木板",
+      "area": "general_store",
+      "start": [
+        345,
+        281
+      ],
+      "axis": "y",
+      "before": [
+        25,
+        34,
+        44,
+        54,
+        63
+      ],
+      "after": [
+        27,
+        32,
+        39,
+        44
+      ],
+      "unit": "world unit",
+      "beforeIntervals": [
+        9,
+        10,
+        10,
+        9
+      ],
+      "afterIntervals": [
+        5,
+        7,
+        5
+      ]
+    }
+  ],
+  "changedGrounds": [
+    "archive",
+    "archive_hall",
+    "chart_store",
+    "desert_tent",
+    "forest_hut",
+    "general_store",
+    "inn_room",
+    "inner_archive",
+    "inner_press",
+    "lighthouse_room",
+    "mine_watch",
+    "press",
+    "relay",
+    "relay_room"
+  ],
+  "packSha256": "db9838ce78b66c97005de895a5d1106f2a0b5bbd10b9b554325bda87387e53cb",
+  "worldExteriorEdgeEqual": {
+    "archive": true,
+    "relay": true,
+    "press": true,
+    "inner_archive": true,
+    "inner_press": true
+  }
+}

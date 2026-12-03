@@ -1,0 +1,200 @@
+[
+  {
+    "map": "volcano",
+    "materials": "熔岩碎岩与冷却玄武岩",
+    "source": "../surfaces_b.webp",
+    "cell": [
+      0,
+      0
+    ],
+    "prompt": "Edit exactly this ONE square painted JRPG ground texture. This is one individual tile covering a pair of materials, not an atlas or a sheet. Deliver one square full-bleed texture, retaining the two original materials, their left/right placement, palette, detail density, scale and top-down perspective. The request is specifically to REDESIGN THE INTERNAL JOIN between these two materials. The first 18% of width remains strongly the left material and last 18% strongly the right material so the swatch can be used to dress a path edge. The centre is an irregular TWO-WAY interlock of uneven depth: give each side several tongues or bays of markedly different sizes and a few displaced islands; the edge meanders in and out of the middle at different heights, sometimes reaching x=0.32 or x=0.68, without a vertically averaged strip. Keep parts of the edge quiet. No uniform sinusoid, airbrushed gradient, uniform feathering or evenly spaced speckles. Paint real material contacts, with the reference's lighting. Only the original pair; no third biome, no collage, no panel dividers, no labels, no border, no people or UI. Deliver actual finished game terrain art. SPECIFIC ART DIRECTION: LEFT is glowing orange lava caught between fractured volcanic outcrops; RIGHT is cool dark plates of basalt rubble. Make one tapering vein branch UNDER a few of the centre-right stone plates, one short isolated ember fissure, and one thick tongue of cold black clinker which juts back over the orange crust from the right. Some hot edges crust over into dull cinder grit. Keep the big coherent basalt right side firm; glassy hot cracks follow the stone's angular fracture network. Keep lava coverage close to the supplied original."
+  },
+  {
+    "map": "snow",
+    "materials": "积雪山岩与压实雪路",
+    "source": "../surfaces_b.webp",
+    "cell": [
+      1,
+      0
+    ],
+    "prompt": "Edit exactly this ONE square painted JRPG ground texture. This is one individual tile covering a pair of materials, not an atlas or a sheet. Deliver one square full-bleed texture, retaining the two original materials, their left/right placement, palette, detail density, scale and top-down perspective. The request is specifically to REDESIGN THE INTERNAL JOIN between these two materials. The first 18% of width remains strongly the left material and last 18% strongly the right material so the swatch can be used to dress a path edge. The centre is an irregular TWO-WAY interlock of uneven depth: give each side several tongues or bays of markedly different sizes and a few displaced islands; the edge meanders in and out of the middle at different heights, sometimes reaching x=0.32 or x=0.68, without a vertically averaged strip. Keep parts of the edge quiet. No uniform sinusoid, airbrushed gradient, uniform feathering or evenly spaced speckles. Paint real material contacts, with the reference's lighting. Only the original pair; no third biome, no collage, no panel dividers, no labels, no border, no people or UI. Deliver actual finished game terrain art. SPECIFIC ART DIRECTION: LEFT is a snow-laden rocky alpine bank with a few dried stems; RIGHT is flatter smooth packed pale-blue snow trail. The wind drives two very different tapering snowdrifts from the trail deep into rock hollows; one long low rock rib and several partly buried stones project back into the snow along a diagonal. At one stretch leave only a shallow dusting with exposed slate specks, elsewhere bring wind-sculpted powder farther across. No snowball-looking marbles, no tracks or new big boulders, preserve clear packed snow at far right."
+  },
+  {
+    "map": "sky",
+    "materials": "云海与青石台地",
+    "source": "../surfaces_b.webp",
+    "cell": [
+      2,
+      0
+    ],
+    "prompt": "Edit exactly this ONE square painted JRPG ground texture. This is one individual tile covering a pair of materials, not an atlas or a sheet. Deliver one square full-bleed texture, retaining the two original materials, their left/right placement, palette, detail density, scale and top-down perspective. The request is specifically to REDESIGN THE INTERNAL JOIN between these two materials. The first 18% of width remains strongly the left material and last 18% strongly the right material so the swatch can be used to dress a path edge. The centre is an irregular TWO-WAY interlock of uneven depth: give each side several tongues or bays of markedly different sizes and a few displaced islands; the edge meanders in and out of the middle at different heights, sometimes reaching x=0.32 or x=0.68, without a vertically averaged strip. Keep parts of the edge quiet. No uniform sinusoid, airbrushed gradient, uniform feathering or evenly spaced speckles. Paint real material contacts, with the reference's lighting. Only the original pair; no third biome, no collage, no panel dividers, no labels, no border, no people or UI. Deliver actual finished game terrain art. SPECIFIC ART DIRECTION: LEFT sunny ivory/blue cloudscape, RIGHT antique light celadon stone paving. Alter the perimeter slab-by-slab. One broad intact group of two or three cantilevered flagstones pushes out into cloud. Elsewhere one or two outer courses have fallen away at different depths. Thin cloud tendrils curl through the resulting wide notch and reappear between only a few broken joints. Retain a believable intact walking surface, straight constructed interior joints, original block scale and legible cloud shadows. No evenly spaced castellations or smooth enclosing border; no sky buildings."
+  },
+  {
+    "map": "G",
+    "materials": "墓园苔草与旧石道",
+    "source": "../surfaces_b.webp",
+    "cell": [
+      0,
+      1
+    ],
+    "prompt": "Edit exactly this ONE square painted JRPG ground texture. This is one individual tile covering a pair of materials, not an atlas or a sheet. Deliver one square full-bleed texture, retaining the two original materials, their left/right placement, palette, detail density, scale and top-down perspective. The request is specifically to REDESIGN THE INTERNAL JOIN between these two materials. The first 18% of width remains strongly the left material and last 18% strongly the right material so the swatch can be used to dress a path edge. The centre is an irregular TWO-WAY interlock of uneven depth: give each side several tongues or bays of markedly different sizes and a few displaced islands; the edge meanders in and out of the middle at different heights, sometimes reaching x=0.32 or x=0.68, without a vertically averaged strip. Keep parts of the edge quiet. No uniform sinusoid, airbrushed gradient, uniform feathering or evenly spaced speckles. Paint real material contacts, with the reference's lighting. Only the original pair; no third biome, no collage, no panel dividers, no labels, no border, no people or UI. Deliver actual finished game terrain art. SPECIFIC ART DIRECTION: LEFT dense shaded green turf, small white flowers and leaf litter; RIGHT worn grey flagstones. A branching moss-and-root tongue occupies one reclaimed missing edge stone and forks along the mortar of its neighbours. Opposite this, displaced half-buried flagstone ends project back into the grass at different depths; one section of well maintained edge still shows its stone outline. Small tufts, uneven setbacks, a patch of exposed earth, lingering moss on only some blocks. Keep the original sober green-grey color with tiny restrained flowers, no graves or monuments."
+  },
+  {
+    "map": "P",
+    "materials": "南瓜藤畦与耕土",
+    "source": "../surfaces_b.webp",
+    "cell": [
+      1,
+      1
+    ],
+    "prompt": "Edit exactly this ONE square painted JRPG ground texture. This is one individual tile covering a pair of materials, not an atlas or a sheet. Deliver one square full-bleed texture, retaining the two original materials, their left/right placement, palette, detail density, scale and top-down perspective. The request is specifically to REDESIGN THE INTERNAL JOIN between these two materials. The first 18% of width remains strongly the left material and last 18% strongly the right material so the swatch can be used to dress a path edge. The centre is an irregular TWO-WAY interlock of uneven depth: give each side several tongues or bays of markedly different sizes and a few displaced islands; the edge meanders in and out of the middle at different heights, sometimes reaching x=0.32 or x=0.68, without a vertically averaged strip. Keep parts of the edge quiet. No uniform sinusoid, airbrushed gradient, uniform feathering or evenly spaced speckles. Paint real material contacts, with the reference's lighting. Only the original pair; no third biome, no collage, no panel dividers, no labels, no border, no people or UI. Deliver actual finished game terrain art. SPECIFIC ART DIRECTION: LEFT autumn pumpkin vines with green ochre leaves and recognizable orange pumpkins; RIGHT dark newly tilled soil with a few seedlings. Let two thin clearly visible curling runners reach different distances into the bare earth, one with a small leaf well away from the bed. Bare soil in turn opens a deep irregular notch between vine clusters; dark clods and leaf litter are carried both ways. Curving furrow ends break into shallow pockets. Keep pumpkins toward the left, not lined up like a fence, with a calm area of undisturbed soil at the right. Show the true silhouettes of tendrils rather than a ragged tinted band."
+  },
+  {
+    "map": "N",
+    "materials": "幽河水面与桥边青石",
+    "source": "../surfaces_b.webp",
+    "cell": [
+      2,
+      1
+    ],
+    "prompt": "Edit exactly this ONE square painted JRPG ground texture. This is one individual tile covering a pair of materials, not an atlas or a sheet. Deliver one square full-bleed texture, retaining the two original materials, their left/right placement, palette, detail density, scale and top-down perspective. The request is specifically to REDESIGN THE INTERNAL JOIN between these two materials. The first 18% of width remains strongly the left material and last 18% strongly the right material so the swatch can be used to dress a path edge. The centre is an irregular TWO-WAY interlock of uneven depth: give each side several tongues or bays of markedly different sizes and a few displaced islands; the edge meanders in and out of the middle at different heights, sometimes reaching x=0.32 or x=0.68, without a vertically averaged strip. Keep parts of the edge quiet. No uniform sinusoid, airbrushed gradient, uniform feathering or evenly spaced speckles. Paint real material contacts, with the reference's lighting. Only the original pair; no third biome, no collage, no panel dividers, no labels, no border, no people or UI. Deliver actual finished game terrain art. SPECIFIC ART DIRECTION: LEFT deep jade-green river with a few lily pads and small gold highlights; RIGHT worn blue-grey bridge-paving. Compose one undercut notch two stones deep where shallow water curls around the surviving masonry, a small separate wet hollow, and a grouping of slate steps jutting out from the right into the water. Through the shallow edge show the darker submerged fragments, sparse asymmetrical ripple crescents and a narrow irregular damp line which recedes as it dries. Interior walking stones remain dry and coherent, no breach across the bridge, no repeated sawteeth, no logs or figures."
+  },
+  {
+    "map": "plain",
+    "asset": "plain.png",
+    "materials": "风草与土径",
+    "source": "../surfaces_a.webp",
+    "cell": [
+      0,
+      0
+    ],
+    "prompt": "Edit this single square of production ground art for a top-down painted storybook JRPG. The attached square is the exact edit target for ONE pair. Keep the left and right materials, their palette, scale, top-left lighting and orthographic perspective. Redesign the contact INSIDE the square: the left material reaches right in some places and the right reaches left elsewhere. Keep the outermost fifth of each side clearly its own usable texture. Vary the width, depth and spacing: mix long quiet stretches, one or two big interlocks and a few small details. Match the size of the existing stones, boards or blades. Do not draw a center stripe, a repeating zigzag, a blurred color gradient, grid, frames, text, UI, people, new props or other map types. ONE square full-bleed material transition, rich and readable at game resolution. Grass bends over a narrow trampled tongue of buff dirt. A small grass-and-seedhead tuft has colonised the path, while dry earth, pebbles, and a small bare notch work back between green roots. Warm natural meadow and a firm clear walking surface."
+  },
+  {
+    "map": "oasis",
+    "asset": "oasis.png",
+    "materials": "泉水芦丛与砂岩岸",
+    "source": "../surfaces_a.webp",
+    "cell": [
+      1,
+      0
+    ],
+    "prompt": "Edit this single square of production ground art for a top-down painted storybook JRPG. The attached square is the exact edit target for ONE pair. Keep the left and right materials, their palette, scale, top-left lighting and orthographic perspective. Redesign the contact INSIDE the square: the left material reaches right in some places and the right reaches left elsewhere. Keep the outermost fifth of each side clearly its own usable texture. Vary the width, depth and spacing: mix long quiet stretches, one or two big interlocks and a few small details. Match the size of the existing stones, boards or blades. Do not draw a center stripe, a repeating zigzag, a blurred color gradient, grid, frames, text, UI, people, new props or other map types. ONE square full-bleed material transition, rich and readable at game resolution. Clear turquoise spring water and green reeds on left, ochre sandstone shelves on right. A long water inlet enters along a bedding crack and a thin sandstone shelf juts the other way into the pool. Wet-to-dry darkening follows specific ledges. Preserve a calm pool, creamy reeds and sunny stone."
+  },
+  {
+    "map": "sea",
+    "asset": "sea.png",
+    "materials": "海浪与潮间礁盘",
+    "source": "../surfaces_a.webp",
+    "cell": [
+      2,
+      0
+    ],
+    "prompt": "Edit this single square of production ground art for a top-down painted storybook JRPG. The attached square is the exact edit target for ONE pair. Keep the left and right materials, their palette, scale, top-left lighting and orthographic perspective. Redesign the contact INSIDE the square: the left material reaches right in some places and the right reaches left elsewhere. Keep the outermost fifth of each side clearly its own usable texture. Vary the width, depth and spacing: mix long quiet stretches, one or two big interlocks and a few small details. Match the size of the existing stones, boards or blades. Do not draw a center stripe, a repeating zigzag, a blurred color gradient, grid, frames, text, UI, people, new props or other map types. ONE square full-bleed material transition, rich and readable at game resolution. Deep teal white-capped sea left, low eroded reef shoals right. Wavelets curl around one long projecting reef tongue, taper into a narrow channel and leave isolated tidepools on the shelf. Foam breaks into separate arcs catching the specific rock geometry. Preserve clear dark water and quiet stony sections."
+  },
+  {
+    "map": "ship",
+    "asset": "ship.png",
+    "materials": "铆钢甲板与柚木船板",
+    "source": "../surfaces_a.webp",
+    "cell": [
+      0,
+      1
+    ],
+    "prompt": "Edit this single square of production ground art for a top-down painted storybook JRPG. The attached square is the exact edit target for ONE pair. Keep the left and right materials, their palette, scale, top-left lighting and orthographic perspective. Redesign the contact INSIDE the square: the left material reaches right in some places and the right reaches left elsewhere. Keep the outermost fifth of each side clearly its own usable texture. Vary the width, depth and spacing: mix long quiet stretches, one or two big interlocks and a few small details. Match the size of the existing stones, boards or blades. Do not draw a center stripe, a repeating zigzag, a blurred color gradient, grid, frames, text, UI, people, new props or other map types. ONE square full-bleed material transition, rich and readable at game resolution. Human-made functional cruise ship deck. Keep left blue-charcoal square ship steel plates and right warm HORIZONTAL teak planks. Interlock the join via a few asymmetric rectangular refits: offset plank ends by different lengths, a flush steel doubler plate reaches beneath two or three boards, a short wood infill replaces a corner on the steel side. Fine rivets, caulking and contact shadows. A level safe deck, no holes, jagged organic teeth, extra signage or new objects."
+  },
+  {
+    "map": "seabed",
+    "asset": "seabed.png",
+    "materials": "珊瑚礁床与贝壳沙",
+    "source": "../surfaces_a.webp",
+    "cell": [
+      1,
+      1
+    ],
+    "prompt": "Edit this single square of production ground art for a top-down painted storybook JRPG. The attached square is the exact edit target for ONE pair. Keep the left and right materials, their palette, scale, top-left lighting and orthographic perspective. Redesign the contact INSIDE the square: the left material reaches right in some places and the right reaches left elsewhere. Keep the outermost fifth of each side clearly its own usable texture. Vary the width, depth and spacing: mix long quiet stretches, one or two big interlocks and a few small details. Match the size of the existing stones, boards or blades. Do not draw a center stripe, a repeating zigzag, a blurred color gradient, grid, frames, text, UI, people, new props or other map types. ONE square full-bleed material transition, rich and readable at game resolution. Violet branching and layered coral left, light shell sand right. A sand tongue winds in between two groups, a detached low coral head crops up just into the sand, one strong bed of plate coral reaches far out, pale ripple deposits accumulate between branches. Keep an open pale sandy path and the original underwater light."
+  },
+  {
+    "map": "under",
+    "asset": "under.png",
+    "materials": "蓝晶暗河与矿砾岸",
+    "source": "../surfaces_a.webp",
+    "cell": [
+      2,
+      1
+    ],
+    "prompt": "Edit this single square of production ground art for a top-down painted storybook JRPG. The attached square is the exact edit target for ONE pair. Keep the left and right materials, their palette, scale, top-left lighting and orthographic perspective. Redesign the contact INSIDE the square: the left material reaches right in some places and the right reaches left elsewhere. Keep the outermost fifth of each side clearly its own usable texture. Vary the width, depth and spacing: mix long quiet stretches, one or two big interlocks and a few small details. Match the size of the existing stones, boards or blades. Do not draw a center stripe, a repeating zigzag, a blurred color gradient, grid, frames, text, UI, people, new props or other map types. ONE square full-bleed material transition, rich and readable at game resolution. Deep blue subterranean water among black rock and small blue crystal outcrops on left; dark gray mineral gravel right. An irregular gravel spit extends across the shallows, while cobalt water cuts a narrow recess behind it; a few submerged pebbles and local crystal light mark the irregular contact. Keep the crystals sparse and anchored, avoid bright ribbons running the whole edge."
+  },
+  {
+    "map": "H",
+    "asset": "H.png",
+    "materials": "深漆拼木与赭石甬道",
+    "source": "../surfaces_c.webp",
+    "cell": [
+      0,
+      0
+    ],
+    "prompt": "Edit this single square of production ground art for a top-down painted storybook JRPG. The attached square is the exact edit target for ONE pair. Keep the left and right materials, their palette, scale, top-left lighting and orthographic perspective. Redesign the contact INSIDE the square: the left material reaches right in some places and the right reaches left elsewhere. Keep the outermost fifth of each side clearly its own usable texture. Vary the width, depth and spacing: mix long quiet stretches, one or two big interlocks and a few small details. Match the size of the existing stones, boards or blades. Do not draw a center stripe, a repeating zigzag, a blurred color gradient, grid, frames, text, UI, people, new props or other map types. ONE square full-bleed material transition, rich and readable at game resolution. An East Asian judge's hall floor. Left has dark warm woven parquet blocks, right has russet worn stone blocks. Use deliberate local historic repairs: in two stretches whole parquet modules reach one module into the paving, between them a large rectangular stone sill and two smaller infills reach back. Preserve the original orientations and deliberate joinery. Low, worn, flush, raking amber light; no fantasy symbols, holes, debris stripe, writing or furniture."
+  },
+  {
+    "map": "L",
+    "asset": "L.png",
+    "materials": "海岬浪礁与湿花岗岩",
+    "source": "../surfaces_c.webp",
+    "cell": [
+      1,
+      0
+    ],
+    "prompt": "Edit this single square of production ground art for a top-down painted storybook JRPG. The attached square is the exact edit target for ONE pair. Keep the left and right materials, their palette, scale, top-left lighting and orthographic perspective. Redesign the contact INSIDE the square: the left material reaches right in some places and the right reaches left elsewhere. Keep the outermost fifth of each side clearly its own usable texture. Vary the width, depth and spacing: mix long quiet stretches, one or two big interlocks and a few small details. Match the size of the existing stones, boards or blades. Do not draw a center stripe, a repeating zigzag, a blurred color gradient, grid, frames, text, UI, people, new props or other map types. ONE square full-bleed material transition, rich and readable at game resolution. Foamy cold tide and dark crags left, wet laid granite causeway right. A collapsed corner admits a short tongue of surf; farther along, two complete rectangular granite stones project between tide rocks and one detached block sits partly submerged. Water film and foam gather in specific recessed joints. Keep the intact granite courses and distinguish tame wet stone reflections from surf."
+  },
+  {
+    "map": "K",
+    "asset": "K.png",
+    "materials": "藤岩与花纹古砖",
+    "source": "../surfaces_c.webp",
+    "cell": [
+      2,
+      0
+    ],
+    "prompt": "Edit this single square of production ground art for a top-down painted storybook JRPG. The attached square is the exact edit target for ONE pair. Keep the left and right materials, their palette, scale, top-left lighting and orthographic perspective. Redesign the contact INSIDE the square: the left material reaches right in some places and the right reaches left elsewhere. Keep the outermost fifth of each side clearly its own usable texture. Vary the width, depth and spacing: mix long quiet stretches, one or two big interlocks and a few small details. Match the size of the existing stones, boards or blades. Do not draw a center stripe, a repeating zigzag, a blurred color gradient, grid, frames, text, UI, people, new props or other map types. ONE square full-bleed material transition, rich and readable at game resolution. Left is a shadowed stone ruin and ivy/violet heather, right is faded medieval floral paving. Ivy follows cracks through one surviving patterned slab, a displaced row of tiles steps back among ruined blocks, a larger shelf has fractured under roots, and some intact stretches reveal their original geometric pavement. Keep the floral design identifiable and aligned on complete stones."
+  },
+  {
+    "map": "C",
+    "asset": "C.png",
+    "materials": "淹没遗构与古城卵石",
+    "source": "../surfaces_c.webp",
+    "cell": [
+      0,
+      1
+    ],
+    "prompt": "Edit this single square of production ground art for a top-down painted storybook JRPG. The attached square is the exact edit target for ONE pair. Keep the left and right materials, their palette, scale, top-left lighting and orthographic perspective. Redesign the contact INSIDE the square: the left material reaches right in some places and the right reaches left elsewhere. Keep the outermost fifth of each side clearly its own usable texture. Vary the width, depth and spacing: mix long quiet stretches, one or two big interlocks and a few small details. Match the size of the existing stones, boards or blades. Do not draw a center stripe, a repeating zigzag, a blurred color gradient, grid, frames, text, UI, people, new props or other map types. ONE square full-bleed material transition, rich and readable at game resolution. Left is turquoise water above old SUBMERGED masonry/columns, right is warm rounded Roman cobbles. A shallow tidal channel follows missing stones into the paving, while a ragged cobble spur reaches in the opposite direction into clear water. Allow a few gradually submerged cobbles with believable caustics and wet darkening. Keep left water legible; old columns stay underwater and small, no above-water buildings, no repeated row of columns along the edge."
+  },
+  {
+    "map": "T",
+    "asset": "T.png",
+    "materials": "黄铜机盘与木格检修道",
+    "source": "../surfaces_c.webp",
+    "cell": [
+      1,
+      1
+    ],
+    "prompt": "Edit this single square of production ground art for a top-down painted storybook JRPG. The attached square is the exact edit target for ONE pair. Keep the left and right materials, their palette, scale, top-left lighting and orthographic perspective. Redesign the contact INSIDE the square: the left material reaches right in some places and the right reaches left elsewhere. Keep the outermost fifth of each side clearly its own usable texture. Vary the width, depth and spacing: mix long quiet stretches, one or two big interlocks and a few small details. Match the size of the existing stones, boards or blades. Do not draw a center stripe, a repeating zigzag, a blurred color gradient, grid, frames, text, UI, people, new props or other map types. ONE square full-bleed material transition, rich and readable at game resolution. Left includes a tarnished brass mechanism plate with partial gear arcs; right a copper-grated and wood maintenance catwalk. Asymmetric engineered join: a substantial bracket/outer rim overlaps several wooden board ends at one point, a recessed grating module steps into a cut-out of the housing elsewhere, boards butt cleanly into short bolts and flanges. Use the reference perspective and sizes. Preserve flat walkable grating. Sparse functional, integrated joints, no new freestanding gears or objects."
+  },
+  {
+    "map": "inner_press",
+    "asset": "paper.png",
+    "materials": "墨黑旧纸与银蓝压纹纸",
+    "source": "../surfaces_c.webp",
+    "cell": [
+      2,
+      1
+    ],
+    "prompt": "Edit this single square of production ground art for a top-down painted storybook JRPG. The attached square is the exact edit target for ONE pair. Keep the left and right materials, their palette, scale, top-left lighting and orthographic perspective. Redesign the contact INSIDE the square: the left material reaches right in some places and the right reaches left elsewhere. Keep the outermost fifth of each side clearly its own usable texture. Vary the width, depth and spacing: mix long quiet stretches, one or two big interlocks and a few small details. Match the size of the existing stones, boards or blades. Do not draw a center stripe, a repeating zigzag, a blurred color gradient, grid, frames, text, UI, people, new props or other map types. ONE square full-bleed material transition, rich and readable at game resolution. Both sides are PAPER laid flat on an old printer's archive floor, not stone, ice, tiles or a collage of other places. Left is weathered ink-black print stock and right is silver-blue embossed archive paper, softly patterned with faint filigree as in reference. A broad torn dark tongue overlaps a blue leaf with visible fine fibres; offset torn corners allow the pale sheet to slip back between two black sheets. Only a few separate flakes, use staggered low curled edges with delicate contact shadows. Preserve the readable pale walking side; no letters, lines of writing, props or stone rubble.",
+    "floor_cutout": {
+      "asset": "paper_floor.png",
+      "source": "paper.png",
+      "transparent": true,
+      "prompt": "Production transparent RGBA GAME GROUND DECAL derived from the supplied single reference artwork of ink-black and silver-blue printer's proof sheets. Retain exactly its two paper stocks, embossing, left/right order and the asymmetric contact: one long ragged black leaf tongues rightward across the blue stack, and a pale torn sheet slides back over the black elsewhere. Show a low overlapping RUN of about eight to twelve loose original leaf-size proofs laid edge-to-edge on the floor under an old proofing table; clustered in an irregular, elongated 2.5:1 horizontal strip. Some small perimeter gaps, offset corners, visible paper fibres, upper-left light, gentle sheet-to-sheet contact shadows. At both ends leave irregular, individual, torn sheet silhouettes of different lengths. All around the loose assembly is fully transparent, including gaps; generous 6% clear margin on every side, display the complete silhouette. Orthographic overhead camera, exactly the given painted game material style, cool ink black + faded silver-blue. No furniture, stone, floor background, vignette, lettering, tools, gold frames, UI, icons, gradient backdrop or checkerboard. Favor modest worn paper values that suit a dim workshop. This is a flat material insert in a tilemap, not a large single poster or a rectangle with texture inside."
+    }
+  }
+]

@@ -1,11 +1,11 @@
 [gd_scene load_steps=190 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/fogfir_g1_r02/forest-ground-r02.png" id="ground"]
-[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/lighting_repaint/joins/to_village_west.png" id="join_to_village_west"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/lighting_repaint/joins/to_village_west-v2.png" id="join_to_village_west"]
 
 [ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/lighting_repaint/joins/to_relay.png" id="join_to_relay"]
 
-[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/lighting_repaint/joins/to_desert.png" id="join_to_desert"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/lighting_repaint/joins/to_desert-v2.png" id="join_to_desert"]
 
 [ext_resource type="Script" path="res://scripts/tideward_map_element.gd" id="element"]
 [ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/props/crates.png" id="art_crates"]

@@ -21,7 +21,7 @@
     },
     {
       "id": "jerry_mouse",
-      "name": "Jerry鼠",
+      "name": "杰瑞",
       "rarity": "史诗",
       "meme": "《猫和老鼠》杰瑞表情包",
       "references": [
@@ -35,7 +35,7 @@
     },
     {
       "id": "tom_cat",
-      "name": "Tom猫",
+      "name": "汤姆",
       "rarity": "史诗",
       "meme": "《猫和老鼠》汤姆表情包",
       "references": [
@@ -130,7 +130,7 @@
     },
     {
       "id": "fire_fan_inspector",
-      "name": "火扇巡检员",
+      "name": "不知火舞",
       "rarity": "稀有",
       "meme": "不知火舞（人形、折扇和火焰动作参考）",
       "references": [
@@ -196,6 +196,20 @@
       "visual_features": "官方电影剧照里小黑脸侧的小黑球，浅黄绿色眼环。图集保留比小黑更小的圆团轮廓。",
       "rarity_rationale": "随系列动画流传的尾巴分身，游戏中设为稀有档。",
       "asset": "assets/generated/tideward/monsters/heixiu.png"
+    },
+    {
+      "id": "loopy",
+      "name": "Loopy",
+      "rarity": "传说",
+      "meme": "Loopy／赞萌露比",
+      "references": [
+        "https://www.iconix.co.kr/bbs/pop-character.php?idx=38&p_idx=30",
+        "https://www.iconix.co.kr/en/works/iconix-detail.php?idx=27"
+      ],
+      "visual_reference": "https://static.wadiz.kr/landing/media/lupi-characters-introduce-01.9d1ae6ad.jpg",
+      "visual_features": "粉色圆脸、两缕橙色头毛、深紫鼻子、单颗门牙和小桨尾。游戏造型加入青绿领巾和贝壳潮灯。",
+      "rarity_rationale": "按伙伴设计要求设为传说。",
+      "asset": "assets/generated/tideward/monsters/loopy.png"
     }
   ],
   "generation": [

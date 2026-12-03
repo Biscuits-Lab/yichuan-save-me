@@ -1,0 +1,636 @@
+{
+  "village": {
+    "master": "regional-plates/masters/village.png",
+    "tool": "Built-in ImageGen",
+    "reference": "docs/tideward-atlas/regional-plates/references/village.jpg",
+    "reference_sha256": "ae00edca3b9920cb625563230a58c3dfd13e1aec9a4d8184afd0288fd2e89300",
+    "style_reference": "docs/tideward-atlas/regional-plates/references/seabed-style.jpg",
+    "style_reference_sha256": "427650489defccb43b5aba2b36362977f0c5cb42c9f6a7b755b74c6091061868",
+    "style_master": "docs/tideward-field-remaster/masters/seabed-chart.png",
+    "prompt": "Use case: style-transfer. Create one clean full-bleed landscape 3:2 in-game cartographic base plate, intended at 1536 × 1024. Input A is the OLD map for the exact geometry, scale and framing only. Input B is the approved Sunken Bell Shoals survey leaf: copy its extremely delicate linework, quiet ochre-cream paper tone, flat values, amount of empty paper and restrained stains. Draw A anew as if the same field cartographer made B. Retain A's north, building footpoints, door apertures, junctions, shoreline and all existing path endpoints at the exact same normalized positions (the game superimposes markers). Fill the SAME frame, no zoom or global inset. Naturalistic measured small oblique symbols. Hair-fine sepia contours with broken ends; paper is the dominant visible material across terrain and floor. Water a thin dusty celadon-gray watercolor, other colors equally dilute. Trace paths with two sparse, intermittently broken lines. Reduce incidental paving, shingles, foliage and wood grain to a few local marks as in B. At all four corners use larger coarse irregular diagonal dry-rubber lift-outs through graphite and wash to bare colored paper, tapering unevenly into the outer 5–9% without losing exits. No cast shadows, illumination, perspective shading, relief lighting, dense stipple, saturated scenic color, dark outlines or all-over hatching. No type, captions, scale, border, lettering, coordinates, compass, icons, pins, portraits, UI or people. B is the medium only: its specific coast, shipwreck, bell or stones never migrate into this location.\nLocation specification: A village square with the double-dormer inn NW, well upper middle, awning shop NE, circular land monument in the plaza, small henhouse south, crop beds SW. Keep their ground footprints, the transverse through-road and the southern fork entering at x=.48. Autumn is a tiny pale ochre note on a few tree symbols.",
+    "registration": {
+      "x": [
+        [
+          0.2444444,
+          0.2583333
+        ],
+        [
+          0.5055556,
+          0.5222222
+        ],
+        [
+          0.7055556,
+          0.725
+        ]
+      ],
+      "y": [
+        [
+          0.3375,
+          0.3458333
+        ],
+        [
+          0.3791667,
+          0.3875
+        ],
+        [
+          0.6416667,
+          0.6791667
+        ]
+      ]
+    },
+    "bounds": [
+      0.0,
+      0.0,
+      768.0,
+      512.0
+    ]
+  },
+  "forest": {
+    "master": "regional-plates/masters/forest.png",
+    "tool": "Built-in ImageGen",
+    "reference": "docs/tideward-atlas/regional-plates/references/forest.jpg",
+    "reference_sha256": "1ee103894dbc62cf79e48558c380dd6cefa7589389171727412a0bec38531a32",
+    "style_reference": "docs/tideward-atlas/regional-plates/references/seabed-style.jpg",
+    "style_reference_sha256": "427650489defccb43b5aba2b36362977f0c5cb42c9f6a7b755b74c6091061868",
+    "style_master": "docs/tideward-field-remaster/masters/seabed-chart.png",
+    "prompt": "Use case: style-transfer. Create one clean full-bleed landscape 3:2 in-game cartographic base plate, intended at 1536 × 1024. Input A is the OLD map for the exact geometry, scale and framing only. Input B is the approved Sunken Bell Shoals survey leaf: copy its extremely delicate linework, quiet ochre-cream paper tone, flat values, amount of empty paper and restrained stains. Draw A anew as if the same field cartographer made B. Retain A's north, building footpoints, door apertures, junctions, shoreline and all existing path endpoints at the exact same normalized positions (the game superimposes markers). Fill the SAME frame, no zoom or global inset. Naturalistic measured small oblique symbols. Hair-fine sepia contours with broken ends; paper is the dominant visible material across terrain and floor. Water a thin dusty celadon-gray watercolor, other colors equally dilute. Trace paths with two sparse, intermittently broken lines. Reduce incidental paving, shingles, foliage and wood grain to a few local marks as in B. At all four corners use larger coarse irregular diagonal dry-rubber lift-outs through graphite and wash to bare colored paper, tapering unevenly into the outer 5–9% without losing exits. No cast shadows, illumination, perspective shading, relief lighting, dense stipple, saturated scenic color, dark outlines or all-over hatching. No type, captions, scale, border, lettering, coordinates, compass, icons, pins, portraits, UI or people. B is the medium only: its specific coast, shipwreck, bell or stones never migrate into this location.\nLocation specification: Spruce forest intersected by the west-east path and north spur at the stone arch; patrol hut NE. Keep the N–S footbridge at x=.63 crossing the lower stream and the ring standing west of the junction. Render woodland in a few readable individual tree silhouettes and grouped forest edges, leave spaces of bare paper in the groves.",
+    "registration": {
+      "x": [
+        [
+          0.4888889,
+          0.4888889
+        ],
+        [
+          0.6222222,
+          0.6277778
+        ],
+        [
+          0.85,
+          0.8638889
+        ]
+      ],
+      "y": [
+        [
+          0.3291667,
+          0.3375
+        ],
+        [
+          0.5166667,
+          0.5083333
+        ],
+        [
+          0.8041667,
+          0.8083333
+        ]
+      ]
+    },
+    "bounds": [
+      0.0,
+      0.0,
+      768.0,
+      512.0
+    ]
+  },
+  "relay": {
+    "master": "regional-plates/masters/relay.png",
+    "tool": "Built-in ImageGen",
+    "reference": "docs/tideward-atlas/regional-plates/references/relay.jpg",
+    "reference_sha256": "1fd87a4670f50faab11f8b6f8d0c3089b0409d6fd5f2b46f6dab47fb63e4d770",
+    "style_reference": "docs/tideward-atlas/regional-plates/references/seabed-style.jpg",
+    "style_reference_sha256": "427650489defccb43b5aba2b36362977f0c5cb42c9f6a7b755b74c6091061868",
+    "style_master": "docs/tideward-field-remaster/masters/seabed-chart.png",
+    "prompt": "Use case: style-transfer. Create one clean full-bleed landscape 3:2 in-game cartographic base plate, intended at 1536 × 1024. Input A is the OLD map for the exact geometry, scale and framing only. Input B is the approved Sunken Bell Shoals survey leaf: copy its extremely delicate linework, quiet ochre-cream paper tone, flat values, amount of empty paper and restrained stains. Draw A anew as if the same field cartographer made B. Retain A's north, building footpoints, door apertures, junctions, shoreline and all existing path endpoints at the exact same normalized positions (the game superimposes markers). Fill the SAME frame, no zoom or global inset. Naturalistic measured small oblique symbols. Hair-fine sepia contours with broken ends; paper is the dominant visible material across terrain and floor. Water a thin dusty celadon-gray watercolor, other colors equally dilute. Trace paths with two sparse, intermittently broken lines. Reduce incidental paving, shingles, foliage and wood grain to a few local marks as in B. At all four corners use larger coarse irregular diagonal dry-rubber lift-outs through graphite and wash to bare colored paper, tapering unevenly into the outer 5–9% without losing exits. No cast shadows, illumination, perspective shading, relief lighting, dense stipple, saturated scenic color, dark outlines or all-over hatching. No type, captions, scale, border, lettering, coordinates, compass, icons, pins, portraits, UI or people. B is the medium only: its specific coast, shipwreck, bell or stones never migrate into this location.\nLocation specification: Survey of a small forest relay clearing. Trace west opening, cabin and shed in upper middle, pump at x=.22, freestanding receiver tower at x=.83, and little arch at x=.67. Only those landmarks and edge vegetation, blank centre. Parts of the tower may be articulated with slender sepia lines.",
+    "registration": {
+      "x": [
+        [
+          0.2138889,
+          0.225
+        ],
+        [
+          0.5,
+          0.5277778
+        ],
+        [
+          0.6583333,
+          0.6833333
+        ],
+        [
+          0.8277778,
+          0.8277778
+        ]
+      ],
+      "y": [
+        [
+          0.3041667,
+          0.3166667
+        ],
+        [
+          0.3625,
+          0.375
+        ],
+        [
+          0.5583333,
+          0.5583333
+        ]
+      ]
+    },
+    "bounds": [
+      0.0,
+      0.0,
+      768.0,
+      512.0
+    ]
+  },
+  "archive": {
+    "master": "regional-plates/masters/archive.png",
+    "tool": "Built-in ImageGen",
+    "reference": "docs/tideward-atlas/regional-plates/references/archive.jpg",
+    "reference_sha256": "c49de9ac6dd0423a7978d58803340ee4fd394e2a825a494dfae73ed851ccada5",
+    "style_reference": "docs/tideward-atlas/regional-plates/references/seabed-style.jpg",
+    "style_reference_sha256": "427650489defccb43b5aba2b36362977f0c5cb42c9f6a7b755b74c6091061868",
+    "style_master": "docs/tideward-field-remaster/masters/seabed-chart.png",
+    "prompt": "Use case: style-transfer. Create one clean full-bleed landscape 3:2 in-game cartographic base plate, intended at 1536 × 1024. Input A is the OLD map for the exact geometry, scale and framing only. Input B is the approved Sunken Bell Shoals survey leaf: copy its extremely delicate linework, quiet ochre-cream paper tone, flat values, amount of empty paper and restrained stains. Draw A anew as if the same field cartographer made B. Retain A's north, building footpoints, door apertures, junctions, shoreline and all existing path endpoints at the exact same normalized positions (the game superimposes markers). Fill the SAME frame, no zoom or global inset. Naturalistic measured small oblique symbols. Hair-fine sepia contours with broken ends; paper is the dominant visible material across terrain and floor. Water a thin dusty celadon-gray watercolor, other colors equally dilute. Trace paths with two sparse, intermittently broken lines. Reduce incidental paving, shingles, foliage and wood grain to a few local marks as in B. At all four corners use larger coarse irregular diagonal dry-rubber lift-outs through graphite and wash to bare colored paper, tapering unevenly into the outer 5–9% without losing exits. No cast shadows, illumination, perspective shading, relief lighting, dense stipple, saturated scenic color, dark outlines or all-over hatching. No type, captions, scale, border, lettering, coordinates, compass, icons, pins, portraits, UI or people. B is the medium only: its specific coast, shipwreck, bell or stones never migrate into this location.\nLocation specification: Formal stone archive NW with two blue pennants, timber shop NE, striped stalls west and east, central brass hoop and little freestanding arch right of centre. Preserve the open plaza and north passage exactly. Describe historic masonry by outline and three or four details, omit the carpet of cobblestone outlines.",
+    "registration": {
+      "x": [
+        [
+          0.2555556,
+          0.2555556
+        ],
+        [
+          0.575,
+          0.5916667
+        ],
+        [
+          0.6722222,
+          0.7027778
+        ]
+      ],
+      "y": [
+        [
+          0.3458333,
+          0.3583333
+        ],
+        [
+          0.4208333,
+          0.4291667
+        ],
+        [
+          0.6583333,
+          0.6583333
+        ]
+      ]
+    },
+    "bounds": [
+      0.0,
+      0.0,
+      768.0,
+      512.0
+    ]
+  },
+  "desert": {
+    "master": "regional-plates/masters/desert.png",
+    "tool": "Built-in ImageGen",
+    "reference": "docs/tideward-atlas/regional-plates/references/desert.jpg",
+    "reference_sha256": "b84f26a533206e48c6b4b14b633f56f9f89c22159614eba8fcb3496757108fc3",
+    "style_reference": "docs/tideward-atlas/regional-plates/references/seabed-style.jpg",
+    "style_reference_sha256": "427650489defccb43b5aba2b36362977f0c5cb42c9f6a7b755b74c6091061868",
+    "style_master": "docs/tideward-field-remaster/masters/seabed-chart.png",
+    "prompt": "Use case: style-transfer. Create one clean full-bleed landscape 3:2 in-game cartographic base plate, intended at 1536 × 1024. Input A is the OLD map for the exact geometry, scale and framing only. Input B is the approved Sunken Bell Shoals survey leaf: copy its extremely delicate linework, quiet ochre-cream paper tone, flat values, amount of empty paper and restrained stains. Draw A anew as if the same field cartographer made B. Retain A's north, building footpoints, door apertures, junctions, shoreline and all existing path endpoints at the exact same normalized positions (the game superimposes markers). Fill the SAME frame, no zoom or global inset. Naturalistic measured small oblique symbols. Hair-fine sepia contours with broken ends; paper is the dominant visible material across terrain and floor. Water a thin dusty celadon-gray watercolor, other colors equally dilute. Trace paths with two sparse, intermittently broken lines. Reduce incidental paving, shingles, foliage and wood grain to a few local marks as in B. At all four corners use larger coarse irregular diagonal dry-rubber lift-outs through graphite and wash to bare colored paper, tapering unevenly into the outer 5–9% without losing exits. No cast shadows, illumination, perspective shading, relief lighting, dense stipple, saturated scenic color, dark outlines or all-over hatching. No type, captions, scale, border, lettering, coordinates, compass, icons, pins, portraits, UI or people. B is the medium only: its specific coast, shipwreck, bell or stones never migrate into this location.\nLocation specification: Survey of red-sandstone plateaux, the branching sandy passage west-to-east winding around the central terrace, SW oasis, NE pump and tent, central physical ring. Trace original land/water edges and passage mouths. Terraces are faint rim contours and very few hachures. Restrict hematite and sage to extremely dilute hints.",
+    "registration": {
+      "x": [
+        [
+          0.3972222,
+          0.3972222
+        ],
+        [
+          0.8194444,
+          0.8444444
+        ]
+      ],
+      "y": [
+        [
+          0.2041667,
+          0.2208333
+        ],
+        [
+          0.5,
+          0.5
+        ]
+      ]
+    },
+    "bounds": [
+      0.0,
+      0.0,
+      768.0,
+      512.0
+    ]
+  },
+  "coast": {
+    "master": "regional-plates/masters/coast.png",
+    "tool": "Built-in ImageGen",
+    "reference": "docs/tideward-atlas/regional-plates/references/coast.jpg",
+    "reference_sha256": "374f87b5e996edb81e303ec49e92568b96ea69c3e960bb8eb2669c11753c0b50",
+    "style_reference": "docs/tideward-atlas/regional-plates/references/seabed-style.jpg",
+    "style_reference_sha256": "427650489defccb43b5aba2b36362977f0c5cb42c9f6a7b755b74c6091061868",
+    "style_master": "docs/tideward-field-remaster/masters/seabed-chart.png",
+    "prompt": "Use case: style-transfer. Create one clean full-bleed landscape 3:2 in-game cartographic base plate, intended at 1536 × 1024. Input A is the OLD map for the exact geometry, scale and framing only. Input B is the approved Sunken Bell Shoals survey leaf: copy its extremely delicate linework, quiet ochre-cream paper tone, flat values, amount of empty paper and restrained stains. Draw A anew as if the same field cartographer made B. Retain A's north, building footpoints, door apertures, junctions, shoreline and all existing path endpoints at the exact same normalized positions (the game superimposes markers). Fill the SAME frame, no zoom or global inset. Naturalistic measured small oblique symbols. Hair-fine sepia contours with broken ends; paper is the dominant visible material across terrain and floor. Water a thin dusty celadon-gray watercolor, other colors equally dilute. Trace paths with two sparse, intermittently broken lines. Reduce incidental paving, shingles, foliage and wood grain to a few local marks as in B. At all four corners use larger coarse irregular diagonal dry-rubber lift-outs through graphite and wash to bare colored paper, tapering unevenly into the outer 5–9% without losing exits. No cast shadows, illumination, perspective shading, relief lighting, dense stipple, saturated scenic color, dark outlines or all-over hatching. No type, captions, scale, border, lettering, coordinates, compass, icons, pins, portraits, UI or people. B is the medium only: its specific coast, shipwreck, bell or stones never migrate into this location.\nLocation specification: A tidal bay with the two existing sandy spits. The ONLY long wooden footbridge connects from x=.25 to .73, deck at y=.53, straight west–east through-route. Lighthouse at x=.89, its foot y=.27; small pool east of bridge, sparse palms on each spit, two small rowboats at the old positions. Water must be the extraordinarily light matte gray-green of reference B. Large uninterrupted areas of flat wash; do not draw decorative waves. Keep the lighthouse and bridge immediately distinguishable in fine sepia ink.",
+    "registration": {
+      "y": [
+        [
+          0.2416667,
+          0.2625
+        ],
+        [
+          0.5,
+          0.5458333
+        ],
+        [
+          0.725,
+          0.7458333
+        ]
+      ]
+    },
+    "bounds": [
+      0.0,
+      0.0,
+      768.0,
+      512.0
+    ]
+  },
+  "mine": {
+    "master": "regional-plates/masters/mine.png",
+    "tool": "Built-in ImageGen",
+    "reference": "docs/tideward-atlas/regional-plates/references/mine.jpg",
+    "reference_sha256": "c1fa07dc32121b952a2395dcc0828a8b3ade2af8ca330ee02adbf04eb160714a",
+    "style_reference": "docs/tideward-atlas/regional-plates/references/seabed-style.jpg",
+    "style_reference_sha256": "427650489defccb43b5aba2b36362977f0c5cb42c9f6a7b755b74c6091061868",
+    "style_master": "docs/tideward-field-remaster/masters/seabed-chart.png",
+    "prompt": "Use case: style-transfer. Create one clean full-bleed landscape 3:2 in-game cartographic base plate, intended at 1536 × 1024. Input A is the OLD map for the exact geometry, scale and framing only. Input B is the approved Sunken Bell Shoals survey leaf: copy its extremely delicate linework, quiet ochre-cream paper tone, flat values, amount of empty paper and restrained stains. Draw A anew as if the same field cartographer made B. Retain A's north, building footpoints, door apertures, junctions, shoreline and all existing path endpoints at the exact same normalized positions (the game superimposes markers). Fill the SAME frame, no zoom or global inset. Naturalistic measured small oblique symbols. Hair-fine sepia contours with broken ends; paper is the dominant visible material across terrain and floor. Water a thin dusty celadon-gray watercolor, other colors equally dilute. Trace paths with two sparse, intermittently broken lines. Reduce incidental paving, shingles, foliage and wood grain to a few local marks as in B. At all four corners use larger coarse irregular diagonal dry-rubber lift-outs through graphite and wash to bare colored paper, tapering unevenly into the outer 5–9% without losing exits. No cast shadows, illumination, perspective shading, relief lighting, dense stipple, saturated scenic color, dark outlines or all-over hatching. No type, captions, scale, border, lettering, coordinates, compass, icons, pins, portraits, UI or people. B is the medium only: its specific coast, shipwreck, bell or stones never migrate into this location.\nLocation specification: A mine gallery with angled banks, a west duty-room at (.12,.49), winsch/machinery upper-right at (.76,.37), central timber supports and lower entrance. Mark occasional rock fractures and one ore symbol instead of filled cliffs. Keep spring site (.64,.43) free for the separate game overlay. Show timber portals as architectural symbols, readable open passages.",
+    "registration": {
+      "x": [
+        [
+          0.1138889,
+          0.1194444
+        ],
+        [
+          0.7583333,
+          0.7555556
+        ]
+      ]
+    },
+    "bounds": [
+      0.0,
+      0.0,
+      768.0,
+      512.0
+    ]
+  },
+  "press": {
+    "master": "regional-plates/masters/press.png",
+    "tool": "Built-in ImageGen",
+    "reference": "docs/tideward-atlas/regional-plates/references/press.jpg",
+    "reference_sha256": "4e2c02294cb8145f5595f900b989d75938d29c27fd4743b11261209cfc5ac6f5",
+    "style_reference": "docs/tideward-atlas/regional-plates/references/seabed-style.jpg",
+    "style_reference_sha256": "427650489defccb43b5aba2b36362977f0c5cb42c9f6a7b755b74c6091061868",
+    "style_master": "docs/tideward-field-remaster/masters/seabed-chart.png",
+    "prompt": "Use case: style-transfer. Create one clean full-bleed landscape 3:2 in-game cartographic base plate, intended at 1536 × 1024. Input A is the OLD map for the exact geometry, scale and framing only. Input B is the approved Sunken Bell Shoals survey leaf: copy its extremely delicate linework, quiet ochre-cream paper tone, flat values, amount of empty paper and restrained stains. Draw A anew as if the same field cartographer made B. Retain A's north, building footpoints, door apertures, junctions, shoreline and all existing path endpoints at the exact same normalized positions (the game superimposes markers). Fill the SAME frame, no zoom or global inset. Naturalistic measured small oblique symbols. Hair-fine sepia contours with broken ends; paper is the dominant visible material across terrain and floor. Water a thin dusty celadon-gray watercolor, other colors equally dilute. Trace paths with two sparse, intermittently broken lines. Reduce incidental paving, shingles, foliage and wood grain to a few local marks as in B. At all four corners use larger coarse irregular diagonal dry-rubber lift-outs through graphite and wash to bare colored paper, tapering unevenly into the outer 5–9% without losing exits. No cast shadows, illumination, perspective shading, relief lighting, dense stipple, saturated scenic color, dark outlines or all-over hatching. No type, captions, scale, border, lettering, coordinates, compass, icons, pins, portraits, UI or people. B is the medium only: its specific coast, shipwreck, bell or stones never migrate into this location.\nLocation specification: One open rocky printing yard. Preserve handwheel and roller press upper middle, proofing desk left, standing mirror on the right, shelf/crates, ring left of centre and thin watercourse along bottom. Represent press silhouette and its wheel legibly in pale sepia. Keep the yard mostly paper with a few interrupted joint marks and the western entrance.",
+    "registration": {
+      "x": [
+        [
+          0.4972222,
+          0.4972222
+        ],
+        [
+          0.8583333,
+          0.8694444
+        ]
+      ]
+    },
+    "bounds": [
+      0.0,
+      0.0,
+      768.0,
+      512.0
+    ]
+  },
+  "office": {
+    "master": "regional-plates/masters/office.png",
+    "tool": "Built-in ImageGen",
+    "reference": "docs/tideward-atlas/regional-plates/references/office.jpg",
+    "reference_sha256": "a120c4fc02585c693aa8c94925459df2a1ada23e69182171a6c914b4df9d3be9",
+    "style_reference": "docs/tideward-atlas/regional-plates/references/seabed-style.jpg",
+    "style_reference_sha256": "427650489defccb43b5aba2b36362977f0c5cb42c9f6a7b755b74c6091061868",
+    "style_master": "docs/tideward-field-remaster/masters/seabed-chart.png",
+    "prompt": "Use case: style-transfer. Create one clean full-bleed landscape 3:2 in-game cartographic base plate, intended at 1536 × 1024. Input A is the OLD map for the exact geometry, scale and framing only. Input B is the approved Sunken Bell Shoals survey leaf: copy its extremely delicate linework, quiet ochre-cream paper tone, flat values, amount of empty paper and restrained stains. Draw A anew as if the same field cartographer made B. Retain A's north, building footpoints, door apertures, junctions, shoreline and all existing path endpoints at the exact same normalized positions (the game superimposes markers). Fill the SAME frame, no zoom or global inset. Naturalistic measured small oblique symbols. Hair-fine sepia contours with broken ends; paper is the dominant visible material across terrain and floor. Water a thin dusty celadon-gray watercolor, other colors equally dilute. Trace paths with two sparse, intermittently broken lines. Reduce incidental paving, shingles, foliage and wood grain to a few local marks as in B. At all four corners use larger coarse irregular diagonal dry-rubber lift-outs through graphite and wash to bare colored paper, tapering unevenly into the outer 5–9% without losing exits. No cast shadows, illumination, perspective shading, relief lighting, dense stipple, saturated scenic color, dark outlines or all-over hatching. No type, captions, scale, border, lettering, coordinates, compass, icons, pins, portraits, UI or people. B is the medium only: its specific coast, shipwreck, bell or stones never migrate into this location.\nLocation specification: A modern R&D office, roof removed. Trace exact bay layout, straight horizontal central corridor, actual gaps in barriers/windows, east exit. Keep the north-side drafting desks, meeting table and eastern server banks; south-side workstations and reception chairs; ring in the upper half of corridor. Use restrained architectural survey outlines of furniture with empty floor paper, occasional subtle scale cues. Do not add archaic furniture to this office.",
+    "bounds": [
+      0.0,
+      0.0,
+      768.0,
+      512.0
+    ]
+  },
+  "general_store": {
+    "master": "regional-plates/masters/general_store.png",
+    "tool": "Built-in ImageGen",
+    "reference": "docs/tideward-atlas/regional-plates/references/general_store.jpg",
+    "reference_sha256": "1b9825f8633bccbcd764a43d31272a47ab62de4f77b80aa829f73413c16f5a18",
+    "style_reference": "docs/tideward-atlas/regional-plates/references/seabed-style.jpg",
+    "style_reference_sha256": "427650489defccb43b5aba2b36362977f0c5cb42c9f6a7b755b74c6091061868",
+    "style_master": "docs/tideward-field-remaster/masters/seabed-chart.png",
+    "prompt": "Use case: style-transfer. Create one clean full-bleed landscape 3:2 in-game cartographic base plate, intended at 1536 × 1024. Input A is the OLD map for the exact geometry, scale and framing only. Input B is the approved Sunken Bell Shoals survey leaf: copy its extremely delicate linework, quiet ochre-cream paper tone, flat values, amount of empty paper and restrained stains. Draw A anew as if the same field cartographer made B. Retain A's north, building footpoints, door apertures, junctions, shoreline and all existing path endpoints at the exact same normalized positions (the game superimposes markers). Fill the SAME frame, no zoom or global inset. Naturalistic measured small oblique symbols. Hair-fine sepia contours with broken ends; paper is the dominant visible material across terrain and floor. Water a thin dusty celadon-gray watercolor, other colors equally dilute. Trace paths with two sparse, intermittently broken lines. Reduce incidental paving, shingles, foliage and wood grain to a few local marks as in B. At all four corners use larger coarse irregular diagonal dry-rubber lift-outs through graphite and wash to bare colored paper, tapering unevenly into the outer 5–9% without losing exits. No cast shadows, illumination, perspective shading, relief lighting, dense stipple, saturated scenic color, dark outlines or all-over hatching. No type, captions, scale, border, lettering, coordinates, compass, icons, pins, portraits, UI or people. B is the medium only: its specific coast, shipwreck, bell or stones never migrate into this location.\nLocation specification: Roof-off timber general store with its single south door centred, long counter left of centre, two sets of north-wall shelves and separate produce stand SE. Preserve outline, door footprint and walking aisles. Hint at well and awning outside as small faint peripheral details. Draw just selected plank seams.",
+    "registration": {
+      "x": [
+        [
+          0.4888889,
+          0.5
+        ]
+      ]
+    },
+    "bounds": [
+      -48.0,
+      -28.0,
+      864.0,
+      576.0
+    ]
+  },
+  "inn_room": {
+    "master": "regional-plates/masters/inn_room.png",
+    "tool": "Built-in ImageGen",
+    "reference": "docs/tideward-atlas/regional-plates/references/inn_room.jpg",
+    "reference_sha256": "392f96c786f30f0a88419b7cd21c3c5cf597c39f22160725e371a4e37240a330",
+    "style_reference": "docs/tideward-atlas/regional-plates/references/seabed-style.jpg",
+    "style_reference_sha256": "427650489defccb43b5aba2b36362977f0c5cb42c9f6a7b755b74c6091061868",
+    "style_master": "docs/tideward-field-remaster/masters/seabed-chart.png",
+    "prompt": "Use case: style-transfer. Create one clean full-bleed landscape 3:2 in-game cartographic base plate, intended at 1536 × 1024. Input A is the OLD map for the exact geometry, scale and framing only. Input B is the approved Sunken Bell Shoals survey leaf: copy its extremely delicate linework, quiet ochre-cream paper tone, flat values, amount of empty paper and restrained stains. Draw A anew as if the same field cartographer made B. Retain A's north, building footpoints, door apertures, junctions, shoreline and all existing path endpoints at the exact same normalized positions (the game superimposes markers). Fill the SAME frame, no zoom or global inset. Naturalistic measured small oblique symbols. Hair-fine sepia contours with broken ends; paper is the dominant visible material across terrain and floor. Water a thin dusty celadon-gray watercolor, other colors equally dilute. Trace paths with two sparse, intermittently broken lines. Reduce incidental paving, shingles, foliage and wood grain to a few local marks as in B. At all four corners use larger coarse irregular diagonal dry-rubber lift-outs through graphite and wash to bare colored paper, tapering unevenly into the outer 5–9% without losing exits. No cast shadows, illumination, perspective shading, relief lighting, dense stipple, saturated scenic color, dark outlines or all-over hatching. No type, captions, scale, border, lettering, coordinates, compass, icons, pins, portraits, UI or people. B is the medium only: its specific coast, shipwreck, bell or stones never migrate into this location.\nLocation specification: Roof-off inn, one broad timber room, door roughly x=.38 on south wall. Four beds in two pairs on north side, table and cabinet west, screen east. Trace all wall/door corners and bed footprints, keep open central circulation. Bedding is a mere hint of faded pigment, with no individual fabric, floorboard or leaf texture.",
+    "registration": {
+      "x": [
+        [
+          0.3777778,
+          0.3888889
+        ]
+      ]
+    },
+    "bounds": [
+      -64.0,
+      -124.0,
+      1152.0,
+      768.0
+    ]
+  },
+  "archive_hall": {
+    "master": "regional-plates/masters/archive_hall.png",
+    "tool": "Built-in ImageGen",
+    "reference": "docs/tideward-atlas/regional-plates/references/archive_hall.jpg",
+    "reference_sha256": "03069d2c0c2508f34dd300788202a6d4b34c71490accd9f65505a05c860baede",
+    "style_reference": "docs/tideward-atlas/regional-plates/references/seabed-style.jpg",
+    "style_reference_sha256": "427650489defccb43b5aba2b36362977f0c5cb42c9f6a7b755b74c6091061868",
+    "style_master": "docs/tideward-field-remaster/masters/seabed-chart.png",
+    "prompt": "Use case: style-transfer. Create one clean full-bleed landscape 3:2 in-game cartographic base plate, intended at 1536 × 1024. Input A is the OLD map for the exact geometry, scale and framing only. Input B is the approved Sunken Bell Shoals survey leaf: copy its extremely delicate linework, quiet ochre-cream paper tone, flat values, amount of empty paper and restrained stains. Draw A anew as if the same field cartographer made B. Retain A's north, building footpoints, door apertures, junctions, shoreline and all existing path endpoints at the exact same normalized positions (the game superimposes markers). Fill the SAME frame, no zoom or global inset. Naturalistic measured small oblique symbols. Hair-fine sepia contours with broken ends; paper is the dominant visible material across terrain and floor. Water a thin dusty celadon-gray watercolor, other colors equally dilute. Trace paths with two sparse, intermittently broken lines. Reduce incidental paving, shingles, foliage and wood grain to a few local marks as in B. At all four corners use larger coarse irregular diagonal dry-rubber lift-outs through graphite and wash to bare colored paper, tapering unevenly into the outer 5–9% without losing exits. No cast shadows, illumination, perspective shading, relief lighting, dense stipple, saturated scenic color, dark outlines or all-over hatching. No type, captions, scale, border, lettering, coordinates, compass, icons, pins, portraits, UI or people. B is the medium only: its specific coast, shipwreck, bell or stones never migrate into this location.\nLocation specification: Limestone reading hall with doorway around x=.61 on lower wall, shelves left and right in upper wall, window, central manuscript desk and smaller flank reading desks. Keep exact wall perimeter, entrances, apertures and aisle positions. Bare paper for most of the flagged floor.",
+    "registration": {
+      "x": [
+        [
+          0.6111111,
+          0.6277778
+        ]
+      ]
+    },
+    "bounds": [
+      -320.0,
+      -121.333343505859,
+      1120.0,
+      746.666687011719
+    ]
+  },
+  "chart_store": {
+    "master": "regional-plates/masters/chart_store.png",
+    "tool": "Built-in ImageGen",
+    "reference": "docs/tideward-atlas/regional-plates/references/chart_store.jpg",
+    "reference_sha256": "3d78581adb5ba199fa4d88ba879be62dc23488054855c71616f5c107064469b5",
+    "style_reference": "docs/tideward-atlas/regional-plates/references/seabed-style.jpg",
+    "style_reference_sha256": "427650489defccb43b5aba2b36362977f0c5cb42c9f6a7b755b74c6091061868",
+    "style_master": "docs/tideward-field-remaster/masters/seabed-chart.png",
+    "prompt": "Use case: style-transfer. Create one clean full-bleed landscape 3:2 in-game cartographic base plate, intended at 1536 × 1024. Input A is the OLD map for the exact geometry, scale and framing only. Input B is the approved Sunken Bell Shoals survey leaf: copy its extremely delicate linework, quiet ochre-cream paper tone, flat values, amount of empty paper and restrained stains. Draw A anew as if the same field cartographer made B. Retain A's north, building footpoints, door apertures, junctions, shoreline and all existing path endpoints at the exact same normalized positions (the game superimposes markers). Fill the SAME frame, no zoom or global inset. Naturalistic measured small oblique symbols. Hair-fine sepia contours with broken ends; paper is the dominant visible material across terrain and floor. Water a thin dusty celadon-gray watercolor, other colors equally dilute. Trace paths with two sparse, intermittently broken lines. Reduce incidental paving, shingles, foliage and wood grain to a few local marks as in B. At all four corners use larger coarse irregular diagonal dry-rubber lift-outs through graphite and wash to bare colored paper, tapering unevenly into the outer 5–9% without losing exits. No cast shadows, illumination, perspective shading, relief lighting, dense stipple, saturated scenic color, dark outlines or all-over hatching. No type, captions, scale, border, lettering, coordinates, compass, icons, pins, portraits, UI or people. B is the medium only: its specific coast, shipwreck, bell or stones never migrate into this location.\nLocation specification: Rectangular chart archive, one southern open threshold at x=.41. North wall of scroll cabinets, map desk on the left, low racks and a few crates on right. Preserve the original north wall and open central floor. A few broken stone joints, singular rolled-paper symbols, very faint olive exterior foliage. No writing on charts.",
+    "registration": {
+      "x": [
+        [
+          0.4027778,
+          0.4111111
+        ]
+      ]
+    },
+    "bounds": [
+      -44.0,
+      -86.6666564941406,
+      1040.0,
+      693.333312988281
+    ]
+  },
+  "forest_hut": {
+    "master": "regional-plates/masters/forest_hut.png",
+    "tool": "Built-in ImageGen",
+    "reference": "docs/tideward-atlas/regional-plates/references/forest_hut.jpg",
+    "reference_sha256": "828f230d113d70affb26749b9e17d263cc0c8b69649cab3fa96449c888e787bc",
+    "style_reference": "docs/tideward-atlas/regional-plates/references/seabed-style.jpg",
+    "style_reference_sha256": "427650489defccb43b5aba2b36362977f0c5cb42c9f6a7b755b74c6091061868",
+    "style_master": "docs/tideward-field-remaster/masters/seabed-chart.png",
+    "prompt": "Use case: style-transfer. Create one clean full-bleed landscape 3:2 in-game cartographic base plate, intended at 1536 × 1024. Input A is the OLD map for the exact geometry, scale and framing only. Input B is the approved Sunken Bell Shoals survey leaf: copy its extremely delicate linework, quiet ochre-cream paper tone, flat values, amount of empty paper and restrained stains. Draw A anew as if the same field cartographer made B. Retain A's north, building footpoints, door apertures, junctions, shoreline and all existing path endpoints at the exact same normalized positions (the game superimposes markers). Fill the SAME frame, no zoom or global inset. Naturalistic measured small oblique symbols. Hair-fine sepia contours with broken ends; paper is the dominant visible material across terrain and floor. Water a thin dusty celadon-gray watercolor, other colors equally dilute. Trace paths with two sparse, intermittently broken lines. Reduce incidental paving, shingles, foliage and wood grain to a few local marks as in B. At all four corners use larger coarse irregular diagonal dry-rubber lift-outs through graphite and wash to bare colored paper, tapering unevenly into the outer 5–9% without losing exits. No cast shadows, illumination, perspective shading, relief lighting, dense stipple, saturated scenic color, dark outlines or all-over hatching. No type, captions, scale, border, lettering, coordinates, compass, icons, pins, portraits, UI or people. B is the medium only: its specific coast, shipwreck, bell or stones never migrate into this location.\nLocation specification: Cutaway single patrol hut, window in north wall, logbook table upper-left, tool shelf upper-right, low bench on right and door centred on south edge. A few tree trunks and log-stack silhouettes outside. Faint wood-grain only in tiny accents; centre of floor is open parchment.",
+    "registration": {
+      "x": [
+        [
+          0.4861111,
+          0.5
+        ]
+      ],
+      "y": [
+        [
+          0.3958333,
+          0.3958333
+        ],
+        [
+          0.8125,
+          0.8458333
+        ]
+      ]
+    },
+    "bounds": [
+      -27.0,
+      0.0,
+      822.0,
+      548.0
+    ]
+  },
+  "relay_room": {
+    "master": "regional-plates/masters/relay_room.png",
+    "tool": "Built-in ImageGen",
+    "reference": "docs/tideward-atlas/regional-plates/references/relay_room.jpg",
+    "reference_sha256": "a780971f74c94f86d98be6af528742576e5db1b1ce37e805c454a29d53a87d92",
+    "style_reference": "docs/tideward-atlas/regional-plates/references/seabed-style.jpg",
+    "style_reference_sha256": "427650489defccb43b5aba2b36362977f0c5cb42c9f6a7b755b74c6091061868",
+    "style_master": "docs/tideward-field-remaster/masters/seabed-chart.png",
+    "prompt": "Use case: style-transfer. Create one clean full-bleed landscape 3:2 in-game cartographic base plate, intended at 1536 × 1024. Input A is the OLD map for the exact geometry, scale and framing only. Input B is the approved Sunken Bell Shoals survey leaf: copy its extremely delicate linework, quiet ochre-cream paper tone, flat values, amount of empty paper and restrained stains. Draw A anew as if the same field cartographer made B. Retain A's north, building footpoints, door apertures, junctions, shoreline and all existing path endpoints at the exact same normalized positions (the game superimposes markers). Fill the SAME frame, no zoom or global inset. Naturalistic measured small oblique symbols. Hair-fine sepia contours with broken ends; paper is the dominant visible material across terrain and floor. Water a thin dusty celadon-gray watercolor, other colors equally dilute. Trace paths with two sparse, intermittently broken lines. Reduce incidental paving, shingles, foliage and wood grain to a few local marks as in B. At all four corners use larger coarse irregular diagonal dry-rubber lift-outs through graphite and wash to bare colored paper, tapering unevenly into the outer 5–9% without losing exits. No cast shadows, illumination, perspective shading, relief lighting, dense stipple, saturated scenic color, dark outlines or all-over hatching. No type, captions, scale, border, lettering, coordinates, compass, icons, pins, portraits, UI or people. B is the medium only: its specific coast, shipwreck, bell or stones never migrate into this location.\nLocation specification: Cutaway radio duty room with the two north-wall relay racks, western desk, instrument bench to the east, central low doorway at south. Recognisable but selectively indicated pump outside left, mast or dish outside right. Very faint slate-gray accent on radio bays. No electronic glow or continuous floor hatching.",
+    "registration": {
+      "x": [
+        [
+          0.4777778,
+          0.4916667
+        ]
+      ],
+      "y": [
+        [
+          0.3541667,
+          0.3541667
+        ],
+        [
+          0.775,
+          0.8458333
+        ]
+      ]
+    },
+    "bounds": [
+      -38.0,
+      -17.3333435058594,
+      856.0,
+      570.666687011719
+    ]
+  },
+  "desert_tent": {
+    "master": "regional-plates/masters/desert_tent.png",
+    "tool": "Built-in ImageGen",
+    "reference": "docs/tideward-atlas/regional-plates/references/desert_tent.jpg",
+    "reference_sha256": "4ba64592a2af5e344e9c68ecbafd6f2c8c5151ffd0ede5817ad97d5dd5802b8d",
+    "style_reference": "docs/tideward-atlas/regional-plates/references/seabed-style.jpg",
+    "style_reference_sha256": "427650489defccb43b5aba2b36362977f0c5cb42c9f6a7b755b74c6091061868",
+    "style_master": "docs/tideward-field-remaster/masters/seabed-chart.png",
+    "prompt": "Use case: style-transfer. Create one clean full-bleed landscape 3:2 in-game cartographic base plate, intended at 1536 × 1024. Input A is the OLD map for the exact geometry, scale and framing only. Input B is the approved Sunken Bell Shoals survey leaf: copy its extremely delicate linework, quiet ochre-cream paper tone, flat values, amount of empty paper and restrained stains. Draw A anew as if the same field cartographer made B. Retain A's north, building footpoints, door apertures, junctions, shoreline and all existing path endpoints at the exact same normalized positions (the game superimposes markers). Fill the SAME frame, no zoom or global inset. Naturalistic measured small oblique symbols. Hair-fine sepia contours with broken ends; paper is the dominant visible material across terrain and floor. Water a thin dusty celadon-gray watercolor, other colors equally dilute. Trace paths with two sparse, intermittently broken lines. Reduce incidental paving, shingles, foliage and wood grain to a few local marks as in B. At all four corners use larger coarse irregular diagonal dry-rubber lift-outs through graphite and wash to bare colored paper, tapering unevenly into the outer 5–9% without losing exits. No cast shadows, illumination, perspective shading, relief lighting, dense stipple, saturated scenic color, dark outlines or all-over hatching. No type, captions, scale, border, lettering, coordinates, compass, icons, pins, portraits, UI or people. B is the medium only: its specific coast, shipwreck, bell or stones never migrate into this location.\nLocation specification: Cutaway low canvas watch tent in LOWER HALF, front south opening centered. Match chamfered footprint, north desks, stacked provisions. Keep pump on the left and the northern plateau, ruin arch and distant tent in their exact locations. Very pale mineral ochre here, canvas has only seam and edge lines; broad blank sandy areas.",
+    "registration": {
+      "x": [
+        [
+          0.4888889,
+          0.5
+        ]
+      ],
+      "y": [
+        [
+          0.2166667,
+          0.2166667
+        ],
+        [
+          0.8208333,
+          0.8583333
+        ]
+      ]
+    },
+    "bounds": [
+      -6.0,
+      14.0,
+      780.0,
+      520.0
+    ]
+  },
+  "lighthouse_room": {
+    "master": "regional-plates/masters/lighthouse_room.png",
+    "tool": "Built-in ImageGen",
+    "reference": "docs/tideward-atlas/regional-plates/references/lighthouse_room.jpg",
+    "reference_sha256": "b5331ee249917c9d7a0ac94977212bfff9db7b446bf51971a6103afdf79aa6aa",
+    "style_reference": "docs/tideward-atlas/regional-plates/references/seabed-style.jpg",
+    "style_reference_sha256": "427650489defccb43b5aba2b36362977f0c5cb42c9f6a7b755b74c6091061868",
+    "style_master": "docs/tideward-field-remaster/masters/seabed-chart.png",
+    "prompt": "Use case: style-transfer. Create one clean full-bleed landscape 3:2 in-game cartographic base plate, intended at 1536 × 1024. Input A is the OLD map for the exact geometry, scale and framing only. Input B is the approved Sunken Bell Shoals survey leaf: copy its extremely delicate linework, quiet ochre-cream paper tone, flat values, amount of empty paper and restrained stains. Draw A anew as if the same field cartographer made B. Retain A's north, building footpoints, door apertures, junctions, shoreline and all existing path endpoints at the exact same normalized positions (the game superimposes markers). Fill the SAME frame, no zoom or global inset. Naturalistic measured small oblique symbols. Hair-fine sepia contours with broken ends; paper is the dominant visible material across terrain and floor. Water a thin dusty celadon-gray watercolor, other colors equally dilute. Trace paths with two sparse, intermittently broken lines. Reduce incidental paving, shingles, foliage and wood grain to a few local marks as in B. At all four corners use larger coarse irregular diagonal dry-rubber lift-outs through graphite and wash to bare colored paper, tapering unevenly into the outer 5–9% without losing exits. No cast shadows, illumination, perspective shading, relief lighting, dense stipple, saturated scenic color, dark outlines or all-over hatching. No type, captions, scale, border, lettering, coordinates, compass, icons, pins, portraits, UI or people. B is the medium only: its specific coast, shipwreck, bell or stones never migrate into this location.\nLocation specification: Broad octagonal cutaway stone signal room: chamfered corners, two north windows, centred south steps and open threshold; west watch desk, single circular signal lens NE, small right-hand bench. Only a VERY pale grey-green band of sea around the outer wall. Trace architecture accurately. Limestone floor mostly paper.",
+    "registration": {
+      "x": [
+        [
+          0.4861111,
+          0.5
+        ]
+      ]
+    },
+    "bounds": [
+      -49.0,
+      -12.0,
+      858.0,
+      572.0
+    ]
+  },
+  "mine_watch": {
+    "master": "regional-plates/masters/mine_watch.png",
+    "tool": "Built-in ImageGen",
+    "reference": "docs/tideward-atlas/regional-plates/references/mine_watch.jpg",
+    "reference_sha256": "c9c9480769089edd2d7ed6f28ce4b99e1e015df4b84ff33a4e482ea3848d8250",
+    "style_reference": "docs/tideward-atlas/regional-plates/references/seabed-style.jpg",
+    "style_reference_sha256": "427650489defccb43b5aba2b36362977f0c5cb42c9f6a7b755b74c6091061868",
+    "style_master": "docs/tideward-field-remaster/masters/seabed-chart.png",
+    "prompt": "Use case: style-transfer. Create one clean full-bleed landscape 3:2 in-game cartographic base plate, intended at 1536 × 1024. Input A is the OLD map for the exact geometry, scale and framing only. Input B is the approved Sunken Bell Shoals survey leaf: copy its extremely delicate linework, quiet ochre-cream paper tone, flat values, amount of empty paper and restrained stains. Draw A anew as if the same field cartographer made B. Retain A's north, building footpoints, door apertures, junctions, shoreline and all existing path endpoints at the exact same normalized positions (the game superimposes markers). Fill the SAME frame, no zoom or global inset. Naturalistic measured small oblique symbols. Hair-fine sepia contours with broken ends; paper is the dominant visible material across terrain and floor. Water a thin dusty celadon-gray watercolor, other colors equally dilute. Trace paths with two sparse, intermittently broken lines. Reduce incidental paving, shingles, foliage and wood grain to a few local marks as in B. At all four corners use larger coarse irregular diagonal dry-rubber lift-outs through graphite and wash to bare colored paper, tapering unevenly into the outer 5–9% without losing exits. No cast shadows, illumination, perspective shading, relief lighting, dense stipple, saturated scenic color, dark outlines or all-over hatching. No type, captions, scale, border, lettering, coordinates, compass, icons, pins, portraits, UI or people. B is the medium only: its specific coast, shipwreck, bell or stones never migrate into this location.\nLocation specification: Cutaway mine duty room framed by heavy timber beams. Exit bottom centre, trace mine rails left and foreground, log desk NW, supply cabinet NE, workbench SE and small cart SW. Beams outlined as paired fine lines, only sparse rock plane marks behind. Keep bulk of floor clear pale paper.",
+    "registration": {
+      "y": [
+        [
+          0.3958333,
+          0.3958333
+        ],
+        [
+          0.8125,
+          0.8458333
+        ]
+      ]
+    },
+    "bounds": [
+      -39.0,
+      -12.0,
+      846.0,
+      564.0
+    ]
+  },
+  "coop": {
+    "master": "regional-plates/masters/coop.png",
+    "tool": "Built-in ImageGen",
+    "reference": "docs/tideward-atlas/regional-plates/references/coop.jpg",
+    "reference_sha256": "d94034212771cd7c19e80f20bdfd292514edd76c95bd079a654932c15dce48ff",
+    "style_reference": "docs/tideward-atlas/regional-plates/references/seabed-style.jpg",
+    "style_reference_sha256": "427650489defccb43b5aba2b36362977f0c5cb42c9f6a7b755b74c6091061868",
+    "style_master": "docs/tideward-field-remaster/masters/seabed-chart.png",
+    "prompt": "Use case: style-transfer. Create one clean full-bleed landscape 3:2 in-game cartographic base plate, intended at 1536 × 1024. Input A is the OLD map for the exact geometry, scale and framing only. Input B is the approved Sunken Bell Shoals survey leaf: copy its extremely delicate linework, quiet ochre-cream paper tone, flat values, amount of empty paper and restrained stains. Draw A anew as if the same field cartographer made B. Retain A's north, building footpoints, door apertures, junctions, shoreline and all existing path endpoints at the exact same normalized positions (the game superimposes markers). Fill the SAME frame, no zoom or global inset. Naturalistic measured small oblique symbols. Hair-fine sepia contours with broken ends; paper is the dominant visible material across terrain and floor. Water a thin dusty celadon-gray watercolor, other colors equally dilute. Trace paths with two sparse, intermittently broken lines. Reduce incidental paving, shingles, foliage and wood grain to a few local marks as in B. At all four corners use larger coarse irregular diagonal dry-rubber lift-outs through graphite and wash to bare colored paper, tapering unevenly into the outer 5–9% without losing exits. No cast shadows, illumination, perspective shading, relief lighting, dense stipple, saturated scenic color, dark outlines or all-over hatching. No type, captions, scale, border, lettering, coordinates, compass, icons, pins, portraits, UI or people. B is the medium only: its specific coast, shipwreck, bell or stones never migrate into this location.\nLocation specification: Cutaway rustic henhouse. Keep its three back windows, the long middle platform with FIVE empty straw nest bowls evenly spaced across it, workbench lower left, collection basket lower right, sole exit bottom centre. Very few broken lines suggesting planks or straw. Keep the five-bowl pattern and silhouette legible while leaving bedding and floor nearly clear. No living chickens or people.",
+    "bounds": [
+      0.0,
+      -66.6667022705078,
+      1280.0,
+      853.333374023438
+    ]
+  },
+  "inner_archive": {
+    "master": "regional-plates/masters/inner_archive.png",
+    "tool": "Built-in ImageGen",
+    "reference": "docs/tideward-atlas/regional-plates/references/inner_archive.jpg",
+    "reference_sha256": "3dbda1757153ad776e087ffa9b5dac2c5b627c09d3af7cd614db818e581fbaa8",
+    "style_reference": "docs/tideward-atlas/regional-plates/references/seabed-style.jpg",
+    "style_reference_sha256": "427650489defccb43b5aba2b36362977f0c5cb42c9f6a7b755b74c6091061868",
+    "style_master": "docs/tideward-field-remaster/masters/seabed-chart.png",
+    "prompt": "Use case: style-transfer. Create one clean full-bleed landscape 3:2 in-game cartographic base plate, intended at 1536 × 1024. Input A is the OLD map for the exact geometry, scale and framing only. Input B is the approved Sunken Bell Shoals survey leaf: copy its extremely delicate linework, quiet ochre-cream paper tone, flat values, amount of empty paper and restrained stains. Draw A anew as if the same field cartographer made B. Retain A's north, building footpoints, door apertures, junctions, shoreline and all existing path endpoints at the exact same normalized positions (the game superimposes markers). Fill the SAME frame, no zoom or global inset. Naturalistic measured small oblique symbols. Hair-fine sepia contours with broken ends; paper is the dominant visible material across terrain and floor. Water a thin dusty celadon-gray watercolor, other colors equally dilute. Trace paths with two sparse, intermittently broken lines. Reduce incidental paving, shingles, foliage and wood grain to a few local marks as in B. At all four corners use larger coarse irregular diagonal dry-rubber lift-outs through graphite and wash to bare colored paper, tapering unevenly into the outer 5–9% without losing exits. No cast shadows, illumination, perspective shading, relief lighting, dense stipple, saturated scenic color, dark outlines or all-over hatching. No type, captions, scale, border, lettering, coordinates, compass, icons, pins, portraits, UI or people. B is the medium only: its specific coast, shipwreck, bell or stones never migrate into this location.\nLocation specification: Otherworld archive court: stone archive at upper left, supply cabinet at left, open-book desk centre-left, central ring, large pointed mirror in lower right (.70,.71), single path to east at mid-height. Give mirror only a trace of pale dusty violet. Mark only a few silhouettes of autumn trees around the cleared court. No uniform grid of paving.",
+    "registration": {
+      "x": [
+        [
+          0.2777778,
+          0.2777778
+        ],
+        [
+          0.6694444,
+          0.7027778
+        ]
+      ],
+      "y": [
+        [
+          0.3125,
+          0.3125
+        ],
+        [
+          0.6625,
+          0.7083333
+        ]
+      ]
+    },
+    "bounds": [
+      0.0,
+      0.0,
+      768.0,
+      512.0
+    ]
+  }
+}

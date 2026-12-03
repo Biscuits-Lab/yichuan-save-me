@@ -1,6 +1,7 @@
 extends RefCounted
 
 const Data = preload("res://scripts/tideward_data.gd")
+const Rooms = preload("res://scripts/tideward_rooms.gd")
 const World = preload("res://scripts/tideward_world.gd")
 const START_CHAPTER := World.Chapter.FOREST
 const START_SEEDS := 3
@@ -81,7 +82,7 @@ static func work_plot(farm: Dictionary, slot: int, seed: int, chapter: int, time
 			farm.harvest[plot.crop] += crop.yield
 			plot.crop = -1
 			plot.ready_at = 0
-			return {"coins": 0, "line": "收成 %s ×%d。阿棠会在杂货铺收购。" % [crop.name, crop.yield]}
+			return {"coins": 0, "line": "收成 %s ×%d。%s会在杂货铺收购。" % [crop.name, crop.yield, Rooms.STOREKEEPER]}
 	return {}
 
 static func buy_blocker(farm: Dictionary, index: int, chapter: int, coins: int) -> String:

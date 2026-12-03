@@ -1,0 +1,66 @@
+[
+  {
+    "sheet": "surfaces_a",
+    "transparent": false,
+    "prompt": "NEW GAME ASSET. A single 3-column x 2-row full-bleed contact sheet, SIX EQUAL exact rectangular cells. No borders or letters. All ground-only tiles for a premium painted pixel-art Chinese storybook JRPG, ortho top-down camera, crisp natural brush clusters, subtle upper-left lighting, organic tonal details. In EACH cell left half is authentic wild margin material; right half is a contrasting traversable trail or floor material of that biome. No objects, no buildings, no symbols, no roads drawn across the sheet. Fill exact regular cells solid, no white gutters. Reference images establish lighting/material only. Reading order row-major: wind-combed green steppe / buff dirt, spring-fed oasis reeds / wet sandstone, open teal sea with whitecaps / low weathered intertidal reef shoals, nautical cruise ship dark outer deck / golden teak, purple coral sea-floor / pale shell sand, underground blue river black rock / mineral gravel.",
+    "references": [
+      "assets/generated/tideward/map_kit/painted/ground/village.png",
+      "assets/generated/tideward/map_kit/office_a03_clean_sources_v18/a03-ground-no-legacy-props.png"
+    ]
+  },
+  {
+    "sheet": "surfaces_b",
+    "transparent": false,
+    "prompt": "NEW GAME ASSET. A single 3-column x 2-row full-bleed contact sheet, SIX EQUAL exact rectangular cells. No borders or letters. All ground-only tiles for a premium painted pixel-art Chinese storybook JRPG, ortho top-down camera, crisp natural brush clusters, subtle upper-left lighting, organic tonal details. In EACH cell left half is authentic wild margin material; right half is a contrasting traversable trail or floor material of that biome. No objects, no buildings, no symbols, no roads drawn across the sheet. Fill exact regular cells solid, no white gutters. Reference images establish lighting/material only. Reading order row-major: volcanic crimson basalt lava / cooled basalt, alpine blue snowdrifts / packed pearl snow, high sky clouds / celadon airborne city's flagstones, Chinese graveyard midnight grass / mossy pale funerary stone, Chinese autumn pumpkin furrows / black farm soil, Chinese nether river dark emerald water / slate bridge pavers.",
+    "references": [
+      "assets/generated/tideward/map_kit/painted/ground/village.png",
+      "output/策划/探索扩充2.1/图稿素材/夜渡地标.png"
+    ]
+  },
+  {
+    "sheet": "surfaces_c",
+    "transparent": false,
+    "prompt": "NEW GAME ASSET. A single 3-column x 2-row full-bleed contact sheet, SIX EQUAL exact rectangular cells. No borders or letters. All ground-only tiles for a premium painted pixel-art Chinese storybook JRPG, ortho top-down camera, crisp natural brush clusters, subtle upper-left lighting, organic tonal details. In EACH cell left half is authentic wild margin material; right half is a contrasting traversable trail or floor material of that biome. No objects, no buildings, no symbols, no roads drawn across the sheet. Fill exact regular cells solid, no white gutters. Reference images establish lighting/material only. Reading order row-major: Chinese judge hall dark lacquer parquet / russet stone aisle, Western foghead lighthouse gray foamy tide / wet granite causeway, Western gothic ghost castle shadowed flagstones / light patterned worn walkway, Western submerged lost city turquoise flood / warm Roman cobbles, Western tidal clock tower brass interior / wood and ochre catwalk grating, old printer archive black paper / silver-blue paper walkway.",
+    "references": [
+      "assets/generated/tideward/map_kit/office_a03_clean_sources_v18/a03-ground-no-legacy-props.png",
+      "output/策划/探索扩充2.1/图稿素材/雾港地标.png"
+    ]
+  },
+  {
+    "sheet": "landmarks_a",
+    "transparent": true,
+    "prompt": "NEW GAME ART, an actual TRANSPARENT RGBA packed landmark sprite sheet, 3 columns by 3 rows, nine equal cells, one unique isolated freestanding three-quarter top-down 2D RPG scenery sprite per cell. Each centered well WITHIN its exact cell with wide clear alpha margin to adjacent cells. No ground rectangle, no backgrounds, no words, no outlines for cells. Match sober painted pixel-art, upper-left sunlight or lantern illumination, variable soft irregular contact shadow on alpha under feet, fine material detail. Fill a wide or square canvas consistently. Reference sheets supply atmosphere only. Reading order: broken prairie windmill mast and cloth windsock; blue oasis spring wheel with reed canopy; ocean triangulation buoy with bright signal flag; steamer wheelhouse and funnel; tall pink coral grotto and giant shell; deep river stone winch and rusted rail; volcanic red iron furnace; alpine cairn and blue weather vane; sky city pavilion on suspended pale stone arches.",
+    "references": [
+      "assets/generated/tideward/map_kit/painted/ground/village.png",
+      "assets/generated/tideward/map_kit/office_a03_clean_sources_v18/a03-ground-no-legacy-props.png"
+    ]
+  },
+  {
+    "sheet": "landmarks_b",
+    "transparent": true,
+    "prompt": "NEW GAME ART, an actual TRANSPARENT RGBA packed landmark sprite sheet, 3 columns by 3 rows, nine equal cells, one unique isolated freestanding three-quarter top-down 2D RPG scenery sprite per cell. Each centered well WITHIN its exact cell with wide clear alpha margin to adjacent cells. No ground rectangle, no backgrounds, no words, no outlines for cells. Match sober painted pixel-art, upper-left sunlight or lantern illumination, variable soft irregular contact shadow on alpha under feet, fine material detail. Fill a wide or square canvas consistently. Reference sheets supply atmosphere only. Reading order: Chinese gravekeeper lantern hut under willow; old black grave stele carved with boat; pumpkin trellis with orange gourds and lantern; reed pump and wooden harvest cart; small Chinese stone Naihe arch bridge with teal lanterns; ornate ferry pavilion with a hanging boat bell; Chinese magistrate Yanluo's crimson and golden gabled hall; judge's lacquered desk with enormous vermilion seal; weathered green Chinese stone archive mirror gate.",
+    "references": [
+      "output/策划/探索扩充2.1/图稿素材/夜渡地标.png"
+    ]
+  },
+  {
+    "sheet": "landmarks_c",
+    "transparent": true,
+    "prompt": "NEW GAME ART, an actual TRANSPARENT RGBA packed landmark sprite sheet, 3 columns by 3 rows, nine equal cells, one unique isolated freestanding three-quarter top-down 2D RPG scenery sprite per cell. Each centered well WITHIN its exact cell with wide clear alpha margin to adjacent cells. No ground rectangle, no backgrounds, no words, no outlines for cells. Match sober painted pixel-art, upper-left sunlight or lantern illumination, variable soft irregular contact shadow on alpha under feet, fine material detail. Fill a wide or square canvas consistently. Reference sheets supply atmosphere only. Reading order: storm-battered Western limestone lighthouse; anchor winch and dinghy; Western gothic ghost castle keep with blue slit windows; carved rope-brake and gate portcullis; flooded western arched market arcade; abandoned quay with striped cloth vendor stand; enormous brass tidal clock tower; exposed toothed gear and water level gauge; western lantern at a chart table with telescope.",
+    "references": [
+      "output/策划/探索扩充2.1/图稿素材/雾港地标.png"
+    ]
+  },
+  {
+    "sheet": "residents",
+    "transparent": true,
+    "prompt": "New original NPC sprite sheet for top-down painted-pixel RPG. Exactly 3x3 cells on transparent alpha. Nine separate compact full body NPCs with readable face, feet in the bottom center of each cell, standing 3/4 facing camera. Upper left light, colored fabric and tiny irregular contact shadows. No text, borders, backdrop or ground. Each cell generously padded. Row1: young grassland courier 满穗 with green scarf and wicker backpack; mine forewoman 祝弦 in rust overalls brass goggles; sky keeper 停云 in pale blue cloth flying cape. Row2 traditional Chinese: 栗婆 elderly gravekeeper woman with paper lantern; 季秋 pumpkin farmer woman with straw hat; 阎罗 magistrate in dark red robes with tablet. Row3 Western fogport: 玛拉 gray-haired lighthouse keeper in yellow rain cape; 艾妲 young mechanic woman in indigo leather apron with wrench; 芬恩 older auburn harbor surveyor with sailor cap and spyglass. Crisp crafted sprite silhouettes. No lettering or designs from existing franchises.",
+    "references": []
+  },
+  {
+    "sheet": "support",
+    "transparent": true,
+    "prompt": "Production sprite sheet for a premium softly painted pixel JRPG, orthographic three-quarter top view, outdoors sun upper left, original grounded fantasy. Exactly FOUR by FOUR evenly spaced isolated small scenery sprites, on true transparent alpha, each centered with space around silhouette and a contact shadow. Read row-major: 1 low farm fence with a torn windsock, 2 wind-beaten prairie bales and field flowers, 3 tiny spring irrigation stalls with two empty clay jars, 4 slender reed water valve, 5 EMPTY small open teak sailing dinghy, side/front 3/4, no mast so a character can ride seated in it, 6 anchored red and white silent buoy, 7 cruise ship ticket case and coiled rope, 8 brass balanced service lift decorated with a tray, 9 seabed diving bell with chain and safety line, 10 cluster of rose coral and empty pearl shell, 11 underground blue ferry raft with wood chips, 12 mine pressure gauge and wood platform, 13 volcanic copper steam vent and red moss, 14 snow surveyor sledge and blue flag, 15 stone prayer flags post over clouds, 16 hanging aerial cable cabin. No canvas boxes, no letters, no labels, no floor background. Similar scale across objects, generous padding between cells and stable feet. Make sure all sixteen are present in exactly 4x4 cells.",
+    "references": []
+  }
+]

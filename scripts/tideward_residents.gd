@@ -27,6 +27,10 @@ func area(map_id: String, room: String) -> Dictionary:
 		actors[id] = patrol
 		points[id] = patrol.site
 	var created := {"points": points, "actors": actors, "speaker": "", "quiet": 0.0, "last_spoke": {}, "time": 0.0}
+	if points.has(World.ECHO_SPRING_SITE):
+		var regular_points := points.duplicate()
+		regular_points.erase(World.ECHO_SPRING_SITE)
+		created["regular_points"] = regular_points
 	areas[key] = created
 	return created
 

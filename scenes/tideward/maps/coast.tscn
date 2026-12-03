@@ -1,11 +1,12 @@
-[gd_scene load_steps=27 format=3]
+[gd_scene load_steps=28 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/coast_b01_p22/ground.png" id="ground"]
-[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/lighting_repaint/joins/to_mine.png" id="join_to_mine"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/lighting_repaint/joins/to_mine-v2.png" id="join_to_mine"]
 
 [ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/lighting_repaint/joins/to_desert_west.png" id="join_to_desert_west"]
 
 [ext_resource type="Script" path="res://scripts/tideward_map_element.gd" id="element"]
+[ext_resource type="PackedScene" path="res://scenes/tideward/echo_spring.tscn" id="echo_spring"]
 [ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/props/lighthouse.png" id="art_lighthouse"]
 [ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/props/palm.png" id="art_palm"]
 [ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/props/beach_rock.png" id="art_beach_rock"]
@@ -46,7 +47,7 @@ texture = ExtResource("join_to_desert_west")
 centered = false
 
 [node name="Road2" type="Sprite2D" parent="Roads"]
-position = Vector2(768, 0)
+position = Vector2(742, 0)
 texture = ExtResource("join_to_mine")
 centered = false
 
@@ -76,6 +77,9 @@ polygon = PackedVector2Array(658, 179, 664, 150, 681, 124, 695, 132, 678, 169)
 
 [node name="Elements" type="Node2D" parent="."]
 y_sort_enabled = true
+
+[node name="EchoSpring" parent="Elements" instance=ExtResource("echo_spring")]
+position = Vector2(578, 228)
 
 [node name="BoardwalkSpan1" type="Sprite2D" parent="Elements"]
 z_index = 0

@@ -1,0 +1,15 @@
+{
+  "generator": "OpenAI ImageGen built-in",
+  "path": "assets/generated/tideward/echo-spring.png",
+  "transparent_background": true,
+  "frames": [
+    "涌水",
+    "取水后"
+  ],
+  "cell_px": [
+    112,
+    92
+  ],
+  "prompt": "Use case: stylized-concept\nCreate a production game sprite strip for Echo Spring, a tiny natural roadside spring in a painterly pixel-art Chinese fantasy RPG. Landscape 2:1 composition, exactly TWO equal square cells side by side on genuine transparent RGBA. One entire isolated prop per cell, same spring geometry, angle, footprint, center and zoom in both. No grid, no text, no framing. Look down obliquely from the front like a 3/4 overhead RPG village map. Match the tactile pixel clusters of a mossy grey-brown stone village well: warm honey sunlight from upper left/front, muted olive moss, cool shadowed stone planes, a few crisp cream flecks. A shallow irregular oval basin of five or six naturally stacked stones, one taller split rock at back left with a narrow water lip, two tiny fern sprigs hugging the stones. Keep the design simple and chunky, silhouette recognizable at 45 pixels wide. LEFT (charged): a visible thin stream from the split, a turquoise pool with two clear nested elliptical echo ripples, a tiny bright glint. RIGHT (spent): identical stones and plant shapes, stream gone, small still slate-blue puddle at the bottom, no rings or glint. Strong dark contact occlusion beneath the stones, very short translucent cast shadow to right/back with soft tip. Each full silhouette occupies about 82% of cell width, centered, level baseline. No cut edges, no dirt island, no ground rectangle, no waterfall backdrop or pavement. No characters, crystal, sign, roof or wooden structure.",
+  "processing": "按两格等宽切开，每格取相同的 (32,118)–(816,762) 区域，保留生成的透明通道，等比缩小 7 倍。两帧共用脚底锚点 (56,89)。"
+}

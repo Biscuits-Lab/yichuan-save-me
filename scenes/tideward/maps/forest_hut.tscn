@@ -15,8 +15,8 @@
 [ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/indoor_r01/forest_hut/south_timber_open_frame.png" id="indoor_6"]
 [ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/indoor_r01/forest_hut/south_timber_recessed_lintel.png" id="indoor_7"]
 
-[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/indoor_grounds/furniture/boot_bench.png" id="furn_boot_bench"]
 [ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/indoor_grounds/furniture/firewood.png" id="furn_firewood"]
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/indoor_grounds/texel-scale/boot_bench_64x44.png" id="texel_boot_bench_64x44"]
 
 [node name="ForestHut" type="Node2D"]
 texture_filter = 1
@@ -24,6 +24,7 @@ texture_filter = 1
 [node name="Ground" type="Sprite2D" parent="."]
 z_index = -4
 position = Vector2(-20, 0)
+scale = Vector2(0.5, 0.5)
 texture = ExtResource("ground")
 centered = false
 
@@ -553,13 +554,13 @@ draw_order = 1
 [node name="FieldBootBench" type="Sprite2D" parent="Elements"]
 z_index = 1
 position = Vector2(579, 339)
-scale = Vector2(0.342246, 0.229167)
-texture = ExtResource("furn_boot_bench")
+scale = Vector2(1, 1.0000015)
+texture = ExtResource("texel_boot_bench_64x44")
 centered = false
-offset = Vector2(-93.5, -185.28)
+offset = Vector2(-32, -42.46)
 script = ExtResource("element")
 passage = 2
-footprints = Array[PackedVector2Array]([PackedVector2Array(-82.279935, -61.090909, 82.279935, -61.090909, 82.279935, 4.363636, -82.279935, 4.363636)])
+footprints = Array[PackedVector2Array]([PackedVector2Array(-28.1599778, -14, 28.1599778, -14, 28.1599778, 1, -28.1599778, 1)])
 draw_order = 1
 
 [node name="StoveFuel" type="Sprite2D" parent="Elements"]

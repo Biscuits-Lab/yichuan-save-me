@@ -8,7 +8,7 @@
       768,
       512
     ],
-    "sha256": "f6510ec84a47985cc0a9a4e5e1d3efe312e6822941594acc2b4cccf48e5d2d9c"
+    "sha256": "95b50c953ecfd40cb0933b4a984a858c502c9f1c78bc59827f26895aec04ae2d"
   },
   {
     "id": "forest",
@@ -30,7 +30,7 @@
       1536,
       1024
     ],
-    "sha256": "f44ea82943771c0ae0dbb7dd9b8795fbf514703d0a1dbf2e1f44e429b80aeb51"
+    "sha256": "5e2b59c555950a816a202eae248894179f677d0d2a1e83408a5f7101de5a47c4"
   },
   {
     "id": "desert",
@@ -63,7 +63,7 @@
       768,
       512
     ],
-    "sha256": "cbe3898d51a771df5efe00b4a706c61cf52e3a1856a23d808bf65289a569ceb4"
+    "sha256": "6ba55016e32b067bf30b1f2733b558e1071a7d284b6f001e789ed830bae546dd"
   },
   {
     "id": "inner_relay",
@@ -85,7 +85,7 @@
       768,
       512
     ],
-    "sha256": "441601c0705d922293efe1773d352695eab794d27033263feff9bf67e0225180"
+    "sha256": "65bb4397705225158f2f51ab9d26079bd37e27d82505852e1e08e6a3e8614ec6"
   },
   {
     "id": "forest_daily",
@@ -1383,6 +1383,6 @@
       768,
       512
     ],
-    "sha256": "18d7104b737ab82a8a5f9a685c63cc1bde3e44d44d6322022be45a99cba6b234"
+    "sha256": "fc598e853d3e61083042675c4476b82dd525877532d03b94c6710ca6ceab48b0"
   }
 ]
