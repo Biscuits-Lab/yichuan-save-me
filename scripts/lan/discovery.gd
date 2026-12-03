@@ -6,6 +6,7 @@ const Address = preload("res://scripts/lan/room_address.gd")
 const Modes = preload("res://scripts/lan/modes.gd")
 const QUERY := "yichuan/rooms/1?"
 const TAG := "yichuan/rooms/1"
+const WEB_SERVICE := "yichuan/web/1"
 const FIRST_PORT := 24760
 const PORT_COUNT := 8
 const POLL_MS := 1000
@@ -16,6 +17,8 @@ var rooms: Dictionary = {}
 var browsing := false
 var listing_available := false
 var advertising := false
+var web_origin := ""
+var _web_until := 0
 var _socket: PacketPeerUDP
 var _advert: Dictionary = {}
 var _seen: Dictionary = {}
@@ -40,6 +43,8 @@ func stop() -> void:
 	browsing = false
 	listing_available = false
 	advertising = false
+	web_origin = ""
+	_web_until = 0
 	_request_pending = false
 	_advert = {}
 	_seen.clear()
@@ -96,6 +101,8 @@ func update_advert(data: Dictionary) -> void:
 
 func _process(_delta: float) -> void:
 	var now := Time.get_ticks_msec()
+	if not web_origin.is_empty() and now >= _web_until:
+		web_origin = ""
 	if browsing and now >= _next_poll:
 		_next_poll = now + POLL_MS
 		if _http != null:
@@ -114,6 +121,8 @@ func _process(_delta: float) -> void:
 				if packet.size() == QUERY.length() and packet.get_string_from_ascii() == QUERY and not _advert.is_empty():
 					_socket.set_dest_address(_socket.get_packet_ip(), _socket.get_packet_port())
 					_socket.put_packet(JSON.stringify(_advert).to_utf8_buffer())
+				elif packet.size() <= 80:
+					_remember_service(packet.get_string_from_ascii(), _socket.get_packet_ip(), now)
 			elif packet.size() <= 1024 and _socket.get_packet_port() >= FIRST_PORT and _socket.get_packet_port() < FIRST_PORT + PORT_COUNT:
 				var json := JSON.new()
 				if json.parse(packet.get_string_from_utf8()) == OK:
@@ -124,6 +133,17 @@ func _process(_delta: float) -> void:
 				_seen.erase(id)
 				rooms.erase(id)
 				rooms_changed.emit()
+
+
+func _remember_service(message: String, source: String, now: int) -> void:
+	var parts := message.split("|")
+	if parts.size() != 3 or parts[0] != WEB_SERVICE or not parts[1].is_valid_int() or not Address.Transport.valid_port(parts[1].to_int()):
+		return
+	var ip := parts[2] if Address.is_loopback(source) else source
+	if not ip.is_valid_ip_address() or Address.is_loopback(ip) or ip == "0.0.0.0":
+		return
+	web_origin = Address.endpoint(ip, parts[1].to_int(), "http")
+	_web_until = now + 6500
 
 
 func _directory_received(result: int, status: int, _headers: PackedStringArray, body: PackedByteArray) -> void:

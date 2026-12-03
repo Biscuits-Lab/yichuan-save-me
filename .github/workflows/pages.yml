@@ -44,9 +44,35 @@ jobs:
         with:
           path: build/web
 
+  lan-test:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          path: ${{ runner.temp }}/lan-pages
+      - name: Prepare the packaged game and browser driver
+        run: |
+          tar -xf "$RUNNER_TEMP/lan-pages/artifact.tar" -C "$RUNNER_TEMP" ./lan-game.zip
+          unzip -q "$RUNNER_TEMP/lan-game.zip" -d "$RUNNER_TEMP/lan-kit"
+          npm install --prefix "$RUNNER_TEMP/lan-driver" --no-audit --no-fund --ignore-scripts playwright@1.62.1
+      - name: Play over four isolated LAN devices
+        run: |
+          sudo env "PATH=$PATH" "NODE_PATH=$RUNNER_TEMP/lan-driver/node_modules" \
+            python3 tools/test_lan_network.py "$RUNNER_TEMP/lan-kit" "$RUNNER_TEMP/lan-evidence"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lan-network-evidence
+          path: ${{ runner.temp }}/lan-evidence
+          if-no-files-found: ignore
+
   deploy:
     if: github.ref == 'refs/heads/main'
-    needs: build
+    needs: lan-test
     runs-on: ubuntu-latest
     permissions:
       pages: write

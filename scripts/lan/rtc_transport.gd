@@ -1,19 +1,15 @@
 extends "res://scripts/lan/transport.gd"
 
-signal invite_ready(value: String)
-signal reply_ready
 signal problem(reason: String)
 
 const Address = preload("res://scripts/lan/room_address.gd")
 const Signaling = preload("res://scripts/lan/rtc_signaling.gd")
 const CHANNELS := [MultiplayerPeer.TRANSFER_MODE_UNRELIABLE_ORDERED, MultiplayerPeer.TRANSFER_MODE_UNRELIABLE_ORDERED]
-const MANUAL_MS := 300000
 const AUTO_MS := 25000
 
 var bus: Signaling
 var room := ""
 var accepting := true
-var answer := ""
 var _net: WebRTCMultiplayerPeer
 var _host := false
 var _links := {}
@@ -30,7 +26,7 @@ func can_join() -> bool:
 
 
 func can_host() -> bool:
-	return can_join()
+	return can_join() and Address.has_web_directory()
 
 
 func supports_latest_only() -> bool:
@@ -49,7 +45,7 @@ func configure(signaling: Signaling, room_id: String) -> void:
 
 
 func create_host(_port: int, _bind_ip: String, limit: int, _tls: TLSOptions) -> Error:
-	if bus == null or not can_host():
+	if bus == null or not can_host() or not bus.directory_online:
 		return ERR_UNAVAILABLE
 	_host = true
 	_limit = limit
@@ -60,25 +56,23 @@ func create_host(_port: int, _bind_ip: String, limit: int, _tls: TLSOptions) -> 
 
 func create_guest(invite: String, _port: int) -> Error:
 	var info := Address.parse_invite(invite)
-	if bus == null or info.get("scheme") != "rtc":
+	if bus == null or not Address.has_web_directory() or info.get("scheme") != "rtc":
 		return ERR_INVALID_PARAMETER
 	_net = WebRTCMultiplayerPeer.new()
 	peer = _net
-	_seat = info.seat if info.seat else _net.generate_unique_id()
+	_seat = _net.generate_unique_id()
 	_host_route = info.route
 	var error := _net.create_client(_seat, CHANNELS)
 	if error != OK:
 		return error
-	error = _add_link(1, _host_route, info.seat != 0)
+	error = _add_link(1, _host_route)
 	if error != OK:
 		return error
-	if info.seat:
-		return _apply(1, "offer", info.offer)
 	_knock()
 	return OK
 
 
-func _add_link(id: int, route: String, manual: bool) -> Error:
+func _add_link(id: int, route: String) -> Error:
 	var conn := WebRTCPeerConnection.new()
 	# Host candidates on the LAN are sufficient. The room can open completely offline.
 	var error := conn.initialize({"iceServers":[]})
@@ -91,43 +85,21 @@ func _add_link(id: int, route: String, manual: bool) -> Error:
 		conn.close()
 		return error
 	_links[id] = {
-		"conn":conn, "route":route, "manual":manual, "description":"", "ice":[],
-		"complete":"", "applied":false, "expires":Time.get_ticks_msec() + (MANUAL_MS if manual else AUTO_MS),
+		"conn":conn, "route":route, "description":"", "ice":[],
+		"complete":"", "applied":false, "expires":Time.get_ticks_msec() + AUTO_MS,
 	}
 	return OK
 
 
-func _offer(id: int, route: String, manual: bool) -> Error:
+func _offer(id: int, route: String) -> Error:
 	if not _host or not accepting or _links.size() >= _limit * 3 or _links.has(id):
 		return ERR_BUSY
-	var error := _add_link(id, route, manual)
+	var error := _add_link(id, route)
 	if error == OK:
 		error = _links[id].conn.create_offer()
 		if error != OK:
 			_remove(id)
 	return error
-
-
-func make_invite() -> Error:
-	if not _host or not accepting:
-		return ERR_UNAVAILABLE
-	if bus.directory_online:
-		invite_ready.emit(Address.rtc_invite(room, bus.address))
-		return OK
-	return _offer(_net.generate_unique_id(), "", true)
-
-
-func accept_reply(value: String) -> Error:
-	var text := value.strip_edges()
-	if not _host or text.length() > Address.MAX_INVITE or not text.begins_with(Address.REPLY):
-		return ERR_INVALID_PARAMETER
-	var parts := text.trim_prefix(Address.REPLY).split("/")
-	if parts.size() != 3 or parts[0] != room or not Address.valid_peer(parts[1]):
-		return ERR_INVALID_PARAMETER
-	var id := parts[1].to_int()
-	if not _links.has(id) or not _links[id].manual:
-		return ERR_DOES_NOT_EXIST
-	return _apply(id, "answer", Address.decode_sdp(parts[2]))
 
 
 func _knock() -> void:
@@ -147,11 +119,11 @@ func _receive_signal(sender: String, data: Dictionary) -> void:
 			if not accepting:
 				bus.send(sender, {"room":room, "seat":id, "kind":"busy"})
 			elif not _links.has(id):
-				if _offer(id, sender, false) != OK:
+				if _offer(id, sender) != OK:
 					bus.send(sender, {"room":room, "seat":id, "kind":"busy"})
 			elif _links[id].route == sender and not _links[id].complete.is_empty():
 				_send_description(id)
-		elif kind == "answer" and _links.has(id) and (_links[id].route == sender or _links[id].manual):
+		elif kind == "answer" and _links.has(id) and _links[id].route == sender:
 			if data.get("sdp") is String:
 				_apply(id, "answer", data.sdp)
 	elif sender == _host_route and id == _seat:
@@ -159,10 +131,12 @@ func _receive_signal(sender: String, data: Dictionary) -> void:
 			_apply(1, "offer", data.sdp)
 		elif kind == "busy":
 			problem.emit("房间已满或对局已经开始。")
+		elif kind == "gone":
+			problem.emit("这个房间已关闭，请从附近的房间选择或使用新的邀请。")
 
 
 func _apply(id: int, kind: String, description: String) -> Error:
-	if not _links.has(id) or description.length() > Address.MAX_INVITE or not description.begins_with("v=0") or not "m=application " in description or not "a=candidate:" in description:
+	if not _links.has(id) or description.length() > 24576 or not description.begins_with("v=0") or not "m=application " in description or not "a=candidate:" in description:
 		return ERR_INVALID_PARAMETER
 	var link: Dictionary = _links[id]
 	if link.applied:
@@ -188,20 +162,17 @@ func _candidate(_mid: String, index: int, candidate: String, id: int) -> void:
 
 func _send_description(id: int) -> void:
 	var link: Dictionary = _links[id]
-	if _host and link.manual:
-		var value := "%s/%d/%s" % [Address.rtc_invite(room, bus.address), id, Address.encode_sdp(link.complete)]
-		invite_ready.emit(value)
-		return
 	bus.send(link.route, {"room":room, "kind":"offer" if _host else "answer", "seat":id if _host else _seat, "sdp":link.complete})
-	if not _host and link.manual:
-		answer = "%s%s/%d/%s" % [Address.REPLY, room, _seat, Address.encode_sdp(link.complete)]
-		reply_ready.emit()
 
 
 func tick() -> void:
 	var now := Time.get_ticks_msec()
-	if not _host and _links.has(1) and not _links[1].manual and not _links[1].applied and now >= _next_knock:
-		_knock()
+	if not _host and _links.has(1) and _links[1].expires > 0 and now >= _next_knock:
+		if not _links[1].applied:
+			_knock()
+		elif not _links[1].complete.is_empty():
+			_send_description(1)
+			_next_knock = now + 1600
 	for id: int in _links.keys():
 		var link: Dictionary = _links[id]
 		var conn: WebRTCPeerConnection = link.conn
@@ -214,8 +185,7 @@ func tick() -> void:
 			continue
 		if link.description.is_empty() or not link.complete.is_empty() or conn.get_gathering_state() != WebRTCPeerConnection.GATHERING_STATE_COMPLETE:
 			continue
-		# A Godot multiplayer connection negotiates one data media section. Include its ICE
-		# candidates in the SDP so a copied invitation works without trickle signaling.
+		# Deliver all host candidates with the negotiated data channel through the LAN directory.
 		var full: String = link.description.replace("a=end-of-candidates\r\n", "").strip_edges() + "\r\n"
 		for candidate: String in link.ice:
 			var line := "a=" + candidate + "\r\n"

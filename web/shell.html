@@ -24,7 +24,7 @@
 			overflow: auto;
 			background: radial-gradient(ellipse at center, #223d42, #101922 67%);
 		}
-		#launcher[hidden], [hidden] { display: none; }
+		#launcher[hidden], [hidden] { display: none !important; }
 		.launch-card {
 			box-sizing: border-box;
 			width: min(28rem, calc(100% - 2rem));
@@ -36,6 +36,7 @@
 		p { margin: 0.6rem 0; }
 		.modes, .tideward-link { color: #a9cec5; }
 		.tideward-link { display: block; margin-top: 1rem; }
+		#lan-kit { display: block; margin-top: 0.75rem; color: #a9cec5; }
 		.mobile-hint, #rotate-device { display: none; }
 		body[data-game="未刊之路"] .combined { display: none; }
 		@media (any-pointer: coarse) {
@@ -87,6 +88,7 @@
 			<p class="modes mobile-hint">横屏游玩。按住场景空白处唤出摇杆，拖动移动，点右侧按钮交互。</p>
 			<button id="start" type="button">开始游戏</button>
 			<a class="tideward-link combined" href="./tideward/">手机玩《未刊之路》</a>
+			<a id="lan-kit" class="combined" href="./lan-game.zip" download hidden>下载局域网联机包</a>
 			<progress id="progress" aria-label="下载进度" hidden></progress>
 			<p id="status" role="status"></p>
 			<noscript>请启用 JavaScript 后重新打开页面。</noscript>
@@ -99,7 +101,6 @@
 			<input id="room-invite" type="text" readonly>
 			<div>
 				<button id="copy-invite" type="button">复制邀请</button>
-				<button id="apply-reply" type="button" hidden>接入玩家</button>
 				<button id="close-share" type="submit">完成</button>
 			</div>
 		</form>
@@ -114,36 +115,14 @@
 		const share = document.querySelector("#room-share");
 		const invite = document.querySelector("#room-invite");
 		const copyInvite = document.querySelector("#copy-invite");
-		const applyReply = document.querySelector("#apply-reply");
-		let receiveReply = null;
-		function openShare(value, title, callback) {
-			receiveReply = callback;
-			document.querySelector("#room-share-label").textContent = title;
-			document.querySelector("#close-share").textContent = callback ? "取消" : "完成";
-			copyInvite.textContent = title === "入房回执" ? "复制回执" : "复制邀请";
-			copyInvite.hidden = !!callback;
-			applyReply.hidden = !callback;
-			invite.readOnly = !callback;
+		window.yichuanShareInvite = value => {
+			copyInvite.textContent = "复制邀请";
 			invite.value = value;
-			invite.maxLength = 24576;
 			if (!share.open) share.showModal();
 			invite.focus();
 			invite.select();
 			invite.scrollLeft = 0;
-		}
-		window.yichuanShareInvite = (value, title = "房间邀请") => openShare(value, title, null);
-		window.yichuanReceiveReply = callback => openShare("", "粘贴朋友发来的入房回执", callback);
-		applyReply.addEventListener("click", () => {
-			if (!receiveReply || !invite.value.trim()) return;
-			receiveReply(invite.value.trim());
-			share.close();
-		});
-		invite.addEventListener("keydown", event => {
-			if (event.key === "Enter" && receiveReply) {
-				event.preventDefault();
-				applyReply.click();
-			}
-		});
+		};
 		copyInvite.addEventListener("click", async () => {
 			invite.focus();
 			invite.select();
@@ -155,11 +134,20 @@
 				copyInvite.textContent = "请复制已选文字";
 			}
 		});
-		share.addEventListener("close", () => { receiveReply = null; canvas.focus(); });
+		share.addEventListener("close", () => canvas.focus());
 		const config = $GODOT_CONFIG;
-		const lanEntry = new URLSearchParams(location.search).get("lan") === "1" || location.hash.startsWith("#room=");
-		if (document.body.dataset.game === "毅川救我") start.textContent = lanEntry ? "进入联机大厅" : "打开游戏库";
-		const lanHttp = document.body.dataset.game === "毅川救我" && lanEntry &&
+		const mainGame = document.body.dataset.game === "毅川救我";
+		const query = new URLSearchParams(location.search);
+		const directory = query.get("directory") === "1";
+		const invited = mainGame && location.hash.startsWith("#room=");
+		const lanEntry = query.get("lan") === "1" || invited;
+		if (mainGame) {
+			start.textContent = invited ? "加入房间" : lanEntry ? "进入联机大厅" : "打开游戏库";
+			document.querySelector("#lan-kit").hidden = directory;
+			document.querySelector(".tideward-link").hidden = directory;
+			if (lanEntry && !directory) status.textContent = "局域网联机请打开房主分享的游戏链接。房主可下载联机包并启动服务。";
+		}
+		const lanHttp = mainGame && lanEntry &&
 			location.protocol === "http:" && !window.isSecureContext && !$GODOT_THREADS_ENABLED;
 		if (lanHttp) status.textContent = "局域网 HTTP 页面使用静音模式。";
 		document.querySelector(".game-icon").src = config.executable + ".icon.png";
@@ -174,7 +162,7 @@
 				}
 				let missing;
 				if (lanHttp) {
-					// The single-threaded LAN game uses WebSocket and the Dummy audio driver.
+					// Local HTTP uses the single-threaded export and the Dummy audio driver.
 					missing = [];
 					if (!Engine.isWebGLAvailable(2)) missing.push("WebGL 2");
 					if (!Engine.isFetchAvailable()) missing.push("Fetch");
@@ -208,6 +196,7 @@
 				start.addEventListener("click", () => location.reload(), { once: true });
 			}
 		}, { once: true });
+		if (invited && directory) start.click();
 	</script>
 </body>
 </html>

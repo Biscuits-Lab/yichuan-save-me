@@ -1,7 +1,7 @@
 extends Node
 
 signal changed
-signal invite_prepared(value: String)
+signal invitation_opened
 
 const Modes = preload("res://scripts/lan/modes.gd")
 const Mode = preload("res://scripts/lan/mode.gd")
@@ -40,6 +40,7 @@ var web_rooms := Signaling.new()
 var room_id := ""
 var room_invite := ""
 var entry_invite := ""
+var _hash_callback: Variant
 
 var _local_profile: Dictionary = {}
 var _scheme := ""
@@ -70,10 +71,22 @@ func _ready() -> void:
 	multiplayer.peer_disconnected.connect(_peer_disconnected)
 	if OS.has_feature("web"):
 		var location: Variant = Address.web_location()
+		var js := Engine.get_singleton("JavaScriptBridge")
+		_hash_callback = js.create_callback(_web_invitation_changed)
+		js.get_interface("window").addEventListener("hashchange", _hash_callback)
 		if str(location.hash).begins_with("#room="):
 			entry_invite = str(location.hash).trim_prefix("#room=").left(Address.MAX_INVITE + 1024).uri_decode()
 		if Address.web_flag("lan") or not entry_invite.is_empty():
 			_show_lobby.call_deferred(Phase.IDLE, _epoch)
+
+
+func _web_invitation_changed(_args: Array) -> void:
+	var fragment := str(Address.web_location().hash)
+	if phase != Phase.IDLE or not fragment.begins_with("#room="):
+		return
+	entry_invite = fragment.trim_prefix("#room=").left(Address.MAX_INVITE + 1024).uri_decode()
+	_show_lobby.call_deferred(Phase.IDLE, _epoch)
+	invitation_opened.emit()
 
 
 func available() -> bool:
@@ -152,8 +165,6 @@ func join_room(address: String, name_text := "", room_port := DEFAULT_PORT, back
 
 func _setup_rtc(transport: Rtc, id: String) -> void:
 	transport.configure(web_rooms, id)
-	transport.invite_ready.connect(func(value: String): invite_prepared.emit(value))
-	transport.reply_ready.connect(func(): changed.emit())
 	transport.problem.connect(_rtc_problem.bind(transport), CONNECT_DEFERRED)
 
 
@@ -167,23 +178,6 @@ func _rtc_problem(reason: String, source: Rtc) -> void:
 		changed.emit()
 
 
-func prepare_invite() -> Error:
-	if _transport is Rtc and is_host:
-		return _transport.make_invite()
-	invite_prepared.emit(room_invite)
-	return OK
-
-
-func rtc_reply() -> String:
-	return _transport.answer if _transport is Rtc else ""
-
-
-func accept_rtc_reply(value: String) -> Error:
-	if not _transport is Rtc or not is_host or phase != Phase.LOBBY:
-		return ERR_UNAVAILABLE
-	return _transport.accept_reply(value)
-
-
 func join_invite(value: String) -> Error:
 	var info := Address.parse_invite(value)
 	if info.is_empty():
@@ -194,10 +188,7 @@ func join_invite(value: String) -> Error:
 		return ERR_UNAVAILABLE
 	if transport is Rtc:
 		# Rebuild the canonical entry if the user pasted a full webpage URL.
-		var invite := Address.rtc_invite(info.id, info.route)
-		if info.seat:
-			invite += "/%d/%s" % [info.seat, Address.encode_sdp(info.offer)]
-		return _start_join(PackedStringArray([invite]), "", 0, backend, info.id)
+		return _start_join(PackedStringArray([Address.rtc_invite(info.id, info.route)]), "", 0, backend, info.id)
 	var addresses := PackedStringArray()
 	var discovered: Dictionary = discovery.rooms.get(info.id, {})
 	if not discovered.is_empty() and discovered.scheme == info.scheme and discovered.port == info.port:
@@ -256,7 +247,7 @@ func _connect_next() -> Error:
 			multiplayer.multiplayer_peer = transport.peer
 			var wait_ms := CONNECT_MS if _remaining_addresses.is_empty() else 1800
 			if transport is Rtc:
-				wait_ms = Rtc.MANUAL_MS if Address.parse_invite(address).get("seat", 0) else Rtc.AUTO_MS
+				wait_ms = Rtc.AUTO_MS
 			_deadline = Time.get_ticks_msec() + wait_ms
 			break
 		transport.close()
