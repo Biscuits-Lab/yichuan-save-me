@@ -1,0 +1,11 @@
+{
+  "C_high": "Use case: precise-object-edit. Registered second water state of this exact new playable drowned market city painting. Same camera and exact placement at every pixel of arcades, arches, upper paved seawall, ramp and stone joints. Bring clear deep green-blue tidal water into the entire lower-right market court, submerging the pavement of the lower level almost to the top of the ramp. Wavelets collect at column bases and along the waterline, a few submerged shell patterns remain ghostly visible, reflections soft. At normal tide the upper left-to-upper-right elevated arcade walkway is completely dry and traversable, and the two highest passages remain dry. Only the waterline changes, horizontally consistent across connected low spaces. Full bleed exactly same crop, same hand-painted scale and light. No props, words or borders.",
+  "cutouts": {
+    "ids": [
+      "P",
+      "ship",
+      "sky"
+    ],
+    "prompt": "Use case: background-extraction. Extract these exact four game props as FOUR isolated cutouts in the same registered 2x2 positions. Recover every exterior edge and transparent hole around their silhouettes, fully remove ALL gray or white photographic backcloth, fog, checker pattern, shadows and solid background. The entire surrounding canvas and gutters MUST be transparent (alpha=0) all the way between the four objects. Keep only the opaque material of the four physical objects. Crisp clean sprite alpha, no new background, no text, no haze. Preserve palette, design and order, each complete object inside its quadrant."
+  }
+}

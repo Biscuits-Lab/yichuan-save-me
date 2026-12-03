@@ -8,6 +8,7 @@ const FRAME_REGION := Rect2(100, 24, 1048, 1130)
 const FRAME_CENTER := Vector2(624, 548)
 const RIM_DIAMETER := 1040.0
 const GLASS_DIAMETER := 932.0
+const ROWS_PER_PAGE := 7
 const SELECTED_PAPER := Color("31675f")
 
 var ui: Node2D
@@ -31,7 +32,7 @@ func draw() -> void:
 	var screen: Rect2 = ui.scene_bounds
 	var scale := minf(screen.size.x / UI.SCREEN.size.x, screen.size.y / UI.SCREEN.size.y)
 	var diameter := floorf(minf(screen.size.x * 0.40, screen.size.y * 0.76))
-	var center := screen.position + screen.size * Vector2(0.35 if picker else 0.5, 0.413)
+	var center := screen.position + screen.size * Vector2(0.35 if picker else 0.32, 0.413)
 	var border_scale := diameter / RIM_DIAMETER
 	var frame := Rect2(center + (FRAME_REGION.position - FRAME_CENTER) * border_scale, FRAME_REGION.size * border_scale)
 	var lens_size := Vector2.ONE * GLASS_DIAMETER * border_scale
@@ -57,6 +58,9 @@ func draw() -> void:
 	draw_destination(map_id, frame, screen, has_routes, picker, scale)
 	if picker:
 		draw_picker(routes, selected, center + Vector2(arrow_offset + arrow_size.x * 0.5, 0), screen, origin_bottom, scale)
+	else:
+		var card := Rect2(screen.position + screen.size * Vector2(0.625, 0.28), Vector2(402, 279) * scale)
+		ui.recovery_panel.draw_waypoint_card(card, scale, not has_routes)
 	ui.close_button(Rect2(screen.position + Vector2(22, 22) * scale, Vector2(108, 37) * scale), "返回")
 
 func draw_arrow(rect: Rect2, step: int) -> void:
@@ -114,16 +118,27 @@ func draw_picker(routes: Array[String], selected: int, anchor: Vector2, screen: 
 	var heading := 53.0 * scale
 	var min_y := origin_bottom + 16.0 * scale
 	var bottom := screen.end.y - 24.0 * scale
-	var row_height := floorf(minf(78.0 * scale, (bottom - min_y - heading - margin) / routes.size()))
-	var height := heading + routes.size() * row_height + margin
+	var page := floori(float(selected) / ROWS_PER_PAGE)
+	var start := page * ROWS_PER_PAGE
+	var count := mini(ROWS_PER_PAGE,routes.size()-start)
+	var row_height := floorf(minf(78.0 * scale, (bottom - min_y - heading - margin) / count))
+	var height := heading + count * row_height + margin
 	var top := clampf(anchor.y - height * 0.44, min_y, bottom - height)
 	var left := minf(anchor.x + 18.0 * scale, screen.end.x - 22.0 * scale - width)
 	var rect := Rect2(left, top, width, height)
 	ui.paper_sheet(rect)
 	ui.write("选择地图", rect.position + Vector2(margin, 7.0 * scale), roundi(24 * scale), UI.TEXT, true)
 	ui.draw_line(rect.position + Vector2(margin, heading - 8.0 * scale), Vector2(rect.end.x - margin, rect.position.y + heading - 8.0 * scale), UI.LINE)
-	for i in range(routes.size()):
-		var row := Rect2(rect.position + Vector2(margin, heading + i * row_height), Vector2(width - margin * 2, row_height - 5.0 * scale))
+	if routes.size()>ROWS_PER_PAGE:
+		var pages:=ceili(float(routes.size())/ROWS_PER_PAGE)
+		ui.centered("%d / %d" % [page+1,pages],Rect2(rect.position+Vector2(width-145*scale,6*scale),Vector2(85,31)*scale),roundi(17*scale),UI.TEXT)
+		for direction in [-1,1]:
+			var arrow:=Rect2(rect.position+Vector2(width-(177 if direction<0 else 51)*scale,7*scale),Vector2(37,31)*scale)
+			ui.panel(arrow,UI.PANEL,UI.LINE)
+			ui.centered("‹" if direction<0 else "›",arrow,roundi(22*scale),UI.TEXT)
+			ui.register(arrow,"waypoint_page",direction,false)
+	for i in range(start, start+count):
+		var row := Rect2(rect.position + Vector2(margin, heading + (i-start) * row_height), Vector2(width - margin * 2, row_height - 5.0 * scale))
 		var current := i == selected
 		var fill := SELECTED_PAPER if current else (UI.INSET if ui.hovered(row) else UI.PANEL)
 		ui.panel(row, fill, SELECTED_PAPER.darkened(0.25) if current else UI.LINE)

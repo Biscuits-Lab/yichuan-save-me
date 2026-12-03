@@ -40,6 +40,8 @@ func press(key: Key) -> void:
 	event.pressed = true
 	event.keycode = key
 	root.push_input(event)
+	event.pressed = false
+	root.push_input(event)
 
 func settle() -> void:
 	for _tick in range(4):
@@ -63,6 +65,11 @@ func follow(target: Vector2) -> void:
 		if offset.length() < 0.2 or game.state != game.State.EXPLORE:
 			return
 		game.walk(offset.normalized(), minf(0.04, offset.length() / game.WALK_SPEED))
+		if game.state == game.State.ENCOUNTER:
+			settle()
+			if game.can_act() and game.can_flee():
+				press(KEY_6)
+				settle()
 
 func reach(target: Vector2, radius: float) -> bool:
 	var first := Vector2i(game.player.round())
@@ -85,7 +92,7 @@ func reach(target: Vector2, radius: float) -> bool:
 		for step: Vector2i in steps:
 			var next := cell + step
 			var point := Vector2(next)
-			var safe: bool = not game.room_id.is_empty() or World.encounter_zone(game.location, point).is_empty()
+			var safe: bool = game.location != "office" or not game.room_id.is_empty() or Data.encounter_zone(point).is_empty()
 			if safe and not previous.has(next) and World.walkable(game.location, point, game.room_id):
 				previous[next] = cell
 				search.append(next)
@@ -144,16 +151,29 @@ func test_services(id: String) -> void:
 		Rooms.STORE:
 			if not use_site("merchant"):
 				return
-			check(game.state == game.State.SHOP, "Shop opens after speaking at its counter")
+			var dialogue = game.dialogue
+			check(not dialogue.presenting(), "The question waits for the counter camera")
+			game._process(0.43)
+			press(KEY_T)
+			check(game.state == game.State.SHOP_SERVICES and not dialogue.presenting(), "Trade cannot bypass the settling camera")
+			game._process(0.08)
+			check(dialogue.presenting() and dialogue.speaker_name == Rooms.STOREKEEPER and dialogue.sentence == "你想做点什么？", "The clerk asks after the camera settles")
+			press(KEY_E)
+			check(game.state == game.State.SHOP_SERVICES and dialogue.shop_choices_ready(), "Finishing the question makes its choices available")
 			await snap("shop")
+			press(KEY_T)
+			check(game.state == game.State.SHOP and not dialogue.presenting(), "The trade choice closes the dialogue and opens the catalog")
 			press(KEY_PAGEDOWN)
 			check(game.item_rows() == Data.FOOD_ITEMS, "The shop offers a separate food shelf")
 			await snap("food")
+			press(KEY_ESCAPE)
+			check(dialogue.shop_choices_ready(), "Returning from the catalog restores the completed question")
 			press(KEY_G)
 			check(game.state == game.State.DRAW, "The counter gives access to its card box")
 			press(KEY_ESCAPE)
+			check(dialogue.shop_choices_ready(), "Returning from the card box restores the completed question")
 			press(KEY_ESCAPE)
-			check(game.state == game.State.EXPLORE and game.room_id == id, "Closing the shop keeps you beside the clerk")
+			check(game.state == game.State.EXPLORE and game.room_id == id and not dialogue.presenting(), "Closing the question keeps you beside the clerk")
 		Rooms.INN:
 			game.party[0].hp = 1
 			game.bag.supply = 0
@@ -195,18 +215,24 @@ func test_entry(id: String) -> void:
 	await snap("entrance-" + id)
 	press(KEY_E)
 	check(game.state == game.State.DOORWAY and game.room_id.is_empty(), "Entering starts from the exterior threshold: " + id)
+	check(not game.atlas_registered(id), "Starting the doorway does not register an unvisited room: " + id)
 	settle()
 	if not check(game.room_id == id and game.state == game.State.EXPLORE, "Door leads to its own room: " + id):
 		return
-	check(Save.read(save_path).get("room") == id, "The door checkpoint records its interior: " + id)
+	var saved := Save.read(save_path)
+	check(saved.get("room") == id, "The door checkpoint records its interior: " + id)
+	check(id in saved.get("visited_rooms", []) and game.atlas_registration == room.name, "A new interior is announced and persisted on arrival: " + id)
 	if id == "desert_tent":
 		test_tent_save_position()
 	if id == Rooms.INN:
 		test_bedside_aisles()
 	await snap(id)
 	press(KEY_M)
-	check(game.state == game.State.WORLD_MAP and game.map_selected == room.map, "Indoor world map still highlights the parent location: " + id)
+	game._process(.83)
+	check(game.state == game.State.WORLD_MAP and game.map_selected == room.map and game.atlas_room == id and id in game.atlas_rooms(),
+		"Indoor world map opens the registered interior on its parent card: " + id)
 	press(KEY_ESCAPE)
+	game._process(.48)
 	await test_services(id)
 	if WING_AISLES.has(id):
 		game.view.scene_bounds = Rect2(0, 0, 1280, 720)
@@ -240,6 +266,10 @@ func test_resume() -> void:
 	game.free()
 	make_game()
 	check(game.room_id == Rooms.STORE and game.player == position and game.state == game.State.EXPLORE, "Reopening the game resumes inside the correct building")
+	check(game.atlas_registered(Rooms.STORE) and game.atlas_registration.is_empty(), "Restoring a saved room keeps its registration without announcing a new one")
+	var old := Save.read(save_path)
+	old.erase("visited_rooms")
+	check(Save.normalize_progress(old).get("visited_rooms") == [Rooms.STORE], "An older save registers the known current room without inferring the other interiors")
 
 func make_game() -> void:
 	game = load("res://scenes/tideward.tscn").instantiate()

@@ -1,0 +1,1273 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://scripts/tideward_map_element.gd" id="element"]
+
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/plain_pilot/shadow-masks.png" id="shadow"]
+
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/plain_pilot/tower.png" id="art_tower"]
+
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/plain_pilot/windbreak.png" id="art_windbreak"]
+
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/plain_pilot/landing.png" id="art_landing"]
+
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/plain_pilot/kite.png" id="art_kite"]
+
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/plain_pilot/shelter.png" id="art_shelter"]
+
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/plain_pilot/fence.png" id="art_fence"]
+
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/plain_pilot/hawthorn.png" id="art_hawthorn"]
+
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/plain_pilot/ledge.png" id="art_ledge"]
+
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/plain_pilot/scrub.png" id="art_scrub"]
+
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/plain_pilot/foxtail.png" id="art_foxtail"]
+
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/plain_pilot/rushes.png" id="art_rushes"]
+
+[ext_resource type="Texture2D" path="res://assets/generated/tideward/map_kit/plain_pilot/flint.png" id="art_flint"]
+
+[node name="Elements" type="Node2D"]
+
+[node name="FloorShadows" type="Node2D" parent="."]
+
+[node name="Landmark1Cast" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.638902, 0.000000, -0.481371, 0.256048, 356.701381, 115.250000)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 124, 124)
+modulate = Color(0.130, 0.180, 0.190, 0.420)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="Landmark1Contact" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.638902, 0.000000, 0.000000, 0.541667, 297.011381, 139.980000)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 0, 124, 24)
+modulate = Color(0.100, 0.110, 0.130, 0.590)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="Landmark1" type="Sprite2D" parent="."]
+position = Vector2(339, 147)
+scale = Vector2(0.6047619, 0.6047619)
+texture = ExtResource("art_tower")
+centered = false
+offset = Vector2(-69.430, -202.440)
+script = ExtResource("element")
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-46.20, -11.55, 0, -17.85, 46.20, -9.45, 46.20, 4.62, -46.20, 4.62)])
+
+[node name="Landmark3Cast" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.479376, 0.000000, -0.140242, 0.074597, 492.668689, 267.750000)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 128, 124, 124)
+modulate = Color(0.130, 0.180, 0.190, 0.420)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="Landmark3Contact" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.479376, 0.000000, 0.000000, 0.185000, 475.278689, 274.602400)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 128, 124, 24)
+modulate = Color(0.100, 0.110, 0.130, 0.590)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="Landmark3" type="Sprite2D" parent="."]
+position = Vector2(505, 277)
+scale = Vector2(0.6065574, 0.6065574)
+texture = ExtResource("art_windbreak")
+centered = false
+offset = Vector2(-49.000, -57.645)
+script = ExtResource("element")
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-35.38, -3.35, 0, -5.19, 35.38, -2.75, 35.38, 1.34, -35.38, 1.34)])
+
+[node name="Landmark5Cast" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.850130, 0.000000, -0.314597, 0.167339, 932.139489, 162.250000)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 512, 124, 124)
+modulate = Color(0.130, 0.180, 0.190, 0.420)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="Landmark5Contact" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.850130, 0.000000, 0.000000, 0.415000, 893.129489, 177.621600)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 512, 124, 24)
+modulate = Color(0.100, 0.110, 0.130, 0.590)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="Landmark5" type="Sprite2D" parent="."]
+position = Vector2(949, 183)
+scale = Vector2(0.6058394, 0.6058394)
+texture = ExtResource("art_shelter")
+centered = false
+offset = Vector2(-92.220, -129.191)
+script = ExtResource("element")
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-53.43, -7.54, 0, -11.65, 53.43, -6.17, 53.43, 3.01, -53.43, 3.01)])
+
+[node name="FerryLandingCast" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.817273, 0.000000, -0.148871, 0.143145, 686.124530, 384.250000)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 256, 124, 124)
+modulate = Color(0.130, 0.180, 0.190, 0.420)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="FerryLandingContact" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.817273, 0.000000, 0.000000, 0.355000, 667.664530, 397.399200)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 256, 124, 24)
+modulate = Color(0.100, 0.110, 0.130, 0.590)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="FerryLanding" type="Sprite2D" parent="."]
+position = Vector2(693, 402)
+scale = Vector2(0.6068376, 0.6068376)
+texture = ExtResource("art_landing")
+centered = false
+offset = Vector2(-41.750, -109.512)
+script = ExtResource("element")
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-18.72, -6.43, 0, -9.95, 18.72, -5.26, 18.72, 2.57, -18.72, 2.57)])
+
+[node name="OldKiteCast" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.278821, 0.000000, -0.140242, 0.074597, 249.496885, 449.750000)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 384, 124, 124)
+modulate = Color(0.130, 0.180, 0.190, 0.420)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="OldKiteContact" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.278821, 0.000000, 0.000000, 0.185000, 232.106885, 456.602400)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 384, 124, 24)
+modulate = Color(0.100, 0.110, 0.130, 0.590)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="OldKite" type="Sprite2D" parent="."]
+position = Vector2(257, 459)
+scale = Vector2(0.6065574, 0.6065574)
+texture = ExtResource("art_kite")
+centered = false
+offset = Vector2(-41.040, -57.828)
+script = ExtResource("element")
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-4.88, -3.35, 0, -5.19, 4.88, -2.75, 4.88, 1.34, -4.88, 1.34)])
+
+[node name="EntranceHawthornCast" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(1.004501, 0.000000, -0.394194, 0.209677, 109.249302, 338.000000)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 768, 124, 124)
+modulate = Color(0.130, 0.180, 0.190, 0.420)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="EntranceHawthornContact" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(1.004501, 0.000000, 0.000000, 0.520000, 60.369302, 357.260800)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 768, 124, 24)
+modulate = Color(0.100, 0.110, 0.130, 0.590)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="EntranceHawthorn" type="Sprite2D" parent="."]
+position = Vector2(94, 364)
+scale = Vector2(0.6046512, 0.6046512)
+texture = ExtResource("art_hawthorn")
+centered = false
+offset = Vector2(-55.620, -164.260)
+script = ExtResource("element")
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-18.92, -9.46, 0, -14.62, 18.92, -7.74, 18.92, 3.78, -18.92, 3.78)])
+
+[node name="TowerBrowCast" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.511521, 0.000000, -0.121290, 0.064516, 260.325714, 133.000000)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 896, 124, 124)
+modulate = Color(0.130, 0.180, 0.190, 0.420)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="TowerBrowContact" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.511521, 0.000000, 0.000000, 0.160000, 245.285714, 138.926400)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 896, 124, 24)
+modulate = Color(0.100, 0.110, 0.130, 0.590)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="TowerBrow" type="Sprite2D" parent="."]
+position = Vector2(277, 141)
+scale = Vector2(0.5714286, 0.5714286)
+texture = ExtResource("art_ledge")
+centered = false
+offset = Vector2(-55.500, -52.024)
+script = ExtResource("element")
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-38.08, -3.08, 0, -4.76, 38.08, -2.52, 38.08, 1.23, -38.08, 1.23)])
+
+[node name="RidgeBerriesCast" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.190598, 0.000000, -0.064435, 0.034274, 256.645610, 148.750000)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 1024, 124, 124)
+modulate = Color(0.130, 0.180, 0.190, 0.420)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="RidgeBerriesContact" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.190598, 0.000000, 0.000000, 0.112500, 248.655610, 151.542000)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 1024, 124, 24)
+modulate = Color(0.100, 0.110, 0.130, 0.590)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="RidgeBerries" type="Sprite2D" parent="."]
+position = Vector2(260, 153)
+scale = Vector2(0.4146341, 0.4146341)
+texture = ExtResource("art_scrub")
+centered = false
+offset = Vector2(-27.360, -38.540)
+script = ExtResource("element")
+
+[node name="TowerFenceCast" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.405680, 0.000000, -0.098548, 0.052419, 283.067826, 162.500000)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 640, 124, 124)
+modulate = Color(0.130, 0.180, 0.190, 0.420)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="TowerFenceContact" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.405680, 0.000000, 0.000000, 0.130000, 270.847826, 167.315200)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 640, 124, 24)
+modulate = Color(0.100, 0.110, 0.130, 0.590)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="TowerFence" type="Sprite2D" parent="."]
+position = Vector2(296, 169)
+scale = Vector2(0.5652174, 0.5652174)
+texture = ExtResource("art_fence")
+centered = false
+offset = Vector2(-44.500, -42.826)
+script = ExtResource("element")
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-29.44, -2.53, 0, -3.91, 29.44, -2.07, 29.44, 1.01, -29.44, 1.01)])
+
+[node name="TowerGorseCast" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.280291, 0.000000, -0.094758, 0.050403, 369.067073, 135.750000)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 1024, 124, 124)
+modulate = Color(0.130, 0.180, 0.190, 0.420)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="TowerGorseContact" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.280291, 0.000000, 0.000000, 0.125000, 357.317073, 140.380000)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 1024, 124, 24)
+modulate = Color(0.100, 0.110, 0.130, 0.590)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="TowerGorse" type="Sprite2D" parent="."]
+position = Vector2(374, 142)
+scale = Vector2(0.6097561, 0.6097561)
+texture = ExtResource("art_scrub")
+centered = false
+offset = Vector2(-27.360, -38.540)
+script = ExtResource("element")
+
+[node name="BrowPoppiesCast" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.159355, 0.000000, -0.049274, 0.026210, 393.230000, 146.750000)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 1408, 124, 124)
+modulate = Color(0.130, 0.180, 0.190, 0.420)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="BrowPoppiesContact" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.159355, 0.000000, 0.000000, 0.112500, 387.120000, 148.542000)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 1408, 124, 24)
+modulate = Color(0.100, 0.110, 0.130, 0.590)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="BrowPoppies" type="Sprite2D" parent="."]
+position = Vector2(397, 150)
+scale = Vector2(0.5200000, 0.5200000)
+texture = ExtResource("art_flint")
+centered = false
+offset = Vector2(-19.000, -23.400)
+script = ExtResource("element")
+
+[node name="WayTuftCast" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.230645, 0.000000, -0.083387, 0.044355, 108.898000, 393.500000)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 1152, 124, 124)
+modulate = Color(0.130, 0.180, 0.190, 0.420)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="WayTuftContact" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.230645, 0.000000, 0.000000, 0.112500, 98.558000, 397.542000)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 1152, 124, 24)
+modulate = Color(0.100, 0.110, 0.130, 0.590)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="WayTuft" type="Sprite2D" parent="."]
+position = Vector2(112, 399)
+scale = Vector2(0.5500000, 0.5500000)
+texture = ExtResource("art_foxtail")
+centered = false
+offset = Vector2(-24.440, -37.480)
+script = ExtResource("element")
+
+[node name="KiteTussockCast" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.171613, 0.000000, -0.053065, 0.028226, 244.940000, 477.500000)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 1408, 124, 124)
+modulate = Color(0.130, 0.180, 0.190, 0.420)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="KiteTussockContact" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.171613, 0.000000, 0.000000, 0.112500, 238.360000, 479.542000)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 1408, 124, 24)
+modulate = Color(0.100, 0.110, 0.130, 0.590)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="KiteTussock" type="Sprite2D" parent="."]
+position = Vector2(249, 481)
+scale = Vector2(0.5600000, 0.5600000)
+texture = ExtResource("art_flint")
+centered = false
+offset = Vector2(-19.000, -23.400)
+script = ExtResource("element")
+
+[node name="SouthCleftCast" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.543491, 0.000000, -0.128871, 0.068548, 319.283571, 490.500000)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 896, 124, 124)
+modulate = Color(0.130, 0.180, 0.190, 0.420)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="SouthCleftContact" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.543491, 0.000000, 0.000000, 0.170000, 303.303571, 496.796800)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 896, 124, 24)
+modulate = Color(0.100, 0.110, 0.130, 0.590)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="SouthCleft" type="Sprite2D" parent="."]
+position = Vector2(337, 499)
+scale = Vector2(0.6071429, 0.6071429)
+texture = ExtResource("art_ledge")
+centered = false
+offset = Vector2(-55.500, -52.024)
+script = ExtResource("element")
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-38.08, -3.08, 0, -4.76, 38.08, -2.52, 38.08, 1.23, -38.08, 1.23)])
+
+[node name="CleftScrubCast" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.257868, 0.000000, -0.087177, 0.046371, 368.461707, 496.250000)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 1024, 124, 124)
+modulate = Color(0.130, 0.180, 0.190, 0.420)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="CleftScrubContact" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.257868, 0.000000, 0.000000, 0.115000, 357.651707, 500.509600)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 1024, 124, 24)
+modulate = Color(0.100, 0.110, 0.130, 0.590)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="CleftScrub" type="Sprite2D" parent="."]
+position = Vector2(373, 502)
+scale = Vector2(0.5609756, 0.5609756)
+texture = ExtResource("art_scrub")
+centered = false
+offset = Vector2(-27.360, -38.540)
+script = ExtResource("element")
+
+[node name="WindShearOakCast" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.927232, 0.000000, -0.363871, 0.193548, 689.076279, 166.000000)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 768, 124, 124)
+modulate = Color(0.130, 0.180, 0.190, 0.420)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="WindShearOakContact" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.927232, 0.000000, 0.000000, 0.480000, 643.956279, 183.779200)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 768, 124, 24)
+modulate = Color(0.100, 0.110, 0.130, 0.590)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="WindShearOak" type="Sprite2D" parent="."]
+position = Vector2(675, 190)
+scale = Vector2(0.5581395, 0.5581395)
+texture = ExtResource("art_hawthorn")
+centered = false
+offset = Vector2(-55.620, -164.260)
+script = ExtResource("element")
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-18.92, -9.46, 0, -14.62, 18.92, -7.74, 18.92, 3.78, -18.92, 3.78)])
+
+[node name="GrazingFenceCast" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.390077, 0.000000, -0.094758, 0.050403, 524.565217, 257.750000)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 640, 124, 124)
+modulate = Color(0.130, 0.180, 0.190, 0.420)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="GrazingFenceContact" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.390077, 0.000000, 0.000000, 0.125000, 512.815217, 262.380000)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 640, 124, 24)
+modulate = Color(0.100, 0.110, 0.130, 0.590)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="GrazingFence" type="Sprite2D" parent="."]
+position = Vector2(537, 264)
+scale = Vector2(0.5434783, 0.5434783)
+texture = ExtResource("art_fence")
+centered = false
+offset = Vector2(-44.500, -42.826)
+script = ExtResource("element")
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-29.44, -2.53, 0, -3.91, 29.44, -2.07, 29.44, 1.01, -29.44, 1.01)])
+
+[node name="DrySwardCast" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.188710, 0.000000, -0.068226, 0.036290, 474.462000, 263.500000)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 1152, 124, 124)
+modulate = Color(0.130, 0.180, 0.190, 0.420)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="DrySwardContact" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.188710, 0.000000, 0.000000, 0.112500, 466.002000, 266.542000)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 1152, 124, 24)
+modulate = Color(0.100, 0.110, 0.130, 0.590)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="DrySward" type="Sprite2D" parent="."]
+position = Vector2(477, 268)
+scale = Vector2(0.4500000, 0.4500000)
+texture = ExtResource("art_foxtail")
+centered = false
+offset = Vector2(-24.440, -37.480)
+script = ExtResource("element")
+
+[node name="LeewardFlintCast" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.183871, 0.000000, -0.056855, 0.030242, 447.650000, 318.250000)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 1408, 124, 124)
+modulate = Color(0.130, 0.180, 0.190, 0.420)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="LeewardFlintContact" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.183871, 0.000000, 0.000000, 0.112500, 440.600000, 320.542000)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 1408, 124, 24)
+modulate = Color(0.100, 0.110, 0.130, 0.590)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="LeewardFlint" type="Sprite2D" parent="."]
+position = Vector2(452, 322)
+scale = Vector2(0.6000000, 0.6000000)
+texture = ExtResource("art_flint")
+centered = false
+offset = Vector2(-19.000, -23.400)
+script = ExtResource("element")
+
+[node name="ShelterThornCast" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.257868, 0.000000, -0.087177, 0.046371, 717.461707, 198.250000)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 1024, 124, 124)
+modulate = Color(0.130, 0.180, 0.190, 0.420)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="ShelterThornContact" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.257868, 0.000000, 0.000000, 0.115000, 706.651707, 202.509600)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 1024, 124, 24)
+modulate = Color(0.100, 0.110, 0.130, 0.590)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="ShelterThorn" type="Sprite2D" parent="."]
+position = Vector2(722, 204)
+scale = Vector2(0.5609756, 0.5609756)
+texture = ExtResource("art_scrub")
+centered = false
+offset = Vector2(-27.360, -38.540)
+script = ExtResource("element")
+
+[node name="ShelfFlintCast" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.287730, 0.000000, -0.068226, 0.036290, 517.620714, 203.500000)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 896, 124, 124)
+modulate = Color(0.130, 0.180, 0.190, 0.420)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="ShelfFlintContact" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.287730, 0.000000, 0.000000, 0.112500, 509.160714, 206.542000)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 896, 124, 24)
+modulate = Color(0.100, 0.110, 0.130, 0.590)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="ShelfFlint" type="Sprite2D" parent="."]
+position = Vector2(527, 208)
+scale = Vector2(0.3214286, 0.3214286)
+texture = ExtResource("art_ledge")
+centered = false
+offset = Vector2(-55.500, -52.024)
+script = ExtResource("element")
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-38.08, -3.08, 0, -4.76, 38.08, -2.52, 38.08, 1.23, -38.08, 1.23)])
+
+[node name="FerrySedgesCast" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.212903, 0.000000, -0.079597, 0.042339, 643.198000, 405.750000)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 1280, 124, 124)
+modulate = Color(0.130, 0.180, 0.190, 0.420)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="FerrySedgesContact" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.212903, 0.000000, 0.000000, 0.112500, 633.328000, 409.542000)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 1280, 124, 24)
+modulate = Color(0.100, 0.110, 0.130, 0.590)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="FerrySedges" type="Sprite2D" parent="."]
+position = Vector2(646, 411)
+scale = Vector2(0.6000000, 0.6000000)
+texture = ExtResource("art_rushes")
+centered = false
+offset = Vector2(-21.120, -33.005)
+script = ExtResource("element")
+
+[node name="PoolBendRushCast" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.182488, 0.000000, -0.068226, 0.036290, 749.598286, 456.500000)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 1280, 124, 124)
+modulate = Color(0.130, 0.180, 0.190, 0.420)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="PoolBendRushContact" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.182488, 0.000000, 0.000000, 0.112500, 741.138286, 459.542000)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 1280, 124, 24)
+modulate = Color(0.100, 0.110, 0.130, 0.590)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="PoolBendRush" type="Sprite2D" parent="."]
+position = Vector2(752, 461)
+scale = Vector2(0.5142857, 0.5142857)
+texture = ExtResource("art_rushes")
+centered = false
+offset = Vector2(-21.120, -33.005)
+script = ExtResource("element")
+
+[node name="PoolPoppiesCast" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.159355, 0.000000, -0.049274, 0.026210, 782.230000, 334.750000)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 1408, 124, 124)
+modulate = Color(0.130, 0.180, 0.190, 0.420)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="PoolPoppiesContact" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.159355, 0.000000, 0.000000, 0.112500, 776.120000, 336.542000)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 1408, 124, 24)
+modulate = Color(0.100, 0.110, 0.130, 0.590)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="PoolPoppies" type="Sprite2D" parent="."]
+position = Vector2(786, 338)
+scale = Vector2(0.5200000, 0.5200000)
+texture = ExtResource("art_flint")
+centered = false
+offset = Vector2(-19.000, -23.400)
+script = ExtResource("element")
+
+[node name="DroverRailCast" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.436886, 0.000000, -0.106129, 0.056452, 987.073043, 206.000000)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 640, 124, 124)
+modulate = Color(0.130, 0.180, 0.190, 0.420)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="DroverRailContact" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.436886, 0.000000, 0.000000, 0.140000, 973.913043, 211.185600)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 640, 124, 24)
+modulate = Color(0.100, 0.110, 0.130, 0.590)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="DroverRail" type="Sprite2D" parent="."]
+position = Vector2(1001, 213)
+scale = Vector2(0.6086957, 0.6086957)
+texture = ExtResource("art_fence")
+centered = false
+offset = Vector2(-44.500, -42.826)
+script = ExtResource("element")
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-29.44, -2.53, 0, -3.91, 29.44, -2.07, 29.44, 1.01, -29.44, 1.01)])
+
+[node name="DroverStoneCast" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.383641, 0.000000, -0.090968, 0.048387, 1001.494286, 234.000000)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 896, 124, 124)
+modulate = Color(0.130, 0.180, 0.190, 0.420)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="DroverStoneContact" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.383641, 0.000000, 0.000000, 0.120000, 990.214286, 238.444800)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 896, 124, 24)
+modulate = Color(0.100, 0.110, 0.130, 0.590)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="DroverStone" type="Sprite2D" parent="."]
+position = Vector2(1014, 240)
+scale = Vector2(0.4285714, 0.4285714)
+texture = ExtResource("art_ledge")
+centered = false
+offset = Vector2(-55.500, -52.024)
+script = ExtResource("element")
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-38.08, -3.08, 0, -4.76, 38.08, -2.52, 38.08, 1.23, -38.08, 1.23)])
+
+[node name="FarCoppiceCast" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.685765, 0.000000, -0.269113, 0.143145, 1052.410581, 155.250000)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 768, 124, 124)
+modulate = Color(0.130, 0.180, 0.190, 0.420)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="FarCoppiceContact" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.685765, 0.000000, 0.000000, 0.355000, 1019.040581, 168.399200)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 768, 124, 24)
+modulate = Color(0.100, 0.110, 0.130, 0.590)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="FarCoppice" type="Sprite2D" parent="."]
+position = Vector2(1042, 173)
+scale = Vector2(0.4127907, 0.4127907)
+texture = ExtResource("art_hawthorn")
+centered = false
+offset = Vector2(-55.620, -164.260)
+script = ExtResource("element")
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-18.92, -9.46, 0, -14.62, 18.92, -7.74, 18.92, 3.78, -18.92, 3.78)])
+
+[node name="EastBankFenceCast" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.374474, 0.000000, -0.090968, 0.048387, 990.062609, 453.000000)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 640, 124, 124)
+modulate = Color(0.130, 0.180, 0.190, 0.420)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="EastBankFenceContact" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.374474, 0.000000, 0.000000, 0.120000, 978.782609, 457.444800)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 640, 124, 24)
+modulate = Color(0.100, 0.110, 0.130, 0.590)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="EastBankFence" type="Sprite2D" parent="."]
+position = Vector2(1002, 459)
+scale = Vector2(0.5217391, 0.5217391)
+texture = ExtResource("art_fence")
+centered = false
+offset = Vector2(-44.500, -42.826)
+script = ExtResource("element")
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-29.44, -2.53, 0, -3.91, 29.44, -2.07, 29.44, 1.01, -29.44, 1.01)])
+
+[node name="EastBankReedsCast" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.182488, 0.000000, -0.068226, 0.036290, 954.598286, 421.500000)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 1280, 124, 124)
+modulate = Color(0.130, 0.180, 0.190, 0.420)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="EastBankReedsContact" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.182488, 0.000000, 0.000000, 0.112500, 946.138286, 424.542000)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 1280, 124, 24)
+modulate = Color(0.100, 0.110, 0.130, 0.590)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="EastBankReeds" type="Sprite2D" parent="."]
+position = Vector2(957, 426)
+scale = Vector2(0.5142857, 0.5142857)
+texture = ExtResource("art_rushes")
+centered = false
+offset = Vector2(-21.120, -33.005)
+script = ExtResource("element")
+
+[node name="NorthSwardCast" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.230645, 0.000000, -0.083387, 0.044355, 423.898000, 150.500000)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 1152, 124, 124)
+modulate = Color(0.130, 0.180, 0.190, 0.420)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="NorthSwardContact" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.230645, 0.000000, 0.000000, 0.112500, 413.558000, 154.542000)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 1152, 124, 24)
+modulate = Color(0.100, 0.110, 0.130, 0.590)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="NorthSward" type="Sprite2D" parent="."]
+position = Vector2(427, 156)
+scale = Vector2(0.5500000, 0.5500000)
+texture = ExtResource("art_foxtail")
+centered = false
+offset = Vector2(-24.440, -37.480)
+script = ExtResource("element")
+
+[node name="WestIslandGorseCast" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.257868, 0.000000, -0.087177, 0.046371, 219.461707, 273.250000)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 1024, 124, 124)
+modulate = Color(0.130, 0.180, 0.190, 0.420)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="WestIslandGorseContact" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.257868, 0.000000, 0.000000, 0.115000, 208.651707, 277.509600)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 1024, 124, 24)
+modulate = Color(0.100, 0.110, 0.130, 0.590)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="WestIslandGorse" type="Sprite2D" parent="."]
+position = Vector2(224, 279)
+scale = Vector2(0.5609756, 0.5609756)
+texture = ExtResource("art_scrub")
+centered = false
+offset = Vector2(-27.360, -38.540)
+script = ExtResource("element")
+
+[node name="WestIslandStoneCast" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.159355, 0.000000, -0.049274, 0.026210, 243.230000, 282.750000)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 1408, 124, 124)
+modulate = Color(0.130, 0.180, 0.190, 0.420)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="WestIslandStoneContact" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.159355, 0.000000, 0.000000, 0.112500, 237.120000, 284.542000)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 1408, 124, 24)
+modulate = Color(0.100, 0.110, 0.130, 0.590)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="WestIslandStone" type="Sprite2D" parent="."]
+position = Vector2(247, 286)
+scale = Vector2(0.5200000, 0.5200000)
+texture = ExtResource("art_flint")
+centered = false
+offset = Vector2(-19.000, -23.400)
+script = ExtResource("element")
+
+[node name="SouthWindTreeCast" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.801669, 0.000000, -0.314597, 0.167339, 546.170116, 497.250000)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 768, 124, 124)
+modulate = Color(0.130, 0.180, 0.190, 0.420)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="SouthWindTreeContact" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.801669, 0.000000, 0.000000, 0.415000, 507.160116, 512.621600)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 768, 124, 24)
+modulate = Color(0.100, 0.110, 0.130, 0.590)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="SouthWindTree" type="Sprite2D" parent="."]
+position = Vector2(534, 518)
+scale = Vector2(0.4825581, 0.4825581)
+texture = ExtResource("art_hawthorn")
+centered = false
+offset = Vector2(-55.620, -164.260)
+script = ExtResource("element")
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-18.92, -9.46, 0, -14.62, 18.92, -7.74, 18.92, 3.78, -18.92, 3.78)])
+
+[node name="SouthTreeSwardCast" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.251613, 0.000000, -0.090968, 0.048387, 555.616000, 524.000000)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 1152, 124, 124)
+modulate = Color(0.130, 0.180, 0.190, 0.420)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="SouthTreeSwardContact" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.251613, 0.000000, 0.000000, 0.120000, 544.336000, 528.444800)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 1152, 124, 24)
+modulate = Color(0.100, 0.110, 0.130, 0.590)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="SouthTreeSward" type="Sprite2D" parent="."]
+position = Vector2(559, 530)
+scale = Vector2(0.6000000, 0.6000000)
+texture = ExtResource("art_foxtail")
+centered = false
+offset = Vector2(-24.440, -37.480)
+script = ExtResource("element")
+
+[node name="ShelteredNettleCast" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.201810, 0.000000, -0.068226, 0.036290, 501.448293, 525.500000)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 1024, 124, 124)
+modulate = Color(0.130, 0.180, 0.190, 0.420)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="ShelteredNettleContact" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.201810, 0.000000, 0.000000, 0.112500, 492.988293, 528.542000)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 1024, 124, 24)
+modulate = Color(0.100, 0.110, 0.130, 0.590)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="ShelteredNettle" type="Sprite2D" parent="."]
+position = Vector2(505, 530)
+scale = Vector2(0.4390244, 0.4390244)
+texture = ExtResource("art_scrub")
+centered = false
+offset = Vector2(-27.360, -38.540)
+script = ExtResource("element")
+
+[node name="RiverGravelCast" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.134839, 0.000000, -0.041694, 0.022177, 822.810000, 490.250000)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 1408, 124, 124)
+modulate = Color(0.130, 0.180, 0.190, 0.420)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="RiverGravelContact" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.134839, 0.000000, 0.000000, 0.112500, 817.640000, 491.542000)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 1408, 124, 24)
+modulate = Color(0.100, 0.110, 0.130, 0.590)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="RiverGravel" type="Sprite2D" parent="."]
+position = Vector2(826, 493)
+scale = Vector2(0.4400000, 0.4400000)
+texture = ExtResource("art_flint")
+centered = false
+offset = Vector2(-19.000, -23.400)
+script = ExtResource("element")
+
+[node name="FordReedsFarCast" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.162212, 0.000000, -0.060645, 0.032258, 909.865143, 481.000000)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 1280, 124, 124)
+modulate = Color(0.130, 0.180, 0.190, 0.420)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="FordReedsFarContact" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.162212, 0.000000, 0.000000, 0.112500, 902.345143, 483.542000)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 1280, 124, 24)
+modulate = Color(0.100, 0.110, 0.130, 0.590)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="FordReedsFar" type="Sprite2D" parent="."]
+position = Vector2(912, 485)
+scale = Vector2(0.4571429, 0.4571429)
+texture = ExtResource("art_rushes")
+centered = false
+offset = Vector2(-21.120, -33.005)
+script = ExtResource("element")
+
+[node name="WestFlintCast" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.335685, 0.000000, -0.079597, 0.042339, 146.057500, 303.750000)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 896, 124, 124)
+modulate = Color(0.130, 0.180, 0.190, 0.420)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="WestFlintContact" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.335685, 0.000000, 0.000000, 0.112500, 136.187500, 307.542000)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 896, 124, 24)
+modulate = Color(0.100, 0.110, 0.130, 0.590)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="WestFlint" type="Sprite2D" parent="."]
+position = Vector2(157, 309)
+scale = Vector2(0.3750000, 0.3750000)
+texture = ExtResource("art_ledge")
+centered = false
+offset = Vector2(-55.500, -52.024)
+script = ExtResource("element")
+passage = 2
+footprints = Array[PackedVector2Array]([PackedVector2Array(-38.08, -3.08, 0, -4.76, 38.08, -2.52, 38.08, 1.23, -38.08, 1.23)])
+
+[node name="FootpathFescueCast" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.157258, 0.000000, -0.056855, 0.030242, 278.885000, 422.250000)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 1152, 124, 124)
+modulate = Color(0.130, 0.180, 0.190, 0.420)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="FootpathFescueContact" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.157258, 0.000000, 0.000000, 0.112500, 271.835000, 424.542000)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 1152, 124, 24)
+modulate = Color(0.100, 0.110, 0.130, 0.590)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="FootpathFescue" type="Sprite2D" parent="."]
+position = Vector2(281, 426)
+scale = Vector2(0.3750000, 0.3750000)
+texture = ExtResource("art_foxtail")
+centered = false
+offset = Vector2(-24.440, -37.480)
+script = ExtResource("element")
+
+[node name="UpperMeadowCast" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.224233, 0.000000, -0.075806, 0.040323, 839.053659, 154.000000)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 1024, 124, 124)
+modulate = Color(0.130, 0.180, 0.190, 0.420)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="UpperMeadowContact" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.224233, 0.000000, 0.000000, 0.112500, 829.653659, 157.542000)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 1024, 124, 24)
+modulate = Color(0.100, 0.110, 0.130, 0.590)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="UpperMeadow" type="Sprite2D" parent="."]
+position = Vector2(843, 159)
+scale = Vector2(0.4878049, 0.4878049)
+texture = ExtResource("art_scrub")
+centered = false
+offset = Vector2(-27.360, -38.540)
+script = ExtResource("element")
+
+[node name="UpperMeadowSeedsCast" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.178226, 0.000000, -0.064435, 0.034274, 812.603000, 165.750000)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 1152, 124, 124)
+modulate = Color(0.130, 0.180, 0.190, 0.420)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="UpperMeadowSeedsContact" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.178226, 0.000000, 0.000000, 0.112500, 804.613000, 168.542000)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 1152, 124, 24)
+modulate = Color(0.100, 0.110, 0.130, 0.590)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="UpperMeadowSeeds" type="Sprite2D" parent="."]
+position = Vector2(815, 170)
+scale = Vector2(0.4250000, 0.4250000)
+texture = ExtResource("art_foxtail")
+centered = false
+offset = Vector2(-24.440, -37.480)
+script = ExtResource("element")
+
+[node name="GateWildflowersCast" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.134839, 0.000000, -0.041694, 0.022177, 956.810000, 217.250000)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 1408, 124, 124)
+modulate = Color(0.130, 0.180, 0.190, 0.420)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="GateWildflowersContact" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.134839, 0.000000, 0.000000, 0.112500, 951.640000, 218.542000)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 1408, 124, 24)
+modulate = Color(0.100, 0.110, 0.130, 0.590)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="GateWildflowers" type="Sprite2D" parent="."]
+position = Vector2(960, 220)
+scale = Vector2(0.4400000, 0.4400000)
+texture = ExtResource("art_flint")
+centered = false
+offset = Vector2(-19.000, -23.400)
+script = ExtResource("element")
+
+[node name="LowCutSwardCast" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.157258, 0.000000, -0.056855, 0.030242, 402.885000, 374.250000)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 1152, 124, 124)
+modulate = Color(0.130, 0.180, 0.190, 0.420)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="LowCutSwardContact" type="Sprite2D" parent="FloorShadows"]
+transform = Transform2D(0.157258, 0.000000, 0.000000, 0.112500, 395.835000, 376.542000)
+texture = ExtResource("shadow")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 1152, 124, 24)
+modulate = Color(0.100, 0.110, 0.130, 0.590)
+script = ExtResource("element")
+draw_order = 0
+
+[node name="LowCutSward" type="Sprite2D" parent="."]
+position = Vector2(405, 378)
+scale = Vector2(0.3750000, 0.3750000)
+texture = ExtResource("art_foxtail")
+centered = false
+offset = Vector2(-24.440, -37.480)
+script = ExtResource("element")

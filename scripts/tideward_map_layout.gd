@@ -9,6 +9,7 @@ const CELL_SIZE := 16.0
 const SWEEP_STEP := 1.5
 const ACTOR_RADIUS := 8.0
 
+var route_barriers: Array = []
 var elements: Dictionary
 var points: Dictionary
 var texture: Texture2D
@@ -73,7 +74,10 @@ static func _contains(shape: Variant, point: Vector2) -> bool:
 		return point.distance_squared_to(Vector2(shape.x, shape.y)) < shape.z * shape.z
 	return Geometry2D.is_point_in_polygon(point, shape)
 
-func walkable(point: Vector2, ignored_element: String = "") -> bool:
+func walkable(point: Vector2, ignored_element: String = "", static_floor := false) -> bool:
+	if not static_floor:
+		for rail: Array in route_barriers:
+			if Geometry2D.get_closest_point_to_segment(point,rail[0],rail[1]).distance_squared_to(point) <= 36.0: return false
 	var cell: Variant = _cells.get(_cell_at(point))
 	if cell == null:
 		return false

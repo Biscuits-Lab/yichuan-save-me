@@ -1,13 +1,16 @@
 extends Node2D
 
 const Data = preload("res://scripts/tideward_data.gd")
+const CatalogOrder = preload("res://scripts/tideward_catalog_order.gd")
 const View = preload("res://scripts/tideward_view.gd")
 const Gamepad = preload("res://scripts/gamepad.gd")
 const TouchControls = preload("res://scripts/tideward_touch_controls.gd")
 const Audio = preload("res://scripts/audio.gd")
 const Save = preload("res://scripts/tideward_save.gd")
+const Recovery = preload("res://scripts/tideward_recovery.gd")
 const OpeningScene = preload("res://scripts/tideward_opening.gd")
 const World = preload("res://scripts/tideward_world.gd")
+const AtlasGraph = preload("res://scripts/tideward_atlas_graph.gd")
 const MapLayout = preload("res://scripts/tideward_map_layout.gd")
 const Monsters = preload("res://scripts/tideward_monsters.gd")
 const Combat = preload("res://scripts/tideward_combat.gd")
@@ -24,12 +27,24 @@ const VillageMotion = preload("res://scripts/tideward_village_motion.gd")
 const RecruitReveal = preload("res://scripts/tideward_recruit_reveal.gd")
 const ShopCounter = preload("res://scripts/tideward_shop_counter.gd")
 const Residents = preload("res://scripts/tideward_residents.gd")
+const BookTurn = preload("res://scripts/tideward_book_turn.gd")
 
-enum State { STARTER, EXPLORE, BATTLE, TEAM, PAUSE, RESTART, BAG, SHOP, COOP, CROSSING, DRAW, CARRY, WORLD_MAP, DOORWAY, INN_SERVICE, READ_BOOK, DIALOGUE, SURFACE_CLEAR, OBSERVATIONS, ENCOUNTER, FUSION, FARM_TRADE, WAYPOINT, SAVE_SLOTS, OPENING, ITEM_USE, BATTLE_CLOSING, FIELD_RETURN }
+const Expedition = preload("res://scripts/tideward_expedition.gd")
+var expedition := Expedition.new()
+
+enum State { STARTER, EXPLORE, BATTLE, TEAM, PAUSE, RESTART, BAG, SHOP, COOP, CROSSING, DRAW, CARRY, WORLD_MAP, DOORWAY, INN_SERVICE, READ_BOOK, DIALOGUE, SURFACE_CLEAR, OBSERVATIONS, ENCOUNTER, FUSION, FARM_TRADE, WAYPOINT, SAVE_SLOTS, OPENING, ITEM_USE, BATTLE_CLOSING, FIELD_RETURN, SHOP_SERVICES, TRADE_CONFIRM, DEFEAT, REWIND_REVIEW, WAYPOINT_CONFIRM, WAYPOINT_SAVED, WAYPOINT_ERROR, ECHO_SPRING, EXPEDITION }
+enum Trade { ITEM, SEED, CROP, CROP_BATCH }
 const RESERVE_PAGE_SIZE := 6
 const PET_ITEMS := ["supply", "boost", "level", "rank", "soda"]
 enum Sidestep { READY, ARMED, DODGING, COUNTER, SPENT }
 enum Catalog { ALL, PARTY, SEEN }
+
+const BOOK_SECTIONS := [State.BAG, State.CARRY, State.TEAM]
+const BOOK_INK_ACTIONS := [
+	"item_page", "pet_select", "use_target", "pet_item", "roster_page",
+	"pet_lead", "lead", "carry_edit", "catalog_filter", "catalog_sort", "catalog_select",
+	"prepare_evolution", "fuse_partner", "fuse_reserves",
+]
 
 const MENU_DIRECTIONS := {
 	KEY_UP: Vector2.UP, KEY_DOWN: Vector2.DOWN, KEY_LEFT: Vector2.LEFT, KEY_RIGHT: Vector2.RIGHT,
@@ -38,6 +53,7 @@ const MENU_DIRECTIONS := {
 
 const WINDUP := 0.30
 const STRIKE := 0.40
+const Knockout = preload("res://scripts/tideward_knockout.gd")
 const WALK_SPEED := 118.0
 const CROSSING_TIME := 0.46
 const BOUNDARY_DARKEN := 0.16
@@ -71,6 +87,10 @@ var save_slots: Array[Dictionary] = []
 var preferred_save_slot := -1
 var save_notice := ""
 var save_failed := false
+var rewind_record := {}
+var recovery_notice := ""
+var rewind_rows: Array = []
+var rewind_page := 0
 var pad: Node
 var audio: Node
 var view: Node2D
@@ -100,13 +120,18 @@ var crossing: Dictionary = {}
 var party: Array[Dictionary] = []
 var carried: Array[String] = []
 var visited: Array[String] = []
+var visited_rooms: Array[String] = []
+var atlas_registration := ""
+var atlas_registered_at := -10.0
 var active_waypoints: Array[String] = []
+var echo_springs_used: Array[String] = []
 var waypoint_selection := 0
 var waypoint_picker_open := false
 var chronicle := Chronicle.INITIAL.duplicate()
 var viewers_region := 0
 var atlas_inner := false
 var map_selected := "village"
+var atlas_room := ""
 var carried_slot := 0
 var pet_selected := ""
 var roster_page := 0
@@ -139,18 +164,25 @@ var encounter_reveal_until := 0.0
 var meadow_hint_until := 0.0
 var capture_hint_pending := false
 var menu_origin: State = State.EXPLORE
+var last_book_section: State = State.BAG
+var catalog_return: State = State.EXPLORE
+var book_back_queued := false
 var team_in_battle: bool:
 	get: return state == State.CARRY and menu_origin == State.BATTLE
 var bag_in_battle: bool:
 	get: return state in [State.BAG, State.ITEM_USE] and menu_origin == State.BATTLE
+const OBSERVATION_PAGE_SIZE := 14
 var observation_zone := ""
+var observation_page := 0
 var observation_rows: Array[Dictionary] = []
 var shop_site := "merchant"
 var shop_line := ""
+var pending_trade: Dictionary = {}
 var farm := Farm.fresh()
 var farm_seed := 0
 var farm_line := ""
 var draw_result := ""
+var draw_batch_results: Array[String] = []
 var draw_opened_at := -1.0
 var draw_started := 0.0
 var draw_input_until := 0.0
@@ -165,6 +197,7 @@ var food_feedback := ""
 var food_started := 0.0
 var team_page := 0
 var catalog_filter := Catalog.ALL
+var catalog_sort := CatalogOrder.Sort.DEFAULT
 var catalog_selected := ""
 var team_page_count: int:
 	get: return maxi(1, ceili(float(catalog_rows().size()) / Data.TEAM_PAGE_SIZE))
@@ -191,6 +224,7 @@ var anim_move := 0
 var anim_action := {}
 var striking := false
 var hit_side := -1
+var knockout_started := -1.0
 var hit_damage := 0
 var battle_tactics: Array[Dictionary] = [{}, {}]
 var battle_members: Array[String] = []
@@ -220,6 +254,7 @@ func _ready() -> void:
 	add_child(view)
 	dialogue.game = self
 	add_child(dialogue)
+	expedition.attach(self)
 	if standalone and (OS.has_feature("web_ios") or OS.has_feature("web_android") or DisplayServer.is_touchscreen_available()):
 		touch_controls = TouchControls.new()
 		touch_controls.game = self
@@ -285,31 +320,19 @@ func advance_opening() -> void:
 	view.queue_redraw()
 
 func resume_save(saved: Dictionary, recovered: bool) -> void:
-	clear_village_feedback()
 	wildlife = Wildlife.new()
-	party.assign(saved.party)
-	carried.assign(saved.carried)
-	visited.assign(saved.visited)
-	active_waypoints.assign(saved.active_waypoints)
-	chronicle = saved.chronicle
-	seen.assign(saved.seen)
-	meme_cleared.assign(saved.meme_cleared)
-	lead = saved.lead
-	bag = saved.bag
-	coins = saved.coins
-	location = saved.location
-	room_id = saved.room
-	chapter = saved.chapter
-	inner_step = saved.inner_step
-	coop = saved.coop
-	fusion_stock = saved.fusion_stock
-	farm = saved.farm
-	released = saved.released
-	qa_passed = saved.qa_passed
-	player = saved.player
-	residents.areas.clear()
-	residents.arrive(location, room_id, player)
-	reset_trail()
+	restore_progress(saved)
+	rewind_record = saved.get("rewind", {})
+	if rewind_record.is_empty():
+		var progress := progress_snapshot()
+		rewind_record = Save.make_record("legacy", progress)
+		# A recovered backup stays authoritative until the first gameplay save repairs the primary.
+		if not recovered:
+			write_progress(progress, rewind_record)
+	recovery_notice = ""
+	if saved.get("defeated", false):
+		show_defeat_choices()
+		return
 	if recovered:
 		tell("已从备份恢复上次进度。")
 	elif saved.version < 3:
@@ -320,26 +343,74 @@ func resume_save(saved: Dictionary, recovered: bool) -> void:
 	play_location_music()
 	reset_encounter()
 
+func restore_progress(saved: Dictionary) -> void:
+	clear_village_feedback()
+	party.assign(saved.party)
+	carried.assign(saved.carried)
+	visited.assign(saved.visited)
+	visited_rooms.assign(saved.visited_rooms)
+	atlas_registration = ""
+	active_waypoints.assign(saved.active_waypoints)
+	echo_springs_used.assign(saved.echo_springs_used)
+	chronicle = saved.chronicle
+	seen.assign(saved.seen)
+	meme_cleared.assign(saved.meme_cleared)
+	lead = saved.lead
+	bag = saved.bag
+	coins = saved.coins
+	location = saved.location
+	room_id = saved.room
+	chapter = saved.chapter
+	inner_step = saved.inner_step
+	expedition.reset(saved.get("expedition", Expedition.Progress.migrate(chapter)))
+	coop = saved.coop
+	fusion_stock = saved.fusion_stock
+	farm = saved.farm
+	released = saved.released
+	qa_passed = saved.qa_passed
+	player = saved.player
+	residents.areas.clear()
+	residents.arrive(location, room_id, player)
+	reset_trail()
+
 func _exit_tree() -> void:
+	if is_instance_valid(view) and view.map_panel != null:
+		view.map_panel.leave_pointer()
 	get_tree().auto_accept_quit = true
 	if is_instance_valid(game_window):
 		game_window.content_scale_aspect = previous_scale_aspect
 		game_window.title = previous_window_title
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_WM_CLOSE_REQUEST and is_node_ready() and checkpoint():
+	if what in [NOTIFICATION_WM_MOUSE_EXIT, NOTIFICATION_WM_WINDOW_FOCUS_OUT] and is_instance_valid(view) and view.map_panel != null:
+		view.map_panel.leave_pointer()
+	if what != NOTIFICATION_WM_CLOSE_REQUEST or not is_node_ready():
+		return
+	if state in [State.DEFEAT, State.REWIND_REVIEW] or (battle_active() and not party.is_empty() and carried_members().all(func(member: Dictionary) -> bool: return member.hp <= 0)):
+		if save_pending_defeat():
+			get_tree().quit()
+		return
+	if state == State.BATTLE_CLOSING:
+		# Finish the pending result or recovery save if the window closes during the wipe.
+		_process(timer)
+		if state == State.FIELD_RETURN:
+			if not save_failed:
+				get_tree().quit()
+			return
+	if checkpoint():
 		get_tree().quit()
 
 func _process(delta: float) -> void:
 	clock += delta
-	if state == State.DRAW and not draw_result.is_empty():
-		var style := draw_style()
+	if state == State.WORLD_MAP:
+		view.map_panel.compositor.tick()
+	advance_book()
+	if state == State.DRAW and draw_in_progress():
 		var age := clock - draw_started
-		if age - delta < style.end:
-			if dialogue.reduced_motion:
-				finish_draw_reveal()
-			else:
-				view.recruit_folio.reveal.tick_audio(age - delta, age, style)
+		if dialogue.reduced_motion:
+			finish_draw_reveal()
+		else:
+			view.recruit_folio.reveal.tick_audio(age - delta, age)
 	if state in [State.EXPLORE, State.DIALOGUE, State.SURFACE_CLEAR]:
 		village_fx.tick(delta)
 	dialogue.tick(delta)
@@ -364,6 +435,7 @@ func _process(delta: float) -> void:
 				var step := next_step
 				next_step = Callable()
 				step.call()
+	view.map_panel.update_loupe()
 	view.queue_redraw()
 
 func select_starter(index: int) -> void:
@@ -375,8 +447,10 @@ func select_starter(index: int) -> void:
 	party.assign([Data.member(id, 3)])
 	meadow_hint_until = 0.0
 	carried.assign([id])
-	visited.assign(["village"])
+	visited.clear()
+	visited_rooms.clear()
 	active_waypoints.clear()
+	echo_springs_used.clear()
 	chronicle = Chronicle.INITIAL.duplicate()
 	seen.assign([id])
 	meme_cleared.clear()
@@ -390,12 +464,14 @@ func select_starter(index: int) -> void:
 	farm_line = ""
 	team_page = 0
 	catalog_filter = Catalog.ALL
+	catalog_sort = CatalogOrder.Sort.DEFAULT
 	catalog_selected = id
 	menu_origin = State.EXPLORE
 	location = "village"
 	room_id = ""
 	chapter = World.Chapter.BRIEFING
 	inner_step = Inner.Step.RECORD
+	expedition.reset(Expedition.Progress.fresh())
 	player = World.VILLAGE_SPAWN
 	residents.areas.clear()
 	residents.arrive(location, room_id, player)
@@ -405,10 +481,13 @@ func select_starter(index: int) -> void:
 	zone = ""
 	reset_trail()
 	reset_encounter()
-	tell("%s跟到了你身边。去广场找菈雅，她会在图上标出巡林回传箱的位置。" % Data.CREATURES[id].name)
+	tell("%s跟到了你身边。先查村里的桥脚潮尺，再走村南去档案阅览室对照旧图。" % Data.CREATURES[id].name)
 	state = State.EXPLORE
 	play_location_music()
 	audio.sfx("start")
+	mark_visit(true)
+	rewind_record = Save.make_record("first", progress_snapshot())
+	recovery_notice = ""
 	checkpoint()
 
 func clear_village_feedback() -> void:
@@ -416,23 +495,37 @@ func clear_village_feedback() -> void:
 	coop_reward = ""
 	coop_line = ""
 	draw_result = ""
+	draw_batch_results.clear()
 	draw_line = ""
 	draw_input_until = 0.0
+	if is_instance_valid(view):
+		view.recruit_folio.reveal.clear()
 
-func checkpoint() -> bool:
-	if party.is_empty() or battle_active() or state in [State.SAVE_SLOTS, State.OPENING, State.STARTER, State.CROSSING, State.DOORWAY]:
-		return true
-	mark_visit()
-	save_failed = not Save.write(save_path, {
+func progress_snapshot() -> Dictionary:
+	return {
 		"version": Save.VERSION, "player": player, "party": party, "seen": seen,
 		"lead": lead, "bag": bag, "coins": coins, "released": released, "qa_passed": qa_passed,
 		"location": location, "room": room_id, "chapter": chapter, "inner_step": inner_step,
-		"coop": coop, "fusion_stock": fusion_stock,
+		"expedition": expedition.record.duplicate(true), "coop": coop, "fusion_stock": fusion_stock,
 		"farm": farm,
 		"meme_cleared": meme_cleared,
-		"carried": carried, "visited": visited, "chronicle": chronicle,
+		"carried": carried, "visited": visited, "visited_rooms": visited_rooms, "chronicle": chronicle,
 		"active_waypoints": active_waypoints,
-	})
+		"echo_springs_used": echo_springs_used,
+	}
+
+func write_progress(progress: Dictionary, record: Dictionary) -> bool:
+	# Commit the continuation and its recovery point in one file replacement.
+	var slot := progress.duplicate()
+	slot["rewind"] = record
+	save_failed = not Save.write(save_path, slot)
+	return not save_failed
+
+func checkpoint() -> bool:
+	if party.is_empty() or battle_active() or state in [State.SAVE_SLOTS, State.OPENING, State.STARTER, State.CROSSING, State.DOORWAY, State.DEFEAT, State.REWIND_REVIEW]:
+		return true
+	mark_visit()
+	write_progress(progress_snapshot(), rewind_record)
 	if not save_failed:
 		village_fx.confirm_save(note, note_started, note_reward)
 	return not save_failed
@@ -443,7 +536,7 @@ func save_progress() -> void:
 	if not checkpoint():
 		save_notice = ""
 		return
-	var message := "已保存到存档 %d。" % (save_slot + 1) if save_slot >= 0 else "冒险进度已保存。"
+	var message := "继续进度已保存到存档 %d。" % (save_slot + 1) if save_slot >= 0 else "继续进度已保存。"
 	if state == State.PAUSE:
 		save_notice = message
 	else:
@@ -699,7 +792,10 @@ func field_points() -> Dictionary:
 	return scene_points(location, room_id)
 
 func scene_points(map_id: String, room: String) -> Dictionary:
-	return residents.area(map_id, room).points
+	var area := residents.area(map_id, room)
+	if area.has("regular_points") and not World.echo_spring_present(map_id, chapter, inner_step):
+		return area.regular_points
+	return area.points
 
 func field_name() -> String:
 	if Inner.contains(location):
@@ -737,12 +833,14 @@ func interaction() -> String:
 			var bed := World.farm_bed(point.farm_slot)
 			candidate = player.distance_to(player.clamp(bed.position, bed.end)) + Data.INTERACT_DISTANCE - 12.0
 		if candidate <= distance:
+			if location == "office" and point.get("actor", false) and not World.layout(location).segment_clear(player, point.pos):
+				continue
 			nearest = id
 			distance = candidate
 	if not room_id.is_empty():
 		return nearest
 	for id in World.LOCATIONS[location].gates:
-		var candidate := player.distance_to(World.approach(World.GATES[id]))
+		var candidate := player.distance_to(World.gate_sign_position(location, id))
 		if candidate <= distance:
 			nearest = id
 			distance = candidate
@@ -787,11 +885,15 @@ func interact() -> void:
 	var site := interaction()
 	if site.is_empty():
 		return
+	if expedition.interact(site): return
 	if site in Inner.PORTALS:
 		switch_world(site)
 		return
 	if site == World.WAYPOINT_SITE:
 		open_waypoint()
+		return
+	if site == World.ECHO_SPRING_SITE:
+		open_menu(State.ECHO_SPRING)
 		return
 	var point: Dictionary = field_points().get(site, {})
 	if point.has("farm_slot"):
@@ -841,6 +943,33 @@ func interact() -> void:
 			else:
 				begin_battle("tide", 4, 1)
 
+func injured_pet_count() -> int:
+	var count := 0
+	for member in party:
+		if member.hp < Data.max_hp(member):
+			count += 1
+	return count
+
+func use_echo_spring() -> void:
+	if state != State.ECHO_SPRING or interaction() != World.ECHO_SPRING_SITE:
+		return
+	var injured := injured_pet_count()
+	if location in echo_springs_used or injured == 0:
+		return
+	# Commit both changes together so a failed write leaves each pet and the spring intact.
+	var progress := progress_snapshot()
+	progress.party = party.duplicate(true)
+	Recovery.heal_pets(progress.party)
+	progress.echo_springs_used = echo_springs_used.duplicate()
+	progress.echo_springs_used.append(location)
+	if not write_progress(progress, rewind_record):
+		return
+	Recovery.heal_pets(party)
+	echo_springs_used.append(location)
+	close_menu()
+	audio.sfx("coffee")
+	tell("泉声渐息。%d 只伙伴喝下泉水，体力已全部回满。" % injured)
+
 func open_waypoint() -> void:
 	if not World.map_open(location, chapter, inner_step):
 		return
@@ -860,7 +989,7 @@ func waypoint_destinations() -> Array[String]:
 	var destinations: Array[String] = []
 	var in_inner_world := Inner.contains(location)
 	for id in World.WAYPOINTS:
-		if (id != location and id in active_waypoints and Inner.contains(id) == in_inner_world
+		if (id != location and atlas_registered(id) and id in active_waypoints and Inner.contains(id) == in_inner_world
 				and World.map_open(id, chapter, inner_step)):
 			destinations.append(id)
 	return destinations
@@ -893,6 +1022,31 @@ func use_waypoint(index: int) -> void:
 	close_menu()
 	begin_threshold(target, "", World.waypoint_arrival(target), Vector2.DOWN, "已传送至%s。" % World.LOCATIONS[target].name)
 	audio.sfx("repair")
+
+func request_waypoint_save() -> void:
+	if state != State.WAYPOINT or waypoint_picker_open or interaction() != World.WAYPOINT_SITE or location not in active_waypoints:
+		return
+	recovery_notice = ""
+	if rewind_record.get("kind") == "mirror":
+		state = State.WAYPOINT_CONFIRM
+	else:
+		write_waypoint_record()
+	view.queue_redraw()
+
+func write_waypoint_record() -> void:
+	if state not in [State.WAYPOINT, State.WAYPOINT_CONFIRM, State.WAYPOINT_ERROR] or interaction() != World.WAYPOINT_SITE or location not in active_waypoints:
+		return
+	if state == State.WAYPOINT and rewind_record.get("kind") == "mirror":
+		return
+	var progress := progress_snapshot()
+	var record := Save.make_record("mirror", progress)
+	if write_progress(progress, record):
+		rewind_record = record
+		state = State.WAYPOINT_SAVED
+		audio.sfx("repair")
+	else:
+		state = State.WAYPOINT_ERROR
+	view.queue_redraw()
 
 func start_crossing(id: String, next: Vector2) -> bool:
 	var gate: Dictionary = World.GATES[id]
@@ -941,7 +1095,7 @@ func start_crossing(id: String, next: Vector2) -> bool:
 
 func finish_boundary_crossing() -> void:
 	crossing.clear()
-	mark_visit()
+	mark_visit(true)
 	reset_encounter()
 	state = State.EXPLORE
 	play_location_music()
@@ -1017,8 +1171,9 @@ func finish_crossing() -> void:
 	var distance := offset + arrival - player
 	gait += distance.length()
 	location = crossing.target
-	mark_visit()
+	expedition.refresh_map()
 	player = arrival
+	mark_visit(true)
 	residents.arrive(location, room_id, player)
 	crossing.clear()
 	for pet: Dictionary in followers.values():
@@ -1066,7 +1221,9 @@ func enter_inner_world() -> void:
 func begin_fold(route: Dictionary) -> void:
 	var arrival := "你回到了表世界。"
 	if Inner.contains(route.map):
-		arrival = "里世界 · 过去。到倒页档案馆翻阅删改簿，寻找雨夜留下的路图。" if inner_entry_pending() else "里世界 · " + World.LOCATIONS[route.map].name
+		arrival = "里世界 · " + World.LOCATIONS[route.map].name
+		if inner_entry_pending():
+			arrival = "里世界 · 过去。这里的夹页镜可以原路返回。下一项勘记在" + expedition.objective().goal + "。"
 	begin_threshold(route.map, "", route.spawn, Vector2.UP, arrival)
 	audio.sfx("repair")
 
@@ -1081,6 +1238,7 @@ func begin_threshold(map_id: String, room: String, position: Vector2, direction:
 func pass_threshold() -> void:
 	location = threshold_target.map
 	room_id = threshold_target.room
+	expedition.refresh_map()
 	player = threshold_target.pos
 	residents.arrive(location, room_id, player)
 	facing = threshold_target.dir
@@ -1097,28 +1255,40 @@ func finish_doorway() -> void:
 	if not threshold_target.message.is_empty():
 		tell(threshold_target.message)
 	threshold_target.clear()
+	mark_visit(true)
 	checkpoint()
 
 func play_location_music() -> void:
 	audio.play_floor_music(World.LOCATIONS[location].music)
 
-func mark_visit() -> void:
+func mark_visit(notify: bool = false) -> void:
+	var area := ""
 	if location not in visited:
 		visited.append(location)
+		area = location
+	if not room_id.is_empty() and register_atlas_room(room_id):
+		area = room_id
+	if notify and not area.is_empty():
+		show_atlas_registration(area)
+
+func register_atlas_room(id: String) -> bool:
+	if id in visited_rooms:
+		return false
+	visited_rooms.append(id)
+	return true
+
+func show_atlas_registration(id: String) -> void:
+	atlas_registration = World.LOCATIONS[id].name if id in World.LOCATIONS else Rooms.atlas_name(id)
+	atlas_registered_at = clock
 
 func field_objective() -> Dictionary:
-	if Inner.contains(location):
-		return Inner.objective(inner_step)
-	if location == "archive" and inner_entry_pending() and room_id.is_empty():
-		return {"title": "表世界已通关", "goal": "在档案馆广场调查夹页镜。", "site": "fold_archive"}
-	if location == "village" and inner_entry_pending():
-		return {"title": "表世界已通关", "goal": "找菈雅，或去村南的档案馆翻开夹页镜。", "site": "steward"}
-	if location == "village" and inner_unlocked() and Inner.ARCHIVE in visited:
-		return {"title": "表世界已通关", "goal": "可从档案馆的夹页镜返回里世界。", "site": ""}
-	var side_quest := Chronicle.objective(location, chronicle)
-	if location == "archive" and room_id != Rooms.ARCHIVE and side_quest.site in Rooms.ROSTER[Rooms.ARCHIVE].points:
-		return {"title": side_quest.title, "goal": "进西边的档案阅览室，" + ("翻开交付簿。" if chronicle.archive == 0 else "请岑遥确认签注。"), "site": Rooms.ARCHIVE}
-	return World.QUEST[chapter] if side_quest.is_empty() else side_quest
+	var tracked := expedition.objective()
+	if not tracked.site.is_empty() or not expedition.record.track.is_empty():
+		return tracked
+	# Show local directions to the parallel print quest when the main trail is elsewhere.
+	if location in Chronicle.GOALS and chronicle[location] < Chronicle.COMPLETE and (room_id.is_empty() or room_id == Rooms.ARCHIVE):
+		return World.field_objective(location, room_id, chapter, inner_step, visited, chronicle)
+	return tracked
 
 func read_page() -> void:
 	if state != State.READ_BOOK:
@@ -1160,13 +1330,7 @@ func interact_in_field(site: String) -> void:
 		return
 	var quest: Dictionary = World.QUEST[chapter]
 	if site == quest.site:
-		if quest.has("boss"):
-			begin_battle(quest.boss, quest.level, 0, true)
-		else:
-			complete_chapter(quest.line)
-			if inner_entry_pending():
-				open_menu(State.SURFACE_CLEAR)
-			checkpoint()
+		tell(expedition.objective().goal, site if field_points()[site].get("actor", false) else "")
 		return
 	if apply_chronicle(site):
 		return
@@ -1190,7 +1354,10 @@ func interact_in_field(site: String) -> void:
 			shop_line = ""
 			item_page = 0
 			item_selection = 0
-			open_menu(State.SHOP)
+			if room_id == Rooms.STORE:
+				show_shop_question()
+			else:
+				open_menu(State.SHOP)
 		"relay_host":
 			apply_supplies()
 			tell("在炉旁坐一会儿。伙伴的体力恢复了，药剂和捕获球也已补齐。", site)
@@ -1220,19 +1387,9 @@ func interact_inner(site: String) -> void:
 		audio.sfx("coffee")
 		checkpoint()
 		return
-	if inner_step < Inner.Step.COMPLETE:
-		var task: Dictionary = Inner.STEPS[inner_step]
-		if task.site == site:
-			if inner_step == Inner.Step.PRESS:
-				begin_battle("gpt_princess", 8, 0, false, true)
-			else:
-				inner_step += 1
-				tell(task.line)
-				note_reward = grant_rewards(task.loot, 0)
-				village_fx.stage(VillageMotion.Mark.PROGRESS, Inner.TITLE, Inner.objective(inner_step).goal, task.goal, note_reward)
-				audio.sfx("repair")
-				checkpoint()
-			return
+	if inner_step < Inner.Step.COMPLETE and site == Inner.STEPS[inner_step].site:
+		tell(expedition.objective().goal)
+		return
 	var line: String = field_points()[site].idle
 	if site == "inner_tower" and inner_step < Inner.Step.RELAY:
 		line = "旧塔的线圈很烫。先去西边打开旁路阀。"
@@ -1252,6 +1409,7 @@ func show_observations(zone_id: String) -> void:
 	if rows.is_empty():
 		return
 	observation_zone = zone_id
+	observation_page = 0
 	observation_rows = rows
 	if state == State.EXPLORE:
 		open_menu(State.OBSERVATIONS)
@@ -1259,10 +1417,15 @@ func show_observations(zone_id: String) -> void:
 		view.queue_redraw()
 
 func visit_nest() -> void:
+	if state != State.EXPLORE or location != Rooms.atlas_parent(Rooms.COOP) or not room_id.is_empty():
+		return
 	coop_line = ""
 	coop_reward = ""
 	coop_show_odds = false
 	open_menu(State.COOP)
+	if register_atlas_room(Rooms.COOP):
+		show_atlas_registration(Rooms.COOP)
+		checkpoint()
 
 func coop_unlock() -> void:
 	if state != State.COOP or cracking_egg():
@@ -1450,14 +1613,7 @@ func work_farm_plot(slot: int) -> void:
 	else:
 		tell(farm_line)
 
-func buy_farm_seed(index: int) -> void:
-	if state != State.FARM_TRADE or index < 0 or index >= Farm.CROPS.size():
-		return
-	village_fx.receipt.clear()
-	var blocker := Farm.buy_blocker(farm, index, chapter, coins)
-	if not blocker.is_empty():
-		farm_line = blocker
-		return
+func _buy_farm_seed(index: int) -> void:
 	var before := farm.duplicate(true)
 	var before_coins := coins
 	var crop: Dictionary = Farm.CROPS[index]
@@ -1467,16 +1623,7 @@ func buy_farm_seed(index: int) -> void:
 		village_fx.record_trade(clock, crop.name + "种子", before_coins, coins, before.seeds[index], farm.seeds[index], index)
 		audio.sfx("select")
 
-func sell_farm_crop(index: int, all: bool) -> void:
-	if state != State.FARM_TRADE or index < 0 or index >= Farm.CROPS.size():
-		return
-	village_fx.receipt.clear()
-	var amount := Farm.sellable(farm, index, coins)
-	if amount <= 0:
-		farm_line = "钱袋装不下了。" if farm.harvest[index] > 0 else "收成袋里没有这种作物。"
-		return
-	if not all:
-		amount = 1
+func _sell_farm_crop(index: int, amount: int) -> void:
 	var before := farm.duplicate(true)
 	var before_coins := coins
 	var crop: Dictionary = Farm.CROPS[index]
@@ -1538,10 +1685,7 @@ func run_qa() -> void:
 		checkpoint()
 
 func apply_supplies() -> void:
-	for member in party:
-		member.hp = Data.max_hp(member)
-	bag.ball = maxi(bag.ball, Data.PROBE_SUPPLY)
-	bag.supply = maxi(bag.supply, Data.KIT_SUPPLY)
+	Recovery.supply(party, bag)
 
 func member_index(key: String) -> int:
 	for i in range(party.size()):
@@ -1601,9 +1745,11 @@ func begin_battle(id: String, level: int, round_index: int = 0, story: bool = fa
 		wait_for(ENCOUNTER_TIME, enter)
 
 func _enter_battle(id: String, level: int, round_index: int, story: bool, calibration: bool) -> void:
+	knockout_started = -1.0
 	var from_encounter := state == State.ENCOUNTER
 	encounter_reveal_until = clock + ENCOUNTER_REVEAL_TIME
 	enemy = Data.encounter_member(id, level)
+	expedition.prepare_foe(enemy)
 	battle_tactics = [{}, {}]
 	trial_round = round_index
 	chapter_battle = story
@@ -1622,7 +1768,11 @@ func _enter_battle(id: String, level: int, round_index: int, story: bool, calibr
 		seen.append(id)
 	var spec := Data.creature(id)
 	var name: String = spec.name
-	if inner_trial:
+	if not expedition.fight.is_empty():
+		var chapter_node: Dictionary = Expedition.Book.QUESTS[expedition.fight.id]
+		battle_line = chapter_node.title
+		battle_detail = chapter_node.action
+	elif inner_trial:
 		battle_line = "旧印版校验"
 		battle_detail = Inner.STEPS[Inner.Step.PRESS].line
 	elif story:
@@ -1673,7 +1823,7 @@ func wild_battle() -> bool:
 	return trial_round == 0 and not chapter_battle and not inner_trial and not meme_battle()
 
 func meme_battle() -> bool:
-	return enemy.get("id", "") in Monsters.ROSTER
+	return expedition.fight.is_empty() and enemy.get("id", "") in Monsters.ROSTER
 
 func recruitable_battle() -> bool:
 	return not enemy.is_empty() and (wild_battle() or (meme_battle() and Monsters.can_capture(enemy.id)))
@@ -1692,7 +1842,7 @@ func battle_skill(member: Dictionary, slot: int, player_side: bool) -> Dictionar
 	if slot == 1 and member.get("awakened", false) and member.get("evolution_prepared", false):
 		if not tactics_for(member, player_side).evolution_spent and Data.Evolution.is_equippable(member.id):
 			return Data.Evolution.move(member)
-	return Data.skill(member.id, slot)
+	return Data.skill(member.id, slot, member.get("awakened", false))
 
 func skill_available(member: Dictionary, index: int, player_side: bool) -> bool:
 	if index < 0 or index >= Data.skill_count(member):
@@ -1735,7 +1885,10 @@ func strike_damage(attacker: Dictionary, defender: Dictionary, action: Dictionar
 	if not tactics.evolution_spent and Data.Evolution.passive(attacker, slot, number, Data.max_hp(attacker)) == "rhythm":
 		bonus += 2 + Data.Evolution.stage(attacker.level)
 	var guarded: bool = meme_guard if player_side else partner_guard == Data.member_key(defender)
-	return Combat.attack_preview(attacker, defender, action, number, bonus, guarded)
+	var damage := Combat.attack_preview(attacker, defender, action, number, bonus, guarded)
+	if not player_side and damage>0 and attacker.has("road_power"):
+		return maxi(1,roundi(damage * float(attacker.road_power)))
+	return damage
 
 func enable_commands() -> void:
 	encounter_reveal_until = 0.0
@@ -1832,6 +1985,8 @@ func strike(player_turn: bool, move: int, action: Dictionary) -> void:
 		sidestep = Sidestep.SPENT
 	defender.hp -= hit_damage
 	hit_side = 1 if player_turn else 0
+	if defender.hp == 0:
+		knockout_started = clock
 	battle_detail = "造成 %d 点伤害。" % hit_damage
 	if not route.is_empty() or not passive.is_empty():
 		tactics.evolution_spent = true
@@ -1887,13 +2042,13 @@ func resolve_strike(player_turn: bool) -> void:
 	enable_commands()
 	if sidestep == Sidestep.DODGING:
 		sidestep = Sidestep.COUNTER
-	if player_turn:
-		if enemy.hp == 0:
-			defeat_enemy()
-		else:
-			wait_for(0.22, enemy_turn)
-	elif active_member().hp == 0:
-		handle_knockout()
+	var defender: Dictionary = enemy if player_turn else active_member()
+	if defender.hp == 0:
+		# The first poses overlap the hit. Keep this fighter on screen through the landing.
+		var remaining := knockout_started + Knockout.duration(defender.id) - clock
+		wait_for(maxf(0.10, remaining), defeat_enemy if player_turn else handle_knockout)
+	elif player_turn:
+		wait_for(0.22, enemy_turn)
 
 func enemy_turn() -> void:
 	var move := next_enemy_skill()
@@ -1905,11 +2060,17 @@ func defeat_enemy() -> void:
 	var repeated: bool = meme_battle() and enemy.id in meme_cleared
 	var base_xp := 6 + int(enemy.level)
 	var xp: int = base_xp if repeated else spec.get("xp", base_xp)
+	if not expedition.fight.is_empty(): xp = Expedition.FIXED_XP[Expedition.Book.QUESTS[expedition.fight.id].ch - 1]
 	var growth := award_battle_growth(xp)
 	battle_line = "%s倒下了。" % spec.name
-	battle_detail = "%s  ＋%d 经验" % [Data.creature(active_member().id).name, xp] + growth
+	battle_detail = "%s  ＋%d 经验" % [Data.member_name(active_member()), xp] + growth
 	audio.sfx("win")
-	if inner_trial:
+	if not expedition.fight.is_empty():
+		var result := expedition.win()
+		battle_line = "勘路交战胜利"
+		battle_detail = result + growth
+		wait_for(1.40, end_battle.bind(result))
+	elif inner_trial:
 		var task: Dictionary = Inner.STEPS[Inner.Step.PRESS]
 		var reward := grant_rewards(task.loot, task.coins)
 		inner_step = Inner.Step.COMPLETE
@@ -1946,44 +2107,82 @@ func defeat_enemy() -> void:
 		wait_for(1.20, end_battle.bind(result, speaker))
 
 func handle_knockout() -> void:
-	var fallen: String = Data.creature(active_member().id).name
+	var fallen := Data.member_name(active_member())
 	for i in range(party.size()):
 		if Data.member_key(party[i]) in carried and party[i].hp > 0:
 			lead = i
 			mark_battle_member()
-			battle_line = "%s倒下了。%s接替出战！" % [fallen, Data.creature(party[i].id).name]
+			battle_line = "%s倒下了。%s接替出战！" % [fallen, Data.member_name(party[i])]
 			battle_detail = "选择接下来的行动。"
 			wait_for(0.85, enable_commands)
 			return
 	battle_line = "队伍撑不住了。伙伴们需要休息。"
 	audio.sfx("dead")
-	wait_for(1.15, return_to_camp)
+	recovery_notice = ""
+	save_pending_defeat()
+	wait_for(1.15, close_battle_page.bind(show_defeat_choices))
 
-func return_to_camp() -> void:
-	close_battle_page(_recover_at_camp)
+func save_pending_defeat() -> bool:
+	mark_visit()
+	var progress := progress_snapshot()
+	progress["defeated"] = true
+	if write_progress(progress, rewind_record):
+		return true
+	recovery_notice = "战败记录写入失败。选择救援或回档时会重新保存。"
+	return false
 
-func _recover_at_camp() -> void:
-	if Inner.contains(location):
-		location = Inner.ARCHIVE
-		player = Inner.PORTALS.fold_archive.inner.spawn
-		zone = ""
-		facing = Vector2.UP
-		reset_trail()
-		apply_supplies()
-		_return_to_field("你和伙伴在倒页档案馆醒来。补给箱里还有一轮药剂，准备好后可以再出发。")
+func show_defeat_choices() -> void:
+	state = State.DEFEAT
+	dialogue.clear()
+	rewind_rows.clear()
+	rewind_page = 0
+	view.queue_redraw()
+
+func review_rewind() -> void:
+	if state != State.DEFEAT or rewind_record.is_empty():
 		return
-	var in_office := location == "office"
-	location = "office" if in_office else "village"
-	room_id = "" if in_office else Rooms.INN
-	player = Data.STAFF.jiahao.pos + Vector2(20, 0) if in_office else Vector2(Rooms.ROSTER[Rooms.INN].exit) - Vector2(0, 36)
-	zone = ""
-	facing = Vector2.DOWN
-	reset_trail()
-	apply_supplies()
-	if in_office:
-		_return_to_field("设备检查过了，再试一次。", "jiahao")
+	rewind_rows = Recovery.comparison(progress_snapshot(), rewind_record.progress)
+	rewind_page = 0
+	recovery_notice = ""
+	state = State.REWIND_REVIEW
+	view.queue_redraw()
+
+func turn_rewind_page(step: int) -> void:
+	if state == State.REWIND_REVIEW:
+		rewind_page = clampi(rewind_page + step, 0, maxi(0, ceili(float(rewind_rows.size()) / Recovery.ROWS_PER_PAGE) - 1))
+		view.queue_redraw()
+
+func settle_defeat(rewind: bool) -> void:
+	if (rewind and state != State.REWIND_REVIEW) or (not rewind and state != State.DEFEAT):
+		return
+	var next: Dictionary
+	var message: String
+	var speaker := ""
+	if rewind:
+		next = rewind_record.progress.duplicate(true)
+		message = "已读回%s的%s。队伍、背包和委托已恢复。" % [Recovery.place(rewind_record), Recovery.KIND_NAMES[rewind_record.kind]]
 	else:
-		_return_to_field("旅店照顾好了伙伴。补给已补足，可以继续外测。", "inn")
+		var cost := Recovery.fee(coins)
+		next = Recovery.rescue(progress_snapshot())
+		var charge := "本次救援免费" if cost == 0 else "支付了 %d 枚铜币，剩余 %d 枚" % [cost, next.coins]
+		message = "在%s醒来。%s。伙伴体力和基础补给已恢复。" % [Recovery.camp_name(location), charge]
+		speaker = "jiahao" if location == "office" else ("inn" if not Inner.contains(location) else "")
+	if not write_progress(next, rewind_record):
+		recovery_notice = "结算未写入，铜币和回档记录均已保留。请重试。"
+		view.queue_redraw()
+		return
+	if rewind:
+		wildlife = Wildlife.new()
+	recovery_notice = ""
+	rewind_rows.clear()
+	menu_origin = State.EXPLORE
+	var arrived: String = next.location if next.room.is_empty() else next.room
+	var registered := not rewind and not atlas_registered(arrived)
+	facing = Vector2.UP if next.location == Inner.ARCHIVE else Vector2.DOWN
+	restore_progress(next)
+	if registered:
+		show_atlas_registration(arrived)
+	_return_to_field(message, speaker, "", false)
 
 func catch_chance() -> int:
 	return Combat.catch_chance(enemy, meme_battle()) if not enemy.is_empty() else 0
@@ -2073,8 +2272,9 @@ func end_battle(result: String, speaker: String = "", reward: String = "") -> vo
 	if state == State.BATTLE:
 		close_battle_page(_return_to_field.bind(result, speaker, reward))
 
-func _return_to_field(result: String, speaker: String = "", reward: String = "") -> void:
+func _return_to_field(result: String, speaker: String = "", reward: String = "", persist: bool = true) -> void:
 	state = State.FIELD_RETURN
+	knockout_started = -1.0
 	trial_round = 0
 	chapter_battle = false
 	inner_trial = false
@@ -2089,7 +2289,8 @@ func _return_to_field(result: String, speaker: String = "", reward: String = "")
 	tell(result, speaker)
 	note_reward = reward
 	play_location_music()
-	checkpoint()
+	if persist:
+		checkpoint()
 	wait_for(FIELD_REVEAL_TIME, _resume_field)
 
 func _resume_field() -> void:
@@ -2097,10 +2298,13 @@ func _resume_field() -> void:
 
 func toggle_bag() -> void:
 	if state == State.BAG:
-		close_menu()
-	elif state == State.CARRY and not team_in_battle:
-		show_pack_items()
-	elif state == State.EXPLORE or can_act():
+		if field_book_active():
+			cancel()
+		else:
+			close_menu()
+	elif state == State.EXPLORE or (field_book_active() and state in [State.CARRY, State.TEAM]):
+		show_book(State.BAG)
+	elif can_act():
 		prepare_pack_items()
 		open_menu(State.BAG)
 
@@ -2109,19 +2313,59 @@ func prepare_pack_items() -> void:
 	item_selection = 0
 	pack_notice = ""
 
-func show_pack_items() -> void:
-	if state != State.CARRY or team_in_battle:
+func book_section() -> State:
+	if state == State.ITEM_USE:
+		return item_use_origin
+	if state == State.FUSION:
+		return fusion_origin
+	return state
+
+func field_book_active() -> bool:
+	return menu_origin == State.EXPLORE and book_section() in BOOK_SECTIONS
+
+func show_book(target: State, slot := -1) -> void:
+	var previous := state
+	var opening := previous == State.EXPLORE
+	if previous == target or (not opening and (not field_book_active() or state != book_section())):
 		return
-	prepare_pack_items()
-	state = State.BAG
+	match target:
+		State.BAG:
+			prepare_pack_items()
+		State.CARRY:
+			if previous != State.TEAM or member_index(pet_selected) < 0:
+				carried_slot = slot if slot >= 0 and slot < carried.size() else maxi(0, carried.find(Data.member_key(active_member())))
+				focus_pet(carried[carried_slot])
+			pack_notice = ""
+		State.TEAM:
+			catalog_return = previous
+			if catalog_selected not in catalog_page():
+				select_catalog_slot(0)
+	last_book_section = target
+	if opening:
+		open_menu(target)
+		view.pet_panels.begin_cover(target, true)
+	else:
+		state = target
+		view.pet_panels.begin_turn(previous, target)
 	view.queue_redraw()
 
-func show_pack_pets() -> void:
-	if state != State.BAG or bag_in_battle:
+func advance_book() -> void:
+	var animation = view.pet_panels.turn
+	var motion: int = animation.motion
+	if motion == BookTurn.Motion.NONE or animation.playing():
 		return
-	focus_pet(Data.member_key(active_member()))
-	state = State.CARRY
-	view.queue_redraw()
+	animation.stop()
+	match motion:
+		BookTurn.Motion.CLOSE_COVER:
+			close_menu()
+		BookTurn.Motion.CLOSE_INSERT:
+			if state == State.ITEM_USE:
+				finish_item_use()
+			elif state == State.FUSION:
+				state = fusion_origin
+	if book_back_queued:
+		book_back_queued = false
+		cancel()
 
 func open_menu(target: State) -> void:
 	menu_origin = state
@@ -2129,6 +2373,8 @@ func open_menu(target: State) -> void:
 	view.queue_redraw()
 
 func close_menu() -> void:
+	view.pet_panels.turn.stop()
+	book_back_queued = false
 	state = menu_origin
 	menu_origin = State.EXPLORE
 	view.queue_redraw()
@@ -2138,9 +2384,13 @@ func item_rows() -> Array:
 		return Data.BATTLE_ITEMS
 	if item_page == 1:
 		return Data.FOOD_ITEMS
-	return World.SHOPS[shop_site].gear if state == State.SHOP else Data.GEAR_ITEMS
+	return World.SHOPS[shop_site].gear if shop_state() == State.SHOP else Data.GEAR_ITEMS
 
 func set_item_page(index: int) -> void:
+	if state == State.FARM_TRADE:
+		state = State.SHOP
+		shop_line = ""
+		village_fx.receipt.clear()
 	if state in [State.BAG, State.SHOP] and not bag_in_battle:
 		var page := clampi(index, 0, 1)
 		if page != item_page:
@@ -2180,6 +2430,8 @@ func begin_item_use(id: String = "") -> void:
 	pending_item = id
 	pack_notice = ""
 	state = State.ITEM_USE
+	if field_book_active():
+		view.pet_panels.begin_insert(true)
 	view.queue_redraw()
 
 func choose_item_target(index: int) -> void:
@@ -2193,10 +2445,13 @@ func choose_pet_item(index: int) -> void:
 		view.queue_redraw()
 
 func close_item_use() -> void:
-	if state == State.ITEM_USE:
-		pending_item = ""
-		state = item_use_origin
-		view.queue_redraw()
+	if state == State.ITEM_USE and (not field_book_active() or not view.pet_panels.begin_insert(false)):
+		finish_item_use()
+
+func finish_item_use() -> void:
+	pending_item = ""
+	state = item_use_origin
+	view.queue_redraw()
 
 func purchase_blocker(id: String) -> String:
 	return Supplies.purchase_blocker(id, bag[id], coins)
@@ -2240,22 +2495,101 @@ func food_frame() -> int:
 	return (4 if food_feedback == "soda" else 0) + mini(3, int(elapsed * 3.1))
 
 func pick_item(index: int) -> void:
-	if state not in [State.BAG, State.SHOP]:
-		return
-	var rows := item_rows()
-	if index < 0 or index >= rows.size():
-		return
-	var id: String = rows[index]
-	if state == State.BAG:
+	if state == State.SHOP:
+		request_trade(Trade.ITEM, index)
+	elif state == State.BAG and index >= 0 and index < item_rows().size():
 		item_selection = index
-		begin_item_use(id)
+		begin_item_use(item_rows()[index])
+
+func shop_state() -> State:
+	return pending_trade.origin if state == State.TRADE_CONFIRM else state
+
+func show_shop_question(reveal_immediately := false) -> void:
+	if state == State.EXPLORE:
+		open_menu(State.SHOP_SERVICES)
+		view.shop_counter.begin_focus()
+	else:
+		state = State.SHOP_SERVICES
+	tell("")
+	dialogue.begin(Rooms.STOREKEEPER, "你想做点什么？", "", reveal_immediately)
+
+func open_shop_trade() -> void:
+	if dialogue.shop_choices_ready():
+		dialogue.clear()
+		state = State.SHOP
+		view.queue_redraw()
+
+func trade_offer(kind: Trade, index: int) -> Dictionary:
+	if kind == Trade.ITEM:
+		var rows := item_rows()
+		if shop_state() != State.SHOP or index < 0 or index >= rows.size():
+			return {}
+		var id: String = rows[index]
+		var item: Dictionary = Data.ITEMS[id]
+		return {"name": item.name, "id": id, "amount": 1, "total": item.price, "blocker": purchase_blocker(id)}
+	if shop_state() != State.FARM_TRADE or index < 0 or index >= Farm.CROPS.size():
+		return {}
+	var crop: Dictionary = Farm.CROPS[index]
+	if kind == Trade.SEED:
+		return {"name": crop.name + "种子", "amount": 1, "total": crop.seed_price,
+			"blocker": Farm.buy_blocker(farm, index, chapter, coins)}
+	var available := Farm.sellable(farm, index, coins)
+	var blocker := ""
+	if chapter < crop.chapter:
+		blocker = Farm.REQUIREMENTS[crop.chapter]
+	elif available <= 0:
+		blocker = "钱袋装不下了。" if farm.harvest[index] > 0 else "收成袋里没有这种作物。"
+	var amount := available if kind == Trade.CROP_BATCH else mini(1, available)
+	return {"name": crop.name, "amount": amount, "total": amount * int(crop.sale_price), "blocker": blocker}
+
+func trade_notice(message: String) -> void:
+	if state == State.FARM_TRADE:
+		farm_line = message
+	else:
+		shop_line = message
+	view.queue_redraw()
+
+func request_trade(kind: Trade, index: int) -> void:
+	if state not in [State.SHOP, State.FARM_TRADE]:
 		return
-	var price: int = Data.ITEMS[id].price
-	item_selection = index
+	var offer := trade_offer(kind, index)
+	if offer.is_empty():
+		return
+	if kind == Trade.ITEM:
+		item_selection = index
 	village_fx.receipt.clear()
-	shop_line = purchase_blocker(id)
-	if not shop_line.is_empty():
+	trade_notice(offer.blocker)
+	if not offer.blocker.is_empty():
 		return
+	pending_trade = {"origin": state, "kind": kind, "index": index, "offer": offer}
+	state = State.TRADE_CONFIRM
+	view.buttons.clear()
+	pad.focus_context = ""
+
+func close_trade_confirmation() -> void:
+	state = pending_trade.origin
+	pending_trade.clear()
+	view.queue_redraw()
+
+func confirm_trade() -> void:
+	if state != State.TRADE_CONFIRM:
+		return
+	var kind: Trade = pending_trade.kind
+	var index: int = pending_trade.index
+	var offer: Dictionary = pending_trade.offer
+	var current := trade_offer(kind, index)
+	close_trade_confirmation()
+	if current != offer:
+		var blocker: String = current.get("blocker", "")
+		trade_notice("交易条件有变，请重新确认。" if blocker.is_empty() else blocker)
+		return
+	match kind:
+		Trade.ITEM: _buy_shop_item(offer.id)
+		Trade.SEED: _buy_farm_seed(index)
+		Trade.CROP, Trade.CROP_BATCH: _sell_farm_crop(index, offer.amount)
+
+func _buy_shop_item(id: String) -> void:
+	var price: int = Data.ITEMS[id].price
 	coins -= price
 	bag[id] += 1
 	if not checkpoint():
@@ -2268,11 +2602,13 @@ func pick_item(index: int) -> void:
 	audio.sfx("select")
 
 func open_draw() -> void:
-	if state == State.SHOP and room_id == Rooms.STORE:
+	if room_id == Rooms.STORE and dialogue.shop_choices_ready():
+		dialogue.clear()
 		village_fx.receipt.clear()
 		draw_line = ""
 		draw_opened_at = clock
 		state = State.DRAW
+		view.queue_redraw()
 
 func draw_pool() -> Dictionary:
 	return Supplies.draw_pool(party)
@@ -2280,19 +2616,34 @@ func draw_pool() -> Dictionary:
 func draw_weight(pool: Dictionary) -> int:
 	return Supplies.draw_weight(pool)
 
-func draw_style() -> Dictionary:
-	return {} if draw_result.is_empty() else RecruitReveal.STYLES[Data.rarity(draw_result)]
+func draw_count(pool: Dictionary) -> int:
+	var count := 0
+	for group: Array in pool.values():
+		count += group.size()
+	return count
+
+func draw_blocker(count: int, available: int) -> String:
+	if available == 0:
+		return "伙伴已募集齐"
+	if available < count:
+		return "仅剩 %d 位可募集" % available
+	var shortfall := count * Data.DRAW_PRICE - coins
+	return "还差 %d 铜币" % shortfall if shortfall > 0 else ""
+
+func draw_in_progress() -> bool:
+	return (not draw_result.is_empty() or not draw_batch_results.is_empty()) and clock - draw_started < view.recruit_folio.reveal.duration
 
 func drawing_card() -> bool:
-	return not draw_result.is_empty() and (clock < draw_input_until or clock - draw_started < draw_style().end)
+	return draw_in_progress() or (clock < draw_input_until and (not draw_result.is_empty() or not draw_batch_results.is_empty()))
 
 func finish_draw_reveal() -> void:
-	var style := draw_style()
-	if state != State.DRAW or style.is_empty() or clock - draw_started >= style.end:
+	if state != State.DRAW or not draw_in_progress():
 		return
-	draw_started = clock - float(style.end) - 0.001
+	var reveal: RecruitReveal = view.recruit_folio.reveal
+	draw_started = clock - reveal.duration - 0.001
 	draw_input_until = maxf(draw_input_until, clock + 0.22)
-	view.recruit_folio.reveal.begin_audio(audio, style, true)
+	reveal.begin_audio(audio, true)
+	view.queue_redraw()
 
 func confirm_selection() -> void:
 	if state == State.EXPLORE:
@@ -2301,40 +2652,82 @@ func confirm_selection() -> void:
 	if state == State.WAYPOINT and waypoint_picker_open:
 		select_waypoint(waypoint_selection)
 		return
-	if state == State.DRAW and drawing_card():
-		var style := draw_style()
-		var age := clock - draw_started
-		if clock < draw_input_until or (age >= style.painted and RecruitReveal.darkness(style, age) == 0.0):
-			return
+	if state == State.DRAW and clock < draw_input_until:
+		return
 	view.confirm_focus()
 
-func draw_partner() -> void:
-	if state != State.DRAW or room_id != Rooms.STORE or drawing_card() or coins < Data.DRAW_PRICE:
+func draw_partner(count: int = 1) -> void:
+	if state != State.DRAW or room_id != Rooms.STORE or drawing_card() or not draw_batch_results.is_empty():
 		return
-	var id := Supplies.choose_card(draw_pool(), rng)
-	if not id.is_empty():
-		award_card(id)
+	if count != 1 and count != Data.DRAW_BATCH_SIZE:
+		return
+	var pool := draw_pool()
+	if not draw_blocker(count, draw_count(pool)).is_empty():
+		return
+	var results: Array[String] = []
+	for i in count:
+		var id := Supplies.choose_card(pool, rng)
+		if id.is_empty():
+			return
+		results.append(id)
+		pool[Data.rarity(id)].erase(id)
+	if count == 1:
+		award_card(results[0])
+	elif save_recruitment(results):
+		draw_result = ""
+		draw_batch_results.assign(results)
+		begin_draw_reveal(results)
+
+func save_recruitment(results: Array[String]) -> bool:
+	var original_count := party.size()
+	var original_seen := seen.duplicate()
+	for id in results:
+		if add_partner(Data.member(id, 3)).is_empty():
+			break
+	if party.size() == original_count + results.size():
+		var charge := results.size() * Data.DRAW_PRICE
+		coins -= charge
+		if checkpoint():
+			return true
+		coins += charge
+		draw_line = "存档写入失败，本次铜币已退回。"
+	else:
+		draw_line = "本次募集未完成。"
+	while party.size() > original_count:
+		remove_new_partner(Data.member_key(party.back()), false)
+	seen.assign(original_seen)
+	draw_result = ""
+	draw_batch_results.clear()
+	view.recruit_folio.reveal.clear()
+	draw_input_until = 0.0
+	return false
 
 func award_card(id: String) -> void:
-	var unseen := id not in seen
-	var key := add_partner(Data.member(id, 3))
-	if key.is_empty():
+	if not save_recruitment([id]):
 		return
-	coins -= Data.DRAW_PRICE
-	if not checkpoint():
-		remove_new_partner(key, unseen)
-		coins += Data.DRAW_PRICE
-		draw_result = ""
-		draw_line = "存档写入失败，本次铜币已退回。"
-		view.recruit_folio.reveal.stop_audio()
-		return
+	draw_batch_results.clear()
 	draw_result = id
-	var style := draw_style()
-	draw_started = clock - float(style.end) - 0.001 if dialogue.reduced_motion else clock
+	focus_catalog(id)
+	begin_draw_reveal([id])
+
+func begin_draw_reveal(ids: Array[String]) -> void:
+	var reveal: RecruitReveal = view.recruit_folio.reveal
+	reveal.prepare(ids)
+	draw_started = clock - reveal.duration - 0.001 if dialogue.reduced_motion else clock
 	draw_input_until = clock + 0.54
 	draw_line = ""
-	focus_catalog(id)
-	view.recruit_folio.reveal.begin_audio(audio, style, dialogue.reduced_motion)
+	reveal.begin_audio(audio, dialogue.reduced_motion)
+	view.queue_redraw()
+
+func open_draw_catalog(index: int) -> void:
+	if state != State.DRAW or drawing_card():
+		return
+	var id := draw_result
+	if index >= 0 and index < draw_batch_results.size():
+		id = draw_batch_results[index]
+	if not id.is_empty():
+		open_menu(State.TEAM)
+		focus_catalog(id)
 
 func focus_catalog(id: String) -> void:
 	var key := id if catalog_filter == Catalog.PARTY else id.get_slice("@", 0)
@@ -2342,7 +2735,7 @@ func focus_catalog(id: String) -> void:
 	if index < 0:
 		catalog_filter = Catalog.ALL
 		key = id.get_slice("@", 0)
-		index = Data.SPECIES.find(key)
+		index = catalog_rows().find(key)
 	if index < 0:
 		return
 	@warning_ignore("integer_division")
@@ -2350,21 +2743,39 @@ func focus_catalog(id: String) -> void:
 	catalog_selected = key
 
 func catalog_rows() -> Array:
+	var species := CatalogOrder.species_in_order(catalog_sort)
 	match catalog_filter:
 		Catalog.PARTY:
-			return party.map(func(member: Dictionary) -> String: return Data.member_key(member))
+			if catalog_sort == CatalogOrder.Sort.DEFAULT:
+				return party.map(func(member: Dictionary) -> String: return Data.member_key(member))
+			var by_species := {}
+			for member in party:
+				var members: Array = by_species.get_or_add(member.id, [])
+				members.append(Data.member_key(member))
+			var rows := []
+			for id in species:
+				if by_species.has(id):
+					rows.append_array(by_species[id])
+			return rows
 		Catalog.SEEN:
-			return Data.SPECIES.filter(func(id: String) -> bool: return id in seen)
-	return Data.SPECIES
+			return species.filter(func(id: String) -> bool: return id in seen)
+	return species
 
-func catalog_page() -> Array:
-	var first := team_page * Data.TEAM_PAGE_SIZE
+func catalog_page(page := -1) -> Array:
+	var first := (team_page if page < 0 else page) * Data.TEAM_PAGE_SIZE
 	return catalog_rows().slice(first, first + Data.TEAM_PAGE_SIZE)
 
 func set_catalog_filter(filter: int) -> void:
 	if state != State.TEAM or filter < Catalog.ALL or filter > Catalog.SEEN or catalog_filter == filter:
 		return
 	catalog_filter = filter as Catalog
+	team_page = 0
+	select_catalog_slot(0)
+
+func set_catalog_sort(order: int) -> void:
+	if state != State.TEAM or order < CatalogOrder.Sort.DEFAULT or order > CatalogOrder.Sort.NAME or catalog_sort == order:
+		return
+	catalog_sort = order as CatalogOrder.Sort
 	team_page = 0
 	select_catalog_slot(0)
 
@@ -2382,16 +2793,17 @@ func can_set_lead(id: String) -> bool:
 
 func toggle_team() -> void:
 	if state == State.TEAM:
-		close_menu()
-	elif state == State.EXPLORE or (state == State.CARRY and not team_in_battle):
-		open_menu(State.TEAM)
-		if catalog_selected not in catalog_page():
-			select_catalog_slot(0)
+		if field_book_active() and catalog_return in [State.BAG, State.CARRY]:
+			show_book(catalog_return)
+		else:
+			cancel()
+	elif state == State.EXPLORE or (field_book_active() and state in [State.BAG, State.CARRY]):
+		show_book(State.TEAM)
 
 func choose_follower() -> void:
 	if state != State.EXPLORE or carried.size() >= Data.CARRY_LIMIT:
 		return
-	open_menu(State.TEAM)
+	show_book(State.TEAM)
 	catalog_filter = Catalog.PARTY
 	for member in party:
 		var key := Data.member_key(member)
@@ -2402,10 +2814,10 @@ func choose_follower() -> void:
 
 func toggle_carried(slot: int = -1) -> void:
 	if state == State.CARRY:
-		close_menu()
-	elif state == State.BAG and not bag_in_battle:
-		show_pack_pets()
-	elif state == State.EXPLORE or can_act():
+		cancel()
+	elif state == State.EXPLORE or (field_book_active() and state in [State.BAG, State.TEAM]):
+		show_book(State.CARRY, slot)
+	elif can_act():
 		carried_slot = slot if slot >= 0 and slot < carried.size() else maxi(0, carried.find(Data.member_key(active_member())))
 		focus_pet(carried[carried_slot])
 		pack_notice = ""
@@ -2416,7 +2828,10 @@ func reserve_members() -> Array[Dictionary]:
 
 func move_roster_page(offset: int) -> void:
 	var pages := maxi(1, ceili(float(reserve_members().size()) / RESERVE_PAGE_SIZE))
+	var previous := roster_page
 	roster_page = clampi(roster_page + offset, 0, pages - 1)
+	if state == State.CARRY and field_book_active() and roster_page != previous:
+		view.pet_panels.begin_index(State.CARRY, previous, roster_page, "")
 	view.queue_redraw()
 
 func selected_pet() -> Dictionary:
@@ -2535,6 +2950,8 @@ func open_fusion(id: String, preview_evolution: bool = false) -> void:
 	fusion_line = ""
 	fusion_origin = state
 	state = State.FUSION
+	if field_book_active():
+		view.pet_panels.begin_insert(true)
 	view.queue_redraw()
 
 func reserve_count(id: String, stars: int) -> int:
@@ -2604,38 +3021,110 @@ func fuse_reserves() -> void:
 
 func toggle_world_map() -> void:
 	if state == State.WORLD_MAP:
-		close_menu()
+		view.map_panel.close_chart()
 	elif state == State.EXPLORE:
-		select_region(World.region_of(location))
+		viewers_region = World.region_of(location)
 		atlas_inner = Inner.contains(location)
 		map_selected = location
+		atlas_room = room_id
+		view.map_panel.open_chart()
 		open_menu(State.WORLD_MAP)
 
-func select_region(index: int) -> void:
-	viewers_region = clampi(index, 0, World.REGIONS.size() - 1)
-	map_selected = World.REGIONS[viewers_region].maps[0]
+func atlas_registered(id: String) -> bool:
+	return id in visited or id in visited_rooms
 
-func select_world_tab(show_inner: bool) -> void:
-	if state != State.WORLD_MAP or (show_inner and not inner_unlocked()):
-		return
-	atlas_inner = show_inner
-	var maps: Array = atlas_maps()
-	map_selected = location if location in maps else maps[0]
-	view.queue_redraw()
+func atlas_registered_count(ids: Array) -> int:
+	return ids.filter(atlas_registered).size()
 
 func atlas_maps() -> Array:
 	return Inner.MAPS if atlas_inner else World.REGIONS[viewers_region].maps
 
+func atlas_rooms() -> Array[String]:
+	var rooms: Array[String] = []
+	for id: String in visited_rooms:
+		if Rooms.atlas_parent(id) == map_selected:
+			rooms.append(id)
+	return rooms
+
+func atlas_page() -> String:
+	return map_selected if atlas_room.is_empty() else atlas_room
+
+func atlas_links() -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	if atlas_registered(atlas_page()):
+		for route: Dictionary in AtlasGraph.links(atlas_page()):
+			if atlas_registered(route.id):
+				result.append(route)
+	return result
+
+func select_atlas_map(id: String, edge: Dictionary = {}) -> void:
+	var parent := AtlasGraph.parent_map(id)
+	if state != State.WORLD_MAP or parent.is_empty() or not atlas_registered(id):
+		return
+	if view.map_panel.compositor.kind == "roll": return
+	if view.map_panel.detail and atlas_page() == id:
+		view.map_panel.reset_zoom()
+		return
+	view.map_panel.open_detail(id, edge)
+	atlas_inner = Inner.contains(parent)
+	if not atlas_inner:
+		viewers_region = World.region_of(parent)
+	map_selected = parent
+	atlas_room = "" if id == parent else id
+	view.queue_redraw()
+
+func select_region(index: int) -> void:
+	if state != State.WORLD_MAP or index < 0 or index >= World.REGIONS.size():
+		return
+	var maps: Array = World.REGIONS[index].maps.filter(atlas_registered)
+	if not maps.is_empty():
+		select_atlas_map(location if location in maps else maps[0])
+
+func select_world_tab(show_inner: bool) -> void:
+	if state != State.WORLD_MAP or show_inner == atlas_inner:
+		return
+	if show_inner:
+		var maps := Inner.MAPS.filter(atlas_registered)
+		if not maps.is_empty():
+			select_atlas_map(location if location in maps else maps[0])
+	else:
+		if atlas_registered_count(World.REGIONS[viewers_region].maps) > 0:
+			select_region(viewers_region)
+			return
+		for index in World.REGIONS.size():
+			if atlas_registered_count(World.REGIONS[index].maps) > 0:
+				select_region(index)
+				return
+
+func select_atlas_room(index: int) -> void:
+	if state != State.WORLD_MAP or not atlas_registered(map_selected):
+		return
+	var rooms := atlas_rooms()
+	if index >= -1 and index < rooms.size():
+		select_atlas_map(map_selected if index == -1 else rooms[index])
+
 func change_page(offset: int) -> void:
+	if state == State.REWIND_REVIEW:
+		turn_rewind_page(offset)
+		return
 	if state == State.TEAM:
 		var page := clampi(team_page + offset, 0, team_page_count - 1)
 		if page != team_page:
+			var previous := team_page
+			var selection := catalog_selected
 			team_page = page
 			select_catalog_slot(0)
+			if field_book_active():
+				view.pet_panels.begin_index(State.TEAM, previous, page, selection)
 	elif (state == State.CARRY and not team_in_battle) or (state == State.ITEM_USE and item_use_origin == State.BAG and not bag_in_battle):
 		move_roster_page(offset)
 	elif state == State.WORLD_MAP and not atlas_inner:
-		select_region(viewers_region + offset)
+		var step := signi(offset)
+		if step != 0:
+			for index in range(viewers_region + step, World.REGIONS.size() if step > 0 else -1, step):
+				if atlas_registered_count(World.REGIONS[index].maps) > 0:
+					select_region(index)
+					break
 	else:
 		set_item_page(item_page + offset)
 
@@ -2668,7 +3157,22 @@ func set_explore_lead(key: String) -> void:
 	tell("%s成为领队。" % name)
 
 func cancel() -> void:
+	if field_book_active():
+		if view.pet_panels.turn.playing():
+			if view.pet_panels.turn.motion not in [BookTurn.Motion.CLOSE_COVER, BookTurn.Motion.CLOSE_INSERT]:
+				book_back_queued = true
+			return
+		if state == book_section():
+			if not view.pet_panels.begin_cover(state, false):
+				close_menu()
+			return
 	match state:
+		State.REWIND_REVIEW:
+			recovery_notice = ""
+			show_defeat_choices()
+		State.WAYPOINT_CONFIRM, State.WAYPOINT_ERROR, State.WAYPOINT_SAVED:
+			state = State.WAYPOINT
+			view.queue_redraw()
 		State.SAVE_SLOTS:
 			leave_for_title()
 		State.OPENING, State.STARTER:
@@ -2681,17 +3185,34 @@ func cancel() -> void:
 			else:
 				state = State.PAUSE
 		State.TEAM:
-			toggle_team()
-		State.CARRY, State.WORLD_MAP, State.SHOP, State.INN_SERVICE, State.READ_BOOK, State.OBSERVATIONS, State.COOP:
 			close_menu()
+		State.WORLD_MAP:
+			if view.map_panel.compositor.kind == "roll": return
+			if view.map_panel.detail:
+				view.map_panel.back_to_chart()
+			elif not view.map_panel.dismiss_note():
+				view.map_panel.close_chart()
+		State.CARRY, State.INN_SERVICE, State.READ_BOOK, State.OBSERVATIONS, State.COOP, State.ECHO_SPRING:
+			close_menu()
+		State.SHOP_SERVICES:
+			dialogue.finish()
+		State.SHOP:
+			if room_id == Rooms.STORE:
+				village_fx.receipt.clear()
+				show_shop_question(true)
+			else:
+				close_menu()
+		State.TRADE_CONFIRM:
+			close_trade_confirmation()
 		State.WAYPOINT:
 			if waypoint_picker_open:
 				toggle_waypoint_picker()
 			else:
 				close_menu()
 		State.FUSION:
-			state = fusion_origin
-			view.queue_redraw()
+			if not field_book_active() or not view.pet_panels.begin_insert(false):
+				state = fusion_origin
+				view.queue_redraw()
 		State.DIALOGUE:
 			tell("")
 			close_menu()
@@ -2702,13 +3223,19 @@ func cancel() -> void:
 			toggle_bag()
 		State.ITEM_USE:
 			close_item_use()
-		State.DRAW, State.FARM_TRADE:
-			if state == State.DRAW and not draw_result.is_empty():
-				draw_started = minf(draw_started, clock - float(draw_style().end) - 0.001)
-				view.recruit_folio.reveal.stop_audio()
+		State.DRAW:
+			var reveal: RecruitReveal = view.recruit_folio.reveal
+			draw_started = minf(draw_started, clock - reveal.duration - 0.001)
+			draw_input_until = 0.0
+			reveal.stop_audio()
+			village_fx.receipt.clear()
+			shop_line = ""
+			show_shop_question(true)
+		State.FARM_TRADE:
 			village_fx.receipt.clear()
 			shop_line = ""
 			state = State.SHOP
+			view.queue_redraw()
 		State.EXPLORE:
 			save_notice = ""
 			state = State.PAUSE
@@ -2718,23 +3245,41 @@ func cancel() -> void:
 			state = State.PAUSE
 
 func activate(action: String, index: int = 0) -> void:
+	if action != "back" and view.pet_panels.turn.playing():
+		return
+	if field_book_active() and action in BOOK_INK_ACTIONS:
+		view.pet_panels.press_ink(action, index)
 	match action:
+		"defeat_rescue": settle_defeat(false)
+		"rewind_review": review_rewind()
+		"rewind_confirm": settle_defeat(true)
+		"rewind_page": turn_rewind_page(index)
+		"waypoint_save": request_waypoint_save()
+		"waypoint_write": write_waypoint_record()
+		"waypoint_continue":
+			if state == State.WAYPOINT_SAVED:
+				close_menu()
 		"save_slot": choose_save_slot(index)
 		"opening_next": advance_opening()
 		"save_progress": save_progress()
 		"save_slots": leave_for_save_slots()
 		"starter": select_starter(index)
 		"interact": interact()
+		"drink_echo_spring": use_echo_spring()
 		"team": toggle_team()
 		"carried": toggle_carried()
+		"field_book":
+			if state == State.EXPLORE:
+				show_book(last_book_section)
 		"choose_follower": choose_follower()
 		"inspect_follower":
 			if state == State.EXPLORE:
 				toggle_carried(index)
 		"carried_select": select_carried(index)
 		"switch": switch_carried(index)
-		"pack_pets": show_pack_pets()
-		"pack_items": show_pack_items()
+		"pack_pets": show_book(State.CARRY)
+		"pack_items": show_book(State.BAG)
+		"pack_catalog": show_book(State.TEAM)
 		"pet_select": select_pet(index)
 		"pet_lead": set_explore_lead(Data.member_key(selected_pet()))
 		"roster_page": change_page(index)
@@ -2762,20 +3307,62 @@ func activate(action: String, index: int = 0) -> void:
 		"waypoint_picker": toggle_waypoint_picker()
 		"waypoint_cycle": cycle_waypoint(index)
 		"waypoint_destination": select_waypoint(index)
+		"waypoint_page":
+			if state == State.WAYPOINT and waypoint_picker_open:
+				var count:=waypoint_destinations().size()
+				var size: int=view.waypoint_panel.ROWS_PER_PAGE
+				if count>0:
+					waypoint_selection=posmod(floori(float(waypoint_selection)/size)+index,ceili(float(count)/size))*size
+					view.queue_redraw()
 		"waypoint_travel": use_waypoint(waypoint_selection)
 		"enter_inner_world": enter_inner_world()
 		"observation_zone":
 			var zones := World.WILD.keys()
 			if state == State.OBSERVATIONS and index >= 0 and index < zones.size():
 				show_observations(zones[index])
+		"observation_page":
+			if state == State.OBSERVATIONS and not observation_rows.is_empty():
+				observation_page = clampi(observation_page + index, 0, ceili(observation_rows.size() / float(OBSERVATION_PAGE_SIZE)) - 1)
+				view.queue_redraw()
+		"world_close":
+			if state == State.WORLD_MAP: view.map_panel.close_chart()
 		"world_region": select_region(index)
 		"world_layer": select_world_tab(index == 1)
+		"world_route_chart":
+			if state == State.WORLD_MAP:
+				view.map_panel.toggle_route_chart()
+		"world_overview":
+			if state == State.WORLD_MAP:
+				view.map_panel.back_to_chart()
+				view.queue_redraw()
+		"world_locate":
+			select_atlas_map(location if room_id.is_empty() else room_id)
+		"world_chart_place":
+			var destinations: Array = view.map_panel.chart_destinations()
+			if index >= 0 and index < destinations.size():
+				select_atlas_map(destinations[index])
+		"world_zoom":
+			if state == State.WORLD_MAP:
+				view.map_panel.zoom_button(index)
+		"world_note_orders":
+			if state == State.WORLD_MAP and not view.map_panel.inspection.is_empty():
+				view.map_panel.note_orders = not view.map_panel.note_orders
+				view.queue_redraw()
 		"world_location":
 			var maps := atlas_maps()
 			if index >= 0 and index < maps.size():
-				map_selected = maps[index]
+				select_atlas_map(maps[index])
+		"world_neighbor":
+			var links := atlas_links()
+			if index >= 0 and index < links.size():
+				var edge := links[index].duplicate()
+				if edge.type == "expedition":
+					edge.direction = (view.map_panel.detail_relative(edge.position, atlas_page()) - Vector2(.5,.5)).normalized()
+				select_atlas_map(edge.id, edge)
+		"world_room": select_atlas_room(index)
 		"team_page": change_page(index)
 		"catalog_filter": set_catalog_filter(index)
+		"catalog_sort": set_catalog_sort(index)
 		"catalog_select": select_catalog_slot(index)
 		"lead": set_lead(index)
 		"attack": attack(index)
@@ -2798,12 +3385,14 @@ func activate(action: String, index: int = 0) -> void:
 				farm_line = ""
 				village_fx.receipt.clear()
 		"open_draw": open_draw()
+		"open_shop_trade": open_shop_trade()
 		"open_farm_trade": open_farm_trade()
 		"farm_cycle_seed": cycle_farm_seed()
 		"farm_plot": work_farm_plot(index)
-		"farm_buy": buy_farm_seed(index)
-		"farm_sell": sell_farm_crop(index, false)
-		"farm_sell_all": sell_farm_crop(index, true)
+		"farm_buy": request_trade(Trade.SEED, index)
+		"farm_sell": request_trade(Trade.CROP, index)
+		"farm_sell_all": request_trade(Trade.CROP_BATCH, index)
+		"confirm_trade": confirm_trade()
 		"coop_unlock": coop_unlock()
 		"coop_collect": coop_collect()
 		"coop_crack": coop_crack()
@@ -2816,11 +3405,15 @@ func activate(action: String, index: int = 0) -> void:
 		"check_in": check_in()
 		"read_page": read_page()
 		"draw_partner": draw_partner()
+		"draw_five": draw_partner(Data.DRAW_BATCH_SIZE)
 		"skip_draw": finish_draw_reveal()
-		"draw_catalog":
-			if state == State.DRAW and not draw_result.is_empty() and not drawing_card():
-				open_menu(State.TEAM)
-				focus_catalog(draw_result)
+		"draw_catalog": open_draw_catalog(index)
+		"continue_recruitment":
+			if state == State.DRAW and not draw_batch_results.is_empty() and not drawing_card():
+				draw_batch_results.clear()
+				view.recruit_folio.reveal.clear()
+				draw_opened_at = clock
+				view.queue_redraw()
 		"sidestep": use_sidestep()
 		"flee": flee()
 		"back": cancel()
@@ -2833,7 +3426,11 @@ func activate(action: String, index: int = 0) -> void:
 				begin_opening()
 
 func _unhandled_input(event: InputEvent) -> void:
+	if state == State.EXPEDITION: return
 	if touch_controls != null:
+		# Native journal buttons receive Godot's mouse events. Field taps are handled once below.
+		if event is InputEventMouseButton and event.device == InputEvent.DEVICE_ID_EMULATION:
+			return
 		if touch_controls.take_input(event):
 			get_viewport().set_input_as_handled()
 			return
@@ -2845,22 +3442,47 @@ func _unhandled_input(event: InputEvent) -> void:
 			tap.pressed = event.pressed and not event.canceled
 			event = tap
 	pad.observe(event)
+	if event is InputEventMouseMotion or event is InputEventMouseButton:
+		view.map_panel.move_pointer(event.position)
 	if dialogue.take_input(event):
+		get_viewport().set_input_as_handled()
+		return
+	if state == State.WORLD_MAP and view.map_panel.compositor.progress() < 1.0:
 		get_viewport().set_input_as_handled()
 		return
 	var was_talking := dialogue.presenting()
 	if event is InputEventJoypadButton or event is InputEventJoypadMotion:
 		handle_gamepad(event)
-	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		view.click(event.position)
+	elif event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_LEFT:
+			if state == State.WORLD_MAP:
+				if event.pressed:
+					if not view.map_panel.begin_drag(event.position): view.click(event.position)
+				elif view.map_panel.drag_anchor.is_finite() and not view.map_panel.end_drag():
+					view.click(event.position)
+			elif event.pressed:
+				view.click(event.position)
+		elif event.pressed and state == State.WORLD_MAP and event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
+			var delta := 1 if event.button_index == MOUSE_BUTTON_WHEEL_UP else -1
+			view.map_panel.zoom_wheel(event.position, delta)
+			get_viewport().set_input_as_handled()
 	elif event is InputEventKey and event.pressed and not event.echo:
 		handle_key(event.keycode)
 	if not was_talking and dialogue.presenting():
 		dialogue.remember_opening_press(event)
 
 func handle_key(key: int) -> void:
+	if state == State.EXPEDITION: return
+	if state == State.EXPLORE and key == KEY_J:
+		expedition.journal()
+		return
+	if view.pet_panels.turn.playing() and key not in [KEY_ESCAPE, KEY_KP_PERIOD, KEY_F8, KEY_F11]:
+		return
 	if state == State.OPENING and key in [KEY_E, KEY_SPACE]:
 		advance_opening()
+		return
+	if state == State.SHOP_SERVICES and key in [KEY_E, KEY_SPACE]:
+		confirm_selection()
 		return
 	match key:
 		KEY_ESCAPE, KEY_KP_PERIOD: cancel()
@@ -2888,11 +3510,15 @@ func handle_key(key: int) -> void:
 		KEY_SPACE:
 			if state == State.DRAW:
 				finish_draw_reveal()
-		KEY_T: open_farm_trade()
+		KEY_T: open_shop_trade()
 		KEY_I, KEY_KP_0: toggle_bag()
 		KEY_ENTER, KEY_KP_5, KEY_KP_ENTER:
 			confirm_selection()
-		KEY_F5: save_progress()
+		KEY_F5:
+			if state == State.WAYPOINT:
+				request_waypoint_save()
+			else:
+				save_progress()
 		KEY_M: toggle_world_map()
 		KEY_Q:
 			if state == State.WORLD_MAP:
@@ -2922,8 +3548,10 @@ func use_number(index: int) -> void:
 		select_region(index)
 	elif state in [State.BAG, State.SHOP]:
 		pick_item(index)
-	elif state == State.DRAW and index == 0:
-		draw_partner()
+	elif state == State.DRAW:
+		match index:
+			0: draw_partner()
+			4: draw_partner(Data.DRAW_BATCH_SIZE)
 	elif state == State.COOP:
 		match index:
 			0: coop_unlock()
@@ -2941,6 +3569,10 @@ func use_number(index: int) -> void:
 func handle_gamepad(event: InputEvent) -> void:
 	if event.device != pad.device or not pad.active:
 		return
+	if view.pet_panels.turn.playing():
+		if event is InputEventJoypadButton and event.pressed and event.button_index == JOY_BUTTON_B:
+			cancel()
+		return
 	var direction: Vector2 = pad.menu_direction(event)
 	if state != State.EXPLORE and not direction.is_zero_approx():
 		view.move_focus(direction)
@@ -2956,7 +3588,9 @@ func handle_gamepad(event: InputEvent) -> void:
 			else:
 				toggle_bag()
 		JOY_BUTTON_Y:
-			if state == State.DRAW:
+			if state == State.WAYPOINT:
+				request_waypoint_save()
+			elif state == State.DRAW:
 				finish_draw_reveal()
 			elif state == State.WORLD_MAP:
 				select_world_tab(not atlas_inner)
@@ -2972,6 +3606,8 @@ func handle_gamepad(event: InputEvent) -> void:
 				toggle_world_map()
 			else:
 				change_page(1)
+		JOY_BUTTON_LEFT_STICK:
+			if state == State.EXPLORE: expedition.journal()
 		JOY_BUTTON_RIGHT_STICK: cycle_farm_seed()
 		JOY_BUTTON_START:
 			if state in [State.EXPLORE, State.PAUSE]:

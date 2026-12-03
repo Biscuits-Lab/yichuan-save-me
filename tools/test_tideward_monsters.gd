@@ -29,6 +29,8 @@ func press(key: Key) -> void:
 	event.pressed = true
 	event.keycode = key
 	root.push_input(event)
+	event.pressed = false
+	root.push_input(event)
 
 func settle_turn() -> void:
 	for i in range(18):
@@ -103,9 +105,10 @@ func test_roster() -> void:
 		check((id in Data.SPECIES) == Monsters.can_capture(id) and Data.affinity(id, "moss") > 0.0, id + " has a valid role in the catalog")
 		check(Data.rarity(id) in Data.RARITY_COLORS, id + " has a supported rarity")
 		test_atlas(id, 1 + m.moves.size())
-	check(grades == {"普通": 15, "精英": 12, "首领": 2} and Data.SPECIES.size() == 44, "The roster has 29 foes, of which 27 can join the 17 original companions")
+	check(grades == {"普通": 29, "精英": 26, "首领": 2} and Data.SPECIES.size() == 72, "The roster has 57 foes, of which 55 can join the 17 original companions")
 	check(Data.creature("hachiware_cat").name == "小猫小八" and World.habitat_of(Monsters.XIAOBA) == "forest", "Older Xiaoba keys still resolve to the gray forest cat")
 	check(Data.creature(Monsters.HACHIWARE).name == "ハチワレ" and Data.creature("chiikawa_cloud").name == "ちいかわ", "The two series entries use their official Japanese names")
+	check(Data.creature(Monsters.USAGI).name == "乌萨奇" and World.habitat_of(Monsters.USAGI) == "mine" and Monsters.USAGI in Monsters.DRAW_ROSTER, "Usagi joins the other two series companions in the mine and the draw pool")
 	check(View.MONSTER_SPRITES[Monsters.XIAOBA] != View.MONSTER_SPRITES[Monsters.HACHIWARE], "Xiaoba and Hachiware display distinct atlases")
 
 func test_encounter_tables() -> void:
@@ -120,13 +123,18 @@ func test_encounter_tables() -> void:
 			for row in rows:
 				total += row.percent
 				listed[row.id] = true
-			check(is_equal_approx(total, 100.0) and listed.size() == rows.size(), "Each open pool has distinct creatures and totals 100 percent")
+			check(is_equal_approx(total, 100.0) and listed.size() == rows.size(), "%s at chapter %d has distinct creatures and totals 100 percent" % [zone, chapter])
+	var sky := Encounters.rarity_shares(Encounters.table("sky", World.Chapter.COMPLETE, Inner.Step.COMPLETE))
+	check(is_equal_approx(sky["稀有"], 85.0) and is_equal_approx(sky["传说"], 3.0), "The absent common tier goes to the cloud port's rare species")
 	var early := Encounters.table("forest", World.Chapter.FOREST, Inner.Step.RECORD)
 	var forest_cleared := Encounters.table("forest", World.Chapter.OASIS, Inner.Step.RECORD)
 	check(early.all(func(row: Dictionary) -> bool: return row.rarity in ["常见", "稀有"]), "Beginners meet only common and rare wildlife")
 	check(forest_cleared.any(func(row: Dictionary) -> bool: return row.id == "spin_raccoon" and row.percent > 0.0), "Restoring the forest unlocks epic encounters")
 	var after_beacon := Encounters.table("coast", World.Chapter.MINE, Inner.Step.RECORD)
 	var postgame := Encounters.table("coast", World.Chapter.COMPLETE, Inner.Step.RECORD)
+	var before_beacon := Encounters.table("coast", World.Chapter.COAST, Inner.Step.RECORD)
+	check(not before_beacon.any(func(row: Dictionary) -> bool: return row.id == "loopy"), "Loopy waits for the beacon before appearing in the tidal flats")
+	check(after_beacon.any(func(row: Dictionary) -> bool: return row.id == "loopy" and row.rarity == "传说" and is_equal_approx(row.percent, 1.0 / 3.0)), "Loopy shares the existing coastal legendary rate")
 	for example in [[after_beacon, 1.0], [postgame, 3.0]]:
 		var legendary: float = Encounters.rarity_shares(example[0])["传说"]
 		check(is_equal_approx(legendary, example[1]), "Legendary shares reflect the beacon and postgame milestones")
@@ -138,7 +146,7 @@ func test_encounter_tables() -> void:
 		counts[id] = counts.get(id, 0) + 1
 	check(counts.size() == after_beacon.size(), "Weighted rolls can select every advertised species")
 	var snow := float(counts.get("snow_king", 0)) / 6000.0
-	check(snow > 0.002 and snow < 0.009, "Snow King samples near its advertised 0.50 percent")
+	check(snow > 0.001 and snow < 0.007, "Snow King samples near its third of the coastal legendary share")
 	check(Encounters.table(Inner.RELAY, World.Chapter.COMPLETE, Inner.Step.RECORD).is_empty(), "The old path opens only with inner progress")
 
 func approach(id: String) -> void:
@@ -151,7 +159,12 @@ func approach(id: String) -> void:
 func encounter(id: String) -> bool:
 	if Monsters.can_capture(id):
 		game.location = World.habitat_of(id)
-		game.player = World.HABITAT[game.location].get_center()
+		if Inner.contains(game.location):
+			game.chapter = World.Chapter.COMPLETE
+			game.inner_step = maxi(game.inner_step, Inner.REQUIRED[game.location])
+			if Inner.ARCHIVE not in game.visited:
+				game.visited.append(Inner.ARCHIVE)
+		game.player = World.waypoint_arrival(game.location)
 		game.reset_trail()
 		game.begin_battle(id, Monsters.ROSTER[id].level)
 	else:
@@ -182,6 +195,7 @@ func test_effects() -> void:
 		var full := Data.damage(game.active_member(), game.enemy, 1)
 		check(game.attack_damage(1) == ceili(full / 2.0), "Guard halves the displayed and actual next hit")
 		press(KEY_6)
+		settle_turn()
 		check(game.state == game.State.EXPLORE and not game.meme_guard and game.meme_cleared.is_empty(), "Retreat clears guard without marking a victory")
 	check(not game.meme_available("overheat_kiln") and not game.meme_available("spindle_cat"), "Both boss gates start closed")
 	check(Monsters.action("overheat_kiln", 2, 65, 65) == 0 and Monsters.action("overheat_kiln", 2, 32, 65) == 1, "Boss action cadence accelerates at half health")
@@ -201,6 +215,7 @@ func test_effects() -> void:
 		await capture("penguin-shield")
 		settle_turn()
 		press(KEY_6)
+		settle_turn()
 	if encounter("spin_raccoon"):
 		game.turn = 2
 		var hp: int = game.active_member().hp
@@ -210,6 +225,7 @@ func test_effects() -> void:
 		await capture("raccoon-guard")
 		settle_turn()
 		press(KEY_6)
+		settle_turn()
 	if encounter("overheat_kiln"):
 		game.enemy.hp = 30
 		game.turn = 1
@@ -219,6 +235,7 @@ func test_effects() -> void:
 		await capture("kiln-boss")
 		settle_turn()
 		press(KEY_6)
+		settle_turn()
 
 func test_victories() -> void:
 	game.party.assign([Data.member("tide", Data.MAX_LEVEL), Data.member("moss", 8)])
@@ -309,6 +326,7 @@ func test_captures() -> void:
 		settle_turn()
 		check(before - game.active_member().hp == ceili(full / 2.0) and game.partner_guard.is_empty(), "A recruited elite uses its animated guard and consumes it on the next hit")
 		press(KEY_6)
+		settle_turn()
 	game.lead = game.member_index("keycap_cat")
 	if encounter("happy_cat"):
 		press(KEY_2)
@@ -318,6 +336,7 @@ func test_captures() -> void:
 		check(game.anim_side == 0 and game.anim_move == 0, "A caught ordinary creature uses its own signature attack")
 		settle_turn()
 		press(KEY_6)
+		settle_turn()
 
 func test_card_shop() -> void:
 	game.location = "village"
@@ -331,13 +350,17 @@ func test_card_shop() -> void:
 	game.player = Vector2(Rooms.ROSTER[Rooms.STORE].points.merchant.pos) + Vector2(0, 18)
 	game.reset_trail()
 	press(KEY_E)
-	check(game.state == game.State.SHOP, "Speaking to the indoor merchant opens the shop")
+	check(game.state == game.State.SHOP_SERVICES and game.dialogue.active and not game.dialogue.presenting(), "Speaking to the indoor merchant starts the camera before the question")
+	game._process(0.95)
+	press(KEY_T)
 	var starting_balls: int = game.bag.ball
 	var starting_coins: int = game.coins
 	game.save_path = "res://.tools/absent-shop-directory-%d/game.save" % Time.get_ticks_usec()
 	press(KEY_1)
-	check(game.bag.ball == starting_balls and game.coins == starting_coins, "A failed shop save rolls back both the item and payment")
+	game.activate("confirm_trade")
+	check(game.save_failed and game.bag.ball == starting_balls and game.coins == starting_coins, "A failed shop save rolls back both the item and payment")
 	game.save_path = save_path
+	press(KEY_ESCAPE)
 	press(KEY_G)
 	check(game.state == game.State.DRAW and game.draw_weight(game.draw_pool()) == 100, "The village draw menu exposes the full weighted deck")
 	await capture("card-shop-opening")
@@ -359,7 +382,7 @@ func test_card_shop() -> void:
 		check(Save.read(save_path).party.back().id == id, "The draw result is committed before the flip ends")
 		press(KEY_1)
 		check(game.party.size() == previous_members + i + 1, "Repeated input during the flip cannot charge a second pull")
-		game._process(game.draw_style().end + 0.01)
+		game._process(game.view.recruit_folio.reveal.duration + 0.01)
 		if id == "snow_king":
 			# Sample the middle of the open idle pose after the card has finished turning.
 			var previous_clock: float = game.clock
@@ -383,7 +406,7 @@ func test_card_shop() -> void:
 	press(KEY_ESCAPE)
 	check(game.state == game.State.DRAW and game.draw_result == game.catalog_selected, "Closing the card catalog returns to the revealed card")
 	press(KEY_ESCAPE)
-	check(game.state == game.State.SHOP, "Esc returns to the store")
+	check(game.state == game.State.SHOP_SERVICES, "Esc returns to the store choices")
 	press(KEY_ESCAPE)
 	press(KEY_TAB)
 	check(game.state == game.State.TEAM, "Card recruits are available through the usual catalog")
@@ -396,6 +419,71 @@ func test_card_shop() -> void:
 	game.carried.assign(["moss", "ember", "tide"])
 	game.lead = 0
 	check(game.checkpoint() and Save.read(save_path).get("party", []).size() == Data.SPECIES.size(), "A complete collection can round-trip through a save")
+
+func test_five_draw() -> void:
+	game.state = game.State.STARTER
+	game.select_starter(0)
+	game.location = "village"
+	game.room_id = Rooms.STORE
+	game.player = Vector2(Rooms.ROSTER[Rooms.STORE].points.merchant.pos) + Vector2(0, 18)
+	game.reset_trail()
+	press(KEY_E)
+	game._process(0.95)
+	press(KEY_G)
+	if not check(game.state == game.State.DRAW, "The usual shop dialogue opens recruitment"):
+		return
+	var price := Data.DRAW_PRICE * Data.DRAW_BATCH_SIZE
+	var original_party: Array[Dictionary] = game.party.duplicate(true)
+	var original_seen: Array[String] = game.seen.duplicate()
+	var original_carried: Array[String] = game.carried.duplicate()
+	game.coins = price - 1
+	press(KEY_5)
+	check(game.coins == price - 1 and game.party == original_party and game.draw_batch_results.is_empty(), "A shortfall blocks the entire batch")
+
+	game.coins = price * 2
+	game.save_path = "res://.tools/absent-five-draw-directory-%d/game.save" % Time.get_ticks_usec()
+	press(KEY_5)
+	check(game.save_failed and game.coins == price * 2 and game.party == original_party and game.seen == original_seen and game.carried == original_carried and game.draw_batch_results.is_empty(), "Failed batch saves restore the balance, party, seen and carried lists")
+	game.save_path = save_path
+
+	press(KEY_5)
+	var results: Array[String] = game.draw_batch_results.duplicate()
+	var drawn := {}
+	for id in results:
+		drawn[id] = true
+		var member: int = game.member_index(id)
+		check(id in Monsters.DRAW_ROSTER and member >= original_party.size() and game.party[member].level == 3, "A batch entry is a newly recruited Lv.3 member")
+	var progress := Save.read(save_path)
+	check(results.size() == Data.DRAW_BATCH_SIZE and drawn.size() == results.size() and game.draw_result.is_empty(), "The gallery holds five distinct recruits")
+	check(game.coins == price and progress.get("coins") == price and progress.get("party") == game.party, "One save commits the five recruits and their total price")
+	press(KEY_5)
+	check(game.coins == price and game.draw_batch_results == results, "Repeating the shortcut on the gallery cannot buy a second batch")
+	if results.size() != Data.DRAW_BATCH_SIZE:
+		return
+	check(game.draw_in_progress(), "Playback follows the already committed batch")
+	game.activate("continue_recruitment")
+	game.activate("draw_catalog", 2)
+	check(game.state == game.State.DRAW and game.draw_batch_results == results, "The result controls wait for playback")
+	press(KEY_SPACE)
+	game._process(0.55)
+	check(not game.drawing_card() and game.coins == price and game.draw_batch_results == results, "Skipping preserves the cards, order and charge")
+	game.activate("draw_catalog", 2)
+	check(game.state == game.State.TEAM and game.catalog_selected == results[2], "A batch result opens its corresponding guide entry")
+	press(KEY_ESCAPE)
+	check(game.state == game.State.DRAW and game.draw_batch_results == results, "Leaving the guide returns to the same batch results")
+	game.activate("continue_recruitment")
+	check(game.draw_batch_results.is_empty(), "Continuing returns to both recruitment choices")
+
+	for id in Monsters.DRAW_ROSTER:
+		if game.draw_count(game.draw_pool()) < Data.DRAW_BATCH_SIZE:
+			break
+		if game.member_index(id) < 0:
+			game.add_partner(Data.member(id, 3))
+	var remaining: int = game.draw_count(game.draw_pool())
+	press(KEY_5)
+	check(remaining == 4 and game.coins == price and game.draw_batch_results.is_empty(), "Fewer than five available recruits blocks a batch without charging")
+	press(KEY_1)
+	check(game.coins == price - Data.DRAW_PRICE and not game.draw_result.is_empty(), "The remaining pool can still be recruited from singly")
 
 func test_split_catalog() -> void:
 	game.state = game.State.STARTER
@@ -414,7 +502,8 @@ func test_split_catalog() -> void:
 				await capture("xiaoba-paper-strike")
 			settle_turn()
 		press(KEY_6)
-	for id in [Monsters.XIAOBA, Monsters.HACHIWARE, "chiikawa_cloud"]:
+		settle_turn()
+	for id in [Monsters.XIAOBA, Monsters.HACHIWARE, "chiikawa_cloud", Monsters.USAGI]:
 		catch_near_quarter(id)
 		press(KEY_TAB)
 		check(game.state == game.State.TEAM and game.catalog_selected == id, id + " opens its own catalog entry after capture")
@@ -424,8 +513,8 @@ func test_split_catalog() -> void:
 		game.clock = previous_clock
 		press(KEY_ESCAPE)
 	var saved := Save.read(save_path)
-	var catches := ["hachiware_cat", Monsters.HACHIWARE, "chiikawa_cloud"]
-	check(saved.get("party", []).size() == 4 and catches.all(func(id: String) -> bool: return id in saved.seen), "The three independent catches persist with the legacy Xiaoba key")
+	var catches := ["hachiware_cat", Monsters.HACHIWARE, "chiikawa_cloud", Monsters.USAGI]
+	check(saved.get("party", []).size() == 5 and catches.all(func(id: String) -> bool: return id in saved.seen), "The Chiikawa trio and the legacy Xiaoba key persist as four independent catches")
 
 func run() -> void:
 	DirAccess.make_dir_recursive_absolute("res://.tools")
@@ -449,10 +538,12 @@ func run() -> void:
 		await capture("suspicious-chick")
 		settle_turn()
 		press(KEY_6)
+		settle_turn()
 	test_victories()
 	test_repeat_wild()
 	await test_captures()
 	await test_card_shop()
+	test_five_draw()
 	await test_split_catalog()
 	for suffix in ["", ".bak", ".tmp"]:
 		var path: String = save_path + suffix

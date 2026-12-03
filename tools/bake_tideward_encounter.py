@@ -26,7 +26,7 @@ def main():
     last = np.zeros((height, width), dtype=np.uint8)
     for index in range(COLUMNS * ROWS):
         progress = index / (COLUMNS * ROWS - 1)
-        front = (-0.10 + 0.74 * progress) * width
+        front = (-0.10 + 0.629 * progress) * width
         sample = np.clip(np.rint((x - front) / 0.66 + width / 2).astype(int), 0, width - 1)
         left = pigment[:, sample]
         right = pigment[::-1, sample[::-1]]

@@ -102,14 +102,18 @@ def write_bundle(exe: Path, bundle: Path) -> None:
             "tideward-world-expansion-imagegen.json",
             "tideward-interiors-imagegen.json",
             "tideward-inner-world-imagegen.json",
+            "tideward-echo-spring-imagegen.json",
             "tideward-monster-sources.json",
             "tideward-skill-growth.md",
             "tideward-group-npcs.md",
+            "tideward-loopy.md",
             "tideward-trending-meme-sources.json",
             "references/tideward/yellow-chick-suspect.png",
         ):
             archive.write(ROOT / "docs" / document, "docs/" + document)
         for license_path in (ROOT / "assets/fonts").glob("*-OFL.txt"):
+            archive.write(license_path, "licenses/" + license_path.name)
+        for license_path in (ROOT / "assets/ui/tideward-atlas").glob("OFL-*.txt"):
             archive.write(license_path, "licenses/" + license_path.name)
         for design in sorted((ROOT / "docs/tideward-awakening").iterdir()):
             if design.suffix in {".md", ".json", ".png"}:
@@ -124,8 +128,8 @@ def main() -> None:
     fetch_template()
     build = ROOT / "build"
     build.mkdir(exist_ok=True)
-    exe = build / "windows-v0.13.3-preview.2/毅川救我.exe"
-    bundle = build / "毅川救我-v0.13.3-preview.2-未刊之路野外巡游-Windows-x64.zip"
+    exe = build / "windows-v0.14.0-preview.3/毅川救我.exe"
+    bundle = build / "毅川救我-v0.14.0-preview.3-未刊之路探索扩充-Windows-x64.zip"
     with tempfile.TemporaryDirectory(prefix=".windows-build-", dir=build) as staging:
         staged_exe = Path(staging) / exe.name
         run_godot(

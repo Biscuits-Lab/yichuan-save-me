@@ -1,0 +1,92 @@
+{
+  "inner_relay": {
+    "title": "断讯巡线站",
+    "terrain": "Rain-washed mountain field station at violet dusk. A central worn shale wagon cut follows a low terrace west to east. Slate bluff high along the north edge, water threads draining southeast, sparse wet alder, thin glints on black grit, bronze and muted sage.",
+    "props": "leaning timber telegraph tower with snapped aerial; field repair cabin with a crooked stovepipe; a green pressure wheel on a short pipe; a broken wire spool with porcelain insulators"
+  },
+  "inner_press": {
+    "title": "逆潮制版所",
+    "terrain": "An abandoned coastal print works in a basalt hollow. Central paving of irregular dark green slate, narrow wastewater gutters, broad open turning apron. Left approach in middle, work platforms towards north, westward brackish tide stains, cool dusk with soft warm workshop reflections.",
+    "props": "antique iron relief printing press with flywheel; bronze wash trough for copper plates; drying rack of blank paper sheets; tilted case of letterpress sorts"
+  },
+  "oasis": {
+    "title": "伏泉绿洲",
+    "terrain": "Ochre sandstone oasis in a sun-scoured hollow, pale roots trace dormant spring channels, turquoise backwaters in irregular peripheral basins, silt terraces and date shadows. The paths skirt the pools and leave powdery shortcuts near the wells.",
+    "props": "stone well with a bucket pulley; woven reed canopy of a half-flooded water market; bronze sluice handwheel on clay pipe; canvas caravan gate with tied waterskins"
+  },
+  "sea": {
+    "title": "三标外海",
+    "terrain": "A shallow outer sea and broken reefs, turquoise to deep petrol water with submerged ledges, small wave fringes along elongated sandbars. The corridors are continuous raised pale coral causeways and tidal gravel between islets, branches skirt the deep channels. Almost no dry grass.",
+    "props": "silent red navigation buoy on a barnacled stone foot; broken natural sea stack arch; timber landing lamp on short planks; low winch with a brass diving bell"
+  },
+  "ship": {
+    "title": "白鹭号游轮",
+    "terrain": "Orthographic cutaway of an aging ocean liner's deck. Teak strips following the hull, riveted coamings, ballroom parquet, tarred perimeter and dark seawater only outside the hull. Paths run on deck, small changes of level carried by wooden stairs. Warm grain, navy shadows.",
+    "props": "tilted first-class dining pavilion; brass counterweight service elevator; sealed night watch cabin with portholes; tied liferaft on a curved davit"
+  },
+  "seabed": {
+    "title": "沉钟浅海",
+    "terrain": "Underwater floor in an unusually clear shallow bay. Pale scalloped sand and shell paths curve between low drowned limestone terraces, blue-green sea grass and scattered sea fans at their margins. Low contrast water filter, readable amber touches.",
+    "props": "inverted bronze diving bell in a tilted wooden cradle; snorkel air chamber on rock plinth; carved shell stele; wreck's broken stern compartment"
+  },
+  "under": {
+    "title": "黑脉地底河",
+    "terrain": "A cavern river station with black coal seams, rounded gneiss shelves and deep blue backwater. Walkable shingle banks connect across narrow timber and slab footings. Soft cool cave light with modest amber seams; dark water confined outside the marked banks.",
+    "props": "mine cage hoist with pulley; riverboat jetty with a coiled mooring line; double-bore siphon well; wooden pumping derrick and ladder"
+  },
+  "volcano": {
+    "title": "赤炉火山",
+    "terrain": "Ancient dull-red volcanic terraces with cooled black basalt and winding beds of rusty ash. Small glowing fractures in deep peripheral recesses and sulfur crust near steam; marked paths follow ash shelves and climb along the contours. Warm left light, natural stone.",
+    "props": "iron steam-listening platform; red brass industrial pressure gauge on a plinth; fireproof canvas mail shelter; cable car terminal cage"
+  },
+  "snow": {
+    "title": "白脊雪原",
+    "terrain": "Wind-carved alpine snowfield. Low blue shadows reveal drifts, outcrops and scoured ochre gravel. Travel follows leeward snow troughs with trampled ice, thin grass at exposed edges and frost on rock. Cold sunlight from upper left.",
+    "props": "partly snow-buried alpine rope hut; tall blue ice-measuring staff; snowbound rope winch on timber stakes; cable car cabin under an icy gantry"
+  },
+  "sky": {
+    "title": "云泊城",
+    "terrain": "A cloud-port carved on warm limestone terraces above a sea of cloud. A network of stone quay pavements and timber causeways, stone at path centers and drop-offs at periphery, wind-worn rope cleat sockets and moss in joints, air and depth beyond the edges.",
+    "props": "open timber freight station; brass weather vane for a cloud bridge; empty ticket kiosk with a green awning; copper bell tower with a hanging signal bell"
+  },
+  "G": {
+    "title": "守灯墓地",
+    "terrain": "Old hillside cemetery by a cedar grove in blue dusk. Earth walks contour around rough graves and leaf mould, top of ground is lichen-grey, moss pockets in shady stone corners; amber accents. A few perimeter rows of low grave slabs and an open central junction.",
+    "props": "small gravekeeper's cottage; arched lantern well; long incised stone memorial tablet; low iron gate set between limestone piers"
+  },
+  "P": {
+    "title": "午夜南瓜地",
+    "terrain": "Moonlit autumn allotments. Twisting earth lanes follow irrigation swales around irregular cultivated beds, pumpkins running in small clusters near row edges, damp indigo earth, faded sage leaves and burnt-orange fruit. Warm lantern-coloured accents.",
+    "props": "blackout canvas pumpkin shed; timber seed keeper's barn; old stone irrigation well and channel; wicker seed basket with three pumpkins"
+  },
+  "N": {
+    "title": "奈何桥",
+    "terrain": "A weathered Chinese stone river crossing with two levels. Upper route along the great stone bridge, lower bank path along its abutments and pale wet ledges; slate-blue still river occupies the negative spaces. Worn ashlar, seepage and thin moss.",
+    "props": "arched bridgehead gateway; ferryman's register pavilion; battered bridge lantern and baluster; worn stone steps with a stone mooring post"
+  },
+  "H": {
+    "title": "阎罗殿",
+    "terrain": "Architectural cutaway of a judicial hall, dark teal flagstone, black lacquer with restrained cinnabar and brass accents. Axial central working court, north and south wings, side passages around spaces, wear gathering near thresholds and desks. Soft side light.",
+    "props": "carved judgement desk with brush pots; dark lacquer side bench with screen; ritual standing mirror in a blackwood frame; red-lacquer rear gate with bronze fittings"
+  },
+  "L": {
+    "title": "雾岬灯塔",
+    "terrain": "A foggy coastal headland with wave-cut granite ledges and muted grasses. Access climbs above high water from the quay via granite steps, circles the lighthouse plinth then crosses the wind-cut neck. Emerald water outside the trails, pale sand staining the ledges.",
+    "props": "weathered masonry lighthouse with glazed lantern; timber quay head with a gull perch; bronze optical mirror turntable; small suspension bridge anchorage"
+  },
+  "K": {
+    "title": "幽灵古堡",
+    "terrain": "Wet castle ruins of charcoal ashlar on a tidal headland. Worn passage flagstones expand at the courts and narrow through battered stone wall foundations; black water in the old moat, cold ambient with a hint of brassy twilight. Keep navigable paving continuous.",
+    "props": "fallen portcullis with twin stone piers; iron counterweight well; oak drawbridge winch; high narrow musician's gallery with a carved rail"
+  },
+  "C": {
+    "title": "失落之城",
+    "terrain": "Low tide in a drowned former market city. Sea-green channels stop at the lower lip of the exposed pale stone plaza in the lower right. The high arched walk runs from center-left toward upper right; patterned sediments, shell-streaked paving and shallow puddles in the newly exposed southern quarter.",
+    "props": "pale masonry tide arcade with two arches; salt-crusted tide gauge pillar; wooden fish market shade on a stone foot; carved bronze gate of the clock tower levee"
+  },
+  "T": {
+    "title": "潮汐钟楼",
+    "terrain": "An open orthographic cutaway of a working tidal clock tower. Worn oak, bronze bearing races, blue slate maintenance landings and iron frame shadows. The accessible spiral steps and raised walkways change width at landings; keep each crossing and machine bay legible.",
+    "props": "great bronze pendulum wheel and stand; suspended stone counterweight in a timber frame; exposed upper bell and hammer rack; rope maintenance lift basket"
+  }
+}

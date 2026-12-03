@@ -99,9 +99,11 @@ func test_field_overlays() -> void:
 	check(game.state == game.State.BAG and game.view.field_camera.is_equal_approx(camera), "The field backpack is laid over the same camera")
 	press(KEY_ESCAPE)
 	press(KEY_M)
+	game._process(.83)
 	await capture_frame("atlas")
 	check(game.state == game.State.WORLD_MAP and game.view.field_camera.is_equal_approx(camera), "The atlas retains the exploration backdrop")
 	press(KEY_ESCAPE)
+	game._process(.48)
 
 func test_resize() -> void:
 	if not graphics:
@@ -232,26 +234,48 @@ func test_encounter_intro() -> void:
 	check(game.state == game.State.ENCOUNTER and game.view.buttons.is_empty(), "The cue stays on the field without interactive UI")
 	game._process(float(game.ENCOUNTER_CUE_TIME) + 0.04)
 	await capture_frame("encounter-closing")
+	check(game.battle_ink_coverage() > 0.0 and game.battle_ink_coverage() < 1.0, "Ink travels across the field before replacing it")
+	game._process(game.timer - game.INK_HOLD_TIME * 0.5)
+	var field_covered := await capture_frame("encounter-field-covered")
 	game._process(game.timer + 0.001)
-	check(game.state == game.State.BATTLE and game.enemy.get("id") in World.WILD.forest.pets and not game.can_act(), "The covered transition loads exactly one habitat opponent before commands")
+	check(game.state == game.State.BATTLE and game.battle_ink_coverage() == 1.0 and game.enemy.get("id") in World.WILD.forest.pets and not game.can_act(), "The covered transition loads exactly one habitat opponent before commands")
 	var covered := await capture_frame("encounter-cover")
 	game._process(float(game.ENCOUNTER_REVEAL_TIME) + 0.001)
 	var revealed := await capture_frame("encounter-open")
 	check(game.view.buttons.is_empty(), "The opponent is introduced before drawing battle commands")
 	if graphics:
-		check(sample_spread(cue) > 0.10 and sample_spread(covered) < 0.02 and sample_spread(revealed) > 0.10, "The field is visible at the cue, the switch is fully covered, and the arena opens")
+		check(sample_spread(cue) > 0.10 and field_covered.get_data() == covered.get_data() and sample_spread(revealed) > 0.10, "The entire window is pixel-identical across the covered scene switch, between field and arena")
 	check(game.capture_hint_pending, "The first recruitable meadow opponent sets up a capture clue")
 	game.enemy.hp = 1
 	game._process(game.timer + 0.001)
 	check(game.can_act(), "Battle input becomes available after the opening")
 	check(not game.capture_hint_pending and game.battle_detail.contains("喘气") and game.catch_chance() == 100, "The weak opponent reacts at the guaranteed capture threshold")
 	await capture_frame("meadow-capture-clue")
+	var foe_id: String = game.enemy.id
 	press(KEY_6)
+	check(game.state == game.State.BATTLE_CLOSING and game.battle_active() and game.enemy.id == foe_id, "Retreat keeps the arena and its fighters until the ink closes")
+	game._process(game.timer * 0.5)
+	press(KEY_1)
+	press(KEY_I)
+	await capture_frame("retreat-closing")
+	check(game.state == game.State.BATTLE_CLOSING and not game.can_act() and game.view.buttons.is_empty(), "Leaving the arena locks both commands and field controls")
+	game._process(game.timer - game.INK_HOLD_TIME * 0.5)
+	var arena_covered := await capture_frame("retreat-arena-covered")
+	game._process(game.timer + 0.001)
+	var return_covered := await capture_frame("retreat-field-covered")
+	check(game.state == game.State.FIELD_RETURN and game.battle_ink_coverage() == 1.0 and game.enemy.is_empty(), "Retreat restores the field behind the full ink impression")
+	if graphics:
+		check(arena_covered.get_data() == return_covered.get_data(), "The returning field has no visible seam with the arena")
+	game._process(game.timer * 0.5)
+	await capture_frame("retreat-opening")
+	check(game.battle_ink_coverage() > 0.0 and game.battle_ink_coverage() < 1.0, "The ink reveals the return location over time")
+	game._process(game.timer + 0.001)
 	check(game.state == game.State.EXPLORE and game.player == position, "Retreat restores the encounter position")
 	check(not game.unfamiliar_meadow(), "A recorded meadow encounter suppresses the beginner cue on return")
 
 func test_battle_layers() -> void:
 	game.begin_battle("spin_raccoon", 4)
+	game._process(game.timer + 0.001)
 	game._process(game.timer + 0.001)
 	var fight := await capture_frame("battle")
 	var hp: int = game.enemy.hp
@@ -273,6 +297,40 @@ func test_battle_layers() -> void:
 		check_same_backdrop(fight, bag, "Opening the battle bag leaves the arena under the modal")
 	press(KEY_ESCAPE)
 	check(game.state == game.State.BATTLE and game.can_act(), "Closing the battle sheet restores the commands")
+
+func test_round_change_and_recovery() -> void:
+	game.flee()
+	game._process(game.timer + 0.001)
+	game._process(game.timer + 0.001)
+	game.dialogue.reduced_motion = true
+	game.begin_battle("tide", 4, 1)
+	game._process(game.timer - game.INK_HOLD_TIME * 0.5)
+	var field_seal := await capture_frame("reduced-field-seal")
+	game._process(game.timer + 0.001)
+	var arena_seal := await capture_frame("reduced-arena-seal")
+	if graphics:
+		check(field_seal.get_data() == arena_seal.get_data(), "Reduced motion also covers every pixel at the switch")
+	game._process(game.timer + 0.001)
+	game.enemy.hp = 0
+	game.defeat_enemy()
+	game._process(game.timer + 0.001)
+	check(game.state == game.State.BATTLE_CLOSING and game.enemy.id == "tide" and game.trial_round == 1, "The first trial opponent stays on screen during the cover")
+	game._process(game.timer + 0.001)
+	check(game.state == game.State.BATTLE and game.battle_ink_coverage() == 1.0 and game.enemy.id == "ember" and game.trial_round == 2, "The second opponent replaces the first under the same full impression")
+	game._process(game.timer + 0.001)
+	for member in game.party:
+		member.hp = 0
+	game.handle_knockout()
+	game._process(game.timer + 0.001)
+	check(game.state == game.State.BATTLE_CLOSING and game.location == "forest" and game.active_member().hp == 0, "Knockout keeps the old battlefield and the fallen party during the close")
+	game._process(game.timer + 0.001)
+	check(game.state == game.State.DEFEAT and game.location == "forest" and game.active_member().hp == 0, "The decision screen keeps the defeated party at the battle site")
+	game.activate("defeat_rescue")
+	check(game.state == game.State.FIELD_RETURN and game.battle_ink_coverage() == 1.0 and game.room_id == game.Rooms.INN and game.active_member().hp > 0, "The inn and the healed party appear only under the full impression")
+	check(game.dialogue.active and not game.dialogue.visible, "The recovery dialogue waits for the returning field")
+	game._process(game.timer + 0.001)
+	game._process(0.01)
+	check(game.state == game.State.EXPLORE and game.dialogue.presenting() and game.dialogue.visible, "The recovery dialogue is readable on arrival")
 
 func run() -> void:
 	graphics = DisplayServer.get_name() != "headless"
@@ -297,8 +355,11 @@ func run() -> void:
 	await test_resize()
 	await test_encounter_intro()
 	await test_battle_layers()
-	game.enemy.clear()
-	game.state = game.State.EXPLORE
+	await test_round_change_and_recovery()
+	game.dialogue.reduced_motion = false
+	game.dialogue.clear()
+	game.location = "forest"
+	game.room_id = ""
 	test_party_motion()
 	game.free()
 	if graphics:

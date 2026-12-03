@@ -51,6 +51,8 @@ func snap(label: String) -> void:
 	check(root.get_texture().get_image().save_png(proof.path_join(label + ".png")) == OK, label)
 
 func examine_art(id: String) -> void:
+	if Evo.uses_base_art(id):
+		return
 	var path := Evo.ATLAS_DIRECTORY.path_join(id + ".png")
 	check(ResourceLoader.exists(path), id + " exported atlas exists")
 	if not ResourceLoader.exists(path):
@@ -72,13 +74,36 @@ func examine_art(id: String) -> void:
 	check(poses.size() == 16, id + " poses are distinct")
 
 func verify_curves() -> void:
-	check(Data.SPECIES.size() == 44 and Evo.DESIGN.data.forms.size() == 44, "All 44 collectible species covered")
+	check(Data.SPECIES.size() == 72 and Evo.DESIGN.data.forms.size() == Data.SPECIES.size(), "Every collectible species has an evolution")
 	check(Evo.form("overheat_kiln").is_empty() and Evo.form("spindle_cat").is_empty(), "Encounter-only bosses excluded")
+	var original_names := {
+		"redclay_scout": "波克布林", "fire_fan_inspector": "不知火舞",
+		"ricepaper_trainee": "正男", "pebble_ponderer": "阿呆",
+	}
+	for id: String in original_names:
+		check(Data.creature(id).name == original_names[id], id + " uses the original name")
+	check(Data.awakened_name("redclay_scout") == "白银波克布林", "Bokoblin awakens as Silver Bokoblin")
+	var requested_names := {
+		"pod_slinger": "机枪豌豆射手", "sun_lantern_bloom": "双头向日葵",
+		"wind_fan_finch": "天鹅小乔", "trailbell_fox": "灾厄林克",
+		"rivet_automaton": "太空鲁班七号", "snowmail_pup": "棉花糖小白",
+		"bold_brow_painter": "脚踏车野原新之助", "petal_puff": "万能剑卡比",
+		"golden_morsel": "无敌吃豆人", "apricot_courier": "雨伞瓦豆鲁迪",
+		"pocket_bell_cat": "空气炮哆啦A梦", "pebble_ponderer": "超级阿呆",
+		"blue_quill_pupil": "超级风间", "ribbon_puppeteer": "超级妮妮",
+		"ricepaper_trainee": "超级正男", "starclip_hatchling": "超级小葵",
+		"chiikawa_usagi": "活力乌萨奇",
+	}
+	for id: String in requested_names:
+		check(Data.awakened_name(id) == requested_names[id], id + " requested awakening name")
 	var form_names := {}
 	for id in Data.SPECIES:
 		var profile := Evo.form(id)
 		check(not profile.is_empty(), id + " design exists")
-		form_names[profile.form] = true
+		var name := Data.member_name({"id": id, "awakened": true})
+		var base_name: String = Data.creature(id).name
+		check(name.ends_with(base_name) and name.length() > base_name.length(), id + " keeps the full base name on evolution")
+		form_names[name] = true
 		var rule := Evo.rule(id)
 		examine_art(id)
 		for level in range(6, 11):
@@ -108,14 +133,21 @@ func verify_curves() -> void:
 						if float(best)/foe.hp > largest_ratio:
 							largest_ratio = float(best)/foe.hp
 							largest_hit = "%s vs %s at Lv.%d, %d star, rank %d: %d/%d" % [id,target,level,stars,rank,best,foe.hp]
-	check(form_names.size() == 44, "Each evolution has a distinct name")
-	check(matchups == 116160 and knockouts == 0 and is_equal_approx(largest_ratio,40.0/45.0), "Live combat matches design opening-hit audit")
+	check(form_names.size() == Data.SPECIES.size(), "Each evolution has a distinct name")
+	check(matchups == 311040 and knockouts == 0 and is_equal_approx(largest_ratio,40.0/45.0), "Live combat matches design opening-hit audit")
+
+func settle_book() -> void:
+	while game.view.pet_panels.turn.playing():
+		await process_frame
+		game._process(1.0 / 60.0)
 
 func panel_and_save() -> void:
 	game.select_starter(0)
 	var member: Dictionary = game.party[0]
 	game.toggle_carried()
+	await settle_book()
 	game.activate("open_evolution")
+	await settle_book()
 	check(game.evolution_panel and game.state == game.State.FUSION, "Carried roster opens the two-form preview")
 	game.activate("awaken")
 	check(not member.awakened, "Cannot evolve below thresholds")
@@ -138,9 +170,29 @@ func panel_and_save() -> void:
 	legacy_file.close()
 	legacy.version = 13
 	legacy.party[0].erase("evolution_prepared")
+	var bokoblin := Data.member("redclay_scout", Data.AWAKEN_LEVEL)
+	bokoblin.awakened = true
+	bokoblin.wins = Data.AWAKEN_WINS
+	bokoblin.hp = 23
+	legacy.party.append(bokoblin)
+	legacy.seen.append(bokoblin.id)
+	var cyclist := Data.member("bold_brow_painter", Data.AWAKEN_LEVEL)
+	cyclist.awakened = true
+	cyclist.wins = Data.AWAKEN_WINS
+	cyclist.hp = 18
+	legacy.party.append(cyclist)
+	legacy.seen.append(cyclist.id)
 	check(Save.write(save_path+".v13", legacy), "Write V13 fixture")
 	var migrated := Save.read(save_path+".v13")
-	check(migrated.party[0].hp == 31 and Data.member_name(migrated.party[0]) == "折屏糯龟" and not migrated.party[0].evolution_prepared, "V13 already-awakened companion inherits its own form without healing or equipping")
+	check(not migrated.is_empty() and migrated.party[0].hp == 31 and Data.member_name(migrated.party[0]) == "折屏糯糯龟" and not migrated.party[0].evolution_prepared, "V13 already-awakened companion inherits its own form without healing or equipping")
+	check(not migrated.is_empty() and Data.member_key(migrated.party[1]) == "redclay_scout" and migrated.party[1].hp == 23 and Data.member_name(migrated.party[1]) == "白银波克布林", "V13 awakened Bokoblin retains identity and HP with the silver display name")
+	check(not migrated.is_empty() and Data.member_key(migrated.party[2]) == "bold_brow_painter" and migrated.party[2].hp == 18 and Data.member_name(migrated.party[2]) == "脚踏车野原新之助", "Previously awakened player keeps the same ID and HP after the character rename")
+	for id: String in ["luo_xiaohei", "heixiu", "chiikawa_cloud", "chiikawa_hachiware", "chiikawa_usagi", "pebble_ponderer", "blue_quill_pupil", "ribbon_puppeteer", "ricepaper_trainee", "starclip_hatchling"]:
+		check(Evo.uses_base_art(id) and game.view.creature_atlas(id, true) == game.view.creature_atlas(id, false), id + " renders the original texture after evolution")
+		if Evo.is_equippable(id):
+			var action := Evo.move(Data.member(id, Data.AWAKEN_LEVEL))
+			var row := Evo.animation_row(id, 1, action)
+			check(row + 3 < int(game.view.creature_atlas(id, true).get_height()) / 88 * 4, id + " equipped move selects a valid row in the base texture")
 	game.activate("prepare_evolution")
 	saved = Save.read(save_path)
 	check(saved.party[0].get("evolution_prepared",false), "Loadout persists")
@@ -149,7 +201,9 @@ func panel_and_save() -> void:
 	check(not member.evolution_prepared, "Original move can be restored")
 	game.activate("prepare_evolution")
 	press(KEY_ESCAPE)
+	await settle_book()
 	press(KEY_ESCAPE)
+	await settle_book()
 	check(game.state == game.State.EXPLORE, "Return to exploration")
 	await snap("03-follow")
 	game.begin_battle("moss", 6)
@@ -175,6 +229,8 @@ func panel_and_save() -> void:
 	check(game.active_member().id == "moss", "Original pet returns through battle switch")
 	check(not game.battle_skill(member,1,true).has("evolution"), "Switching keeps per-creature usage")
 	game.begin_battle("moss",6)
+	settle()
+	settle()
 	check(game.battle_skill(member,1,true).has("evolution"), "New battle refreshes optional move")
 	var twin := Data.member("moss", 6)
 	var twin_key: String = game.add_partner(twin)
@@ -228,5 +284,6 @@ func run() -> void:
 	actual_turns()
 	for tail in ["",".bak",".tmp",".v13",".v13.bak"]:
 		DirAccess.remove_absolute(save_path+tail)
-	print("TIDEWARD EVOLUTION: 44 species; %d opening matchups; %d one-hit KOs; worst %s; %d rendered atlas cells; %d checks; %d failures" % [matchups,knockouts,largest_hit,inspected_poses,checks,failures])
+	print("TIDEWARD EVOLUTION: %d species; %d opening matchups; %d one-hit KOs; worst %s; %d rendered atlas cells; %d checks; %d failures" % [Data.SPECIES.size(),matchups,knockouts,largest_hit,inspected_poses,checks,failures])
 	quit(int(failures > 0))
+

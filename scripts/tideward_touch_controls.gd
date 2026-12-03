@@ -65,7 +65,7 @@ func take_input(event: InputEvent) -> bool:
 	if event.position.distance_to(action_center()) <= ACTION_RADIUS:
 		game.interact()
 		return true
-	if finger < 0 and game.view.button_at(event.position).is_empty():
+	if finger < 0 and game.view.button_at(game.view.get_global_transform_with_canvas().affine_inverse() * event.position).is_empty():
 		finger = event.index
 		stick_origin = event.position
 		drag_enabled = true

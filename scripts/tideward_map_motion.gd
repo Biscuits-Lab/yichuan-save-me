@@ -83,6 +83,8 @@ func bind_water_sequence(material: ShaderMaterial, id: String, art: Texture2D) -
 		guide_name = "desert_r05"
 	elif id == "coast" and (path.ends_with("/coast_b01_p22/ground.png") or path.ends_with("/registered/ground/coast.png")):
 		guide_name = "coast_b01"
+	elif id == "inner_press" and path.ends_with("/field_remaster/inner_press-terrain.webp"):
+		guide_name = "inner_press_remaster"
 	elif not path.ends_with("/painted/ground/" + id + ".png"):
 		return false
 	var guide := load(SEQUENCE_GUIDE_DIR + guide_name + ".png") as Texture2D

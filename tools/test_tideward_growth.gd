@@ -125,3 +125,4 @@ func run() -> void:
 	check(Data.skill_count(old) == 2 and Data.skill_power(old) == Data.skill_power(Data.member("moss", 2)), "Missing star fields default to one star")
 	print("TIDEWARD GROWTH: %d species, %d profiles, %d checks, %d failures" % [profiles.size(), profiles.size()*30, checks, failures])
 	quit(1 if failures else 0)
+

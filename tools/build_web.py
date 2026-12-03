@@ -39,7 +39,7 @@ def stage_tideward(project: Path) -> str:
     # Keep the Tideward resource tree, including maps and assets loaded by path at runtime.
     for name in (
         "assets/generated/tideward", "assets/tideward", "assets/ui/tideward-pet-book",
-        "assets/audio", "assets/fonts", "scenes/tideward", "web",
+        "assets/ui/tideward-atlas", "assets/audio", "assets/fonts", "scenes/tideward", "web",
     ):
         shutil.copytree(ROOT / name, project / name)
     shared = (
@@ -84,7 +84,6 @@ def stage_tideward(project: Path) -> str:
         if count != 1:
             raise RuntimeError(f"Expected one project setting for {key}")
     config = config.replace("[display]\n", "[display]\nwindow/dpi/allow_hidpi=false\n", 1)
-    config += "\n[input_devices]\npointing/emulate_mouse_from_touch=false\n"
     (project / "project.godot").write_text(config, encoding="utf-8")
     return version.group(1)
 
@@ -107,6 +106,8 @@ def export_web(engine: Path, project: Path, output: Path, log_name: str, basenam
     shutil.copyfile(ROOT / "docs/licenses/Godot-MIT.txt", licenses / "Godot-MIT.txt")
     for font_license in (ROOT / "assets/fonts").glob("*-OFL.txt"):
         shutil.copyfile(font_license, licenses / font_license.name)
+    for atlas_license in (ROOT / "assets/ui/tideward-atlas").glob("OFL-*.txt"):
+        shutil.copyfile(atlas_license, licenses / atlas_license.name)
     icon_license = ROOT / "assets/ui/tideward-pet-stats.LICENSE.txt"
     shutil.copyfile(icon_license, licenses / icon_license.name)
     if basename != "index":

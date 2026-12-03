@@ -1,0 +1,552 @@
+{
+  "generator": "OpenAI built-in ImageGen",
+  "runtime_atlases": {
+    "base": "assets/generated/tideward/knockout/base.png",
+    "awakened": "assets/generated/tideward/knockout/awakened.png"
+  },
+  "pack": "python tools/pack_tideward_knockout.py",
+  "cell": [
+    112,
+    88
+  ],
+  "anchor": [
+    59,
+    75
+  ],
+  "frames": 7,
+  "slots_per_row": 3,
+  "sheets": [
+    {
+      "sheet": "sheet-01",
+      "roles": [
+        {
+          "id": "moss",
+          "form": "base",
+          "source": "assets/generated/tideward/starters/nuonuo-turtle.png"
+        },
+        {
+          "id": "moss",
+          "form": "awakened",
+          "source": "assets/generated/tideward/awakened/moss.png"
+        },
+        {
+          "id": "ember",
+          "form": "base",
+          "source": "assets/generated/tideward/starters/rongrong-moth.png"
+        },
+        {
+          "id": "ember",
+          "form": "awakened",
+          "source": "assets/generated/tideward/awakened/ember.png"
+        },
+        {
+          "id": "tide",
+          "form": "base",
+          "source": "assets/generated/tideward/starters/paopao-newt.png"
+        },
+        {
+          "id": "tide",
+          "form": "awakened",
+          "source": "assets/generated/tideward/awakened/tide.png"
+        },
+        {
+          "id": "naiwa",
+          "form": "base",
+          "source": "assets/generated/tideward/naiwa.png"
+        },
+        {
+          "id": "naiwa",
+          "form": "awakened",
+          "source": "assets/generated/tideward/awakened/naiwa.png"
+        }
+      ],
+      "prompt": "Use case: identity-preserve. Production sprite atlas edit for a gentle painted pixel-art JRPG. The attached reference is a precise numbered-by-position roster on a transparent 4-ROW by FOUR-COLUMN equal grid. Return one transparent PNG with exactly the same grid, 16 separate complete cutout sprites, one at the middle of each cell. Each horizontal PAIR in the guide repeats one original design to identify two NEW animation keys. REPAINT EVERY CELL: column 1 and column 3 = visibly losing balance mid-fall, asymmetrical limbs, diagonal spine, alert/tired face. Column 2 and column 4 = same creature fully knocked out on the floor on its side or belly, eyes gently shut, head drooping or cheek to ground; clearly low, wide, relaxed silhouette. Do not output any standing idle repeats. Never mix the equipment or palettes of the first pair and second pair. All cells share the same camera and source facing (normally left). Maintain the exact character, markings, outfit, palette, number of limbs and outlines shown. Use the compact shaded pixel clusters, warm dark keyline and small chibi proportions of the actual sprite. Completely transparent all around and BETWEEN figures. No panels, text, grid lines, shadow rectangles, extra actors, impact effects or flying stars. No blood or injury. Preserve generous equal gutters all around all poses for machine slicing, separate neighboring cells even if laying down; flat orthographic game view. Row 1 pale mint journal-shell tortoise draws in its soft head, tips on the shell rim and nestles on a folded forepaw; keep layered journal pages on the right pair. Row 2 peach moth staggers with one wing pitched high, then folds both patterned wings unevenly over its curled body and bent antennae. Row 3 blue newt loses balance tail-first then rests chin low with its distinctive turquoise tail curled loosely behind; keep crystal bulbs on the right. Row 4 golden long-limbed frog bends its knees then flops sideways with one arm and long feet slack; the right frog keeps its decorated drum belt and tassels."
+    },
+    {
+      "sheet": "sheet-02",
+      "roles": [
+        {
+          "id": "nailong",
+          "form": "base",
+          "source": "assets/generated/tideward/milk-dragon.png"
+        },
+        {
+          "id": "nailong",
+          "form": "awakened",
+          "source": "assets/generated/tideward/awakened/nailong.png"
+        },
+        {
+          "id": "naidan",
+          "form": "base",
+          "source": "assets/generated/tideward/milk-egg.png"
+        },
+        {
+          "id": "naidan",
+          "form": "awakened",
+          "source": "assets/generated/tideward/awakened/naidan.png"
+        },
+        {
+          "id": "naidou",
+          "form": "base",
+          "source": "assets/generated/tideward/milk-bean.png"
+        },
+        {
+          "id": "naidou",
+          "form": "awakened",
+          "source": "assets/generated/tideward/awakened/naidou.png"
+        },
+        {
+          "id": "milk_hen",
+          "form": "base",
+          "source": "assets/generated/tideward/milk-hen.png"
+        },
+        {
+          "id": "milk_hen",
+          "form": "awakened",
+          "source": "assets/generated/tideward/awakened/milk_hen.png"
+        }
+      ],
+      "prompt": "Use case: identity-preserve. Production sprite atlas edit for a gentle painted pixel-art JRPG. The attached reference is a precise numbered-by-position roster on a transparent 4-ROW by FOUR-COLUMN equal grid. Return one transparent PNG with exactly the same grid, 16 separate complete cutout sprites, one at the middle of each cell. Each horizontal PAIR in the guide repeats one original design to identify two NEW animation keys. REPAINT EVERY CELL: column 1 and column 3 = visibly losing balance mid-fall, asymmetrical limbs, diagonal spine, alert/tired face. Column 2 and column 4 = same creature fully knocked out on the floor on its side or belly, eyes gently shut, head drooping or cheek to ground; clearly low, wide, relaxed silhouette. Do not output any standing idle repeats. Never mix the equipment or palettes of the first pair and second pair. All cells share the same camera and source facing (normally left). Maintain the exact character, markings, outfit, palette, number of limbs and outlines shown. Use the compact shaded pixel clusters, warm dark keyline and small chibi proportions of the actual sprite. Completely transparent all around and BETWEEN figures. No panels, text, grid lines, shadow rectangles, extra actors, impact effects or flying stars. No blood or injury. Preserve generous equal gutters all around all poses for machine slicing, separate neighboring cells even if laying down; flat orthographic game view. Row 1 chubby yellow dragon steps back and tips onto a flank with tiny paws tucked, keep the right one's back ridges and breast scales. Row 2 the faceted golden egg wobbles diagonally and rolls onto its rounded side, its small face visibly sideways with closed eyes; on the right keep the cream-gold lower shell armor. Row 3 the round yellow bean and its sprout form lose their footing, then lie on one side, right sprout droops. Row 4 the golden hen throws a wing out, then settles sideways with folded legs and drooping tail feathers, preserve the right one's layered plumage."
+    },
+    {
+      "sheet": "sheet-03",
+      "roles": [
+        {
+          "id": "niulai",
+          "form": "base",
+          "source": "assets/generated/tideward/niulai.png"
+        },
+        {
+          "id": "niulai",
+          "form": "awakened",
+          "source": "assets/generated/tideward/awakened/niulai.png"
+        },
+        {
+          "id": "banana_cat",
+          "form": "base",
+          "source": "assets/generated/tideward/banana-cat.png"
+        },
+        {
+          "id": "banana_cat",
+          "form": "awakened",
+          "source": "assets/generated/tideward/awakened/banana_cat.png"
+        },
+        {
+          "id": "shiba",
+          "form": "base",
+          "source": "assets/generated/tideward/shiba.png"
+        },
+        {
+          "id": "shiba",
+          "form": "awakened",
+          "source": "assets/generated/tideward/awakened/shiba.png"
+        },
+        {
+          "id": "apple_cat",
+          "form": "base",
+          "source": "assets/generated/tideward/apple-cat.png"
+        },
+        {
+          "id": "apple_cat",
+          "form": "awakened",
+          "source": "assets/generated/tideward/awakened/apple_cat.png"
+        }
+      ],
+      "prompt": "Use case: identity-preserve. Production sprite atlas edit for a gentle painted pixel-art JRPG. The attached reference is a precise numbered-by-position roster on a transparent 4-ROW by FOUR-COLUMN equal grid. Return one transparent PNG with exactly the same grid, 16 separate complete cutout sprites, one at the middle of each cell. Each horizontal PAIR in the guide repeats one original design to identify two NEW animation keys. REPAINT EVERY CELL: column 1 and column 3 = visibly losing balance mid-fall, asymmetrical limbs, diagonal spine, alert/tired face. Column 2 and column 4 = same creature fully knocked out on the floor on its side or belly, eyes gently shut, head drooping or cheek to ground; clearly low, wide, relaxed silhouette. Do not output any standing idle repeats. Never mix the equipment or palettes of the first pair and second pair. All cells share the same camera and source facing (normally left). Maintain the exact character, markings, outfit, palette, number of limbs and outlines shown. Use the compact shaded pixel clusters, warm dark keyline and small chibi proportions of the actual sprite. Completely transparent all around and BETWEEN figures. No panels, text, grid lines, shadow rectangles, extra actors, impact effects or flying stars. No blood or injury. Preserve generous equal gutters all around all poses for machine slicing, separate neighboring cells even if laying down; flat orthographic game view. Row 1 the orange horned bull's knees buckle, then it slumps onto the hip with horns low; right pair retains big reinforced gauntlets. Row 2 banana cat reels, then flops on a side with face sideways inside the yellow peel; right pair has opened peel flaps. Row 3 Shiba dog's ears tilt, front legs give, chin and cheek rest on its paws with its curled tail; right Shiba retains red scarf and bracers. Row 4 red apple cat rolls off its little feet, rests against one flank, eyes gently shut, its stalk and leaves tip sideways; keep white scallops on the right."
+    },
+    {
+      "sheet": "sheet-04",
+      "roles": [
+        {
+          "id": "gpt_princess",
+          "form": "base",
+          "source": "assets/generated/tideward/gpt-princess.png"
+        },
+        {
+          "id": "gpt_princess",
+          "form": "awakened",
+          "source": "assets/generated/tideward/awakened/gpt_princess.png"
+        },
+        {
+          "id": "doubao",
+          "form": "base",
+          "source": "assets/generated/tideward/doubao.png"
+        },
+        {
+          "id": "doubao",
+          "form": "awakened",
+          "source": "assets/generated/tideward/awakened/doubao.png"
+        },
+        {
+          "id": "milk_mouse",
+          "form": "base",
+          "source": "assets/generated/tideward/milk-mouse.png"
+        },
+        {
+          "id": "milk_mouse",
+          "form": "awakened",
+          "source": "assets/generated/tideward/awakened/milk_mouse.png"
+        },
+        {
+          "id": "skate_cat",
+          "form": "base",
+          "source": "assets/generated/tideward/skate-cat.png"
+        },
+        {
+          "id": "skate_cat",
+          "form": "awakened",
+          "source": "assets/generated/tideward/awakened/skate_cat.png"
+        }
+      ],
+      "prompt": "Use case: identity-preserve. Production sprite atlas edit for a gentle painted pixel-art JRPG. The attached reference is a precise numbered-by-position roster on a transparent 4-ROW by FOUR-COLUMN equal grid. Return one transparent PNG with exactly the same grid, 16 separate complete cutout sprites, one at the middle of each cell. Each horizontal PAIR in the guide repeats one original design to identify two NEW animation keys. REPAINT EVERY CELL: column 1 and column 3 = visibly losing balance mid-fall, asymmetrical limbs, diagonal spine, alert/tired face. Column 2 and column 4 = same creature fully knocked out on the floor on its side or belly, eyes gently shut, head drooping or cheek to ground; clearly low, wide, relaxed silhouette. Do not output any standing idle repeats. Never mix the equipment or palettes of the first pair and second pair. All cells share the same camera and source facing (normally left). Maintain the exact character, markings, outfit, palette, number of limbs and outlines shown. Use the compact shaded pixel clusters, warm dark keyline and small chibi proportions of the actual sprite. Completely transparent all around and BETWEEN figures. No panels, text, grid lines, shadow rectangles, extra actors, impact effects or flying stars. No blood or injury. Preserve generous equal gutters all around all poses for machine slicing, separate neighboring cells even if laying down; flat orthographic game view. Row 1 mint-haired miniature princess braces on a knee, then reclines on her side with gown and long hair gathered beside her, crown stays on; reserve golden layered gown for the right. Row 2 dark-haired woman in trousers stumbles then sits slumped on one hip, head and forearm low; right woman keeps her bound book. Row 3 the tall-eared yellow satchel creature leans, long ears fold, then body rests on its side with tail curling by the pouch. Row 4 white skateboard cat wobbles, then lies on its side beside its tipped board, cowboy hat still visible. Right board retains its blue details."
+    },
+    {
+      "sheet": "sheet-05",
+      "roles": [
+        {
+          "id": "maodie",
+          "form": "base",
+          "source": "assets/generated/tideward/maodie.png"
+        },
+        {
+          "id": "maodie",
+          "form": "awakened",
+          "source": "assets/generated/tideward/awakened/maodie.png"
+        },
+        {
+          "id": "keycap_cat",
+          "form": "base",
+          "source": "assets/generated/tideward/monsters/keycap-cat.png"
+        },
+        {
+          "id": "keycap_cat",
+          "form": "awakened",
+          "source": "assets/generated/tideward/awakened/keycap_cat.png"
+        },
+        {
+          "id": "rest_capybara",
+          "form": "base",
+          "source": "assets/generated/tideward/monsters/rest-capybara.png"
+        },
+        {
+          "id": "rest_capybara",
+          "form": "awakened",
+          "source": "assets/generated/tideward/awakened/rest_capybara.png"
+        },
+        {
+          "id": "cone_goose",
+          "form": "base",
+          "source": "assets/generated/tideward/monsters/cone-goose.png"
+        },
+        {
+          "id": "cone_goose",
+          "form": "awakened",
+          "source": "assets/generated/tideward/awakened/cone_goose.png"
+        }
+      ],
+      "prompt": "Use case: identity-preserve. Production sprite atlas edit for a gentle painted pixel-art JRPG. The attached reference is a precise numbered-by-position roster on a transparent 4-ROW by FOUR-COLUMN equal grid. Return one transparent PNG with exactly the same grid, 16 separate complete cutout sprites, one at the middle of each cell. Each horizontal PAIR in the guide repeats one original design to identify two NEW animation keys. REPAINT EVERY CELL: column 1 and column 3 = visibly losing balance mid-fall, asymmetrical limbs, diagonal spine, alert/tired face. Column 2 and column 4 = same creature fully knocked out on the floor on its side or belly, eyes gently shut, head drooping or cheek to ground; clearly low, wide, relaxed silhouette. Do not output any standing idle repeats. Never mix the equipment or palettes of the first pair and second pair. All cells share the same camera and source facing (normally left). Maintain the exact character, markings, outfit, palette, number of limbs and outlines shown. Use the compact shaded pixel clusters, warm dark keyline and small chibi proportions of the actual sprite. Completely transparent all around and BETWEEN figures. No panels, text, grid lines, shadow rectangles, extra actors, impact effects or flying stars. No blood or injury. Preserve generous equal gutters all around all poses for machine slicing, separate neighboring cells even if laying down; flat orthographic game view. Row 1 round brown potato-spider braces on its white legs, then rolls to one side, all little legs curl gently; right one retains bronze wheel armor. Row 2 orange tabby keycap cat slouches, then drops cheek to the keyboard, blue scarf folds; right retains heavy keycap gloves. Row 3 capybara buckles and rests on its belly with legs folded, head tilts almost to ground, rolled green mat remains strapped on; right has multiple strapped rolls. Row 4 white traffic-goose falters with wings open then collapses into a low pose with neck bent in an S, beak resting on the ground; right retains orange pennants."
+    },
+    {
+      "sheet": "sheet-06",
+      "roles": [
+        {
+          "id": "dramatic_prairie_dog",
+          "form": "base",
+          "source": "assets/generated/tideward/monsters/dramatic-prairie-dog.png"
+        },
+        {
+          "id": "dramatic_prairie_dog",
+          "form": "awakened",
+          "source": "assets/generated/tideward/awakened/dramatic_prairie_dog.png"
+        },
+        {
+          "id": "sneeze_panda",
+          "form": "base",
+          "source": "assets/generated/tideward/monsters/sneeze-panda.png"
+        },
+        {
+          "id": "sneeze_panda",
+          "form": "awakened",
+          "source": "assets/generated/tideward/awakened/sneeze_panda.png"
+        },
+        {
+          "id": "slice_rat",
+          "form": "base",
+          "source": "assets/generated/tideward/monsters/slice-rat.png"
+        },
+        {
+          "id": "slice_rat",
+          "form": "awakened",
+          "source": "assets/generated/tideward/awakened/slice_rat.png"
+        },
+        {
+          "id": "pop_mouth_cat",
+          "form": "base",
+          "source": "assets/generated/tideward/monsters/pop-mouth-cat.png"
+        },
+        {
+          "id": "pop_mouth_cat",
+          "form": "awakened",
+          "source": "assets/generated/tideward/awakened/pop_mouth_cat.png"
+        }
+      ],
+      "prompt": "Use case: identity-preserve. Production sprite atlas edit for a gentle painted pixel-art JRPG. The attached reference is a precise numbered-by-position roster on a transparent 4-ROW by FOUR-COLUMN equal grid. Return one transparent PNG with exactly the same grid, 16 separate complete cutout sprites, one at the middle of each cell. Each horizontal PAIR in the guide repeats one original design to identify two NEW animation keys. REPAINT EVERY CELL: column 1 and column 3 = visibly losing balance mid-fall, asymmetrical limbs, diagonal spine, alert/tired face. Column 2 and column 4 = same creature fully knocked out on the floor on its side or belly, eyes gently shut, head drooping or cheek to ground; clearly low, wide, relaxed silhouette. Do not output any standing idle repeats. Never mix the equipment or palettes of the first pair and second pair. All cells share the same camera and source facing (normally left). Maintain the exact character, markings, outfit, palette, number of limbs and outlines shown. Use the compact shaded pixel clusters, warm dark keyline and small chibi proportions of the actual sprite. Completely transparent all around and BETWEEN figures. No panels, text, grid lines, shadow rectangles, extra actors, impact effects or flying stars. No blood or injury. Preserve generous equal gutters all around all poses for machine slicing, separate neighboring cells even if laying down; flat orthographic game view. Row 1 red-scarfed prairie dog leans backward, then rolls onto its hip with scarf and satchel slumped, right still has field kit. Row 2 black and white scarf panda wobbles, then curls onto its side, ears droop, keep the right pack. Row 3 grey pizza mouse stumbles over its cheese slice and ends on its side with the slice under a relaxed forepaw. Row 4 grey and white pop-mouth cat teeters then curls over with cheek on its paws, keep the distinctive bell/collar."
+    },
+    {
+      "sheet": "sheet-07",
+      "roles": [
+        {
+          "id": "belly_seal",
+          "form": "base",
+          "source": "assets/generated/tideward/monsters/belly-seal.png"
+        },
+        {
+          "id": "belly_seal",
+          "form": "awakened",
+          "source": "assets/generated/tideward/awakened/belly_seal.png"
+        },
+        {
+          "id": "dance_roach",
+          "form": "base",
+          "source": "assets/generated/tideward/monsters/dance-roach.png"
+        },
+        {
+          "id": "dance_roach",
+          "form": "awakened",
+          "source": "assets/generated/tideward/awakened/dance_roach.png"
+        },
+        {
+          "id": "party_kakapo",
+          "form": "base",
+          "source": "assets/generated/tideward/monsters/party-kakapo.png"
+        },
+        {
+          "id": "party_kakapo",
+          "form": "awakened",
+          "source": "assets/generated/tideward/awakened/party_kakapo.png"
+        },
+        {
+          "id": "spin_raccoon",
+          "form": "base",
+          "source": "assets/generated/tideward/monsters/spin-raccoon.png"
+        },
+        {
+          "id": "spin_raccoon",
+          "form": "awakened",
+          "source": "assets/generated/tideward/awakened/spin_raccoon.png"
+        }
+      ],
+      "prompt": "Use case: identity-preserve. Production sprite atlas edit for a gentle painted pixel-art JRPG. The attached reference is a precise numbered-by-position roster on a transparent 4-ROW by FOUR-COLUMN equal grid. Return one transparent PNG with exactly the same grid, 16 separate complete cutout sprites, one at the middle of each cell. Each horizontal PAIR in the guide repeats one original design to identify two NEW animation keys. REPAINT EVERY CELL: column 1 and column 3 = visibly losing balance mid-fall, asymmetrical limbs, diagonal spine, alert/tired face. Column 2 and column 4 = same creature fully knocked out on the floor on its side or belly, eyes gently shut, head drooping or cheek to ground; clearly low, wide, relaxed silhouette. Do not output any standing idle repeats. Never mix the equipment or palettes of the first pair and second pair. All cells share the same camera and source facing (normally left). Maintain the exact character, markings, outfit, palette, number of limbs and outlines shown. Use the compact shaded pixel clusters, warm dark keyline and small chibi proportions of the actual sprite. Completely transparent all around and BETWEEN figures. No panels, text, grid lines, shadow rectangles, extra actors, impact effects or flying stars. No blood or injury. Preserve generous equal gutters all around all poses for machine slicing, separate neighboring cells even if laying down; flat orthographic game view. Row 1 spotted seal lifts its flippers in surprise, then rolls onto its side and rests low with the tail and green ties visible. Row 2 goggled dancing roach staggers on a single foot, then reclines on its back with folded legs and drooping feelers, keep goggles and the right one's wing panels. Row 3 green kakapo flutters then sinks into a low feathered resting pose with its head against one wing, keep headphones. Row 4 striped raccoon stumbles on its turntable and collapses sideways draped over it, keep spiral tail and the right turntable's brass rim."
+    },
+    {
+      "sheet": "sheet-08",
+      "roles": [
+        {
+          "id": "shout_goat",
+          "form": "base",
+          "source": "assets/generated/tideward/monsters/shout-goat.png"
+        },
+        {
+          "id": "shout_goat",
+          "form": "awakened",
+          "source": "assets/generated/tideward/awakened/shout_goat.png"
+        },
+        {
+          "id": "wrong_way_penguin",
+          "form": "base",
+          "source": "assets/generated/tideward/monsters/wrong-way-penguin.png"
+        },
+        {
+          "id": "wrong_way_penguin",
+          "form": "awakened",
+          "source": "assets/generated/tideward/awakened/wrong_way_penguin.png"
+        },
+        {
+          "id": "happy_cat",
+          "form": "base",
+          "source": "assets/generated/tideward/monsters/happy-cat.png"
+        },
+        {
+          "id": "happy_cat",
+          "form": "awakened",
+          "source": "assets/generated/tideward/awakened/happy_cat.png"
+        },
+        {
+          "id": "jerry_mouse",
+          "form": "base",
+          "source": "assets/generated/tideward/monsters/jerry-mouse.png"
+        },
+        {
+          "id": "jerry_mouse",
+          "form": "awakened",
+          "source": "assets/generated/tideward/awakened/jerry_mouse.png"
+        }
+      ],
+      "prompt": "Use case: identity-preserve. Production sprite atlas edit for a gentle painted pixel-art JRPG. The attached reference is a precise numbered-by-position roster on a transparent 4-ROW by FOUR-COLUMN equal grid. Return one transparent PNG with exactly the same grid, 16 separate complete cutout sprites, one at the middle of each cell. Each horizontal PAIR in the guide repeats one original design to identify two NEW animation keys. REPAINT EVERY CELL: column 1 and column 3 = visibly losing balance mid-fall, asymmetrical limbs, diagonal spine, alert/tired face. Column 2 and column 4 = same creature fully knocked out on the floor on its side or belly, eyes gently shut, head drooping or cheek to ground; clearly low, wide, relaxed silhouette. Do not output any standing idle repeats. Never mix the equipment or palettes of the first pair and second pair. All cells share the same camera and source facing (normally left). Maintain the exact character, markings, outfit, palette, number of limbs and outlines shown. Use the compact shaded pixel clusters, warm dark keyline and small chibi proportions of the actual sprite. Completely transparent all around and BETWEEN figures. No panels, text, grid lines, shadow rectangles, extra actors, impact effects or flying stars. No blood or injury. Preserve generous equal gutters all around all poses for machine slicing, separate neighboring cells even if laying down; flat orthographic game view. Row 1 white horned goat stumbles and folds its knees, then rests on its flank with the bell, right horn tips, red scarf visible. Row 2 black penguin with a blue scarf pitches forward then belly-flops with beak to the left, preserve the right one's skates. Row 3 smiling apron cat's paws give and its cheek comes to rest on its side, right keeps small pack; ignore the cropped stray wedge at far left of the reference cell. Row 4 brown big-eared cheese mouse loses hold and lies sideways hugging the cheese, green shorts and big ears still recognizable."
+    },
+    {
+      "sheet": "sheet-09",
+      "roles": [
+        {
+          "id": "tom_cat",
+          "form": "base",
+          "source": "assets/generated/tideward/monsters/tom-cat.png"
+        },
+        {
+          "id": "tom_cat",
+          "form": "awakened",
+          "source": "assets/generated/tideward/awakened/tom_cat.png"
+        },
+        {
+          "id": "moo_calf",
+          "form": "base",
+          "source": "assets/generated/tideward/monsters/moo-calf.png"
+        },
+        {
+          "id": "moo_calf",
+          "form": "awakened",
+          "source": "assets/generated/tideward/awakened/moo_calf.png"
+        },
+        {
+          "id": "hachiware_cat",
+          "form": "base",
+          "source": "assets/generated/tideward/monsters/xiaomao-xiaoba.png"
+        },
+        {
+          "id": "hachiware_cat",
+          "form": "awakened",
+          "source": "assets/generated/tideward/awakened/hachiware_cat.png"
+        },
+        {
+          "id": "yellow_chick",
+          "form": "base",
+          "source": "assets/generated/tideward/monsters/yellow-chick.png"
+        },
+        {
+          "id": "yellow_chick",
+          "form": "awakened",
+          "source": "assets/generated/tideward/awakened/yellow_chick.png"
+        }
+      ],
+      "prompt": "Use case: identity-preserve. Production sprite atlas edit for a gentle painted pixel-art JRPG. The attached reference is a precise numbered-by-position roster on a transparent 4-ROW by FOUR-COLUMN equal grid. Return one transparent PNG with exactly the same grid, 16 separate complete cutout sprites, one at the middle of each cell. Each horizontal PAIR in the guide repeats one original design to identify two NEW animation keys. REPAINT EVERY CELL: column 1 and column 3 = visibly losing balance mid-fall, asymmetrical limbs, diagonal spine, alert/tired face. Column 2 and column 4 = same creature fully knocked out on the floor on its side or belly, eyes gently shut, head drooping or cheek to ground; clearly low, wide, relaxed silhouette. Do not output any standing idle repeats. Never mix the equipment or palettes of the first pair and second pair. All cells share the same camera and source facing (normally left). Maintain the exact character, markings, outfit, palette, number of limbs and outlines shown. Use the compact shaded pixel clusters, warm dark keyline and small chibi proportions of the actual sprite. Completely transparent all around and BETWEEN figures. No panels, text, grid lines, shadow rectangles, extra actors, impact effects or flying stars. No blood or injury. Preserve generous equal gutters all around all poses for machine slicing, separate neighboring cells even if laying down; flat orthographic game view. Row 1 tall grey tomcat uncrosses its arms as its knees buckle, then lands on one hip and slumps, keep right bracers. Row 2 spotted calf's legs fold under it; it rests its cheek on the ground; right retains gold shoulder armor. Row 3 small white sad cat with grey cap marking leans then curls on its side with closed eyes, retain the right tan/red outfit. Row 4 spectacled yellow reading chick settles awkwardly, then droops over its green book on folded wings, spectacles stay visible."
+    },
+    {
+      "sheet": "sheet-10",
+      "roles": [
+        {
+          "id": "qq_yellow_face",
+          "form": "base",
+          "source": "assets/generated/tideward/monsters/qq-yellow-face.png"
+        },
+        {
+          "id": "qq_yellow_face",
+          "form": "awakened",
+          "source": "assets/generated/tideward/awakened/qq_yellow_face.png"
+        },
+        {
+          "id": "elegant_penguin",
+          "form": "base",
+          "source": "assets/generated/tideward/monsters/elegant-penguin.png"
+        },
+        {
+          "id": "elegant_penguin",
+          "form": "awakened",
+          "source": "assets/generated/tideward/awakened/elegant_penguin.png"
+        },
+        {
+          "id": "fire_fan_inspector",
+          "form": "base",
+          "source": "assets/generated/tideward/monsters/fire-fan-inspector.png"
+        },
+        {
+          "id": "fire_fan_inspector",
+          "form": "awakened",
+          "source": "assets/generated/tideward/awakened/fire_fan_inspector.png"
+        },
+        {
+          "id": "chiikawa_cloud",
+          "form": "base",
+          "source": "assets/generated/tideward/monsters/chiikawa-cloud.png"
+        },
+        {
+          "id": "chiikawa_cloud",
+          "form": "awakened",
+          "source": "assets/generated/tideward/awakened/chiikawa_cloud.png"
+        }
+      ],
+      "prompt": "Use case: identity-preserve. Production sprite atlas edit for a gentle painted pixel-art JRPG. The attached reference is a precise numbered-by-position roster on a transparent 4-ROW by FOUR-COLUMN equal grid. Return one transparent PNG with exactly the same grid, 16 separate complete cutout sprites, one at the middle of each cell. Each horizontal PAIR in the guide repeats one original design to identify two NEW animation keys. REPAINT EVERY CELL: column 1 and column 3 = visibly losing balance mid-fall, asymmetrical limbs, diagonal spine, alert/tired face. Column 2 and column 4 = same creature fully knocked out on the floor on its side or belly, eyes gently shut, head drooping or cheek to ground; clearly low, wide, relaxed silhouette. Do not output any standing idle repeats. Never mix the equipment or palettes of the first pair and second pair. All cells share the same camera and source facing (normally left). Maintain the exact character, markings, outfit, palette, number of limbs and outlines shown. Use the compact shaded pixel clusters, warm dark keyline and small chibi proportions of the actual sprite. Completely transparent all around and BETWEEN figures. No panels, text, grid lines, shadow rectangles, extra actors, impact effects or flying stars. No blood or injury. Preserve generous equal gutters all around all poses for machine slicing, separate neighboring cells even if laying down; flat orthographic game view. Row 1 round golden face creature rocks then tips on its side, eyes curve closed and its tiny feet lift; right retains fan-shaped headdress. Row 2 suited penguin with shades sits back then lies on a flank, cup near relaxed flipper, preserve right tailcoat and goblet. Row 3 red-clad high-ponytailed inspector drops to a knee then reclines quietly on her hip, hair sweeps to the floor, keep the right one's fan. Row 4 rounded cream patrol creature with green bag trips then curls over the bag, right lantern tilts on its pole alongside."
+    },
+    {
+      "sheet": "sheet-11",
+      "roles": [
+        {
+          "id": "chiikawa_hachiware",
+          "form": "base",
+          "source": "assets/generated/tideward/monsters/hachiware-cat.png"
+        },
+        {
+          "id": "chiikawa_hachiware",
+          "form": "awakened",
+          "source": "assets/generated/tideward/awakened/chiikawa_hachiware.png"
+        },
+        {
+          "id": "snow_king",
+          "form": "base",
+          "source": "assets/generated/tideward/monsters/snow-king.png"
+        },
+        {
+          "id": "snow_king",
+          "form": "awakened",
+          "source": "assets/generated/tideward/awakened/snow_king.png"
+        },
+        {
+          "id": "luo_xiaohei",
+          "form": "base",
+          "source": "assets/generated/tideward/monsters/luo-xiaohei.png"
+        },
+        {
+          "id": "luo_xiaohei",
+          "form": "awakened",
+          "source": "assets/generated/tideward/awakened/luo_xiaohei.png"
+        },
+        {
+          "id": "heixiu",
+          "form": "base",
+          "source": "assets/generated/tideward/monsters/heixiu.png"
+        },
+        {
+          "id": "heixiu",
+          "form": "awakened",
+          "source": "assets/generated/tideward/awakened/heixiu.png"
+        }
+      ],
+      "prompt": "Use case: identity-preserve. Production sprite atlas edit for a gentle painted pixel-art JRPG. The attached reference is a precise numbered-by-position roster on a transparent 4-ROW by FOUR-COLUMN equal grid. Return one transparent PNG with exactly the same grid, 16 separate complete cutout sprites, one at the middle of each cell. Each horizontal PAIR in the guide repeats one original design to identify two NEW animation keys. REPAINT EVERY CELL: column 1 and column 3 = visibly losing balance mid-fall, asymmetrical limbs, diagonal spine, alert/tired face. Column 2 and column 4 = same creature fully knocked out on the floor on its side or belly, eyes gently shut, head drooping or cheek to ground; clearly low, wide, relaxed silhouette. Do not output any standing idle repeats. Never mix the equipment or palettes of the first pair and second pair. All cells share the same camera and source facing (normally left). Maintain the exact character, markings, outfit, palette, number of limbs and outlines shown. Use the compact shaded pixel clusters, warm dark keyline and small chibi proportions of the actual sprite. Completely transparent all around and BETWEEN figures. No panels, text, grid lines, shadow rectangles, extra actors, impact effects or flying stars. No blood or injury. Preserve generous equal gutters all around all poses for machine slicing, separate neighboring cells even if laying down; flat orthographic game view. Row 1 blue-eared courier cat staggers then lies curled on its side, keep green jacket, cross-body bag and right impression papers. Row 2 round white snow king tips then lies on its side; crown, red cloak and ice cream staff settle near its body and remain attached or closely adjacent. Row 3 tiny black cat's forepaws buckle, then it goes chin-down with its green ears and curled tail visible; keep the right form's tall dark plume shapes. Row 4 black round crescent-marked familiar rolls and settles on its side, its cream crescent turned sideways, preserve back segments on the right."
+    },
+    {
+      "sheet": "sheet-12",
+      "roles": [
+        {
+          "id": "loopy",
+          "form": "base",
+          "source": "assets/generated/tideward/monsters/loopy.png"
+        },
+        {
+          "id": "loopy",
+          "form": "awakened",
+          "source": "assets/generated/tideward/awakened/loopy.png"
+        },
+        {
+          "id": "overheat_kiln",
+          "form": "base",
+          "source": "assets/generated/tideward/monsters/overheat-kiln.png"
+        },
+        {
+          "id": "spindle_cat",
+          "form": "base",
+          "source": "assets/generated/tideward/monsters/spindle-cat.png"
+        }
+      ],
+      "prompt": "Use case: identity-preserve. Production sprite atlas edit for a gentle painted pixel-art JRPG. The attached reference is a precise numbered-by-position roster on a transparent 2-ROW by FOUR-COLUMN equal grid. Return one transparent PNG with exactly the same grid, 8 separate complete cutout sprites, one at the middle of each cell. Each horizontal PAIR in the guide repeats one original design to identify two NEW animation keys. REPAINT EVERY CELL: column 1 and column 3 = visibly losing balance mid-fall, asymmetrical limbs, diagonal spine, alert/tired face. Column 2 and column 4 = same creature fully knocked out on the floor on its side or belly, eyes gently shut, head drooping or cheek to ground; clearly low, wide, relaxed silhouette. Do not output any standing idle repeats. Never mix the equipment or palettes of the first pair and second pair. All cells share the same camera and source facing (normally left). Maintain the exact character, markings, outfit, palette, number of limbs and outlines shown. Use the compact shaded pixel clusters, warm dark keyline and small chibi proportions of the actual sprite. Completely transparent all around and BETWEEN figures. No panels, text, grid lines, shadow rectangles, extra actors, impact effects or flying stars. No blood or injury. Preserve generous equal gutters all around all poses for machine slicing, separate neighboring cells even if laying down; flat orthographic game view. Row 1 pink beaver in teal bow reels then rests snout-down on its side, right pair retains the short blue-gold cape. Row 2 is TWO DIFFERENT BOSSES: columns 1 & 2 show the rust-red furnace lizard stagger with its heavy kiln backpack, then slump forward onto its belly with smokestack leaning, chimney stays intact. Columns 3 & 4 show the striped goggled spindle cat brace, then go limp on its side by the golden spool it still hugs. Do not exchange these two designs."
+    }
+  ]
+}

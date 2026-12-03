@@ -1,6 +1,7 @@
 extends SceneTree
 
 const RPG = preload("res://scenes/tideward.tscn")
+const Data = preload("res://scripts/tideward_data.gd")
 const Save = preload("res://scripts/tideward_save.gd")
 const World = preload("res://scripts/tideward_world.gd")
 const Rooms = preload("res://scripts/tideward_rooms.gd")
@@ -96,6 +97,67 @@ func test_legacy_office_position(progress: Dictionary) -> void:
 		"Adjusting the office position preserves the saved progress"
 	)
 
+func test_retired_partners(progress: Dictionary) -> void:
+	var legacy := progress.duplicate(true)
+	legacy.erase("rewind")
+	legacy.version = 16
+	var retained := Data.member("moss", 7)
+	retained.xp = 5
+	retained.stars = 2
+	retained.rank = 1
+	retained.hp = 16
+	var first := {"id": "foam_loofah", "uid": "foam_loofah@2", "hp": 22, "level": 6, "wins": 3, "xp": 0, "stars": 1, "rank": 0, "awakened": true}
+	var second := {"id": "reef_star", "uid": "reef_star", "hp": 26, "level": 6, "wins": 3, "xp": 0, "stars": 1, "rank": 0, "awakened": true}
+	legacy.party = [first, retained, second]
+	legacy.seen = ["foam_loofah", "moss", "reef_star"]
+	legacy.lead = 0
+	legacy.carried = ["foam_loofah@2", "moss", "reef_star"]
+	legacy.meme_cleared = ["foam_loofah", "keycap_cat", "reef_star"]
+	legacy.fusion_stock = {"foam_loofah": [1, 0], "moss": [2, 0], "reef_star": [0, 1]}
+	legacy.qa_passed = true
+	legacy.released = true
+	legacy.rewind = Save.make_record("mirror", legacy)
+	var path := directory.path_join("retired-partners.save")
+	check(Save.write(path, legacy), "Saved V16 with both retired forms as companions")
+	var migrated := Save.read(path)
+	if not check(not migrated.is_empty(), "V16 with retired companions still opens"):
+		return
+	check(migrated.party == [retained] and migrated.lead == 0 and migrated.carried == ["moss"], "Retiring the lead promotes the remaining carried member and keeps its individual stats")
+	check(migrated.fusion_stock == {"moss": [2, 0]} and migrated.meme_cleared == ["keycap_cat"] and migrated.qa_passed and migrated.released, "Retirement removes linked species records and preserves past milestones")
+	check(migrated.rewind.progress.party == [retained] and migrated.rewind.progress.carried == ["moss"], "The same migration applies to the saved rewind point")
+	migrated.version = Save.VERSION
+	check(Save.write(path, migrated) and Save.read(path).party == [retained], "A migrated team with one member can be saved again")
+
+	var lost := legacy.duplicate(true)
+	lost.defeated = true
+	for member: Dictionary in lost.party:
+		member.hp = 0
+	check(Save.write(path, lost), "Saved V16 defeat with a retired lead")
+	var defeated := Save.read(path)
+	check(not defeated.is_empty() and defeated.defeated and defeated.party[0].hp == 0 and defeated.rewind.progress.party == [retained], "A defeated save preserves the defeat and its playable rewind point")
+
+	var empty := legacy.duplicate(true)
+	empty.party = [first, second]
+	empty.carried = ["foam_loofah@2", "reef_star"]
+	empty.fusion_stock.erase("moss")
+	empty.rewind = legacy.rewind
+	check(Save.write(path, empty), "Saved a V16 party consisting only of retired companions")
+	var fallback := Save.read(path)
+	check(not fallback.is_empty() and fallback.party.size() == 1 and fallback.party[0].id == Data.ORIGINAL_SPECIES[0] and fallback.party[0].hp > 0 and fallback.carried == [Data.ORIGINAL_SPECIES[0]], "A starter keeps a fully retired party playable")
+
+	legacy.version = Save.VERSION
+	check(Save.write(path, legacy) and Save.read(path).is_empty(), "New saves still reject retired species")
+
+func test_surveyed_plain(progress: Dictionary) -> void:
+	var old := progress.duplicate(true)
+	old.merge({"location":"plain", "room":"", "player":Vector2(231, 232), "chapter":World.Chapter.OASIS}, true)
+	old.visited.append("plain")
+	var path := directory.path_join("legacy-plain.save")
+	check(Save.write(path, old), "Wrote a save on the previous surveyed prairie")
+	var restored := Save.read(path)
+	if check(not restored.is_empty(), "The relocated pasture trail still loads"):
+		check(World.walkable("plain", restored.player) and restored.player.distance_to(old.player) < 96, "The party resumes on a nearby trail")
+		check(restored.party == old.party and restored.expedition == old.expedition, "Trail migration preserves the party and quest state")
 
 func run() -> void:
 	DirAccess.make_dir_recursive_absolute(directory)
@@ -120,6 +182,8 @@ func run() -> void:
 		return
 	fixture.free()
 	test_legacy_office_position(legacy)
+	test_surveyed_plain(legacy)
+	test_retired_partners(legacy)
 	legacy.version = 10
 	legacy.erase("farm")
 	legacy.coins = 71

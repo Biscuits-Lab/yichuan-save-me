@@ -6,6 +6,16 @@ const ATLAS_DIRECTORY := "res://assets/generated/tideward/awakened/"
 static func form(id: String) -> Dictionary:
 	return DESIGN.data.forms.get(id, {})
 
+static func uses_base_art(id: String) -> bool:
+	return form(id).get("same_appearance", false)
+
+static func animation_row(id: String, slot: int, action: Dictionary) -> int:
+	if not action.has("evolution"):
+		return 8 if slot == 1 else 4
+	if uses_base_art(id):
+		return 8 if action.kind == "guard" else 4
+	return 12
+
 static func rule(id: String) -> Dictionary:
 	var profile := form(id)
 	return DESIGN.data.rules[profile.route] if not profile.is_empty() else {}

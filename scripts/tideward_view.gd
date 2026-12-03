@@ -13,6 +13,8 @@ const FarmPanel = preload("res://scripts/tideward_farm_panel.gd")
 const FarmField = preload("res://scripts/tideward_farm_field.gd")
 const MapPanel = preload("res://scripts/tideward_map_panel.gd")
 const WaypointPanel = preload("res://scripts/tideward_waypoint_panel.gd")
+const WaypointFx = preload("res://scripts/tideward_waypoint_fx.gd")
+const RecoveryPanel = preload("res://scripts/tideward_recovery_panel.gd")
 const Rooms = preload("res://scripts/tideward_rooms.gd")
 const Inner = preload("res://scripts/tideward_inner.gd")
 const FogfirGrass = preload("res://scripts/tideward_fogfir_grass.gd")
@@ -36,6 +38,7 @@ var scene_repaint := preload("res://scripts/tideward_scene_repaint.gd").new()
 const FIELD_WIDTH := 700.0
 const BOUNDARY_SHADE := Color("171511")
 const FIELD_MAX_HEIGHT := 456.0
+const ROAD_CAMERA_BLEND_RADIUS := 120.0
 const HERO_WALK_FRAME_DISTANCE := 14.0
 const HERO_WALK_ROWS := {
 	Vector2i.RIGHT: 0, Vector2i.UP: 1, Vector2i.LEFT: 2, Vector2i.DOWN: 3,
@@ -135,6 +138,7 @@ const MONSTER_SPRITES := {
 	"moo_calf": preload("res://assets/generated/tideward/monsters/moo-calf.png"),
 	Monsters.XIAOBA: preload("res://assets/generated/tideward/monsters/xiaomao-xiaoba.png"),
 	Monsters.HACHIWARE: preload("res://assets/generated/tideward/monsters/hachiware-cat.png"),
+	Monsters.USAGI: preload("res://assets/generated/tideward/monsters/chiikawa-usagi.png"),
 	"yellow_chick": preload("res://assets/generated/tideward/monsters/yellow-chick.png"),
 	"qq_yellow_face": preload("res://assets/generated/tideward/monsters/qq-yellow-face.png"),
 	"elegant_penguin": preload("res://assets/generated/tideward/monsters/elegant-penguin.png"),
@@ -143,6 +147,33 @@ const MONSTER_SPRITES := {
 	"snow_king": preload("res://assets/generated/tideward/monsters/snow-king.png"),
 	"luo_xiaohei": preload("res://assets/generated/tideward/monsters/luo-xiaohei.png"),
 	"heixiu": preload("res://assets/generated/tideward/monsters/heixiu.png"),
+	"loopy": preload("res://assets/generated/tideward/monsters/loopy.png"),
+	"court_cockerel": preload("res://assets/generated/tideward/monsters/court_cockerel.png"),
+	"fold_guard_dog": preload("res://assets/generated/tideward/monsters/fold_guard_dog.png"),
+	"ink_mask_panda": preload("res://assets/generated/tideward/monsters/ink_mask_panda.png"),
+	"pod_slinger": preload("res://assets/generated/tideward/monsters/pod_slinger.png"),
+	"sun_lantern_bloom": preload("res://assets/generated/tideward/monsters/sun_lantern_bloom.png"),
+	"wind_fan_finch": preload("res://assets/generated/tideward/monsters/wind_fan_finch.png"),
+	"pebble_ponderer": preload("res://assets/generated/tideward/monsters/pebble_ponderer.png"),
+	"pocket_bell_cat": preload("res://assets/generated/tideward/monsters/pocket_bell_cat.png"),
+	"nightledger_mage": preload("res://assets/generated/tideward/monsters/nightledger_mage.png"),
+	"trailbell_fox": preload("res://assets/generated/tideward/monsters/trailbell_fox.png"),
+	"redclay_scout": preload("res://assets/generated/tideward/monsters/redclay_scout.png"),
+	"rivet_automaton": preload("res://assets/generated/tideward/monsters/rivet_automaton.png"),
+	"burr_hedgehog": preload("res://assets/generated/tideward/monsters/burr_hedgehog.png"),
+	"buoy_otter": preload("res://assets/generated/tideward/monsters/buoy_otter.png"),
+	"tiderig_hare": preload("res://assets/generated/tideward/monsters/tiderig_hare.png"),
+	"gauge_froglit": preload("res://assets/generated/tideward/monsters/gauge_froglit.png"),
+	"bold_brow_painter": preload("res://assets/generated/tideward/monsters/bold_brow_painter.png"),
+	"snowmail_pup": preload("res://assets/generated/tideward/monsters/snowmail_pup.png"),
+	"starclip_hatchling": preload("res://assets/generated/tideward/monsters/starclip_hatchling.png"),
+	"ricepaper_trainee": preload("res://assets/generated/tideward/monsters/ricepaper_trainee.png"),
+	"blue_quill_pupil": preload("res://assets/generated/tideward/monsters/blue_quill_pupil.png"),
+	"ribbon_puppeteer": preload("res://assets/generated/tideward/monsters/ribbon_puppeteer.png"),
+	"brick_bell_mole": preload("res://assets/generated/tideward/monsters/brick_bell_mole.png"),
+	"petal_puff": preload("res://assets/generated/tideward/monsters/petal_puff.png"),
+	"golden_morsel": preload("res://assets/generated/tideward/monsters/golden_morsel.png"),
+	"apricot_courier": preload("res://assets/generated/tideward/monsters/apricot_courier.png"),
 }
 var field_hero_art: Dictionary
 var staff_art: Dictionary = {}
@@ -159,6 +190,7 @@ var farm_panel: RefCounted
 var farm_field: RefCounted
 var map_panel: RefCounted
 var waypoint_panel: WaypointPanel
+var recovery_panel: RecoveryPanel
 var map_motion: RefCounted
 var environment_animation := EnvironmentAnimation.new()
 var village_environment := preload("res://scripts/tideward_village_environment.gd").new()
@@ -186,6 +218,7 @@ func _ready() -> void:
 	farm_field = FarmField.new(self)
 	map_panel = MapPanel.new(self)
 	waypoint_panel = WaypointPanel.new(self)
+	recovery_panel = RecoveryPanel.new(self)
 	map_motion = MapMotion.new(self)
 	field_hero_art = FieldArt.hero_sprite(HERO_ART, HERO_DIAGONALS)
 	fogfir_grass = FogfirGrass.new(self)
@@ -220,6 +253,11 @@ func _ready() -> void:
 func _draw() -> void:
 	buttons.clear()
 	var state: int = game.state
+	if state in [game.State.DEFEAT, game.State.REWIND_REVIEW, game.State.WAYPOINT_CONFIRM, game.State.WAYPOINT_SAVED, game.State.WAYPOINT_ERROR]:
+		scene_material(game.location)
+		recovery_panel.draw()
+		draw_menu_focus()
+		return
 	shop_counter.advance()
 	if state == game.State.DRAW:
 		recruit_folio.draw()
@@ -253,6 +291,7 @@ func _draw() -> void:
 		return
 	if state == game.State.COOP:
 		coop_shed.draw()
+		draw_atlas_registration()
 		return
 	var location_name: String = game.field_name()
 	if at_opening_plaza:
@@ -272,11 +311,23 @@ func _draw() -> void:
 		else:
 			draw_crossing()
 	else:
-		draw_exploration(state in [game.State.EXPLORE, game.State.ENCOUNTER, game.State.FIELD_RETURN])
+		draw_exploration(state in [game.State.EXPLORE, game.State.ENCOUNTER, game.State.FIELD_RETURN, game.State.WORLD_MAP])
+
+	if game.field_book_active():
+		draw_field_hud(location_name, false)
+		buttons.clear()
+		draw_rect(scene_bounds, Color(Color("100f0a"), 0.37 * pet_panels.book_shade()))
+		pet_panels.draw_book()
+		draw_menu_focus()
+		return
 
 	if state in [game.State.READ_BOOK, game.State.OBSERVATIONS]:
 		draw_rect(scene_bounds, Color("100f0a32"))
-	elif state in [game.State.STARTER, game.State.SAVE_SLOTS, game.State.TEAM, game.State.CARRY, game.State.WORLD_MAP, game.State.BAG, game.State.ITEM_USE, game.State.FUSION, game.State.PAUSE, game.State.RESTART, game.State.WAYPOINT]:
+	elif state == game.State.WORLD_MAP:
+		draw_field_hud(location_name)
+		buttons.clear()
+		draw_rect(scene_bounds, Color(Color("132217"), .75 * map_panel.compositor.shade()))
+	elif state in [game.State.STARTER, game.State.SAVE_SLOTS, game.State.TEAM, game.State.CARRY, game.State.BAG, game.State.ITEM_USE, game.State.FUSION, game.State.PAUSE, game.State.RESTART, game.State.WAYPOINT, game.State.ECHO_SPRING]:
 		draw_rect(scene_bounds, Color("100f0a5e"))
 	if state in [game.State.CARRY, game.State.BAG, game.State.ITEM_USE] and not game.battle_active():
 		draw_follower_list(Vector2(scene_bounds.position.x + 22, scene_bounds.end.y - 19), false)
@@ -285,19 +336,18 @@ func _draw() -> void:
 		game.State.OPENING: game.opening.draw_dialogue(self)
 		game.State.STARTER: panels.starters()
 		game.State.TEAM: panels.team()
-		game.State.CARRY:
-			if game.team_in_battle:
-				panels.carried_party()
-			else:
-				pet_panels.pets()
+		game.State.CARRY: panels.carried_party()
 		game.State.WORLD_MAP: map_panel.draw()
 		game.State.WAYPOINT: waypoint_panel.draw()
-		game.State.BAG: pet_panels.items()
+		game.State.BAG: pet_panels.pack_battle()
 		game.State.ITEM_USE: pet_panels.item_use()
+		game.State.SHOP_SERVICES: game.dialogue.draw_shop_question()
 		game.State.SHOP: panels.shop()
 		game.State.FUSION: fusion_panel.draw()
 		game.State.FARM_TRADE: farm_panel.trade()
+		game.State.TRADE_CONFIRM: shop_counter.confirmation()
 		game.State.INN_SERVICE: panels.inn_register()
+		game.State.ECHO_SPRING: panels.echo_spring()
 		game.State.READ_BOOK: panels.record_book()
 		game.State.OBSERVATIONS: panels.observations()
 		game.State.DIALOGUE:
@@ -334,7 +384,20 @@ func _draw() -> void:
 			draw_rect(scene_bounds, Color(tone, darkness))
 		game.State.EXPLORE:
 			draw_field_hud(location_name)
+			draw_atlas_registration()
+			var shade: float = map_panel.compositor.field_shade()
+			if shade > 0.0:
+				draw_rect(scene_bounds, Color(Color("132217"), .75 * shade))
 	draw_menu_focus()
+
+func draw_atlas_registration() -> void:
+	var elapsed: float = game.clock - game.atlas_registered_at
+	if game.atlas_registration.is_empty() or elapsed >= 3.6:
+		return
+	var lift := 8.0 * (1.0 - smoothstep(0.0, 0.22, elapsed)) - 6.0 * smoothstep(3.15, 3.6, elapsed)
+	var rect := Rect2(scene_bounds.get_center().x - 155, scene_bounds.position.y + 24 + lift, 310, 37)
+	hud_plate(rect, true)
+	centered("地图登记 · " + game.atlas_registration, rect, 17, TEXT, true)
 
 func draw_boundary_shadow(opacity: float) -> void:
 	var arriving: bool = game.crossing.boundary_phase == 3
@@ -360,22 +423,24 @@ func draw_menu_focus() -> void:
 			else:
 				paint_focus(self, rect)
 
-func sprite(atlas: Texture2D, frame: int, foot: Vector2, scale_factor: float, mirror: bool = false, tint: Color = Color.WHITE, rotation: float = 0.0, cell: Vector2 = Vector2(112, 88)) -> void:
+func sprite(atlas: Texture2D, frame: int, foot: Vector2, scale_factor: float, mirror: bool = false, tint: Color = Color.WHITE, rotation: float = 0.0, cell: Vector2 = Vector2(112, 88), columns: int = 4, surface: CanvasItem = null) -> void:
+	var target := self if surface == null else surface
 	@warning_ignore("integer_division")
-	var source := Rect2(Vector2(frame % 4, frame / 4) * cell, cell)
-	draw_set_transform(foot.round(), rotation, Vector2(-scale_factor if mirror else scale_factor, scale_factor))
-	draw_texture_rect_region(atlas, Rect2(Vector2(-59, -75) * (cell / Vector2(112, 88)), cell), source, tint)
-	draw_set_transform(Vector2.ZERO)
+	var source := Rect2(Vector2(frame % columns, frame / columns) * cell, cell)
+	target.draw_set_transform(foot.round(), rotation, Vector2(-scale_factor if mirror else scale_factor, scale_factor))
+	target.draw_texture_rect_region(atlas, Rect2(Vector2(-59, -75) * (cell / Vector2(112, 88)), cell), source, tint)
+	target.draw_set_transform(Vector2.ZERO)
 
 func creature_atlas(id: String, evolved: bool = false) -> Texture2D:
-	if evolved:
+	if evolved and not Data.Evolution.uses_base_art(id):
 		if not evolved_atlases.has(id):
 			evolved_atlases[id] = load(Data.Evolution.ATLAS_DIRECTORY.path_join(id + ".png"))
 		return evolved_atlases[id]
 	return MONSTER_SPRITES[id] if id in MONSTER_SPRITES else SPRITES[id]
 
-func creature_portrait(id: String, foot: Vector2, scale_factor: float, tint := Color.WHITE, evolved := false) -> void:
-	sprite(creature_atlas(id, evolved), 0 if evolved else Data.portrait_frame(id), foot, scale_factor, false, tint)
+func creature_portrait(id: String, foot: Vector2, scale_factor: float, tint := Color.WHITE, evolved := false, surface: CanvasItem = null) -> void:
+	var has_evolved_art := evolved and not Data.Evolution.uses_base_art(id)
+	sprite(creature_atlas(id, has_evolved_art), 0 if has_evolved_art else Data.portrait_frame(id), foot, scale_factor, false, tint, 0.0, Vector2(112, 88), 4, surface)
 
 func field_pet(id: String, frame: int, foot: Vector2, scale: float, facing: bool, light: Color, evolved := false) -> void:
 	var key := id + "/evolved" if evolved else id
@@ -497,6 +562,7 @@ func scenery_in_view(layout: MapLayout, location: String, origin: Vector2, camer
 	var owns_shadows := art_area == "coast" and scene_repaint.has_registered_coast_shadows(layout.texture)
 	var forest := art_area == "forest"
 	for raw: Dictionary in layout.elements.values():
+		if location in World.ExpeditionBook.MAPS and not game.expedition.visible_prop(raw.id): continue
 		var source := canopy.render_source(raw) if forest else raw
 		if source.is_empty():
 			continue
@@ -506,15 +572,19 @@ func scenery_in_view(layout: MapLayout, location: String, origin: Vector2, camer
 			continue
 		if source.site_id == "farm" or source.site_id.begins_with("farm_plot_"):
 			continue
+		if source.site_id == World.ECHO_SPRING_SITE and not World.echo_spring_present(location, game.chapter, game.inner_step):
+			continue
 		var item := source.duplicate()
+		if item.site_id == World.WAYPOINT_SITE:
+			WaypointFx.apply(item, location in game.active_waypoints, game.clock, game.dialogue.reduced_motion)
+		elif item.site_id == World.ECHO_SPRING_SITE and location in game.echo_springs_used:
+			item.source.position.x += item.source.size.x
 		item.wind_map = art_area
 		item.wind_foot = source.point
 		item.point += origin
 		var pose: Transform2D = item.pose
 		pose.origin += origin
 		item.pose = pose
-		if item.site_id == World.WAYPOINT_SITE and location not in game.active_waypoints:
-			item.tint *= Color("909b9b")
 		if item.draw_order == MapLayout.DrawOrder.FEET and origin == Vector2.ZERO:
 			if forest:
 				var tree := canopy.owner_id(item.id)
@@ -606,18 +676,24 @@ func draw_clipped_preview_placement(item: Dictionary, camera: Rect2, canvas: Tra
 func preview_rect_corners(rect: Rect2) -> PackedVector2Array:
 	return PackedVector2Array([rect.position, Vector2(rect.end.x, rect.position.y), rect.end, Vector2(rect.position.x, rect.end.y)])
 
-func draw_map_preview(location: String, viewport: Rect2, camera: Rect2 = World.MAP_BOUNDS, target: CanvasItem = null) -> void:
-	var layout := World.layout(location)
-	draw_map_texture(scene_repaint.ground(location, layout.texture), layout.texture_rect, camera, viewport, Rect2(), target)
-	if location == "village":
+func draw_map_preview(location: String, viewport: Rect2, camera: Rect2 = World.MAP_BOUNDS, target: CanvasItem = null, room: String = "") -> void:
+	var layout := World.layout(location, room)
+	var area := location if room.is_empty() else room
+	draw_map_texture(scene_repaint.ground(area, layout.texture), layout.texture_rect, camera, viewport, Rect2(), target)
+	if location == "village" and room.is_empty():
 		farm_field.draw(Vector2.ZERO, camera, viewport, target)
-	var scenery := scenery_in_view(layout, location, Vector2.ZERO, camera)
+	var scenery := scenery_in_view(layout, location, Vector2.ZERO, camera, room)
 	scenery.sort_custom(MapLayout.draw_before)
 	for item in scenery:
 		draw_placement(item, camera, viewport, target)
 
-func draw_map_backdrop(location: String, viewport: Rect2, source_y: float) -> void:
-	draw_map_preview(location, viewport, backdrop_region(World.layout(location).texture, viewport, source_y))
+func draw_map_backdrop(location: String, viewport: Rect2, source_y: float, target: CanvasItem = null) -> void:
+	var layout := World.layout(location)
+	var crop := backdrop_region(layout.texture, viewport, source_y)
+	# Convert the texture crop to the coordinate space used by map scenery.
+	var pixel_to_map := layout.texture_rect.size / layout.texture.get_size()
+	var camera := Rect2(layout.texture_rect.position + crop.position * pixel_to_map, crop.size * pixel_to_map)
+	draw_map_preview(location, viewport, camera, target)
 
 func field_extent(indoor: bool = false, map_id: String = "") -> Vector2:
 	var width := 704.0 if indoor else FIELD_WIDTH
@@ -641,21 +717,24 @@ func minimap_bounds(hero: Vector2) -> Rect2:
 		corner.position.y = scene_bounds.end.y - MINIMAP_SIZE.y - 85.0
 	return corner
 
-func camera_gate(location: String, hero: Vector2) -> Dictionary:
-	var best := 0.0
-	var selected := {}
+func frame_exploration_camera(location: String, room: String, hero: Vector2) -> Dictionary:
+	var indoor := not room.is_empty()
+	field_frame(World.layout(location, room).texture_rect, hero, indoor)
+	if indoor:
+		return {}
 	for id in World.LOCATIONS[location].gates:
 		var gate: Dictionary = World.GATES[id]
 		if World.boundary_fade_gate(gate):
 			continue
-		var normal: Vector2 = gate.dir
-		var rel: Vector2 = hero - gate.core_edge
-		var span := field_extent().dot(normal.abs()) / 2.0
-		var score := 1.0 + rel.dot(normal) / span
-		if score > best and rel.slide(normal).length() < 165.0:
-			best = score
-			selected = gate
-	return selected
+		var road_point := Geometry2D.get_closest_point_to_segment(hero, gate.core_edge, gate.edge)
+		var weight := 1.0 - smoothstep(gate.width, ROAD_CAMERA_BLEND_RADIUS, hero.distance_to(road_point))
+		if weight <= 0.0:
+			continue
+		var map_position := field_camera.position
+		field_frame(World.passage_bounds(gate), hero)
+		field_camera.position = map_position.lerp(field_camera.position, weight)
+		return gate
+	return {}
 
 func draw_adjacent(gate: Dictionary, items: Array[Dictionary], actors: bool) -> void:
 	if gate.is_empty() or World.boundary_fade_gate(gate):
@@ -698,9 +777,7 @@ func draw_exploration(labels: bool) -> void:
 	var location: String = game.location
 	var outside: bool = game.room_id.is_empty()
 	var nearby: String = game.interaction() if labels else ""
-	var gate_view := camera_gate(location, game.player) if outside else {}
-	var bounds := World.layout(location, game.room_id).texture_rect if gate_view.is_empty() else World.passage_bounds(gate_view)
-	field_frame(bounds, game.player, not outside)
+	var gate_view := frame_exploration_camera(location, game.room_id, game.player)
 	if game.room_id == Rooms.STORE:
 		field_camera = shop_counter.frame(field_camera)
 	var items := draw_terrain(location, Vector2.ZERO, field_camera, Rect2(), game.room_id)
@@ -717,13 +794,15 @@ func draw_exploration(labels: bool) -> void:
 				items.append(animal)
 	draw_party(game.player, game.gait, game.walking, field_camera, items)
 	var area: Dictionary = game.residents.area(location, game.room_id)
-	var points: Dictionary = area.points
+	var points: Dictionary = game.field_points()
 	var speaker: String = area.speaker
 	var murmur := ""
 	var murmur_head := Vector2.ZERO
 	var keep_clear: Array[Rect2] = []
 	var scale := actor_scale(field_camera, not outside)
 	if labels:
+		var hero_size := Vector2(27, FieldArt.PERSON_HEIGHT) * scale
+		keep_clear.append(Rect2(map_point(game.player) - Vector2(hero_size.x / 2.0, hero_size.y), hero_size).grow(4.0))
 		var closest_wild := {}
 		var best_distance := 95.0 * 95.0
 		for actor in items:
@@ -751,6 +830,10 @@ func draw_exploration(labels: bool) -> void:
 			murmur_head = map_point(foot) - Vector2(0, FieldArt.PERSON_HEIGHT * scale)
 			var width: float = maxf(40.0 * scale, font.get_string_size(murmur, HORIZONTAL_ALIGNMENT_LEFT, -1, 17).x + 24.0)
 			keep_clear.append(Rect2(murmur_head - Vector2(width / 2.0, 46), Vector2(width, 50)))
+	if labels and outside and (location in World.ExpeditionBook.MAPS or location==Inner.RELAY):
+		for rail: Array in World.layout(location).route_barriers:
+			if field_camera.grow(30).has_point((rail[0]+rail[1])*0.5):
+				draw_dashed_line(map_point(rail[0]),map_point(rail[1]),Color("ebc78d"),3.0,7.0,true)
 	if labels and outside:
 		if location in World.HABITAT:
 			var habitat: Vector2 = World.HABITAT[location].get_center()
@@ -763,7 +846,7 @@ func draw_exploration(labels: bool) -> void:
 				marker(clue.clue, clue.pos, clue.color, 35.0, keep_clear)
 		for id in World.LOCATIONS[location].gates:
 			var gate: Dictionary = World.GATES[id]
-			var point := World.approach(gate)
+			var point := World.gate_sign_position(location, id)
 			if id == nearby or game.player.distance_to(point) > 153.0:
 				continue
 			var label: String = "%s  %s" % [ARROWS[gate.dir], World.LOCATIONS[gate.target].name]
@@ -779,7 +862,10 @@ func draw_exploration(labels: bool) -> void:
 		var show_label: bool = labels and id != nearby and game.player.distance_to(spec.pos) <= 146.0
 		if id == World.WAYPOINT_SITE:
 			if show_label:
-				map_label(label, map_point(spec.pos) - Vector2(0, WAYPOINT_HEIGHT * field_zoom(field_camera) + 29.0), spec.color, keep_clear)
+				map_label(label, map_point(spec.pos) - Vector2(0, waypoint_visual_height(location) * field_zoom(field_camera) + 29.0), spec.color, keep_clear)
+		elif id == World.ECHO_SPRING_SITE and show_label:
+			var spring: Rect2 = World.layout(location).elements[id].bounds
+			map_label(label, map_point(Vector2(spec.pos.x, spring.position.y)) - Vector2(0, 28), spec.color, keep_clear)
 		elif id in staff_art and field_camera.grow(14).has_point(spec.pos):
 			if show_label and nearby not in staff_art and (id != speaker or murmur.is_empty()):
 				var head := map_point(spec.pos) - Vector2(0, FieldArt.PERSON_HEIGHT * scale)
@@ -810,9 +896,9 @@ func actor_scale(camera: Rect2, indoor: bool) -> float:
 	return field_zoom(camera) * (FieldArt.INDOOR_SCALE if indoor else 1.0)
 
 func focused_staff(nearby: String) -> String:
-	match game.state:
+	match game.shop_state():
 		game.State.EXPLORE: return nearby if nearby in staff_art else ""
-		game.State.SHOP: return game.shop_site
+		game.State.SHOP_SERVICES, game.State.SHOP: return game.shop_site
 		game.State.INN_SERVICE: return "inn"
 		game.State.FARM_TRADE: return "merchant"
 		game.State.DIALOGUE: return game.note_speaker
@@ -957,8 +1043,14 @@ func draw_party(hero: Vector2, gait: float, moving: bool, camera: Rect2, people:
 		var foot := project_point(actor.point, camera)
 		match actor.kind:
 			"hero":
+				var sailing: bool = game.location == "sea" and not indoor
+				if sailing:
+					var hull: Texture2D = preload("res://assets/generated/tideward/expedition21/support4.png")
+					var hull_size:=Vector2(44.0,44.0*hull.get_height()/hull.get_width())*scale
+					draw_texture_rect(hull,Rect2(foot-Vector2(hull_size.x*0.5,hull_size.y*0.65),hull_size),false)
+					foot.y-=6.0*scale
 				var supported: bool = on_coast and game.state == game.State.EXPLORE and coast_bridge.draw_foot_contact(hero, foot, scale, hero_frame, camera)
-				if not supported:
+				if not supported and not sailing:
 					contact(foot, 18.0, scale)
 				FieldArt.draw(self, field_hero_art, hero_frame, foot, scale, ambient)
 				if supported:
@@ -1021,41 +1113,33 @@ func draw_location_card(location: String, quest: Dictionary = {}) -> void:
 		write(quest.title, quest_pos, TITLE_SIZE, GOLD, true)
 		goal.draw(get_canvas_item(), goal_pos, MUTED)
 
-func draw_field_hud(location: String) -> void:
+func draw_field_hud(location: String, interactive := true) -> void:
 	var tracked := visible_field_objective()
 	draw_location_card(location, tracked)
 	draw_minimap(minimap_bounds(map_point(game.player)))
 	var bottom := scene_bounds.end.y - 19.0
 	var left := scene_bounds.position.x + 22.0
-	var right_edge := scene_bounds.end.x - 22.0
-	var follower_list := draw_follower_list(Vector2(left, bottom))
-	draw_field_controls(Vector2(right_edge, bottom))
+	var follower_list := draw_follower_list(Vector2(left, bottom), interactive)
+	draw_field_controls(interactive)
+	if not interactive:
+		return
 	if game.state == game.State.CROSSING:
 		buttons.clear()
 		return
 	draw_notice()
 	var nearby: String = game.interaction()
-	if not nearby.is_empty():
+	if not nearby.is_empty() and game.state != game.State.ENCOUNTER:
 		draw_interaction(nearby, follower_list)
 	game.village_fx.draw_notice(self, tracked)
 
-func draw_field_controls(bottom_right: Vector2) -> void:
-	const WIDTHS := [83.0, 111.0, 92.0, 88.0]
-	const LABELS := ["背包", "宠物背包", "图鉴", "暂停"]
-	const ACTIONS := ["bag", "carried", "team", "back"]
-	var keys := [game.pad.key("X", "I"), game.pad.key("Y", "P"), game.pad.key("LB", "Tab"), game.pad.key("B", "Esc")]
-	var frame := Rect2(bottom_right - Vector2(378, 38), Vector2(378, 38))
-	hud_plate(frame)
-	var x := frame.position.x + 2.0
-	for i in range(ACTIONS.size()):
-		var cell := Rect2(x, frame.position.y + 3, WIDTHS[i], 32)
-		if hovered(cell):
-			panel(cell.grow(-1), frame_ink.lerp(frame_trim, 0.24), frame_trim)
-		if i > 0:
-			draw_rect(Rect2(cell.position + Vector2(0, 6), Vector2(1, 20)), frame_trim.darkened(0.3))
-		button_text(cell, LABELS[i], keys[i], BRIGHT, true)
-		register(cell, ACTIONS[i], 0, false)
-		x += WIDTHS[i]
+func draw_field_controls(interactive: bool) -> void:
+	var dock: Rect2 = pet_panels.dock()
+	var pause := Rect2(dock.position.x - 97, dock.end.y - 38, 88, 38)
+	hud_button(pause, "暂停", "back", game.pad.key("B", "Esc"), false, interactive)
+	if interactive:
+		pet_panels.draw_icon()
+		if hovered(dock):
+			map_label("打开背包", dock.get_center() - Vector2(16, 53), frame_trim)
 
 func draw_follower_list(bottom_left: Vector2, interactive: bool = true) -> Rect2:
 	const SLOT_WIDTH := 175.0
@@ -1093,9 +1177,7 @@ func draw_follower_cell(rect: Rect2, member: Dictionary, leading: bool) -> void:
 	creature_portrait(member.id, Vector2(rect.position.x + 24, rect.end.y - 7), 0.52, Color.WHITE, member.get("awakened", false))
 	if leading:
 		draw_rect(Rect2(rect.position + Vector2(3, 6), Vector2(2, rect.size.y - 12)), frame_trim)
-	var name_width := bold.get_string_size(name, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x
-	var size := mini(14, maxi(10, floori(14 * 82.0 / maxf(name_width, 1.0))))
-	write(name, rect.position + Vector2(48, 2), size, BRIGHT, true)
+	write(name, rect.position + Vector2(48, 2), fitted_font_size(name, 82.0, 14, true), BRIGHT, true)
 	right(level, Vector2(rect.end.x - 8, rect.position.y + 4), 12, ART_MUTED)
 	write("体力 %d/%d" % [member.hp, Data.max_hp(member)], rect.position + Vector2(48, 22), 12, BRIGHT, true)
 	right(health_label(member), Vector2(rect.end.x - 8, rect.position.y + 23), 11, health_ink(member, true))
@@ -1116,6 +1198,9 @@ func visible_field_objective() -> Dictionary:
 		objective = "去试玩区入口找月之血姬验收。"
 	return {"title": "办公室提审", "goal": objective}
 
+func waypoint_visual_height(location: String) -> float:
+	return WAYPOINT_HEIGHT + (20.0 if location in game.active_waypoints else 8.0)
+
 func draw_interaction(id: String, follower_list: Rect2) -> void:
 	var near_plot: int = game.field_points().get(id, {}).get("farm_slot", -1)
 	if near_plot >= 0:
@@ -1124,7 +1209,7 @@ func draw_interaction(id: String, follower_list: Rect2) -> void:
 	var label := interaction_label(id)
 	var shortcut: String = game.pad.key("A", "E")
 	var width := bold.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x + key_width(shortcut) + 32.0
-	var target: Vector2 = World.approach(World.GATES[id]) if id in World.GATES else (
+	var target: Vector2 = World.gate_sign_position(game.location, id) if id in World.GATES else (
 		Monsters.ROSTER[id].pos if id in Monsters.ROSTER else game.field_points()[id].pos)
 	var spot := map_point(target)
 	var height := 88.0
@@ -1137,8 +1222,13 @@ func draw_interaction(id: String, follower_list: Rect2) -> void:
 		height = maxf(height, reach + 38.0)
 	elif id == World.WAYPOINT_SITE:
 		reach = WAYPOINT_HEIGHT * field_zoom(field_camera)
-		height = maxf(height, reach + 42.0)
+		height = maxf(height, waypoint_visual_height(game.location) * field_zoom(field_camera) + 42.0)
 		half_width = reach * WAYPOINT_ART.get_width() / (2.0 * WAYPOINT_ART.get_height())
+	elif id == World.ECHO_SPRING_SITE:
+		var spring: Rect2 = World.layout(game.location).elements[id].bounds
+		reach = (target.y - spring.position.y) * field_zoom(field_camera)
+		half_width = spring.size.x * field_zoom(field_camera) * 0.5
+		height = maxf(height, reach + 40.0)
 	if id == "to_village" and OfficeA03.applies(game.location, game.room_id):
 		height = maxf(height, FieldArt.PERSON_HEIGHT * actor_scale(field_camera, false) + 53.0)
 	var safely := scene_bounds.grow(-24.0)
@@ -1184,6 +1274,8 @@ func draw_farm_interaction(slot: int, follower_list: Rect2) -> void:
 		hud_button(switch_rect, "换种", "farm_cycle_seed", seed_key)
 
 func interaction_label(id: String) -> String:
+	if id == World.ECHO_SPRING_SITE:
+		return "回声泉水 · 已取水" if game.location in game.echo_springs_used else "查看回声泉水"
 	if id == World.WAYPOINT_SITE:
 		return "使用传送点" if game.location in game.active_waypoints else "激活传送点"
 	if id in Monsters.ROSTER:
@@ -1198,12 +1290,7 @@ func interaction_label(id: String) -> String:
 		if id == "yang" and game.qa_passed and not game.released:
 			return "提交评审"
 		return {"rhode": "询问工单", "jiahao": "领取补给", "ruoyu": "找月之血姬验收", "yang": "与杨梓亮交谈"}[id]
-	if id == "steward":
-		if game.chapter == World.Chapter.BRIEFING:
-			return "接外测委托"
-		if game.chapter == World.Chapter.RETURN:
-			return "交外测报告"
-		return "与菈雅交谈"
+	if id == "steward": return "与菈雅交谈"
 	if id == "nest":
 		return "进入鸡窝"
 	if id == "cache" and id == World.QUEST[game.chapter].site:
@@ -1240,6 +1327,8 @@ func draw_minimap(rect: Rect2) -> void:
 			minimap_dot(points[id].pos, bounds, viewport, Color("abccff") if game.portal_open(id) else Color("9e998c"))
 		elif id == World.WAYPOINT_SITE:
 			minimap_dot(points[id].pos, bounds, viewport, World.WAYPOINT_COLOR if location in game.active_waypoints else Color("829e93"))
+		elif id == World.ECHO_SPRING_SITE:
+			minimap_dot(points[id].pos, bounds, viewport, Color("8e9282") if location in game.echo_springs_used else points[id].color)
 	if outside:
 		for id in World.LOCATIONS[location].gates:
 			var gate: Dictionary = World.GATES[id]
@@ -1254,6 +1343,7 @@ func draw_minimap(rect: Rect2) -> void:
 	draw_minimap_footer(rect)
 
 func draw_minimap_footer(rect: Rect2) -> void:
+	map_panel.draw_hud_edge(rect)
 	var footer := Rect2(rect.position + Vector2(7, 96), Vector2(rect.size.x - 14, 25))
 	if OfficeA03.applies(game.location, game.room_id):
 		centered("办公室平面", Rect2(footer.position, Vector2(77, 25)), 14, BRIGHT, true)
@@ -1378,35 +1468,48 @@ func battle_note() -> void:
 	text_block(game.battle_detail, Vector2(left, rect.position.y + 41), space, 14, MUTED)
 
 func draw_battler(member: Dictionary, foot: Vector2, side: int, scale_factor: float) -> void:
+	if member.hp <= 0:
+		var age: float = game.clock - game.knockout_started if game.knockout_started >= 0.0 else INF
+		var pose: int = game.Knockout.pose_at(member.id, age, game.dialogue.reduced_motion)
+		game.Knockout.draw(self, member, pose, foot, side, scale_factor)
+		draw_battle_damage(foot, side)
+		return
 	if side == 0 and member.id == "naiwa" and game.sidestep in [game.Sidestep.ARMED, game.Sidestep.DODGING]:
 		draw_sidestep(foot, scale_factor, member.get("awakened", false))
 		return
 	var frame := int(game.clock * 3.0) % 2
 	var tint := Color.WHITE
+	var has_evolved_art: bool = member.get("awakened", false) and not Data.Evolution.uses_base_art(member.id)
 	if game.anim_side == side:
 		var duration: float = game.STRIKE if game.striking else game.WINDUP
 		var progress := clampf(1.0 - game.timer / duration, 0.0, 1.0)
 		var action: Dictionary = game.anim_action
 		var sway := sin(progress * PI)
-		if action.get("technique", false) and not (member.get("awakened", false) and game.anim_move == 1):
+		if action.get("technique", false) and not (has_evolved_art and game.anim_move == 1):
 			tint = Color.WHITE.lerp(MINT if action.kind == "heal" else GOLD, sway * 0.5)
 		else:
-			var row := 12 if action.has("evolution") else (8 if game.anim_move == 1 else 4)
+			var row := Data.Evolution.animation_row(member.id, game.anim_move, action)
 			frame = row + (2 if game.striking else 0) + mini(1, int(progress * 2))
-			var advance := (48.0 if game.anim_move == 0 else 13.0) if game.striking else -9.0
-			if member.id in MONSTER_SPRITES:
-				match action.get("kind", ""):
-					"guard": advance = 0.0
-					"element": advance *= 0.35
-			foot.x += sway * advance * (1 if side == 0 else -1)
-			if game.striking:
-				foot.y -= sway * 7.0
+			var direction := 1 if side == 0 else -1
+			if action.get("animation", "") == "shark_cannon":
+				if game.striking:
+					foot.x -= (1.0 - progress) * 9.0 * direction
+			else:
+				var advance := (48.0 if game.anim_move == 0 else 13.0) if game.striking else -9.0
+				if member.id in MONSTER_SPRITES:
+					match action.get("kind", ""):
+						"guard": advance = 0.0
+						"element": advance *= 0.35
+				foot.x += sway * advance * direction
+				if game.striking:
+					foot.y -= sway * 7.0
 	if game.hit_side == side:
 		foot.x += sin(game.timer * 44.0) * 6.0
 		tint = Color("ffc4ab")
-	if member.hp <= 0:
-		tint.a = 0.35
-	sprite(creature_atlas(member.id, member.get("awakened", false)), frame, foot, scale_factor, side == 0, tint)
+	sprite(creature_atlas(member.id, has_evolved_art), frame, foot, scale_factor, side == 0, tint)
+	draw_battle_damage(foot, side)
+
+func draw_battle_damage(foot: Vector2, side: int) -> void:
 	if game.hit_side == side and game.hit_damage > 0:
 		var damage_pos := foot + Vector2(-12, -145 - (1.0 - game.timer / game.STRIKE) * 24.0)
 		pixel("-%d" % game.hit_damage, damage_pos + Vector2(2, 3), 18, BG)
@@ -1429,8 +1532,11 @@ func battle_health(member: Dictionary, rect: Rect2, caption: String) -> void:
 	hud_plate(rect)
 	var status := caption + (" · 已觉醒" if member.get("awakened", false) else "")
 	write(status, rect.position + Vector2(10, 6), 13, ART_MUTED)
-	write(Data.member_name(member), rect.position + Vector2(10, 25), 17, BRIGHT, true)
-	right("%s  Lv.%d" % [spec.type, member.level], rect.position + Vector2(rect.size.x - 10, 29), 14, BRIGHT)
+	var name := Data.member_name(member)
+	var level := "%s  Lv.%d" % [spec.type, member.level]
+	var level_width := font.get_string_size(level, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x
+	write(name, rect.position + Vector2(10, 25), fitted_font_size(name, rect.size.x - 28 - level_width, 17, true), BRIGHT, true)
+	right(level, rect.position + Vector2(rect.size.x - 10, 29), 14, BRIGHT)
 	hp_bar(member, Rect2(rect.position + Vector2(10, 59), Vector2(rect.size.x - 20, 6)), true)
 	rarity_tag(member.id, Rect2(rect.position + Vector2(10, 70), Vector2(49, 21)))
 	write("%d星" % member.get("stars", 1), rect.position + Vector2(65, 71), 13, ART_MUTED)
@@ -1492,7 +1598,7 @@ func draw_commands(player: Dictionary, opponent: Dictionary) -> void:
 	var y := scene_bounds.end.y - 155.0
 	var hint := "回合 %d" % (game.turn + 1) if ready else "回合结算中"
 	if ready:
-		hint = "对手起手 · " + str(Data.skill(opponent.id, game.next_enemy_skill()).name)
+		hint = "对手起手 · " + str(game.battle_skill(opponent, game.next_enemy_skill(), false).name)
 	var boosts: int = game.boosts.get(Data.member_key(player), 0)
 	if boosts > 0:
 		hint = "攻势提升 · 剩 %d 次攻击" % boosts

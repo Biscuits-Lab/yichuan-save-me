@@ -5,6 +5,7 @@ const Save = preload("res://scripts/tideward_save.gd")
 const Inner = preload("res://scripts/tideward_inner.gd")
 const Rooms = preload("res://scripts/tideward_rooms.gd")
 const WaypointPanel = preload("res://scripts/tideward_waypoint_panel.gd")
+const WaypointFx = preload("res://scripts/tideward_waypoint_fx.gd")
 
 var game: Node
 var failures := 0
@@ -97,6 +98,58 @@ func load_run() -> Node:
 	root.add_child(instance)
 	return instance
 
+func check_field_waypoint(map_id: String, registered: bool) -> void:
+	var layout := World.layout(map_id)
+	var raw: Dictionary = layout.elements[World.WAYPOINT_SITE]
+	for item: Dictionary in game.view.scenery_in_view(layout, map_id, Vector2.ZERO, World.MAP_BOUNDS):
+		if item.site_id != World.WAYPOINT_SITE:
+			continue
+		check(item.texture == WaypointFx.ATLAS and item.source.size == WaypointFx.CELL, "Field renders the waypoint atlas in " + map_id)
+		check((item.source.position.y >= WaypointFx.ATLAS.get_height() / 2.0) == registered, "Field uses this map's registration in " + map_id)
+		check(item.point == raw.point and item.rect.end.y == raw.rect.end.y and item.footprint == raw.footprint, "Fire is anchored to the original foot and collision in " + map_id)
+		return
+	check(false, "Visible waypoint in " + map_id)
+
+func test_flame_frames() -> void:
+	var raw: Dictionary = World.layout("office").elements[World.WAYPOINT_SITE]
+	var atlas: Image = WaypointFx.ATLAS.get_image()
+	for registered: bool in [false, true]:
+		var start := raw.duplicate()
+		var moving := raw.duplicate()
+		var still := raw.duplicate()
+		WaypointFx.apply(start, registered, 0.0, false)
+		WaypointFx.apply(moving, registered, 0.6, false)
+		WaypointFx.apply(still, registered, 0.6, true)
+		var first := atlas.get_region(Rect2i(start.source))
+		var next := atlas.get_region(Rect2i(moving.source))
+		check(still.source == start.source and moving.source != start.source, "Reduced motion holds a representative frame")
+		check(first.get_region(Rect2i(8, 7, 58, 23)).get_data() != next.get_region(Rect2i(8, 7, 58, 23)).get_data(), "Flame tips move in both states")
+		var opening := Rect2i(31, 42, 12, 12)
+		check(first.get_region(opening).get_data() != next.get_region(opening).get_data(), "The portal core moves in both registration states")
+		if registered:
+			check(first.get_pixel(37, 48).a > 0.9, "The lit currents fill the aperture")
+		else:
+			var ember := first.get_pixel(37, 48)
+			check(ember.r > ember.g and ember.g > ember.b and ember.a > 0.25 and ember.a < 0.75, "A translucent orange wisp is visible at the dormant center")
+			check(first.get_pixel(48, 48).a < 0.05 and next.get_pixel(48, 48).a < 0.05, "The scenery remains visible beside the wisp")
+		var cap := first.get_pixel(23, 59)
+		check(cap.g > cap.r if registered else cap.r > cap.g and cap.g > cap.b, "The lamp cap follows registration")
+		var stone := Rect2i(17, 77, 40, 11)
+		check(first.get_region(stone).get_data() == next.get_region(stone).get_data(), "The plinth stays still")
+	# Compare the silhouettes above the plinth over both complete, independently timed loops.
+	var row_size := Vector2i(WaypointFx.CELL)
+	var upper := Vector2i(row_size.x, 63)
+	var warm_bounds := Rect2i()
+	var lit_bounds := Rect2i(Vector2i.ZERO, upper)
+	for index in WaypointFx.FRAMES:
+		@warning_ignore("integer_division")
+		var origin := Vector2i(index % WaypointFx.COLUMNS, index / WaypointFx.COLUMNS) * row_size
+		var warm := atlas.get_region(Rect2i(origin, upper)).get_used_rect()
+		warm_bounds = warm if index == 0 else warm_bounds.merge(warm)
+		origin.y += roundi(atlas.get_height() * 0.5)
+		lit_bounds = lit_bounds.intersection(atlas.get_region(Rect2i(origin, upper)).get_used_rect())
+	check(lit_bounds.encloses(warm_bounds) and warm_bounds.position.y > lit_bounds.position.y, "The widest and tallest dormant flames stay within the active fire at every phase")
+
 func check_arrival(map_id: String) -> void:
 	check(game.state == game.State.EXPLORE and game.location == map_id, "Arrived at " + map_id)
 	check(game.player == World.waypoint_arrival(map_id) and game.interaction() == World.WAYPOINT_SITE, "Can use the arrival device immediately at " + map_id)
@@ -126,12 +179,17 @@ func run() -> void:
 	check(game.view.waypoint_panel.residents("forest", 252, 15) == "%s · %s" % [hut.points.sekiro.name, hut.name], "Destination summary lists the resident and the hut")
 	check(game.view.waypoint_panel.residents(Inner.ARCHIVE, 252, 15) == "暂无常驻人物", "A map without residents has an empty roster message")
 	game.select_starter(0)
+	test_flame_frames()
+	for map_id: String in World.WAYPOINTS:
+		check_field_waypoint(map_id, false)
 	key(KEY_E)
 	check(game.active_waypoints.is_empty(), "Interaction from a distance leaves the device inactive")
 	game.player = World.waypoint_arrival("village")
 	await capture("device")
 	key(KEY_E)
 	check(game.state == game.State.WAYPOINT and game.waypoint_destinations().is_empty(), "The first activation has no travel destinations")
+	check_field_waypoint("village", true)
+	check_field_waypoint("office", false)
 	await capture("mirror-first-activation")
 	if graphics:
 		check(buttons_for("waypoint_picker").is_empty() and buttons_for("waypoint_travel").is_empty(), "The first activation has no destination buttons")
@@ -143,8 +201,9 @@ func run() -> void:
 	key(KEY_ESCAPE)
 	check(game.state == game.State.EXPLORE and game.player == World.waypoint_arrival("village"), "Cancel keeps the player at the device")
 
-	game.player = World.SITES.village.steward.pos + Vector2(0, 17)
-	key(KEY_E)
+	# M14 now opens this road. The expedition suite plays both introductory encounters.
+	game.chapter = World.Chapter.FOREST
+	game.expedition.reset(game.expedition.Progress.migrate(game.chapter))
 	var gate: Dictionary = World.GATES.to_forest
 	game.player = gate.edge - Vector2(2, 0)
 	game.walk(Vector2.RIGHT, 0.05)
@@ -186,6 +245,8 @@ func run() -> void:
 	await process_frame
 	game = load_run()
 	check(game.location == "forest" and game.active_waypoints == ["village", "forest"], "Reload restores destination and activations")
+	check_field_waypoint("forest", true)
+	check_field_waypoint("office", false)
 	var legacy := Save.read(save_path)
 	legacy.erase("active_waypoints")
 	legacy.player = World.WAYPOINTS.forest
@@ -213,6 +274,8 @@ func run() -> void:
 	game.inner_step = Inner.Step.COMPLETE
 	game.visited.assign(World.LOCATIONS.keys())
 	game.active_waypoints.assign(World.WAYPOINTS.keys())
+	for map_id: String in World.WAYPOINTS:
+		check_field_waypoint(map_id, true)
 	key(KEY_E)
 	var destinations: Array[String] = game.waypoint_destinations()
 	check(destinations.size() == World.WAYPOINTS.size() - Inner.MAPS.size() - 1, "Only other waypoints in the same world are offered")
@@ -233,12 +296,18 @@ func run() -> void:
 	if graphics:
 		var entries := buttons_for("waypoint_destination")
 		var screen: Rect2 = game.view.scene_bounds
-		check(entries.size() == destinations.size(), "The picker has a row for each destination")
+		check(entries.size() == mini(destinations.size(),game.view.waypoint_panel.ROWS_PER_PAGE), "The picker fits one page of destinations")
 		for i in range(entries.size()):
 			var row: Rect2 = entries[i].rect
 			check(entries[i].index == i and screen.encloses(row), "Destination %d is clickable on screen" % i)
 			for j in range(i):
 				check(not row.intersects(entries[j].rect), "Picker rows have separate hit areas")
+	if graphics and destinations.size()>game.view.waypoint_panel.ROWS_PER_PAGE:
+		click_action("waypoint_page",1)
+		await draw_frames()
+		check(buttons_for("waypoint_destination")[0].index==game.view.waypoint_panel.ROWS_PER_PAGE, "Next page exposes the later destinations")
+		click_action("waypoint_page",-1)
+		game.cycle_waypoint(2)
 	key(KEY_DOWN)
 	check(game.waypoint_selection == 3, "The list previews the destination highlighted with the down key")
 	key(KEY_ESCAPE)

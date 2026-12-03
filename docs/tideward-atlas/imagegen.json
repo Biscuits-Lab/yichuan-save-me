@@ -1,0 +1,413 @@
+{
+  "size": [
+    1536,
+    1024
+  ],
+  "maps": {
+    "world": {
+      "name": "世界行旅图",
+      "master_sha256": "a2c1fff624d4491e60c5f60ac606437ed99af66b94d2d81d5ca14d2204678455",
+      "prompt": "{\n  \"relativeStyle\": \"../../parchment-atlas-archive-study-20261202/版本档案馆-手绘地图-粗擦边版.png\",\n  \"tool\": \"Built-in ImageGen\",\n  \"layout\": \"../../parchment-atlas-v2-20261202/art/world.webp\",\n  \"prompt\": \"Create ONE professional finished game atlas location plate at exactly 3:2 landscape. Image A is the spatial reference, the only map/editor layout to reproduce. Image B is the visually approved rendering reference for drawing technique, palette restraint, detail density and the specific erased perimeter; it supplies no objects or location layout. This map can be overlaid with exact game markers. Match A's full-field crop, landmark footprint, north-up orientation, relative dimensions and x/y positions from the same elevated oblique view. Do not zoom, center-crop, shift or recompose. Preserve original walkable area, room doors and connecting roads exactly, including all actual roads that meet the frame and their direction. Clean but fine, naturally imperfect dark walnut pen, continuous ink line detail in roofs, masonry, wood, thin plants and paving, like B. Human-scale realistic observational field sketch proportions and space, on a light warm cream paper. Flat subdued intrinsic colours, uniform matte appearance. Absolutely no directional lighting, gradients, contact shadows, vignettes, glow or cast shadows. Character and pet sprites, lettering, preview watermarks, symbols, UI, compass, arrows and map pins are excluded. Preserve the location's detailed art across the whole map. Rub out the FOUR extreme corners with coarse layered real kneaded-eraser marks, about 12 percent of both adjoining edges and rolling about 7–9 percent into outer incidental foliage/art, in broad blunt irregular strokes broken with tiny pen remnants. Add a few shorter rough erasures intermittently along safe perimeter stretches. Actual open roads run to the edge and important furniture and architecture stay intact. Paper surface stays opaque and continues to the physical page edges, with the same light warm cream from each scuffed patch. Coarse pigment removal, not soft fade, clipped/torn sheet, white border or framed panel. Only the completed image itself.\\n\\nThis plate specifically: OVERVIEW GEOGRAPHY, not a set of panels. Source A is the existing world diagram. Trace its layout precisely, including the land / water boundary and the eight continuous road connections. Lower-right inset chain of three mirror points as given. Do not draw any text from the source: all names are added by the UI. Keep ample clear paper in the top-left title zone and in the lower margin. Replace the sparse old symbols with somewhat fuller, realistic small pen-drawn landmark vignettes and localized terrain hatching, still readable as an atlas of an entire region. Fixed landmark centers as fractions of the sheet: research office (0.13,0.56); autumn village (0.27,0.54); archive (0.325,0.76); fir forest (0.47,0.484); relay tower (0.631,0.60); desert red mesas (0.508,0.274); echo coast lighthouse (0.73,0.311); iron mine mouth (0.842,0.26); tidal iron printing press (0.907,0.455). Connections office—village—forest; village—archive; forest—relay; forest—desert—coast—mine—press. Preserve room between locations and existing open paper. On world map use fine land texture clusters, water ripple marks and edge erasure consistent with B, and keep branches legible. No labels, compass, grid or map controls. Artwork itself fills the full 3:2 landscape sheet.\"\n}\n"
+    },
+    "archive": {
+      "name": "版本档案馆",
+      "master_sha256": "387d469f7374b7abcbe3f3b3a0f7c07ab2b8353a5295833cf68a2766b9349974",
+      "prompt": "Use case: style-transfer. Create one clean full-bleed landscape 3:2 in-game cartographic base plate, intended at 1536 × 1024. Input A is the OLD map for the exact geometry, scale and framing only. Input B is the approved Sunken Bell Shoals survey leaf: copy its extremely delicate linework, quiet ochre-cream paper tone, flat values, amount of empty paper and restrained stains. Draw A anew as if the same field cartographer made B. Retain A's north, building footpoints, door apertures, junctions, shoreline and all existing path endpoints at the exact same normalized positions (the game superimposes markers). Fill the SAME frame, no zoom or global inset. Naturalistic measured small oblique symbols. Hair-fine sepia contours with broken ends; paper is the dominant visible material across terrain and floor. Water a thin dusty celadon-gray watercolor, other colors equally dilute. Trace paths with two sparse, intermittently broken lines. Reduce incidental paving, shingles, foliage and wood grain to a few local marks as in B. At all four corners use larger coarse irregular diagonal dry-rubber lift-outs through graphite and wash to bare colored paper, tapering unevenly into the outer 5–9% without losing exits. No cast shadows, illumination, perspective shading, relief lighting, dense stipple, saturated scenic color, dark outlines or all-over hatching. No type, captions, scale, border, lettering, coordinates, compass, icons, pins, portraits, UI or people. B is the medium only: its specific coast, shipwreck, bell or stones never migrate into this location.\nLocation specification: Formal stone archive NW with two blue pennants, timber shop NE, striped stalls west and east, central brass hoop and little freestanding arch right of centre. Preserve the open plaza and north passage exactly. Describe historic masonry by outline and three or four details, omit the carpet of cobblestone outlines.",
+      "layout_reference_sha256": "c49de9ac6dd0423a7978d58803340ee4fd394e2a825a494dfae73ed851ccada5",
+      "bounds": [
+        0.0,
+        0.0,
+        768.0,
+        512.0
+      ]
+    },
+    "archive_hall": {
+      "name": "档案阅览室",
+      "master_sha256": "5f1eea2c581c0c3dbd83ac1a4da231d6d5f514a83ba7aef22c0ed95ab2f0b23d",
+      "prompt": "Use case: style-transfer. Create one clean full-bleed landscape 3:2 in-game cartographic base plate, intended at 1536 × 1024. Input A is the OLD map for the exact geometry, scale and framing only. Input B is the approved Sunken Bell Shoals survey leaf: copy its extremely delicate linework, quiet ochre-cream paper tone, flat values, amount of empty paper and restrained stains. Draw A anew as if the same field cartographer made B. Retain A's north, building footpoints, door apertures, junctions, shoreline and all existing path endpoints at the exact same normalized positions (the game superimposes markers). Fill the SAME frame, no zoom or global inset. Naturalistic measured small oblique symbols. Hair-fine sepia contours with broken ends; paper is the dominant visible material across terrain and floor. Water a thin dusty celadon-gray watercolor, other colors equally dilute. Trace paths with two sparse, intermittently broken lines. Reduce incidental paving, shingles, foliage and wood grain to a few local marks as in B. At all four corners use larger coarse irregular diagonal dry-rubber lift-outs through graphite and wash to bare colored paper, tapering unevenly into the outer 5–9% without losing exits. No cast shadows, illumination, perspective shading, relief lighting, dense stipple, saturated scenic color, dark outlines or all-over hatching. No type, captions, scale, border, lettering, coordinates, compass, icons, pins, portraits, UI or people. B is the medium only: its specific coast, shipwreck, bell or stones never migrate into this location.\nLocation specification: Limestone reading hall with doorway around x=.61 on lower wall, shelves left and right in upper wall, window, central manuscript desk and smaller flank reading desks. Keep exact wall perimeter, entrances, apertures and aisle positions. Bare paper for most of the flagged floor.",
+      "layout_reference_sha256": "03069d2c0c2508f34dd300788202a6d4b34c71490accd9f65505a05c860baede",
+      "bounds": [
+        -320.0,
+        -121.333343505859,
+        1120.0,
+        746.666687011719
+      ]
+    },
+    "chart_store": {
+      "name": "图版库",
+      "master_sha256": "513ceecd2785fb53da0e1c148d59650f160fcaa3dde588489cd188a07a9c02ed",
+      "prompt": "Use case: style-transfer. Create one clean full-bleed landscape 3:2 in-game cartographic base plate, intended at 1536 × 1024. Input A is the OLD map for the exact geometry, scale and framing only. Input B is the approved Sunken Bell Shoals survey leaf: copy its extremely delicate linework, quiet ochre-cream paper tone, flat values, amount of empty paper and restrained stains. Draw A anew as if the same field cartographer made B. Retain A's north, building footpoints, door apertures, junctions, shoreline and all existing path endpoints at the exact same normalized positions (the game superimposes markers). Fill the SAME frame, no zoom or global inset. Naturalistic measured small oblique symbols. Hair-fine sepia contours with broken ends; paper is the dominant visible material across terrain and floor. Water a thin dusty celadon-gray watercolor, other colors equally dilute. Trace paths with two sparse, intermittently broken lines. Reduce incidental paving, shingles, foliage and wood grain to a few local marks as in B. At all four corners use larger coarse irregular diagonal dry-rubber lift-outs through graphite and wash to bare colored paper, tapering unevenly into the outer 5–9% without losing exits. No cast shadows, illumination, perspective shading, relief lighting, dense stipple, saturated scenic color, dark outlines or all-over hatching. No type, captions, scale, border, lettering, coordinates, compass, icons, pins, portraits, UI or people. B is the medium only: its specific coast, shipwreck, bell or stones never migrate into this location.\nLocation specification: Rectangular chart archive, one southern open threshold at x=.41. North wall of scroll cabinets, map desk on the left, low racks and a few crates on right. Preserve the original north wall and open central floor. A few broken stone joints, singular rolled-paper symbols, very faint olive exterior foliage. No writing on charts.",
+      "layout_reference_sha256": "3d78581adb5ba199fa4d88ba879be62dc23488054855c71616f5c107064469b5",
+      "bounds": [
+        -44.0,
+        -86.6666564941406,
+        1040.0,
+        693.333312988281
+      ]
+    },
+    "coast": {
+      "name": "回声海湾",
+      "master_sha256": "37253b8c856314ff3f6a4db0ae93cbc8b9d574b6092fcaf4387e8033c0b35c3d",
+      "prompt": "Use case: style-transfer. Create one clean full-bleed landscape 3:2 in-game cartographic base plate, intended at 1536 × 1024. Input A is the OLD map for the exact geometry, scale and framing only. Input B is the approved Sunken Bell Shoals survey leaf: copy its extremely delicate linework, quiet ochre-cream paper tone, flat values, amount of empty paper and restrained stains. Draw A anew as if the same field cartographer made B. Retain A's north, building footpoints, door apertures, junctions, shoreline and all existing path endpoints at the exact same normalized positions (the game superimposes markers). Fill the SAME frame, no zoom or global inset. Naturalistic measured small oblique symbols. Hair-fine sepia contours with broken ends; paper is the dominant visible material across terrain and floor. Water a thin dusty celadon-gray watercolor, other colors equally dilute. Trace paths with two sparse, intermittently broken lines. Reduce incidental paving, shingles, foliage and wood grain to a few local marks as in B. At all four corners use larger coarse irregular diagonal dry-rubber lift-outs through graphite and wash to bare colored paper, tapering unevenly into the outer 5–9% without losing exits. No cast shadows, illumination, perspective shading, relief lighting, dense stipple, saturated scenic color, dark outlines or all-over hatching. No type, captions, scale, border, lettering, coordinates, compass, icons, pins, portraits, UI or people. B is the medium only: its specific coast, shipwreck, bell or stones never migrate into this location.\nLocation specification: A tidal bay with the two existing sandy spits. The ONLY long wooden footbridge connects from x=.25 to .73, deck at y=.53, straight west–east through-route. Lighthouse at x=.89, its foot y=.27; small pool east of bridge, sparse palms on each spit, two small rowboats at the old positions. Water must be the extraordinarily light matte gray-green of reference B. Large uninterrupted areas of flat wash; do not draw decorative waves. Keep the lighthouse and bridge immediately distinguishable in fine sepia ink.",
+      "layout_reference_sha256": "374f87b5e996edb81e303ec49e92568b96ea69c3e960bb8eb2669c11753c0b50",
+      "bounds": [
+        0.0,
+        0.0,
+        768.0,
+        512.0
+      ]
+    },
+    "coop": {
+      "name": "鸡窝",
+      "master_sha256": "bdc39f937ada7ec4d31146245d0eb603fe598a477d4b402437e3cb402bd0cca1",
+      "prompt": "Use case: style-transfer. Create one clean full-bleed landscape 3:2 in-game cartographic base plate, intended at 1536 × 1024. Input A is the OLD map for the exact geometry, scale and framing only. Input B is the approved Sunken Bell Shoals survey leaf: copy its extremely delicate linework, quiet ochre-cream paper tone, flat values, amount of empty paper and restrained stains. Draw A anew as if the same field cartographer made B. Retain A's north, building footpoints, door apertures, junctions, shoreline and all existing path endpoints at the exact same normalized positions (the game superimposes markers). Fill the SAME frame, no zoom or global inset. Naturalistic measured small oblique symbols. Hair-fine sepia contours with broken ends; paper is the dominant visible material across terrain and floor. Water a thin dusty celadon-gray watercolor, other colors equally dilute. Trace paths with two sparse, intermittently broken lines. Reduce incidental paving, shingles, foliage and wood grain to a few local marks as in B. At all four corners use larger coarse irregular diagonal dry-rubber lift-outs through graphite and wash to bare colored paper, tapering unevenly into the outer 5–9% without losing exits. No cast shadows, illumination, perspective shading, relief lighting, dense stipple, saturated scenic color, dark outlines or all-over hatching. No type, captions, scale, border, lettering, coordinates, compass, icons, pins, portraits, UI or people. B is the medium only: its specific coast, shipwreck, bell or stones never migrate into this location.\nLocation specification: Cutaway rustic henhouse. Keep its three back windows, the long middle platform with FIVE empty straw nest bowls evenly spaced across it, workbench lower left, collection basket lower right, sole exit bottom centre. Very few broken lines suggesting planks or straw. Keep the five-bowl pattern and silhouette legible while leaving bedding and floor nearly clear. No living chickens or people.",
+      "layout_reference_sha256": "d94034212771cd7c19e80f20bdfd292514edd76c95bd079a654932c15dce48ff",
+      "bounds": [
+        0.0,
+        -66.6667022705078,
+        1280.0,
+        853.333374023438
+      ]
+    },
+    "desert": {
+      "name": "赤页沙海",
+      "master_sha256": "8fc297f904016ace9dd1826b8c3adb6f9ac58f2b897a76df7a294f5891ef80b2",
+      "prompt": "Use case: style-transfer. Create one clean full-bleed landscape 3:2 in-game cartographic base plate, intended at 1536 × 1024. Input A is the OLD map for the exact geometry, scale and framing only. Input B is the approved Sunken Bell Shoals survey leaf: copy its extremely delicate linework, quiet ochre-cream paper tone, flat values, amount of empty paper and restrained stains. Draw A anew as if the same field cartographer made B. Retain A's north, building footpoints, door apertures, junctions, shoreline and all existing path endpoints at the exact same normalized positions (the game superimposes markers). Fill the SAME frame, no zoom or global inset. Naturalistic measured small oblique symbols. Hair-fine sepia contours with broken ends; paper is the dominant visible material across terrain and floor. Water a thin dusty celadon-gray watercolor, other colors equally dilute. Trace paths with two sparse, intermittently broken lines. Reduce incidental paving, shingles, foliage and wood grain to a few local marks as in B. At all four corners use larger coarse irregular diagonal dry-rubber lift-outs through graphite and wash to bare colored paper, tapering unevenly into the outer 5–9% without losing exits. No cast shadows, illumination, perspective shading, relief lighting, dense stipple, saturated scenic color, dark outlines or all-over hatching. No type, captions, scale, border, lettering, coordinates, compass, icons, pins, portraits, UI or people. B is the medium only: its specific coast, shipwreck, bell or stones never migrate into this location.\nLocation specification: Survey of red-sandstone plateaux, the branching sandy passage west-to-east winding around the central terrace, SW oasis, NE pump and tent, central physical ring. Trace original land/water edges and passage mouths. Terraces are faint rim contours and very few hachures. Restrict hematite and sage to extremely dilute hints.",
+      "layout_reference_sha256": "b84f26a533206e48c6b4b14b633f56f9f89c22159614eba8fcb3496757108fc3",
+      "bounds": [
+        0.0,
+        0.0,
+        768.0,
+        512.0
+      ]
+    },
+    "desert_tent": {
+      "name": "沙海值守帐篷",
+      "master_sha256": "187a06d4478065aab2cc1dfa46ead91ecc10e73c3938862ed1a13ae88efb9050",
+      "prompt": "Use case: style-transfer. Create one clean full-bleed landscape 3:2 in-game cartographic base plate, intended at 1536 × 1024. Input A is the OLD map for the exact geometry, scale and framing only. Input B is the approved Sunken Bell Shoals survey leaf: copy its extremely delicate linework, quiet ochre-cream paper tone, flat values, amount of empty paper and restrained stains. Draw A anew as if the same field cartographer made B. Retain A's north, building footpoints, door apertures, junctions, shoreline and all existing path endpoints at the exact same normalized positions (the game superimposes markers). Fill the SAME frame, no zoom or global inset. Naturalistic measured small oblique symbols. Hair-fine sepia contours with broken ends; paper is the dominant visible material across terrain and floor. Water a thin dusty celadon-gray watercolor, other colors equally dilute. Trace paths with two sparse, intermittently broken lines. Reduce incidental paving, shingles, foliage and wood grain to a few local marks as in B. At all four corners use larger coarse irregular diagonal dry-rubber lift-outs through graphite and wash to bare colored paper, tapering unevenly into the outer 5–9% without losing exits. No cast shadows, illumination, perspective shading, relief lighting, dense stipple, saturated scenic color, dark outlines or all-over hatching. No type, captions, scale, border, lettering, coordinates, compass, icons, pins, portraits, UI or people. B is the medium only: its specific coast, shipwreck, bell or stones never migrate into this location.\nLocation specification: Cutaway low canvas watch tent in LOWER HALF, front south opening centered. Match chamfered footprint, north desks, stacked provisions. Keep pump on the left and the northern plateau, ruin arch and distant tent in their exact locations. Very pale mineral ochre here, canvas has only seam and edge lines; broad blank sandy areas.",
+      "layout_reference_sha256": "4ba64592a2af5e344e9c68ecbafd6f2c8c5151ffd0ede5817ad97d5dd5802b8d",
+      "bounds": [
+        -6.0,
+        14.0,
+        780.0,
+        520.0
+      ]
+    },
+    "forest": {
+      "name": "雾杉林",
+      "master_sha256": "8989c15ef016ef8ffb4122e9a38aa17cd26fd65f3735095e69e50094c9560c34",
+      "prompt": "Use case: style-transfer. Create one clean full-bleed landscape 3:2 in-game cartographic base plate, intended at 1536 × 1024. Input A is the OLD map for the exact geometry, scale and framing only. Input B is the approved Sunken Bell Shoals survey leaf: copy its extremely delicate linework, quiet ochre-cream paper tone, flat values, amount of empty paper and restrained stains. Draw A anew as if the same field cartographer made B. Retain A's north, building footpoints, door apertures, junctions, shoreline and all existing path endpoints at the exact same normalized positions (the game superimposes markers). Fill the SAME frame, no zoom or global inset. Naturalistic measured small oblique symbols. Hair-fine sepia contours with broken ends; paper is the dominant visible material across terrain and floor. Water a thin dusty celadon-gray watercolor, other colors equally dilute. Trace paths with two sparse, intermittently broken lines. Reduce incidental paving, shingles, foliage and wood grain to a few local marks as in B. At all four corners use larger coarse irregular diagonal dry-rubber lift-outs through graphite and wash to bare colored paper, tapering unevenly into the outer 5–9% without losing exits. No cast shadows, illumination, perspective shading, relief lighting, dense stipple, saturated scenic color, dark outlines or all-over hatching. No type, captions, scale, border, lettering, coordinates, compass, icons, pins, portraits, UI or people. B is the medium only: its specific coast, shipwreck, bell or stones never migrate into this location.\nLocation specification: Spruce forest intersected by the west-east path and north spur at the stone arch; patrol hut NE. Keep the N–S footbridge at x=.63 crossing the lower stream and the ring standing west of the junction. Render woodland in a few readable individual tree silhouettes and grouped forest edges, leave spaces of bare paper in the groves.",
+      "layout_reference_sha256": "1ee103894dbc62cf79e48558c380dd6cefa7589389171727412a0bec38531a32",
+      "bounds": [
+        0.0,
+        0.0,
+        768.0,
+        512.0
+      ]
+    },
+    "forest_hut": {
+      "name": "巡林工棚",
+      "master_sha256": "a6530d23e26e192827c731b64c237e241ca0aa0e06bd58881c8e15b8e9fc792e",
+      "prompt": "Use case: style-transfer. Create one clean full-bleed landscape 3:2 in-game cartographic base plate, intended at 1536 × 1024. Input A is the OLD map for the exact geometry, scale and framing only. Input B is the approved Sunken Bell Shoals survey leaf: copy its extremely delicate linework, quiet ochre-cream paper tone, flat values, amount of empty paper and restrained stains. Draw A anew as if the same field cartographer made B. Retain A's north, building footpoints, door apertures, junctions, shoreline and all existing path endpoints at the exact same normalized positions (the game superimposes markers). Fill the SAME frame, no zoom or global inset. Naturalistic measured small oblique symbols. Hair-fine sepia contours with broken ends; paper is the dominant visible material across terrain and floor. Water a thin dusty celadon-gray watercolor, other colors equally dilute. Trace paths with two sparse, intermittently broken lines. Reduce incidental paving, shingles, foliage and wood grain to a few local marks as in B. At all four corners use larger coarse irregular diagonal dry-rubber lift-outs through graphite and wash to bare colored paper, tapering unevenly into the outer 5–9% without losing exits. No cast shadows, illumination, perspective shading, relief lighting, dense stipple, saturated scenic color, dark outlines or all-over hatching. No type, captions, scale, border, lettering, coordinates, compass, icons, pins, portraits, UI or people. B is the medium only: its specific coast, shipwreck, bell or stones never migrate into this location.\nLocation specification: Cutaway single patrol hut, window in north wall, logbook table upper-left, tool shelf upper-right, low bench on right and door centred on south edge. A few tree trunks and log-stack silhouettes outside. Faint wood-grain only in tiny accents; centre of floor is open parchment.",
+      "layout_reference_sha256": "828f230d113d70affb26749b9e17d263cc0c8b69649cab3fa96449c888e787bc",
+      "bounds": [
+        -27.0,
+        0.0,
+        822.0,
+        548.0
+      ]
+    },
+    "general_store": {
+      "name": "归档杂货铺",
+      "master_sha256": "34e60280fbcd57afd73e2a859d833a105fa873f1c669570f21ff6b7eb36a7b73",
+      "prompt": "Use case: style-transfer. Create one clean full-bleed landscape 3:2 in-game cartographic base plate, intended at 1536 × 1024. Input A is the OLD map for the exact geometry, scale and framing only. Input B is the approved Sunken Bell Shoals survey leaf: copy its extremely delicate linework, quiet ochre-cream paper tone, flat values, amount of empty paper and restrained stains. Draw A anew as if the same field cartographer made B. Retain A's north, building footpoints, door apertures, junctions, shoreline and all existing path endpoints at the exact same normalized positions (the game superimposes markers). Fill the SAME frame, no zoom or global inset. Naturalistic measured small oblique symbols. Hair-fine sepia contours with broken ends; paper is the dominant visible material across terrain and floor. Water a thin dusty celadon-gray watercolor, other colors equally dilute. Trace paths with two sparse, intermittently broken lines. Reduce incidental paving, shingles, foliage and wood grain to a few local marks as in B. At all four corners use larger coarse irregular diagonal dry-rubber lift-outs through graphite and wash to bare colored paper, tapering unevenly into the outer 5–9% without losing exits. No cast shadows, illumination, perspective shading, relief lighting, dense stipple, saturated scenic color, dark outlines or all-over hatching. No type, captions, scale, border, lettering, coordinates, compass, icons, pins, portraits, UI or people. B is the medium only: its specific coast, shipwreck, bell or stones never migrate into this location.\nLocation specification: Roof-off timber general store with its single south door centred, long counter left of centre, two sets of north-wall shelves and separate produce stand SE. Preserve outline, door footprint and walking aisles. Hint at well and awning outside as small faint peripheral details. Draw just selected plank seams.",
+      "layout_reference_sha256": "1b9825f8633bccbcd764a43d31272a47ab62de4f77b80aa829f73413c16f5a18",
+      "bounds": [
+        -48.0,
+        -28.0,
+        864.0,
+        576.0
+      ]
+    },
+    "inn_room": {
+      "name": "归档旅店",
+      "master_sha256": "33849a2627f9f7168a123380047325d5b1a9520fd21d8a17de72530daebbb9e3",
+      "prompt": "Use case: style-transfer. Create one clean full-bleed landscape 3:2 in-game cartographic base plate, intended at 1536 × 1024. Input A is the OLD map for the exact geometry, scale and framing only. Input B is the approved Sunken Bell Shoals survey leaf: copy its extremely delicate linework, quiet ochre-cream paper tone, flat values, amount of empty paper and restrained stains. Draw A anew as if the same field cartographer made B. Retain A's north, building footpoints, door apertures, junctions, shoreline and all existing path endpoints at the exact same normalized positions (the game superimposes markers). Fill the SAME frame, no zoom or global inset. Naturalistic measured small oblique symbols. Hair-fine sepia contours with broken ends; paper is the dominant visible material across terrain and floor. Water a thin dusty celadon-gray watercolor, other colors equally dilute. Trace paths with two sparse, intermittently broken lines. Reduce incidental paving, shingles, foliage and wood grain to a few local marks as in B. At all four corners use larger coarse irregular diagonal dry-rubber lift-outs through graphite and wash to bare colored paper, tapering unevenly into the outer 5–9% without losing exits. No cast shadows, illumination, perspective shading, relief lighting, dense stipple, saturated scenic color, dark outlines or all-over hatching. No type, captions, scale, border, lettering, coordinates, compass, icons, pins, portraits, UI or people. B is the medium only: its specific coast, shipwreck, bell or stones never migrate into this location.\nLocation specification: Roof-off inn, one broad timber room, door roughly x=.38 on south wall. Four beds in two pairs on north side, table and cabinet west, screen east. Trace all wall/door corners and bed footprints, keep open central circulation. Bedding is a mere hint of faded pigment, with no individual fabric, floorboard or leaf texture.",
+      "layout_reference_sha256": "392f96c786f30f0a88419b7cd21c3c5cf597c39f22160725e371a4e37240a330",
+      "bounds": [
+        -64.0,
+        -124.0,
+        1152.0,
+        768.0
+      ]
+    },
+    "inner_archive": {
+      "name": "倒页档案馆",
+      "master_sha256": "73a21f2be270f0fc28d55040fc416c31f471587c3c2ed288d1aab0ed5d114700",
+      "prompt": "Use case: style-transfer. Create one clean full-bleed landscape 3:2 in-game cartographic base plate, intended at 1536 × 1024. Input A is the OLD map for the exact geometry, scale and framing only. Input B is the approved Sunken Bell Shoals survey leaf: copy its extremely delicate linework, quiet ochre-cream paper tone, flat values, amount of empty paper and restrained stains. Draw A anew as if the same field cartographer made B. Retain A's north, building footpoints, door apertures, junctions, shoreline and all existing path endpoints at the exact same normalized positions (the game superimposes markers). Fill the SAME frame, no zoom or global inset. Naturalistic measured small oblique symbols. Hair-fine sepia contours with broken ends; paper is the dominant visible material across terrain and floor. Water a thin dusty celadon-gray watercolor, other colors equally dilute. Trace paths with two sparse, intermittently broken lines. Reduce incidental paving, shingles, foliage and wood grain to a few local marks as in B. At all four corners use larger coarse irregular diagonal dry-rubber lift-outs through graphite and wash to bare colored paper, tapering unevenly into the outer 5–9% without losing exits. No cast shadows, illumination, perspective shading, relief lighting, dense stipple, saturated scenic color, dark outlines or all-over hatching. No type, captions, scale, border, lettering, coordinates, compass, icons, pins, portraits, UI or people. B is the medium only: its specific coast, shipwreck, bell or stones never migrate into this location.\nLocation specification: Otherworld archive court: stone archive at upper left, supply cabinet at left, open-book desk centre-left, central ring, large pointed mirror in lower right (.70,.71), single path to east at mid-height. Give mirror only a trace of pale dusty violet. Mark only a few silhouettes of autumn trees around the cleared court. No uniform grid of paving.",
+      "layout_reference_sha256": "3dbda1757153ad776e087ffa9b5dac2c5b627c09d3af7cd614db818e581fbaa8",
+      "bounds": [
+        0.0,
+        0.0,
+        768.0,
+        512.0
+      ]
+    },
+    "inner_press": {
+      "name": "逆潮制版所",
+      "master_sha256": "898496f9af2ce185eab3a1d835023ac8d5ff7a6d406cba459488754b88ee20b6",
+      "prompt": "Use case: style-transfer. One full-bleed 3:2 companion handheld MAP PLATE, traditional realistic ink and restrained dry watercolor field survey on uniform pale oatmeal parchment. Image 1 is the NEW in-game surveyed terrain of 逆潮制版所. Precisely register to the full supplied reference frame, compass direction, all ground route curves, principal shores, structural thresholds and location of each freestanding landmark. Preserve the full coverage, including approaches and vertical margins. Depict low structures as clear small perspective ink symbols, trails as two fine broken earth lines, water outlined with flat muted teal wash, stone and grass as a few fine locally spaced marks. Only enough detail for routes and landmark silhouettes to be legible; generous quiet paper, realistic measured hand drawing. NO simulated illumination, gradients, cast shadows, hatching all surfaces, scenic rendering, typography, labels, pins, markers, people, compass, borders. Rub large coarse irregular eraser streaks through the ink and color around all corners and outermost margins, with dry tooth and patches of bare parchment; do not tear the paper or crop any entrance. Absolutely no brand, legend, title or decorative framing.",
+      "layout_reference_sha256": "aa64ce445f9ab27243f6479f537760bef023087d0ee369e5267e1adddffdf219",
+      "bounds": [
+        -176.0,
+        0.0,
+        944.0,
+        512.0
+      ]
+    },
+    "inner_relay": {
+      "name": "断讯巡线站",
+      "master_sha256": "0922996369bb6ce01046066aa01f4e47ce16e930862c9642eb657a7b072e1cab",
+      "prompt": "Use case: style-transfer. One full-bleed 3:2 companion handheld MAP PLATE, traditional realistic ink and restrained dry watercolor field survey on uniform pale oatmeal parchment. Image 1 is the NEW in-game surveyed terrain of 断讯巡线站. Precisely register to the full supplied reference frame, compass direction, all ground route curves, principal shores, structural thresholds and location of each freestanding landmark. Preserve the full coverage, including approaches and vertical margins. Depict low structures as clear small perspective ink symbols, trails as two fine broken earth lines, water outlined with flat muted teal wash, stone and grass as a few fine locally spaced marks. Only enough detail for routes and landmark silhouettes to be legible; generous quiet paper, realistic measured hand drawing. NO simulated illumination, gradients, cast shadows, hatching all surfaces, scenic rendering, typography, labels, pins, markers, people, compass, borders. Rub large coarse irregular eraser streaks through the ink and color around all corners and outermost margins, with dry tooth and patches of bare parchment; do not tear the paper or crop any entrance. Absolutely no brand, legend, title or decorative framing.",
+      "layout_reference_sha256": "3fc7bd34284885c70d1a1285a8902b0a2ac481fbad3e08c456116f7ebd822c1d",
+      "bounds": [
+        -176.0,
+        0.0,
+        1120.0,
+        512.0
+      ]
+    },
+    "lighthouse_room": {
+      "name": "回声航标塔",
+      "master_sha256": "888b39e569783ea785898c28b0ea37f192ec336d99a8d9d477ed94d47802a70a",
+      "prompt": "Use case: style-transfer. Create one clean full-bleed landscape 3:2 in-game cartographic base plate, intended at 1536 × 1024. Input A is the OLD map for the exact geometry, scale and framing only. Input B is the approved Sunken Bell Shoals survey leaf: copy its extremely delicate linework, quiet ochre-cream paper tone, flat values, amount of empty paper and restrained stains. Draw A anew as if the same field cartographer made B. Retain A's north, building footpoints, door apertures, junctions, shoreline and all existing path endpoints at the exact same normalized positions (the game superimposes markers). Fill the SAME frame, no zoom or global inset. Naturalistic measured small oblique symbols. Hair-fine sepia contours with broken ends; paper is the dominant visible material across terrain and floor. Water a thin dusty celadon-gray watercolor, other colors equally dilute. Trace paths with two sparse, intermittently broken lines. Reduce incidental paving, shingles, foliage and wood grain to a few local marks as in B. At all four corners use larger coarse irregular diagonal dry-rubber lift-outs through graphite and wash to bare colored paper, tapering unevenly into the outer 5–9% without losing exits. No cast shadows, illumination, perspective shading, relief lighting, dense stipple, saturated scenic color, dark outlines or all-over hatching. No type, captions, scale, border, lettering, coordinates, compass, icons, pins, portraits, UI or people. B is the medium only: its specific coast, shipwreck, bell or stones never migrate into this location.\nLocation specification: Broad octagonal cutaway stone signal room: chamfered corners, two north windows, centred south steps and open threshold; west watch desk, single circular signal lens NE, small right-hand bench. Only a VERY pale grey-green band of sea around the outer wall. Trace architecture accurately. Limestone floor mostly paper.",
+      "layout_reference_sha256": "b5331ee249917c9d7a0ac94977212bfff9db7b446bf51971a6103afdf79aa6aa",
+      "bounds": [
+        -49.0,
+        -12.0,
+        858.0,
+        572.0
+      ]
+    },
+    "mine": {
+      "name": "鸣铁矿洞",
+      "master_sha256": "f85fefabd6606dd8ffdedc64eb451b020714b0e0d45a54edb38e6029d5991a25",
+      "prompt": "Use case: style-transfer. Create one clean full-bleed landscape 3:2 in-game cartographic base plate, intended at 1536 × 1024. Input A is the OLD map for the exact geometry, scale and framing only. Input B is the approved Sunken Bell Shoals survey leaf: copy its extremely delicate linework, quiet ochre-cream paper tone, flat values, amount of empty paper and restrained stains. Draw A anew as if the same field cartographer made B. Retain A's north, building footpoints, door apertures, junctions, shoreline and all existing path endpoints at the exact same normalized positions (the game superimposes markers). Fill the SAME frame, no zoom or global inset. Naturalistic measured small oblique symbols. Hair-fine sepia contours with broken ends; paper is the dominant visible material across terrain and floor. Water a thin dusty celadon-gray watercolor, other colors equally dilute. Trace paths with two sparse, intermittently broken lines. Reduce incidental paving, shingles, foliage and wood grain to a few local marks as in B. At all four corners use larger coarse irregular diagonal dry-rubber lift-outs through graphite and wash to bare colored paper, tapering unevenly into the outer 5–9% without losing exits. No cast shadows, illumination, perspective shading, relief lighting, dense stipple, saturated scenic color, dark outlines or all-over hatching. No type, captions, scale, border, lettering, coordinates, compass, icons, pins, portraits, UI or people. B is the medium only: its specific coast, shipwreck, bell or stones never migrate into this location.\nLocation specification: A mine gallery with angled banks, a west duty-room at (.12,.49), winsch/machinery upper-right at (.76,.37), central timber supports and lower entrance. Mark occasional rock fractures and one ore symbol instead of filled cliffs. Keep spring site (.64,.43) free for the separate game overlay. Show timber portals as architectural symbols, readable open passages.",
+      "layout_reference_sha256": "c1fa07dc32121b952a2395dcc0828a8b3ade2af8ca330ee02adbf04eb160714a",
+      "bounds": [
+        0.0,
+        0.0,
+        768.0,
+        512.0
+      ]
+    },
+    "mine_watch": {
+      "name": "矿井值班室",
+      "master_sha256": "f6e91ec730e152365184f5892b6aafe088d45d25b24b113ee8a45b3a53011fe7",
+      "prompt": "Use case: style-transfer. Create one clean full-bleed landscape 3:2 in-game cartographic base plate, intended at 1536 × 1024. Input A is the OLD map for the exact geometry, scale and framing only. Input B is the approved Sunken Bell Shoals survey leaf: copy its extremely delicate linework, quiet ochre-cream paper tone, flat values, amount of empty paper and restrained stains. Draw A anew as if the same field cartographer made B. Retain A's north, building footpoints, door apertures, junctions, shoreline and all existing path endpoints at the exact same normalized positions (the game superimposes markers). Fill the SAME frame, no zoom or global inset. Naturalistic measured small oblique symbols. Hair-fine sepia contours with broken ends; paper is the dominant visible material across terrain and floor. Water a thin dusty celadon-gray watercolor, other colors equally dilute. Trace paths with two sparse, intermittently broken lines. Reduce incidental paving, shingles, foliage and wood grain to a few local marks as in B. At all four corners use larger coarse irregular diagonal dry-rubber lift-outs through graphite and wash to bare colored paper, tapering unevenly into the outer 5–9% without losing exits. No cast shadows, illumination, perspective shading, relief lighting, dense stipple, saturated scenic color, dark outlines or all-over hatching. No type, captions, scale, border, lettering, coordinates, compass, icons, pins, portraits, UI or people. B is the medium only: its specific coast, shipwreck, bell or stones never migrate into this location.\nLocation specification: Cutaway mine duty room framed by heavy timber beams. Exit bottom centre, trace mine rails left and foreground, log desk NW, supply cabinet NE, workbench SE and small cart SW. Beams outlined as paired fine lines, only sparse rock plane marks behind. Keep bulk of floor clear pale paper.",
+      "layout_reference_sha256": "c9c9480769089edd2d7ed6f28ce4b99e1e015df4b84ff33a4e482ea3848d8250",
+      "bounds": [
+        -39.0,
+        -12.0,
+        846.0,
+        564.0
+      ]
+    },
+    "oasis": {
+      "name": "伏泉绿洲",
+      "master_sha256": "44f49dcd4c8c6789459613ca067055377a76af1ab890e19128c9640e0f9e4585",
+      "prompt": "Use case: style-transfer. One full-bleed 3:2 companion handheld MAP PLATE, traditional realistic ink and restrained dry watercolor field survey on uniform pale oatmeal parchment. Image 1 is the NEW in-game surveyed terrain of 伏泉绿洲. Precisely register to the full supplied reference frame, compass direction, all ground route curves, principal shores, structural thresholds and location of each freestanding landmark. Preserve the full coverage, including approaches and vertical margins. Depict low structures as clear small perspective ink symbols, trails as two fine broken earth lines, water outlined with flat muted teal wash, stone and grass as a few fine locally spaced marks. Only enough detail for routes and landmark silhouettes to be legible; generous quiet paper, realistic measured hand drawing. NO simulated illumination, gradients, cast shadows, hatching all surfaces, scenic rendering, typography, labels, pins, markers, people, compass, borders. Rub large coarse irregular eraser streaks through the ink and color around all corners and outermost margins, with dry tooth and patches of bare parchment; do not tear the paper or crop any entrance. Absolutely no brand, legend, title or decorative framing.",
+      "layout_reference_sha256": "73bfad518777f80db2e04b7877b02a7e23fe750c68229d866d6f38f2a7ce2da0",
+      "bounds": [
+        0.0,
+        -58.6666564941406,
+        1088.0,
+        725.333312988281
+      ]
+    },
+    "office": {
+      "name": "研发办公室",
+      "master_sha256": "41090facc83827e8f80e1bd8867ed4ac55c8c73ea68e36ecf572f7d5645ef29f",
+      "prompt": "Use case: style-transfer. Create one clean full-bleed landscape 3:2 in-game cartographic base plate, intended at 1536 × 1024. Input A is the OLD map for the exact geometry, scale and framing only. Input B is the approved Sunken Bell Shoals survey leaf: copy its extremely delicate linework, quiet ochre-cream paper tone, flat values, amount of empty paper and restrained stains. Draw A anew as if the same field cartographer made B. Retain A's north, building footpoints, door apertures, junctions, shoreline and all existing path endpoints at the exact same normalized positions (the game superimposes markers). Fill the SAME frame, no zoom or global inset. Naturalistic measured small oblique symbols. Hair-fine sepia contours with broken ends; paper is the dominant visible material across terrain and floor. Water a thin dusty celadon-gray watercolor, other colors equally dilute. Trace paths with two sparse, intermittently broken lines. Reduce incidental paving, shingles, foliage and wood grain to a few local marks as in B. At all four corners use larger coarse irregular diagonal dry-rubber lift-outs through graphite and wash to bare colored paper, tapering unevenly into the outer 5–9% without losing exits. No cast shadows, illumination, perspective shading, relief lighting, dense stipple, saturated scenic color, dark outlines or all-over hatching. No type, captions, scale, border, lettering, coordinates, compass, icons, pins, portraits, UI or people. B is the medium only: its specific coast, shipwreck, bell or stones never migrate into this location.\nLocation specification: A modern R&D office, roof removed. Trace exact bay layout, straight horizontal central corridor, actual gaps in barriers/windows, east exit. Keep the north-side drafting desks, meeting table and eastern server banks; south-side workstations and reception chairs; ring in the upper half of corridor. Use restrained architectural survey outlines of furniture with empty floor paper, occasional subtle scale cues. Do not add archaic furniture to this office.",
+      "layout_reference_sha256": "a120c4fc02585c693aa8c94925459df2a1ada23e69182171a6c914b4df9d3be9",
+      "bounds": [
+        0.0,
+        0.0,
+        768.0,
+        512.0
+      ]
+    },
+    "plain": {
+      "name": "风梳草原",
+      "master_sha256": "9439d5caffdc30b8cd799f573a13b8b5a78c2f7f8bb25b6c47402cc42c7cc908",
+      "prompt": "Use case: style-transfer. Deliver a beautifully composed 1536x1024 3:2 flat naturalistic hand-drawn ink and restrained watercolor route chart for a player's parchment field notebook. ONLY geographic reference is the supplied NEWLY SURVEYED terrain. Register these features in the exact same relative coordinates and proportions within the full frame (including empty top/bottom margins): upper-left low cliff and broken wind tower at x31% y28%; small kite at x24% y71%; lee tree and waypoint x13% y60%; central windscreen x47% y46%; east canopy shelter x87% y33%; old ferry at x65% y61% with stream winding through right and down to bottom. Translate the new meandering main route and secondary grazing paths from the input into thin twin dry ink contours and broken faint foot-traces, respecting all the surveyed curves in the image. A realistic high-quality survey sketch on pale oatmeal sheep-parchment with broad coarse irregular rubbed eraser marks intruding into the margins and corners. Economical grey ink contours for relief, tiny marks for grass only at key slopes, thin muted sage terrain, pale teal water, pale buff tracks. Landmarks low three-quarter stave and stone ink sketches, at their surveyed feet. Sparse flat washes with no painted shadows, highlights or lighting; calm quiet open spaces. No panorama, UI, compass, type, lettering, people, headers, pins, frames, rings, road diagrams or invented scenery. One continuous page. Watch the southern shore trail to the ford around the deep pool, then turns across the stony shallow. Legibility and exact path geography are more important than ornament. Do not copy raw pixel texture or replicate the photographed field as a scene render; it should read as a professional hand map.",
+      "layout_reference_sha256": "38017d9e68a29a2356f2428368853e2de806a31ec98a16574e848871d09a28d4",
+      "bounds": [
+        0.0,
+        -58.6666564941406,
+        1088.0,
+        725.333312988281
+      ]
+    },
+    "press": {
+      "name": "潮汐制版所",
+      "master_sha256": "60ae7298585cb1bbd1e1de54add422a71f1f2b4f4b5ac7d994b94ef8c2f977cd",
+      "prompt": "Use case: style-transfer. Create one clean full-bleed landscape 3:2 in-game cartographic base plate, intended at 1536 × 1024. Input A is the OLD map for the exact geometry, scale and framing only. Input B is the approved Sunken Bell Shoals survey leaf: copy its extremely delicate linework, quiet ochre-cream paper tone, flat values, amount of empty paper and restrained stains. Draw A anew as if the same field cartographer made B. Retain A's north, building footpoints, door apertures, junctions, shoreline and all existing path endpoints at the exact same normalized positions (the game superimposes markers). Fill the SAME frame, no zoom or global inset. Naturalistic measured small oblique symbols. Hair-fine sepia contours with broken ends; paper is the dominant visible material across terrain and floor. Water a thin dusty celadon-gray watercolor, other colors equally dilute. Trace paths with two sparse, intermittently broken lines. Reduce incidental paving, shingles, foliage and wood grain to a few local marks as in B. At all four corners use larger coarse irregular diagonal dry-rubber lift-outs through graphite and wash to bare colored paper, tapering unevenly into the outer 5–9% without losing exits. No cast shadows, illumination, perspective shading, relief lighting, dense stipple, saturated scenic color, dark outlines or all-over hatching. No type, captions, scale, border, lettering, coordinates, compass, icons, pins, portraits, UI or people. B is the medium only: its specific coast, shipwreck, bell or stones never migrate into this location.\nLocation specification: One open rocky printing yard. Preserve handwheel and roller press upper middle, proofing desk left, standing mirror on the right, shelf/crates, ring left of centre and thin watercourse along bottom. Represent press silhouette and its wheel legibly in pale sepia. Keep the yard mostly paper with a few interrupted joint marks and the western entrance.",
+      "layout_reference_sha256": "4e2c02294cb8145f5595f900b989d75938d29c27fd4743b11261209cfc5ac6f5",
+      "bounds": [
+        0.0,
+        0.0,
+        768.0,
+        512.0
+      ]
+    },
+    "relay": {
+      "name": "雾杉巡线站",
+      "master_sha256": "dc85b9320d1695edea535a15cea75923773f16670f73be20974b74279b2ec39f",
+      "prompt": "Use case: style-transfer. Create one clean full-bleed landscape 3:2 in-game cartographic base plate, intended at 1536 × 1024. Input A is the OLD map for the exact geometry, scale and framing only. Input B is the approved Sunken Bell Shoals survey leaf: copy its extremely delicate linework, quiet ochre-cream paper tone, flat values, amount of empty paper and restrained stains. Draw A anew as if the same field cartographer made B. Retain A's north, building footpoints, door apertures, junctions, shoreline and all existing path endpoints at the exact same normalized positions (the game superimposes markers). Fill the SAME frame, no zoom or global inset. Naturalistic measured small oblique symbols. Hair-fine sepia contours with broken ends; paper is the dominant visible material across terrain and floor. Water a thin dusty celadon-gray watercolor, other colors equally dilute. Trace paths with two sparse, intermittently broken lines. Reduce incidental paving, shingles, foliage and wood grain to a few local marks as in B. At all four corners use larger coarse irregular diagonal dry-rubber lift-outs through graphite and wash to bare colored paper, tapering unevenly into the outer 5–9% without losing exits. No cast shadows, illumination, perspective shading, relief lighting, dense stipple, saturated scenic color, dark outlines or all-over hatching. No type, captions, scale, border, lettering, coordinates, compass, icons, pins, portraits, UI or people. B is the medium only: its specific coast, shipwreck, bell or stones never migrate into this location.\nLocation specification: Survey of a small forest relay clearing. Trace west opening, cabin and shed in upper middle, pump at x=.22, freestanding receiver tower at x=.83, and little arch at x=.67. Only those landmarks and edge vegetation, blank centre. Parts of the tower may be articulated with slender sepia lines.",
+      "layout_reference_sha256": "1fd87a4670f50faab11f8b6f8d0c3089b0409d6fd5f2b46f6dab47fb63e4d770",
+      "bounds": [
+        0.0,
+        0.0,
+        768.0,
+        512.0
+      ]
+    },
+    "relay_room": {
+      "name": "巡线值班室",
+      "master_sha256": "9c0997cf834549edc5057a47445e37508802a3636be64cb2b25daa35adc1d990",
+      "prompt": "Use case: style-transfer. Create one clean full-bleed landscape 3:2 in-game cartographic base plate, intended at 1536 × 1024. Input A is the OLD map for the exact geometry, scale and framing only. Input B is the approved Sunken Bell Shoals survey leaf: copy its extremely delicate linework, quiet ochre-cream paper tone, flat values, amount of empty paper and restrained stains. Draw A anew as if the same field cartographer made B. Retain A's north, building footpoints, door apertures, junctions, shoreline and all existing path endpoints at the exact same normalized positions (the game superimposes markers). Fill the SAME frame, no zoom or global inset. Naturalistic measured small oblique symbols. Hair-fine sepia contours with broken ends; paper is the dominant visible material across terrain and floor. Water a thin dusty celadon-gray watercolor, other colors equally dilute. Trace paths with two sparse, intermittently broken lines. Reduce incidental paving, shingles, foliage and wood grain to a few local marks as in B. At all four corners use larger coarse irregular diagonal dry-rubber lift-outs through graphite and wash to bare colored paper, tapering unevenly into the outer 5–9% without losing exits. No cast shadows, illumination, perspective shading, relief lighting, dense stipple, saturated scenic color, dark outlines or all-over hatching. No type, captions, scale, border, lettering, coordinates, compass, icons, pins, portraits, UI or people. B is the medium only: its specific coast, shipwreck, bell or stones never migrate into this location.\nLocation specification: Cutaway radio duty room with the two north-wall relay racks, western desk, instrument bench to the east, central low doorway at south. Recognisable but selectively indicated pump outside left, mast or dish outside right. Very faint slate-gray accent on radio bays. No electronic glow or continuous floor hatching.",
+      "layout_reference_sha256": "a780971f74c94f86d98be6af528742576e5db1b1ce37e805c454a29d53a87d92",
+      "bounds": [
+        -38.0,
+        -17.3333435058594,
+        856.0,
+        570.666687011719
+      ]
+    },
+    "sea": {
+      "name": "三标外海",
+      "master_sha256": "33a7e26290b2908beccc90fe4dde984932c764b606464e02dd46a202b75a90b6",
+      "prompt": "Use case: style-transfer. One full-bleed 3:2 companion handheld MAP PLATE, traditional realistic ink and restrained dry watercolor field survey on uniform pale oatmeal parchment. Image 1 is the NEW in-game surveyed terrain of 三标外海. Precisely register to the full supplied reference frame, compass direction, all ground route curves, principal shores, structural thresholds and location of each freestanding landmark. Preserve the full coverage, including approaches and vertical margins. Depict low structures as clear small perspective ink symbols, trails as two fine broken earth lines, water outlined with flat muted teal wash, stone and grass as a few fine locally spaced marks. Only enough detail for routes and landmark silhouettes to be legible; generous quiet paper, realistic measured hand drawing. NO simulated illumination, gradients, cast shadows, hatching all surfaces, scenic rendering, typography, labels, pins, markers, people, compass, borders. Rub large coarse irregular eraser streaks through the ink and color around all corners and outermost margins, with dry tooth and patches of bare parchment; do not tear the paper or crop any entrance. Absolutely no brand, legend, title or decorative framing.",
+      "layout_reference_sha256": "d13b373f5d37ee7a2ff6bddfb60e3fcebbfcfa342257bf4d41d90eb95e02bbb8",
+      "bounds": [
+        0.0,
+        -58.6666564941406,
+        1088.0,
+        725.333312988281
+      ]
+    },
+    "village": {
+      "name": "归档村",
+      "master_sha256": "7eeb64329ecb95bef274696d9fbb84fbfb46f17be99a8102c906037e00b28a6f",
+      "prompt": "Use case: style-transfer. Create one clean full-bleed landscape 3:2 in-game cartographic base plate, intended at 1536 × 1024. Input A is the OLD map for the exact geometry, scale and framing only. Input B is the approved Sunken Bell Shoals survey leaf: copy its extremely delicate linework, quiet ochre-cream paper tone, flat values, amount of empty paper and restrained stains. Draw A anew as if the same field cartographer made B. Retain A's north, building footpoints, door apertures, junctions, shoreline and all existing path endpoints at the exact same normalized positions (the game superimposes markers). Fill the SAME frame, no zoom or global inset. Naturalistic measured small oblique symbols. Hair-fine sepia contours with broken ends; paper is the dominant visible material across terrain and floor. Water a thin dusty celadon-gray watercolor, other colors equally dilute. Trace paths with two sparse, intermittently broken lines. Reduce incidental paving, shingles, foliage and wood grain to a few local marks as in B. At all four corners use larger coarse irregular diagonal dry-rubber lift-outs through graphite and wash to bare colored paper, tapering unevenly into the outer 5–9% without losing exits. No cast shadows, illumination, perspective shading, relief lighting, dense stipple, saturated scenic color, dark outlines or all-over hatching. No type, captions, scale, border, lettering, coordinates, compass, icons, pins, portraits, UI or people. B is the medium only: its specific coast, shipwreck, bell or stones never migrate into this location.\nLocation specification: A village square with the double-dormer inn NW, well upper middle, awning shop NE, circular land monument in the plaza, small henhouse south, crop beds SW. Keep their ground footprints, the transverse through-road and the southern fork entering at x=.48. Autumn is a tiny pale ochre note on a few tree symbols.",
+      "layout_reference_sha256": "ae00edca3b9920cb625563230a58c3dfd13e1aec9a4d8184afd0288fd2e89300",
+      "bounds": [
+        0.0,
+        0.0,
+        768.0,
+        512.0
+      ]
+    },
+    "ship": {
+      "name": "ship",
+      "master_sha256": "a809f3c8fee9a87a789f6ef626e5923cc840ac36ff440ad9c6e9e3aa804bbdda",
+      "prompt": "Use case: style-transfer. One full-bleed 3:2 companion handheld MAP PLATE, traditional realistic ink and restrained dry watercolor field survey on uniform pale oatmeal parchment. Image 1 is the NEW in-game surveyed terrain of 白鹭号游轮. Precisely register to the full supplied reference frame, compass direction, all ground route curves, principal shores, structural thresholds and location of each freestanding landmark. Preserve the full coverage, including approaches and vertical margins. Depict low structures as clear small perspective ink symbols, trails as two fine broken earth lines, water outlined with flat muted teal wash, stone and grass as a few fine locally spaced marks. Only enough detail for routes and landmark silhouettes to be legible; generous quiet paper, realistic measured hand drawing. NO simulated illumination, gradients, cast shadows, hatching all surfaces, scenic rendering, typography, labels, pins, markers, people, compass, borders. Rub large coarse irregular eraser streaks through the ink and color around all corners and outermost margins, with dry tooth and patches of bare parchment; do not tear the paper or crop any entrance. Absolutely no brand, legend, title or decorative framing.",
+      "layout_reference_sha256": "fb78b7ce5b607f58363e9ea9a7ddcdddbd79332fbcc382040530388100af32ca"
+    },
+    "seabed": {
+      "name": "seabed",
+      "master_sha256": "7eac45468d13bf8e6d4235f7b443b551b66637006e23e79ba2b471602b5c12e0",
+      "prompt": "Use case: style-transfer. One full-bleed 3:2 companion handheld MAP PLATE, traditional realistic ink and restrained dry watercolor field survey on uniform pale oatmeal parchment. Image 1 is the NEW in-game surveyed terrain of 沉钟浅海. Precisely register to the full supplied reference frame, compass direction, all ground route curves, principal shores, structural thresholds and location of each freestanding landmark. Preserve the full coverage, including approaches and vertical margins. Depict low structures as clear small perspective ink symbols, trails as two fine broken earth lines, water outlined with flat muted teal wash, stone and grass as a few fine locally spaced marks. Only enough detail for routes and landmark silhouettes to be legible; generous quiet paper, realistic measured hand drawing. NO simulated illumination, gradients, cast shadows, hatching all surfaces, scenic rendering, typography, labels, pins, markers, people, compass, borders. Rub large coarse irregular eraser streaks through the ink and color around all corners and outermost margins, with dry tooth and patches of bare parchment; do not tear the paper or crop any entrance. Absolutely no brand, legend, title or decorative framing.",
+      "layout_reference_sha256": "abcf79a4696663678fcf8ff901687d2993bb08e81ff8a21542c6afb52ae39335"
+    },
+    "under": {
+      "name": "under",
+      "master_sha256": "43777bf47e4804059da2e644f7668bd613ba50847c02070973789f1280e44704",
+      "prompt": "Use case: style-transfer. One full-bleed 3:2 companion handheld MAP PLATE, traditional realistic ink and restrained dry watercolor field survey on uniform pale oatmeal parchment. Image 1 is the NEW in-game surveyed terrain of 黑脉地底河. Precisely register to the full supplied reference frame, compass direction, all ground route curves, principal shores, structural thresholds and location of each freestanding landmark. Preserve the full coverage, including approaches and vertical margins. Depict low structures as clear small perspective ink symbols, trails as two fine broken earth lines, water outlined with flat muted teal wash, stone and grass as a few fine locally spaced marks. Only enough detail for routes and landmark silhouettes to be legible; generous quiet paper, realistic measured hand drawing. NO simulated illumination, gradients, cast shadows, hatching all surfaces, scenic rendering, typography, labels, pins, markers, people, compass, borders. Rub large coarse irregular eraser streaks through the ink and color around all corners and outermost margins, with dry tooth and patches of bare parchment; do not tear the paper or crop any entrance. Absolutely no brand, legend, title or decorative framing.",
+      "layout_reference_sha256": "4cb859125e0cabec4fffa7720c39ef5b53f418662108160fd83dfe2bdbd48978"
+    },
+    "volcano": {
+      "name": "volcano",
+      "master_sha256": "72c617c2f831ab46a3b728df1c4376ff6925a9ec0cf93dcb2b0b59f2743076de",
+      "prompt": "Use case: style-transfer. One full-bleed 3:2 companion handheld MAP PLATE, traditional realistic ink and restrained dry watercolor field survey on uniform pale oatmeal parchment. Image 1 is the NEW in-game surveyed terrain of 赤炉火山. Precisely register to the full supplied reference frame, compass direction, all ground route curves, principal shores, structural thresholds and location of each freestanding landmark. Preserve the full coverage, including approaches and vertical margins. Depict low structures as clear small perspective ink symbols, trails as two fine broken earth lines, water outlined with flat muted teal wash, stone and grass as a few fine locally spaced marks. Only enough detail for routes and landmark silhouettes to be legible; generous quiet paper, realistic measured hand drawing. NO simulated illumination, gradients, cast shadows, hatching all surfaces, scenic rendering, typography, labels, pins, markers, people, compass, borders. Rub large coarse irregular eraser streaks through the ink and color around all corners and outermost margins, with dry tooth and patches of bare parchment; do not tear the paper or crop any entrance. Absolutely no brand, legend, title or decorative framing.",
+      "layout_reference_sha256": "d6533b78b0e713013284389b6a45a1e4bc27fc5c7616863458bf8575b1f72e91"
+    },
+    "snow": {
+      "name": "snow",
+      "master_sha256": "f588e2b0ff34800033df2f2aef1c000df98c4492f1f07a892c20e8778607960c",
+      "prompt": "Use case: style-transfer. One full-bleed 3:2 companion handheld MAP PLATE, traditional realistic ink and restrained dry watercolor field survey on uniform pale oatmeal parchment. Image 1 is the NEW in-game surveyed terrain of 白脊雪原. Precisely register to the full supplied reference frame, compass direction, all ground route curves, principal shores, structural thresholds and location of each freestanding landmark. Preserve the full coverage, including approaches and vertical margins. Depict low structures as clear small perspective ink symbols, trails as two fine broken earth lines, water outlined with flat muted teal wash, stone and grass as a few fine locally spaced marks. Only enough detail for routes and landmark silhouettes to be legible; generous quiet paper, realistic measured hand drawing. NO simulated illumination, gradients, cast shadows, hatching all surfaces, scenic rendering, typography, labels, pins, markers, people, compass, borders. Rub large coarse irregular eraser streaks through the ink and color around all corners and outermost margins, with dry tooth and patches of bare parchment; do not tear the paper or crop any entrance. Absolutely no brand, legend, title or decorative framing.",
+      "layout_reference_sha256": "1428754e40e52967ee46491f50a604947a6597b28eff573e740a7fe98369c48a"
+    },
+    "sky": {
+      "name": "sky",
+      "master_sha256": "aa897832d7ddec2902174e8640d47e6782369abe12a8320813e5939d85ff5b86",
+      "prompt": "Use case: style-transfer. One full-bleed 3:2 companion handheld MAP PLATE, traditional realistic ink and restrained dry watercolor field survey on uniform pale oatmeal parchment. Image 1 is the NEW in-game surveyed terrain of 云泊城. Precisely register to the full supplied reference frame, compass direction, all ground route curves, principal shores, structural thresholds and location of each freestanding landmark. Preserve the full coverage, including approaches and vertical margins. Depict low structures as clear small perspective ink symbols, trails as two fine broken earth lines, water outlined with flat muted teal wash, stone and grass as a few fine locally spaced marks. Only enough detail for routes and landmark silhouettes to be legible; generous quiet paper, realistic measured hand drawing. NO simulated illumination, gradients, cast shadows, hatching all surfaces, scenic rendering, typography, labels, pins, markers, people, compass, borders. Rub large coarse irregular eraser streaks through the ink and color around all corners and outermost margins, with dry tooth and patches of bare parchment; do not tear the paper or crop any entrance. Absolutely no brand, legend, title or decorative framing.",
+      "layout_reference_sha256": "8e15c20b2e5374fd5d5f230dc04cd797392c8e2bb894fef6087ce0f75e74396b"
+    },
+    "G": {
+      "name": "G",
+      "master_sha256": "8d43531c9011787a92752114cae6d8ce8ccf300774bdbe8d626db51bbfd64d70",
+      "prompt": "Use case: style-transfer. One full-bleed 3:2 companion handheld MAP PLATE, traditional realistic ink and restrained dry watercolor field survey on uniform pale oatmeal parchment. Image 1 is the NEW in-game surveyed terrain of 守灯墓地. Precisely register to the full supplied reference frame, compass direction, all ground route curves, principal shores, structural thresholds and location of each freestanding landmark. Preserve the full coverage, including approaches and vertical margins. Depict low structures as clear small perspective ink symbols, trails as two fine broken earth lines, water outlined with flat muted teal wash, stone and grass as a few fine locally spaced marks. Only enough detail for routes and landmark silhouettes to be legible; generous quiet paper, realistic measured hand drawing. NO simulated illumination, gradients, cast shadows, hatching all surfaces, scenic rendering, typography, labels, pins, markers, people, compass, borders. Rub large coarse irregular eraser streaks through the ink and color around all corners and outermost margins, with dry tooth and patches of bare parchment; do not tear the paper or crop any entrance. Absolutely no brand, legend, title or decorative framing.",
+      "layout_reference_sha256": "9b717f0b5b46d84a8011dd5555fc3c202475275cd61c6b56e78aa3b4c4256e63"
+    },
+    "P": {
+      "name": "P",
+      "master_sha256": "be25c90d1b90c53dba4ee2fc34432192040e8c44d3fe5a59d47edfffb7d0c09f",
+      "prompt": "Use case: style-transfer. One full-bleed 3:2 companion handheld MAP PLATE, traditional realistic ink and restrained dry watercolor field survey on uniform pale oatmeal parchment. Image 1 is the NEW in-game surveyed terrain of 午夜南瓜地. Precisely register to the full supplied reference frame, compass direction, all ground route curves, principal shores, structural thresholds and location of each freestanding landmark. Preserve the full coverage, including approaches and vertical margins. Depict low structures as clear small perspective ink symbols, trails as two fine broken earth lines, water outlined with flat muted teal wash, stone and grass as a few fine locally spaced marks. Only enough detail for routes and landmark silhouettes to be legible; generous quiet paper, realistic measured hand drawing. NO simulated illumination, gradients, cast shadows, hatching all surfaces, scenic rendering, typography, labels, pins, markers, people, compass, borders. Rub large coarse irregular eraser streaks through the ink and color around all corners and outermost margins, with dry tooth and patches of bare parchment; do not tear the paper or crop any entrance. Absolutely no brand, legend, title or decorative framing.",
+      "layout_reference_sha256": "82acbdb9b346a120d8339d16d7835d79b2b8479d102413467d11ae16751c3e8c"
+    },
+    "N": {
+      "name": "N",
+      "master_sha256": "355ce1c816d86a49d31a5306eaee45a4ac10bfb6cd280b5e77d50e85acdb4316",
+      "prompt": "Use case: style-transfer. One full-bleed 3:2 companion handheld MAP PLATE, traditional realistic ink and restrained dry watercolor field survey on uniform pale oatmeal parchment. Image 1 is the NEW in-game surveyed terrain of 奈何桥. Precisely register to the full supplied reference frame, compass direction, all ground route curves, principal shores, structural thresholds and location of each freestanding landmark. Preserve the full coverage, including approaches and vertical margins. Depict low structures as clear small perspective ink symbols, trails as two fine broken earth lines, water outlined with flat muted teal wash, stone and grass as a few fine locally spaced marks. Only enough detail for routes and landmark silhouettes to be legible; generous quiet paper, realistic measured hand drawing. NO simulated illumination, gradients, cast shadows, hatching all surfaces, scenic rendering, typography, labels, pins, markers, people, compass, borders. Rub large coarse irregular eraser streaks through the ink and color around all corners and outermost margins, with dry tooth and patches of bare parchment; do not tear the paper or crop any entrance. Absolutely no brand, legend, title or decorative framing.",
+      "layout_reference_sha256": "73ca5b138d5e3840b7b1d7636c9a52bfb7c330e389d9638f2d4f07ec7f8aaab7"
+    },
+    "H": {
+      "name": "H",
+      "master_sha256": "6f24055d29cd904249af6508bc0a2bc08ddc3156d5d4f27e39a66771db7afbe3",
+      "prompt": "Use case: style-transfer. One full-bleed 3:2 companion handheld MAP PLATE, traditional realistic ink and restrained dry watercolor field survey on uniform pale oatmeal parchment. Image 1 is the NEW in-game surveyed terrain of 阎罗殿. Precisely register to the full supplied reference frame, compass direction, all ground route curves, principal shores, structural thresholds and location of each freestanding landmark. Preserve the full coverage, including approaches and vertical margins. Depict low structures as clear small perspective ink symbols, trails as two fine broken earth lines, water outlined with flat muted teal wash, stone and grass as a few fine locally spaced marks. Only enough detail for routes and landmark silhouettes to be legible; generous quiet paper, realistic measured hand drawing. NO simulated illumination, gradients, cast shadows, hatching all surfaces, scenic rendering, typography, labels, pins, markers, people, compass, borders. Rub large coarse irregular eraser streaks through the ink and color around all corners and outermost margins, with dry tooth and patches of bare parchment; do not tear the paper or crop any entrance. Absolutely no brand, legend, title or decorative framing.",
+      "layout_reference_sha256": "1d2fce2eface4f373593c17513f119b56c7191d49b3ca425aaae6d364c0d3c80"
+    },
+    "L": {
+      "name": "L",
+      "master_sha256": "8db7b3bbd5f4576318895d5b772af55fc852bd27819a8f1e0d55f65e17e6d667",
+      "prompt": "Use case: style-transfer. One full-bleed 3:2 companion handheld MAP PLATE, traditional realistic ink and restrained dry watercolor field survey on uniform pale oatmeal parchment. Image 1 is the NEW in-game surveyed terrain of 雾岬灯塔. Precisely register to the full supplied reference frame, compass direction, all ground route curves, principal shores, structural thresholds and location of each freestanding landmark. Preserve the full coverage, including approaches and vertical margins. Depict low structures as clear small perspective ink symbols, trails as two fine broken earth lines, water outlined with flat muted teal wash, stone and grass as a few fine locally spaced marks. Only enough detail for routes and landmark silhouettes to be legible; generous quiet paper, realistic measured hand drawing. NO simulated illumination, gradients, cast shadows, hatching all surfaces, scenic rendering, typography, labels, pins, markers, people, compass, borders. Rub large coarse irregular eraser streaks through the ink and color around all corners and outermost margins, with dry tooth and patches of bare parchment; do not tear the paper or crop any entrance. Absolutely no brand, legend, title or decorative framing.",
+      "layout_reference_sha256": "147a323d5eae58d9d19a13f766c7d538b9094815dea2f25d4b019e48340af2eb"
+    },
+    "K": {
+      "name": "K",
+      "master_sha256": "36b25017ea1d126b854c4d5c2b90221cc7926b47a223a500c2b4ee14926ad377",
+      "prompt": "Use case: style-transfer. One full-bleed 3:2 companion handheld MAP PLATE, traditional realistic ink and restrained dry watercolor field survey on uniform pale oatmeal parchment. Image 1 is the NEW in-game surveyed terrain of 幽灵古堡. Precisely register to the full supplied reference frame, compass direction, all ground route curves, principal shores, structural thresholds and location of each freestanding landmark. Preserve the full coverage, including approaches and vertical margins. Depict low structures as clear small perspective ink symbols, trails as two fine broken earth lines, water outlined with flat muted teal wash, stone and grass as a few fine locally spaced marks. Only enough detail for routes and landmark silhouettes to be legible; generous quiet paper, realistic measured hand drawing. NO simulated illumination, gradients, cast shadows, hatching all surfaces, scenic rendering, typography, labels, pins, markers, people, compass, borders. Rub large coarse irregular eraser streaks through the ink and color around all corners and outermost margins, with dry tooth and patches of bare parchment; do not tear the paper or crop any entrance. Absolutely no brand, legend, title or decorative framing.",
+      "layout_reference_sha256": "61786cfd94adb0cba6f0afb77761ab15f9a6a6f04b6d4e691d7afbcb5fc87136"
+    },
+    "C": {
+      "name": "C",
+      "master_sha256": "507614a209842d228077853e17eb5717cb8ab378c2aee558066853fe3f298474",
+      "prompt": "Use case: style-transfer. One full-bleed 3:2 companion handheld MAP PLATE, traditional realistic ink and restrained dry watercolor field survey on uniform pale oatmeal parchment. Image 1 is the NEW in-game surveyed terrain of 失落之城. Precisely register to the full supplied reference frame, compass direction, all ground route curves, principal shores, structural thresholds and location of each freestanding landmark. Preserve the full coverage, including approaches and vertical margins. Depict low structures as clear small perspective ink symbols, trails as two fine broken earth lines, water outlined with flat muted teal wash, stone and grass as a few fine locally spaced marks. Only enough detail for routes and landmark silhouettes to be legible; generous quiet paper, realistic measured hand drawing. NO simulated illumination, gradients, cast shadows, hatching all surfaces, scenic rendering, typography, labels, pins, markers, people, compass, borders. Rub large coarse irregular eraser streaks through the ink and color around all corners and outermost margins, with dry tooth and patches of bare parchment; do not tear the paper or crop any entrance. Absolutely no brand, legend, title or decorative framing.",
+      "layout_reference_sha256": "a1e2146deb63e5d2554a6627fd1ba0e378c52c71e7c7601562ca826a1a7a3596"
+    },
+    "T": {
+      "name": "T",
+      "master_sha256": "e067fb64e93637c8985e3926fc578be49cc7abd3c741bfee940c8657b126aff3",
+      "prompt": "Use case: style-transfer. One full-bleed 3:2 companion handheld MAP PLATE, traditional realistic ink and restrained dry watercolor field survey on uniform pale oatmeal parchment. Image 1 is the NEW in-game surveyed terrain of 潮汐钟楼. Precisely register to the full supplied reference frame, compass direction, all ground route curves, principal shores, structural thresholds and location of each freestanding landmark. Preserve the full coverage, including approaches and vertical margins. Depict low structures as clear small perspective ink symbols, trails as two fine broken earth lines, water outlined with flat muted teal wash, stone and grass as a few fine locally spaced marks. Only enough detail for routes and landmark silhouettes to be legible; generous quiet paper, realistic measured hand drawing. NO simulated illumination, gradients, cast shadows, hatching all surfaces, scenic rendering, typography, labels, pins, markers, people, compass, borders. Rub large coarse irregular eraser streaks through the ink and color around all corners and outermost margins, with dry tooth and patches of bare parchment; do not tear the paper or crop any entrance. Absolutely no brand, legend, title or decorative framing.",
+      "layout_reference_sha256": "9598aea421dbc2d4fd7f11407d7c245855b8668cbaf3f9f012b0bf63a8dee4f9"
+    },
+    "C_high": {
+      "name": "C · 涨潮",
+      "master_sha256": "3d140dcae1a5b31e99511bf2a693639c03fe006273adbeb053ca08b461f0f917",
+      "prompt": "Use case: style-transfer. One full-bleed 3:2 companion handheld MAP PLATE, traditional realistic ink and restrained dry watercolor field survey on uniform pale oatmeal parchment. Image 1 is the NEW in-game surveyed terrain of 失落之城涨潮. Precisely register to the full supplied reference frame, compass direction, all ground route curves, principal shores, structural thresholds and location of each freestanding landmark. Preserve the full coverage, including approaches and vertical margins. Depict low structures as clear small perspective ink symbols, trails as two fine broken earth lines, water outlined with flat muted teal wash, stone and grass as a few fine locally spaced marks. Only enough detail for routes and landmark silhouettes to be legible; generous quiet paper, realistic measured hand drawing. NO simulated illumination, gradients, cast shadows, hatching all surfaces, scenic rendering, typography, labels, pins, markers, people, compass, borders. Rub large coarse irregular eraser streaks through the ink and color around all corners and outermost margins, with dry tooth and patches of bare parchment; do not tear the paper or crop any entrance. Absolutely no brand, legend, title or decorative framing.",
+      "layout_reference_sha256": "a0ceff81cd7b53f3087f6f9e62b25e827fc4c7036fe0d054ca8769616cf12c63"
+    }
+  },
+  "echo_spring": {
+    "master": "masters/echo-spring.png",
+    "source_sha256": "524fb730e6644ef2a2f7ec1f4a61dcfe7dea82dce33f4d8beeed4f785058fe84",
+    "site": "mine/echo_spring",
+    "position": [
+      438.0,
+      242.0
+    ],
+    "prompt": "Create one isolated transparent game cartography landmark icon for The Unpublished Road atlas: the tiny Echo Spring landmark from image A, in the approved realistic hand-inked atlas style of image B. Image A is a horizontal two-frame animation reference: reproduce just the first (left) spring once, on a genuinely transparent background, no other items. Three irregular but substantial gray-blue stone slabs rise at the back, a low ring of smaller angular gray and warm-gray stones cradles a small shallow muted blue-green water basin, with a single thin falling stream emerging from a slit on the tall rear rock. A few sparse dry sage moss ink marks on the rocks. Oblique survey-map view from above and the front, the base facing the bottom, visually the same elevation as buildings and rocks on image B. The pile is squat, width about 1.35 times its total height. Detailed naturally imperfect thin dark walnut pen outlines and fine mineral seams, restrained flat stone and water local colour. The water has two fine quiet ripple strokes. No dramatic contrast, lights, cast or contact shadows, luminous water, gradients, ambient occlusion, diffuse brush wash, vignette or paper rectangle. No base terrain, tree, typography, compass or labels. The entire footprint visible with a small margin of transparent space all around, crisp natural alpha. This landmark will be placed on a separate already-painted mine base map at its exact in-game position by code.\n"
+  }
+}

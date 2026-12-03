@@ -28,8 +28,10 @@ func press(code: Key) -> void:
 	root.push_input(event)
 
 func action(name: String, index: int = 0) -> void:
+	await settle_book()
 	if screenshots.is_empty():
 		game.activate(name, index)
+		await settle_book()
 		return
 	game.view.queue_redraw()
 	await process_frame
@@ -43,6 +45,7 @@ func action(name: String, index: int = 0) -> void:
 			root.push_input(event)
 			event.pressed = false
 			root.push_input(event)
+			await settle_book()
 			return
 	check(false, "Missing clickable control: " + name)
 
@@ -53,6 +56,10 @@ func screenshot(name: String) -> void:
 	await process_frame
 	await RenderingServer.frame_post_draw
 	check(root.get_texture().get_image().save_png(screenshots.path_join(name + ".png")) == OK, "Preview writes: " + name)
+
+func settle_book() -> void:
+	while game.view.pet_panels.turn.playing():
+		await process_frame
 
 func settle_battle() -> void:
 	for i in range(18):
@@ -143,6 +150,7 @@ func run() -> void:
 	check(game.checkpoint(), "Checkpoint recovers after restoring the save path")
 	await action("back")
 	press(KEY_ESCAPE)
+	await settle_book()
 	await screenshot("field-hud-after")
 	var duplicate := capture_pet(leader.id, 3)
 	check(not duplicate.is_empty() and Data.member_key(duplicate) != Data.member_key(leader), "Capturing an already-owned non-hen also creates a separate pet")
@@ -154,6 +162,7 @@ func run() -> void:
 	await action("pet_select", last)
 	check(game.roster_page == 1 and Data.member_key(game.selected_pet()) == Data.member_key(game.party[last]), "Reserve paging exposes every owned instance")
 	press(KEY_ESCAPE)
+	await settle_book()
 	verify_battle_targets(first, second)
 	finish()
 

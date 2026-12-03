@@ -1,7 +1,5 @@
 extends RefCounted
-## A03 presentation in native 768 x 512 map coordinates; never changes collision.
-## Region footprints and doors are registered to the active A03 wall and sill anchors.
-## The leading character's foot, not the camera, party tail or saved UI state, selects the room.
+## Room lighting and the floor plan follow the leader's feet on the 768 × 512 office map.
 
 const CAMERA_WIDTH := 496.0
 const MAP := Rect2(0,0,768,512)
@@ -22,12 +20,11 @@ const REGIONS := [
 	{"id":&"render","box":Rect2(477,115,267,109),"door":Rect2(558,220,38,8),"light":Rect2(479,110,263,108)},
 	{"id":&"tea","box":Rect2(33,316,132,133),"door":Rect2(103,312,32,8),"light":Rect2(35,319,125,116)},
 	{"id":&"qa","box":Rect2(168,316,240,133),"door":Rect2(336,312,32,8),"light":Rect2(173,319,233,116)},
-	{"id":&"support","box":Rect2(412,316,97,104),"door":Rect2(439,312,38,8),"light":Rect2(418,319,88,94)},
+	{"id":&"support","box":Rect2(412,316,97,133),"door":Rect2(439,312,38,8),"light":Rect2(418,319,88,119)},
 	{"id":&"reception","box":Rect2(515,316,227,134),"door":Rect2(536,312,36,8),"light":Rect2(518,319,222,116)}
 ]
-# Actual main hall and east doorway pocket: no fictitious doorway across the
-# short east partition or support's south wall. Rooms and their seven cutouts are painted separately.
-const HALL_FLOOR := [Rect2(33,224,654,92),Rect2(687,309,55,7),Rect2(689,202,57,27),Rect2(746,210,22,15)]
+# The aisle wraps around the short divider and meets the east doorway.
+const HALL_FLOOR := [Rect2(33,224,709,92),Rect2(689,202,53,26),Rect2(742,210,26,14)]
 var active:StringName=HALL
 var _present:=false
 var _dim:Dictionary={}

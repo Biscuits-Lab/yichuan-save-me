@@ -5,6 +5,7 @@ const Monsters = preload("res://scripts/tideward_monsters.gd")
 const Chronicle = preload("res://scripts/tideward_chronicle.gd")
 const Rooms = preload("res://scripts/tideward_rooms.gd")
 const Inner = preload("res://scripts/tideward_inner.gd")
+const ExpeditionBook = preload("res://scripts/tideward_expedition_content.gd")
 const Terrain = preload("res://scripts/tideward_terrain.gd")
 const Layout = preload("res://scripts/tideward_map_layout.gd")
 
@@ -40,9 +41,28 @@ const LOCATIONS := {
 	Inner.ARCHIVE: {"name": "倒页档案馆", "music": "dark_home", "gates": ["to_inner_relay"]},
 	Inner.RELAY: {"name": "断讯巡线站", "music": "wilds", "gates": ["to_inner_archive", "to_inner_press"]},
 	Inner.PRESS: {"name": "逆潮制版所", "music": "castle", "gates": ["to_inner_relay_west"]},
+	"plain": {"name": "风梳草原", "music": "wilds", "gates": []},
+	"oasis": {"name": "伏泉绿洲", "music": "zhangjiang", "gates": []},
+	"sea": {"name": "三标外海", "music": "sumo", "gates": []},
+	"ship": {"name": "白鹭号游轮", "music": "sumo", "gates": []},
+	"seabed": {"name": "沉钟浅海", "music": "dark_home", "gates": []},
+	"under": {"name": "黑脉地底河", "music": "castle", "gates": []},
+	"volcano": {"name": "赤炉火山", "music": "castle", "gates": []},
+	"snow": {"name": "白脊雪原", "music": "wilds", "gates": []},
+	"sky": {"name": "云泊城", "music": "dark_home", "gates": []},
+	"G": {"name": "守灯墓地", "music": "dark_home", "gates": []},
+	"P": {"name": "午夜南瓜地", "music": "wilds", "gates": []},
+	"N": {"name": "奈何桥", "music": "dark_home", "gates": []},
+	"H": {"name": "阎罗殿", "music": "castle", "gates": []},
+	"L": {"name": "雾岬灯塔", "music": "sumo", "gates": []},
+	"K": {"name": "幽灵古堡", "music": "castle", "gates": []},
+	"C": {"name": "失落之城", "music": "dark_home", "gates": []},
+	"T": {"name": "潮汐钟楼", "music": "server", "gates": []},
 }
 
 const WAYPOINT_SITE := "waypoint"
+const ECHO_SPRING_SITE := "echo_spring"
+const ECHO_SPRINGS := {"coast": Chapter.COAST, "mine": Chapter.MINE, Inner.PRESS: Chapter.COMPLETE}
 const WAYPOINT_COLOR := Color("8fe5df")
 const WAYPOINTS := {
 	"village": Vector2(410, 264),
@@ -55,8 +75,25 @@ const WAYPOINTS := {
 	"mine": Vector2(260, 279),
 	"press": Vector2(265, 269),
 	Inner.ARCHIVE: Vector2(413, 258),
-	Inner.RELAY: Vector2(351, 254),
-	Inner.PRESS: Vector2(291, 269),
+	Inner.RELAY: Vector2(346, 230),
+	Inner.PRESS: Vector2(292, 245),
+	"plain": Vector2(145, 395),
+	"oasis": Vector2(196, 558),
+	"sea": Vector2(133, 140),
+	"ship": Vector2(251, 430),
+	"seabed": Vector2(151, 567),
+	"under": Vector2(93, 209),
+	"volcano": Vector2(153, 558),
+	"snow": Vector2(129, 511),
+	"sky": Vector2(157, 350),
+	"G": Vector2(108, 546),
+	"P": Vector2(189, 553),
+	"N": Vector2(159, 441),
+	"H": Vector2(579, 526),
+	"L": Vector2(97, 506),
+	"K": Vector2(369, 562),
+	"C": Vector2(114, 315),
+	"T": Vector2(169, 568),
 }
 
 const TOWNS := {
@@ -72,9 +109,9 @@ const SHOPS := {
 
 # Paired thresholds face opposite directions. Their difference also places the maps during the scroll.
 const ENTRANCES := {
-	"to_village": {"edge": Vector2(768, 217), "dir": Vector2.RIGHT, "width": 7.0, "target": "village", "other": "to_office"},
+	"to_village": {"edge": Vector2(768, 217), "dir": Vector2.RIGHT, "width": 7.0, "target": "village", "other": "to_office", "sign_element": "EastVillageSign/Body"},
 	"to_office": {"edge": Vector2(0, 260), "dir": Vector2.LEFT, "width": 7.0, "target": "office", "other": "to_village"},
-	"to_forest": {"edge": Vector2(768, 261), "dir": Vector2.RIGHT, "target": "forest", "other": "to_village_west", "chapter": Chapter.FOREST, "locked": "先找菈雅领一份外测路线。"},
+	"to_forest": {"edge": Vector2(768, 261), "dir": Vector2.RIGHT, "target": "forest", "other": "to_village_west", "chapter": Chapter.FOREST, "locked": "先在村里对照桥脚潮尺和阅览室旧图，再和阿渡扶稳村口的第二块路牌。"},
 	"to_village_west": {"edge": Vector2(0, 257), "dir": Vector2.LEFT, "target": "village", "other": "to_forest"},
 	"to_desert": {"edge": Vector2(384, 0), "dir": Vector2.UP, "target": "desert", "other": "to_forest_south", "chapter": Chapter.OASIS, "locked": "巡林员的路标还没复位。先检查巡林回传箱。"},
 	"to_forest_south": {"edge": Vector2(383, 512), "dir": Vector2.DOWN, "target": "forest", "other": "to_desert"},
@@ -82,15 +119,15 @@ const ENTRANCES := {
 	"to_desert_west": {"edge": Vector2(0, 282), "dir": Vector2.LEFT, "target": "desert", "other": "to_coast"},
 	"to_mine": {"edge": Vector2(768, 283), "dir": Vector2.RIGHT, "target": "mine", "other": "to_coast_west", "chapter": Chapter.MINE, "locked": "雾里看不见矿洞栈道。请海德骑士点亮航标。"},
 	"to_coast_west": {"edge": Vector2(0, 286), "dir": Vector2.LEFT, "target": "coast", "other": "to_mine"},
-	"to_archive": {"edge": Vector2(368, 512), "dir": Vector2.DOWN, "target": "archive", "other": "to_village_north", "chapter": Chapter.FOREST, "locked": "档案馆只对外测队开放。去归档村广场找菈雅领委托。"},
+	"to_archive": {"edge": Vector2(368, 512), "dir": Vector2.DOWN, "target": "archive", "other": "to_village_north", "chapter": Chapter.BRIEFING, "locked": "档案馆只对外测队开放。去归档村广场找菈雅领委托。"},
 	"to_village_north": {"edge": Vector2(381, 0), "dir": Vector2.UP, "target": "village", "other": "to_archive"},
 	"to_relay": {"edge": Vector2(768, 263), "dir": Vector2.RIGHT, "target": "relay", "other": "to_forest_west", "chapter": Chapter.OASIS, "locked": "巡线站在等林间回传箱上线。先去检查回传箱。"},
 	"to_forest_west": {"edge": Vector2(0, 269), "dir": Vector2.LEFT, "target": "forest", "other": "to_relay"},
 	"to_press": {"edge": Vector2(768, 294), "dir": Vector2.RIGHT, "target": "press", "other": "to_mine_west", "chapter": Chapter.RETURN, "locked": "制版所的闸门由矿井构建机控制。先恢复矿机。"},
 	"to_mine_west": {"edge": Vector2(0, 297), "dir": Vector2.LEFT, "target": "mine", "other": "to_press"},
-	"to_inner_relay": {"edge": Vector2(768, 256), "dir": Vector2.RIGHT, "target": Inner.RELAY, "other": "to_inner_archive", "chapter": Chapter.COMPLETE, "inner": Inner.Step.VALVE, "locked": "先把删改簿里的路图收好，再沿石道前往巡线站。"},
+	"to_inner_relay": {"edge": Vector2(768, 256), "dir": Vector2.RIGHT, "target": Inner.RELAY, "other": "to_inner_archive", "chapter": Chapter.COMPLETE, "inner": Inner.Step.VALVE, "locked": "先完成山线勘记，再到倒页档案馆对照账簿、守住删改簿底稿。"},
 	"to_inner_archive": {"edge": Vector2(0, 256), "dir": Vector2.LEFT, "target": Inner.ARCHIVE, "other": "to_inner_relay"},
-	"to_inner_press": {"edge": Vector2(768, 256), "dir": Vector2.RIGHT, "target": Inner.PRESS, "other": "to_inner_relay_west", "chapter": Chapter.COMPLETE, "inner": Inner.Step.PRESS, "locked": "底稿还锁在旧塔的离线记录里。接通转发塔后，制版所的路才会开放。"},
+	"to_inner_press": {"edge": Vector2(768, 256), "dir": Vector2.RIGHT, "target": Inner.PRESS, "other": "to_inner_relay_west", "chapter": Chapter.COMPLETE, "inner": Inner.Step.PRESS, "locked": "翻过昨夜与今晨两页，接通旧塔，再到铃心守住夹页，通往制版所的路就会开放。"},
 	"to_inner_relay_west": {"edge": Vector2(0, 277), "dir": Vector2.LEFT, "target": Inner.RELAY, "other": "to_inner_press"},
 }
 
@@ -109,18 +146,18 @@ const ROADS := {
 
 const REGIONS := [
 	{"name": "研发园区", "maps": ["office", "village", "archive"], "unlock": Chapter.BRIEFING, "requires": "", "history": "工作室接手了村里的旧制图房。第一张外测图是村民和策划一起画的。", "tasks": [
-		{"text": "在归档村领取外测委托", "chapter": Chapter.FOREST, "map": "village"},
+		{"text": "在归档村扶稳第二块路牌", "chapter": Chapter.FOREST, "map": "village"},
 		{"text": "找月之血姬完成 QA 验收", "flag": "qa", "map": "office"},
 		{"text": "通过杨梓亮的提审回归", "flag": "released", "map": "office"},
 		{"text": "抄录零号版的交付签注", "chronicle": "archive", "map": "archive"},
 	]},
-	{"name": "林沙外测线", "maps": ["forest", "desert", "relay"], "unlock": Chapter.FOREST, "requires": "归档村 · 领取外测委托", "history": "巡线员沿着运水道布设回传箱。沙海水泵每晚最后报一次水位。", "tasks": [
+	{"name": "林沙外测线", "maps": ["forest", "desert", "relay", "plain", "oasis"], "unlock": Chapter.FOREST, "requires": "归档村 · 村口的第二块牌", "history": "巡线员沿着运水道布设回传箱。沙海水泵每晚最后报一次水位。", "tasks": [
 		{"text": "恢复雾杉林的巡林回传箱", "chapter": Chapter.OASIS, "map": "forest"},
-		{"text": "在绿洲营地找到备用阀", "chapter": Chapter.PUMP, "map": "desert"},
-		{"text": "修好沙海供水泵", "chapter": Chapter.COAST, "map": "desert"},
+		{"text": "沿空桶找到水市暗渠", "chapter": Chapter.PUMP, "map": "desert"},
+		{"text": "在井壁与低渠接回慢槽", "chapter": Chapter.COAST, "map": "desert"},
 		{"text": "取回巡线站的离线记录", "chronicle": "relay", "map": "relay"},
 	]},
-	{"name": "海湾矿区", "maps": ["coast", "mine", "press"], "unlock": Chapter.COAST, "requires": "赤页沙海 · 修好供水泵", "history": "制版工趁低潮印图。海湾的渔船靠纸路图辨认雾中的航标。", "tasks": [
+	{"name": "海湾矿区", "maps": ["coast", "mine", "press", "sea", "ship", "seabed", "under", "volcano", "snow", "sky", "L", "K", "C", "T"], "unlock": Chapter.COAST, "requires": "井壁与低渠 · 接回慢槽", "history": "制版工趁低潮印图。海湾的渔船靠纸路图辨认雾中的航标。", "tasks": [
 		{"text": "点亮回声海湾的航标", "chapter": Chapter.MINE, "map": "coast"},
 		{"text": "恢复鸣铁矿洞的构建机", "chapter": Chapter.RETURN, "map": "mine"},
 		{"text": "返回归档村交付报告", "chapter": Chapter.COMPLETE, "map": "village"},
@@ -154,7 +191,7 @@ static func road_half(gate: Dictionary) -> Rect2:
 	return Rect2(0, minf(center.y, gate.edge.y), MAP_SIZE.x, ROAD_LENGTH)
 
 static func area_bounds(map_id: String, room_id: String = "") -> Rect2:
-	if not room_id.is_empty():
+	if not room_id.is_empty() or map_id in ExpeditionBook.MAPS:
 		return layout(map_id, room_id).texture_rect
 	var bounds := MAP_BOUNDS
 	for id in LOCATIONS[map_id].gates:
@@ -185,7 +222,12 @@ static func map_unlock(map_id: String) -> int:
 	if Inner.contains(map_id):
 		return Chapter.COMPLETE
 	match map_id:
-		"forest", "archive": return Chapter.FOREST
+		"forest": return Chapter.FOREST
+		"plain": return Chapter.OASIS
+		"oasis": return Chapter.OASIS
+		"sea", "ship", "seabed": return Chapter.COAST
+		"under", "L", "K", "C", "T": return Chapter.MINE
+		"volcano", "snow", "sky": return Chapter.COMPLETE
 		"desert", "relay": return Chapter.OASIS
 		"coast": return Chapter.COAST
 		"mine": return Chapter.MINE
@@ -197,6 +239,9 @@ static func map_open(map_id: String, chapter: int, inner_step: int) -> bool:
 
 static func gate_open(gate: Dictionary, chapter: int, inner_step: int) -> bool:
 	return chapter >= gate.get("chapter", Chapter.BRIEFING) and inner_step >= gate.get("inner", 0)
+
+static func echo_spring_present(map_id: String, chapter: int, inner_step: int) -> bool:
+	return ECHO_SPRINGS.get(map_id, -1) == chapter and (map_id != Inner.PRESS or inner_step == Inner.Step.PRESS)
 
 static func task_done(task: Dictionary, chapter: int, qa: bool, released: bool, chronicle: Dictionary = {}) -> bool:
 	if task.has("chronicle"):
@@ -227,7 +272,7 @@ const SITES := {
 	"forest": {
 		"cache": {"name": "巡林回传箱", "role": "检查路标", "pos": Vector2(614, 204), "color": Color("c5e698"), "idle": "回传箱已重新上线，路标指向赤页沙海。"},
 		"trail_sign": {"name": "巡林路碑", "role": "查看巡林路碑", "pos": Vector2(423, 213), "color": Color("c5e698"),
-			"idle": "沿土路往东是巡林回传箱。过南边的小桥是草场，伙伴会在草丛边来回巡游。靠近一只，就能和它对战。"},
+			"idle": "沿土路往东是巡林回传箱。伙伴在林子里四处巡游，每次出现的地方都可能不同。看准一只，靠近就能对战。"},
 	},
 	"relay": {
 		"coolant_valve": {"name": "冷却阀", "role": "检查冷却阀", "pos": Vector2(172, 192), "color": Color("a4e6dc")},
@@ -316,12 +361,20 @@ static var outdoor_points := build_outdoor_points()
 
 static func build_outdoor_points() -> Dictionary:
 	var result := SITES.duplicate(true)
+	for area: String in ExpeditionBook.SITES:
+		if not result.has(area): result[area] = {}
+		for key: String in ExpeditionBook.SITES[area]:
+			var place: Dictionary = ExpeditionBook.SITES[area][key]
+			result[area][key] = {"name":place.name,"role":"调查"+place.name,"idle":place.detail,"pos":Vector2(place.xy[0],place.xy[1]),"color":Color("f0cb82"),"expedition":true}
 	result["office"] = Data.STAFF.duplicate(true)
 	for slot in range(FARM_PLOT_BEDS.size()):
 		result.village["farm_plot_%d" % slot] = {"name": "田地", "farm_slot": slot,
 			"pos": FARM_PLOT_BEDS[slot].get_center(), "color": FARM_PLOT_COLOR}
 	for map_id in WAYPOINTS:
 		result[map_id][WAYPOINT_SITE] = {"name": "传送点", "pos": WAYPOINTS[map_id], "color": WAYPOINT_COLOR}
+	for map_id in ECHO_SPRINGS:
+		# Terrain reads the interaction anchor from the spring placed on this map.
+		result[map_id][ECHO_SPRING_SITE] = {"name": "回声泉水", "pos": Vector2.ZERO, "color": Color("8adfc9")}
 	for id in Rooms.ROSTER:
 		var room: Dictionary = Rooms.ROSTER[id]
 		result[room.map][id] = {"name": room.name, "role": "进入" + room.name, "pos": room.front, "color": Rooms.COLOR, "room": id}
@@ -346,22 +399,37 @@ const QUEST := {
 }
 
 const WILD := {
+	"plain": {"name": "背风草籽带", "color": Color("b5d7ba"), "levels": Vector2i(3, 4), "limit": 5, "pets": ["milk_hen", "moss", "shiba", "niulai", "trailbell_fox"], "weights": {"milk_hen": 3}},
+	"oasis": {"name": "伏泉湿渠", "color": Color("b5d7ba"), "levels": Vector2i(4, 5), "limit": 3, "pets": ["gauge_froglit", "milk_mouse", "sun_lantern_bloom", "tide"], "weights": {"gauge_froglit": 3}},
+	"sea": {"name": "外海潮礁", "color": Color("b5d7ba"), "levels": Vector2i(5, 6), "limit": 4, "pets": ["buoy_otter", "belly_seal", "skate_cat", "tiderig_hare"], "weights": {"buoy_otter": 3}},
+	"ship": {"name": "货舱夹道", "color": Color("b5d7ba"), "levels": Vector2i(5, 6), "limit": 2, "pets": ["slice_rat", "pocket_bell_cat", "skate_cat"], "weights": {"slice_rat": 3}},
+	"seabed": {"name": "沉钟贝床", "color": Color("b5d7ba"), "levels": Vector2i(5, 7), "limit": 3, "pets": ["buoy_otter", "belly_seal", "tide", "naidou"], "weights": {"buoy_otter": 3}},
+	"under": {"name": "回流水道", "color": Color("b5d7ba"), "levels": Vector2i(6, 8), "limit": 4, "pets": ["brick_bell_mole", "gauge_froglit", "redclay_scout", "rivet_automaton"], "weights": {"brick_bell_mole": 3}},
+	"volcano": {"name": "火口冷岩", "color": Color("b5d7ba"), "levels": Vector2i(7, 9), "limit": 4, "pets": ["ember", "fire_fan_inspector", "redclay_scout", "rivet_automaton"], "weights": {"ember": 3}},
+	"snow": {"name": "雪线脚印", "color": Color("b5d7ba"), "levels": Vector2i(7, 9), "limit": 4, "pets": ["snowmail_pup", "snow_king", "wrong_way_penguin", "wind_fan_finch"], "weights": {"snowmail_pup": 3}},
+	"sky": {"name": "索道风口", "color": Color("b5d7ba"), "levels": Vector2i(7, 9), "limit": 2, "pets": ["wind_fan_finch", "starclip_hatchling", "chiikawa_cloud"], "weights": {"wind_fan_finch": 3}},
 	"forest": {"name": "林间草场", "color": Color("c5e698"), "levels": Vector2i(2, 4),
 		"pets": ["milk_hen", "moss", "banana_cat", "niulai", "shiba", "rest_capybara", "cone_goose", "happy_cat", "yellow_chick",
-			"dramatic_prairie_dog", "sneeze_panda", "spin_raccoon", "moo_calf", Monsters.XIAOBA, "luo_xiaohei"], "weights": {"milk_hen": 5, "moo_calf": 2}},
+			"dramatic_prairie_dog", "sneeze_panda", "spin_raccoon", "moo_calf", Monsters.XIAOBA, "luo_xiaohei",
+			"court_cockerel", "fold_guard_dog", "pod_slinger", "pebble_ponderer", "bold_brow_painter", "snowmail_pup", "ricepaper_trainee", "petal_puff", "apricot_courier"], "weights": {"milk_hen": 5, "moo_calf": 2}},
 	"desert": {"name": "遗迹沙地", "color": Color("ffc58b"), "levels": Vector2i(3, 5),
-		"pets": ["milk_mouse", "ember", "naidan", "nailong", "doubao", "slice_rat", "pop_mouth_cat", "shout_goat", "qq_yellow_face", "fire_fan_inspector"],
+		"pets": ["milk_mouse", "ember", "naidan", "nailong", "doubao", "slice_rat", "pop_mouth_cat", "shout_goat", "qq_yellow_face", "fire_fan_inspector",
+			"sun_lantern_bloom", "burr_hedgehog", "gauge_froglit", "starclip_hatchling", "blue_quill_pupil", "brick_bell_mole"],
 		"weights": {"milk_mouse": 5}},
 	"coast": {"name": "潮间带", "color": Color("a4e6dc"), "levels": Vector2i(4, 6),
-		"pets": ["skate_cat", "tide", "apple_cat", "naiwa", "naidou", "belly_seal", "wrong_way_penguin", "elegant_penguin", "snow_king", "party_kakapo", "tom_cat"],
+		"pets": ["skate_cat", "tide", "apple_cat", "naiwa", "naidou", "belly_seal", "wrong_way_penguin", "elegant_penguin", "snow_king", "party_kakapo", "tom_cat", "loopy",
+			"wind_fan_finch", "buoy_otter", "tiderig_hare"],
 		"weights": {"skate_cat": 5}},
 	"mine": {"name": "矿脉深处", "color": Color("cbb8ff"), "levels": Vector2i(5, 7),
-		"pets": ["maodie", "naidou", "nailong", "gpt_princess", "doubao", "dance_roach", "chiikawa_cloud", Monsters.HACHIWARE, "heixiu", "keycap_cat", "jerry_mouse"],
+		"pets": ["maodie", "naidou", "nailong", "gpt_princess", "doubao", "dance_roach", "chiikawa_cloud", Monsters.HACHIWARE, Monsters.USAGI, "heixiu", "keycap_cat", "jerry_mouse",
+			"ink_mask_panda", "pocket_bell_cat", "redclay_scout", "rivet_automaton", "ribbon_puppeteer", "golden_morsel"],
 		"weights": {"maodie": 5}},
 	Inner.RELAY: {"name": "断讯旧草径", "color": Color("aacad1"), "levels": Vector2i(6, 8),
-		"pets": ["tide", "naiwa", "naidou", "shiba", "sneeze_panda", "spin_raccoon", "happy_cat", "pop_mouth_cat"]},
+		"pets": ["tide", "naiwa", "naidou", "shiba", "sneeze_panda", "spin_raccoon", "happy_cat", "pop_mouth_cat",
+			"nightledger_mage", "trailbell_fox"]},
 }
 
+# Named landscape features used for map labels.
 const HABITAT := {
 	"forest": Rect2(500, 403, 183, 50),
 	"desert": Rect2(537, 278, 161, 63),
@@ -369,20 +437,6 @@ const HABITAT := {
 	"mine": Rect2(431, 302, 247, 103),
 	Inner.RELAY: Rect2(518, 324, 106, 37),
 }
-
-# Side clearings share the local species pool. Towns and the long road approaches stay clear.
-const WILD_CLEARINGS := {
-	"forest": [Rect2(454, 109, 246, 76), Rect2(467, 274, 214, 53), Rect2(124, 270, 160, 49)],
-	"desert": [Rect2(55, 264, 144, 46), Rect2(396, 361, 62, 65), Rect2(527, 184, 164, 54)],
-	"coast": [Rect2(542, 299, 123, 81), Rect2(207, 219, 70, 49)],
-	"mine": [Rect2(67, 293, 318, 49), Rect2(475, 211, 70, 61), Rect2(604, 194, 91, 75)],
-	Inner.RELAY: [Rect2(128, 202, 373, 28), Rect2(122, 300, 233, 59)],
-}
-
-static func habitat_patches(zone: String) -> Array:
-	if zone in Data.ZONES:
-		return [Data.ZONES[zone].area]
-	return [HABITAT[zone]] + WILD_CLEARINGS.get(zone, []) if zone in HABITAT else []
 
 static var _layouts: Dictionary = {}
 
@@ -395,7 +449,27 @@ static func layout(map_id: String, room_id: String = "") -> Layout:
 				if not boundary_fade_gate(GATES[id]):
 					roads.append(road_floor(GATES[id]))
 		var sites: Dictionary = outdoor_points[map_id] if room_id.is_empty() else Rooms.interiors[room_id]
-		_layouts[area] = Terrain.read(area, roads, sites)
+		var entry := Terrain.read(area, roads, sites)
+		if area in ExpeditionBook.SITES and area not in ExpeditionBook.MAPS:
+			var occupied: Array[Vector2] = []
+			for key: String in entry.points:
+				if key not in ExpeditionBook.SITES[area]: occupied.append(entry.points[key].pos)
+			for key: String in ExpeditionBook.SITES[area]:
+				var requested: Vector2 = entry.points[key].pos
+				var best := Vector2.INF
+				var cost := INF
+				for y in range(-84, 85, 6):
+					for x in range(-84, 85, 6):
+						var candidate := requested + Vector2(x,y)
+						var distance := candidate.distance_squared_to(requested)
+						if distance >= cost or not entry.walkable(candidate): continue
+						if occupied.any(func(p: Vector2): return p.distance_squared_to(candidate)<23.0*23.0): continue
+						best = candidate
+						cost = distance
+				if best.is_finite():
+					entry.points[key].pos = best
+					occupied.append(best)
+		_layouts[area] = entry
 	return _layouts[area]
 
 static func road_floor(gate: Dictionary) -> PackedVector2Array:
@@ -411,6 +485,21 @@ static func road_floor(gate: Dictionary) -> PackedVector2Array:
 
 static func on_waypoint_base(map_id: String, point: Vector2) -> bool:
 	return layout(map_id).on_footprint(WAYPOINT_SITE, point)
+
+static func field_objective(location: String, room: String, chapter: int, inner_step: int, visited: Array, chronicle: Dictionary) -> Dictionary:
+	if Inner.contains(location):
+		return Inner.objective(inner_step)
+	var awaiting_entry := chapter == Chapter.COMPLETE and Inner.ARCHIVE not in visited
+	if location == "archive" and awaiting_entry and room.is_empty():
+		return {"title": "表世界已通关", "goal": "在档案馆广场调查夹页镜。", "site": "fold_archive"}
+	if location == "village" and awaiting_entry:
+		return {"title": "表世界已通关", "goal": "找菈雅，或去村南的档案馆翻开夹页镜。", "site": "steward"}
+	if location == "village" and chapter == Chapter.COMPLETE and Inner.ARCHIVE in visited:
+		return {"title": "表世界已通关", "goal": "可从档案馆的夹页镜返回里世界。", "site": ""}
+	var side_quest := Chronicle.objective(location, chronicle)
+	if location == "archive" and room != Rooms.ARCHIVE and side_quest.site in Rooms.ROSTER[Rooms.ARCHIVE].points:
+		return {"title": side_quest.title, "goal": "进西边的档案阅览室，" + ("翻开交付簿。" if chronicle.archive == 0 else "请岑遥确认签注。"), "site": Rooms.ARCHIVE}
+	return QUEST[chapter] if side_quest.is_empty() else side_quest
 
 static func waypoint_arrival(map_id: String) -> Vector2:
 	return points(map_id)[WAYPOINT_SITE].pos + Vector2(0, 19)
@@ -483,6 +572,13 @@ static func approach(gate: Dictionary) -> Vector2:
 	var edge: Vector2 = gate.core_edge if boundary_fade_gate(gate) else gate.edge
 	return edge - gate.dir * ARRIVAL_DEPTH
 
+static func gate_sign_position(map_id: String, gate_id: String) -> Vector2:
+	var gate: Dictionary = GATES[gate_id]
+	if gate.has("sign_element"):
+		var sign: Dictionary = layout(map_id).elements.get(gate.sign_element, {})
+		return sign.get("point", approach(gate))
+	return approach(gate)
+
 static func exit_at(map_id: String, next: Vector2, movement: Vector2 = Vector2.ZERO) -> String:
 	for id in LOCATIONS[map_id].gates:
 		var gate: Dictionary = GATES[id]
@@ -526,14 +622,9 @@ static func town_at(map_id: String, point: Vector2) -> String:
 static func encounter_zone(map_id: String, point: Vector2) -> String:
 	if map_id == "office":
 		return Data.encounter_zone(point)
-	if map_id in HABITAT and town_at(map_id, point).is_empty():
-		if point.distance_squared_to(points(map_id)[WAYPOINT_SITE].pos) < 38.0 * 38.0:
-			return ""
-		if HABITAT[map_id].has_point(point):
+	if map_id in WILD and area_bounds(map_id).has_point(point) and town_at(map_id, point).is_empty():
+		if point.distance_squared_to(points(map_id)[WAYPOINT_SITE].pos) >= 38.0 * 38.0:
 			return map_id
-		for patch: Rect2 in WILD_CLEARINGS[map_id]:
-			if patch.has_point(point):
-				return map_id
 	return ""
 
 static func habitat_of(id: String) -> String:

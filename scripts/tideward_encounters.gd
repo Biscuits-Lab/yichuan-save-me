@@ -4,6 +4,10 @@ const Data = preload("res://scripts/tideward_data.gd")
 const World = preload("res://scripts/tideward_world.gd")
 
 const RARITIES := ["常见", "稀有", "史诗", "传说"]
+const FAVORED_ELEMENTS := {
+	"forest": ["纸"], "desert": ["热"], "coast": ["冷"], "mine": ["热"],
+	World.Inner.RELAY: ["纸", "冷"], "planning": ["纸"], "render": ["热"], "qa": ["冷"],
+}
 const PHASES := [
 	{"chapter": World.Chapter.COMPLETE, "name": "表世界通关", "weights": [58, 27, 12, 3]},
 	{"chapter": World.Chapter.MINE, "name": "航标已点亮", "weights": [66, 25, 8, 1]},
@@ -32,23 +36,35 @@ static func table(zone: String, chapter: int, inner_step: int) -> Array[Dictiona
 		return rows
 	var habitat: Dictionary = Data.ZONES[zone] if office else World.WILD[zone]
 	var weights: Array = [68, 23, 8, 1] if office else phase(chapter).weights.duplicate()
-	var local_weights: Dictionary = habitat.get("weights", {})
+	var local_weights: Dictionary = habitat.get("weights", {}).duplicate()
+	var favored: Array = FAVORED_ELEMENTS.get(zone, [])
 	var groups := [[], [], [], []]
 	for id in habitat.pets:
-		groups[RARITIES.find(Data.rarity(id))].append(id)
+		var rarity := Data.rarity(id)
+		groups[RARITIES.find(rarity)].append(id)
+		# Legendary entries keep their authored shares, including the beacon unlock.
+		if rarity != "传说" and Data.creature(id).type in favored:
+			local_weights[id] = 1.5 * float(local_weights.get(id, 1))
 	# If a habitat has no species in a rarity, its share goes to the next lower rarity.
 	for tier in range(RARITIES.size() - 1, 0, -1):
 		if groups[tier].is_empty():
 			weights[tier - 1] += weights[tier]
 			weights[tier] = 0
+	# A habitat without common species assigns their share to its lowest available rarity.
+	if groups[0].is_empty():
+		for tier in range(1, groups.size()):
+			if not groups[tier].is_empty():
+				weights[tier] += weights[0]
+				weights[0] = 0
+				break
 	for tier in range(RARITIES.size()):
 		if weights[tier] <= 0:
 			continue
-		var total := 0
+		var total := 0.0
 		for id in groups[tier]:
-			total += int(local_weights.get(id, 1))
+			total += float(local_weights.get(id, 1))
 		for id in groups[tier]:
-			var weight: int = local_weights.get(id, 1)
+			var weight: float = local_weights.get(id, 1)
 			rows.append({"id": id, "rarity": RARITIES[tier], "percent": float(weights[tier] * weight) / total})
 	return rows
 

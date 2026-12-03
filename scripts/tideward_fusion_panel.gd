@@ -8,17 +8,28 @@ const PROMOTION := Rect2(495, 245, 527, 125)
 const RESERVES := Rect2(495, 385, 527, 128)
 
 var ui: Node2D
+var view: Node2D
 var game: Node
 
 func _init(surface: Node2D) -> void:
 	ui = surface
+	view = surface
 	game = ui.game
 
 func draw() -> void:
+	draw_on(view, true)
+
+func draw_on(surface: Node2D, standalone := false) -> void:
+	ui = surface
+	if standalone:
+		ui.paper_sheet(SHEET)
 	if game.evolution_panel:
 		draw_evolution()
-		return
-	ui.paper_sheet(SHEET)
+	else:
+		draw_promotion_sheet()
+	ui = view
+
+func draw_promotion_sheet() -> void:
 	ui.write("伙伴升星", Vector2(257, 155), 30, UI.TEXT, true)
 	ui.close_button(Rect2(907, 158, 115, 35), "返回")
 	ui.write("融合一只同种、同星的后备伙伴，最高可升至 %d 星。" % Data.MAX_STARS, Vector2(258, 203), 16, UI.MUTED)
@@ -37,7 +48,8 @@ func draw_portrait(member: Dictionary) -> void:
 	var stage := Rect2(267, 254, 202, 139)
 	ui.draw_rect(stage, UI.TYPE_PAPER[spec.type])
 	var frame := int(game.clock * 2.8) % 2
-	ui.sprite(ui.creature_atlas(member.id, member.get("awakened", false)), frame, stage.get_center() + Vector2(0, 44), 1.65)
+	view.sprite(view.creature_atlas(member.id, member.get("awakened", false)), frame, stage.get_center() + Vector2(0, 44),
+		1.65, false, Color.WHITE, 0.0, Vector2(112, 88), 4, ui)
 	ui.write(Data.member_name(member), Vector2(270, 403), 18, UI.TEXT, true)
 	ui.rarity_tag(member.id, Rect2(409, 406, 57, 24))
 	var stars := int(member.stars)
@@ -63,10 +75,9 @@ func draw_evolution() -> void:
 	var profile := Data.Evolution.form(id)
 	var rule := Data.Evolution.rule(id)
 	var evolved: bool = member.get("awakened", false)
-	ui.paper_sheet(SHEET)
 	ui.write("觉醒进化", Vector2(257, 155), 30, UI.TEXT, true)
 	ui.close_button(Rect2(907, 158, 115, 35), "返回")
-	ui.write("%s　→　%s" % [Data.creature(id).name, profile.form], Vector2(258, 202), 20, UI.TEXT, true)
+	ui.write("%s　→　%s" % [Data.creature(id).name, Data.awakened_name(id)], Vector2(258, 202), 20, UI.TEXT, true)
 	ui.draw_line(Vector2(258, 231), Vector2(1022, 231), UI.LINE)
 	var frame := int(game.clock * 2.8) % 2
 	for index in 2:
@@ -74,9 +85,10 @@ func draw_evolution() -> void:
 		ui.panel(rect, UI.TYPE_PAPER[Data.creature(id).type], UI.LINE)
 		var pose := frame
 		var elapsed: float = game.clock - game.evolution_reveal_at
-		if index == 1 and elapsed >= 0.0 and elapsed < 0.9:
+		if index == 1 and elapsed >= 0.0 and elapsed < 0.9 and not Data.Evolution.uses_base_art(id):
 			pose = 12 + mini(3, int(elapsed * 4.0 / 0.9))
-		ui.sprite(ui.creature_atlas(id, index == 1), pose, rect.get_center() + Vector2(0, 42), 1.5)
+		view.sprite(view.creature_atlas(id, index == 1), pose, rect.get_center() + Vector2(0, 42),
+			1.5, false, Color.WHITE, 0.0, Vector2(112, 88), 4, ui)
 		ui.centered("进化形态" if index == 1 else "原形", Rect2(rect.position + Vector2(0, 6), Vector2(rect.size.x, 22)), 14, UI.MUTED, true)
 	var current_hp := Data.max_hp(member)
 	var current_attack := Data.power(member)
@@ -84,12 +96,15 @@ func draw_evolution() -> void:
 	var base_attack := current_attack - (int(rule.attack) if evolved else 0)
 	ui.write("体力上限　%d → %d" % [base_hp, base_hp + int(rule.hp)], Vector2(262, 412), 18, UI.TEXT, true)
 	ui.write("面板攻击　%d → %d" % [base_attack, base_attack + int(rule.attack)], Vector2(262, 445), 18, UI.TEXT, true)
-	var title: String = profile.move if not str(profile.move).is_empty() else rule.name
+	var upgrade: Dictionary = profile.get("signature_upgrade", {})
+	var title: String = upgrade.get("name", profile.move if not str(profile.move).is_empty() else rule.name)
 	ui.write(title, Vector2(650, 247), 23, UI.TEXT, true)
 	ui.write("%s　·　%s" % [rule.category, rule.name], Vector2(650, 282), 15, UI.GOLD)
 	ui.text_block(Data.Evolution.description(id, maxi(member.level, Data.AWAKEN_LEVEL)), Vector2(650, 313), 365, 16)
 	var instructions := "沿用本体招式。"
-	if rule.category == "新招":
+	if not upgrade.is_empty():
+		instructions = "觉醒后，「%s」自动升级为「%s」。" % [Data.skill(id, upgrade.slot).name, upgrade.name]
+	elif rule.category == "新招":
 		instructions = "与「%s」共用第二格。新招每场一次，用后恢复原招。" % Data.skill(id, 1).name
 	elif rule.category == "原招精通":
 		instructions = "满足条件时自动发动，每只伙伴每场一次。"

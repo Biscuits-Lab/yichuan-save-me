@@ -3,10 +3,17 @@ extends RefCounted
 const STORE := "general_store"
 const INN := "inn_room"
 const ARCHIVE := "archive_hall"
+const COOP := "coop"
 const EXIT := "leave_room"
 const COLOR := Color("eec890")
 const STOREKEEPER := "路德维希"
 const INNKEEPER := "托莲娜"
+
+static func atlas_parent(room: String) -> String:
+	return "village" if room == COOP else ROSTER.get(room, {}).get("map", "")
+
+static func atlas_name(room: String) -> String:
+	return "鸡窝" if room == COOP else ROSTER[room].name
 
 # Door coordinates are on the exterior art. The south-facing threshold and
 # the walkable area use the corresponding interior art's coordinates.

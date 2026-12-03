@@ -14,13 +14,16 @@ CELLS = {"forest": (48, 16), "press": (64, 16), "inner_press": (64, 16),
          "desert": (40, 20), "coast": (64, 24)}
 
 
-def pigment_coverage(art, name, x, y):
+def pigment_coverage(art, name, x, y, variant=""):
     red, green, blue = np.moveaxis(art.astype(float), 2, 0)
     wet = np.clip((blue - red - 18) / 22, 0, 1) * np.clip((green - red - 10) / 15, 0, 1)
     if name == "desert":
         wet *= (x >= 85) & (x <= 250) & (y >= 315) & (y < 465)
     elif name == "forest":
         wet *= y >= 280
+    elif name == "inner_press" and variant == "remaster":
+        # Only the tidal inlet at the southwest edge of the new print works feeds the moving channel.
+        wet *= (x < art.shape[1] * 0.40) & (y > art.shape[0] * 0.58)
     elif name in ("press", "inner_press"):
         wet *= y >= 360
     return wet
@@ -61,7 +64,7 @@ def bake(name, art, explicit=None, variant=""):
     if variant == "r05":
         # The desert has a 2x painting in the same 768 by 512 world coordinates.
         x, y = x * (768 / w), y * (512 / h)
-    wet = pigment_coverage(art, name, x, y) if explicit is None else explicit
+    wet = pigment_coverage(art, name, x, y, variant) if explicit is None else explicit
     if name in ("forest", "press", "inner_press"):
         along, across = stream_coordinates(wet, x, y)
     else:
@@ -93,6 +96,7 @@ def main():
     for name, variant, path in [
         ("desert", "r05", "outdoor_concept_r05/desert-ground.png"),
         ("coast", "b01", "coast_b01_p22/ground.png"),
+        ("inner_press", "remaster", "field_remaster/inner_press-terrain.webp"),
     ]:
         art = np.asarray(Image.open(KIT / path).convert("RGB"))
         bake(name, art, variant=variant)

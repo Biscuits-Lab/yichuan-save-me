@@ -10,7 +10,7 @@ const Coop = preload("res://scripts/tideward_coop.gd")
 const Supplies = preload("res://scripts/tideward_supplies.gd")
 
 var game: Node
-var save_path := "res://.tools/tideward-test-%d.save" % Time.get_ticks_usec()
+var save_path := "user://tideward-test-%d-%d.save" % [OS.get_process_id(), Time.get_ticks_usec()]
 var capture_previews := false
 var checks := 0
 var failures := 0
@@ -86,7 +86,7 @@ func advance() -> void:
 		game._process(game.timer + 0.001)
 	check(false, "A battle turn must settle")
 
-func walk_to(goal: Vector2) -> void:
+func walk_to(goal: Vector2, travelling := false) -> void:
 	if game.dialogue.presenting():
 		press(KEY_BACKSPACE)
 	for i in range(220):
@@ -94,6 +94,11 @@ func walk_to(goal: Vector2) -> void:
 		if offset.length() < 0.15 or game.state != game.State.EXPLORE:
 			return
 		game.walk(offset.normalized(), minf(0.04, offset.length() / game.WALK_SPEED))
+		if travelling and game.state == game.State.ENCOUNTER:
+			advance()
+			if game.can_act() and game.can_flee():
+				press(KEY_6)
+				advance()
 	check(false, "The path is blocked going to " + str(goal))
 
 func navigate(waypoints: Array) -> void:
@@ -352,14 +357,14 @@ func reach_target(target: Vector2, id: String = "", allow_zone: String = "") -> 
 				cell = previous[cell]
 			steps.reverse()
 			for step in steps:
-				walk_to(Vector2(step))
+				walk_to(Vector2(step), allow_zone.is_empty())
 			if id.is_empty():
 				return check(game.player.distance_to(target) <= 4.0 or (not allow_zone.is_empty() and game.state == game.State.ENCOUNTER), "Walk to the test point " + str(target))
 			return check(game.interaction() == id, "The playable route reaches " + id)
 		for direction in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
 			var next: Vector2i = cell + direction * 4
 			var point := Vector2(next)
-			var zone := World.encounter_zone(location, point) if room.is_empty() else ""
+			var zone := Data.encounter_zone(point) if location == "office" and room.is_empty() else ""
 			if not previous.has(next) and game.field_segment_clear(layout, Vector2(cell), point) and zone in ["", allow_zone, initial_zone]:
 				previous[next] = cell
 				frontier.append(next)
@@ -405,18 +410,25 @@ func test_items_and_briefing() -> void:
 	check(game.location == "village" and game.note.contains("菈雅"), "The forest exit directs a new player to the briefing")
 	if not use_site(Rooms.STORE) or not use_site("merchant"):
 		return
-	check(game.room_id == Rooms.STORE and game.state == game.State.SHOP, "The shopkeeper opens the price board at the indoor counter")
+	check(game.room_id == Rooms.STORE and game.dialogue.active, "The shopkeeper starts the counter interaction")
+	game._process(0.95)
 	await snap("16-village-shop")
+	press(KEY_T)
+	check(game.state == game.State.SHOP, "The trade choice opens the goods shelf")
 	var cash: int = game.coins
 	press(KEY_5)
 	check(game.coins == cash and game.bag.rank == 0, "An unaffordable scroll does not consume coins")
 	press(KEY_1)
+	check(game.coins == cash and game.state == game.State.TRADE_CONFIRM, "Selecting goods leaves the balance unchanged until confirmation")
+	game.activate("confirm_trade")
 	check(game.coins == cash - Data.ITEMS.ball.price and game.bag.ball == Data.PROBE_SUPPLY + 1, "A purchase collects the right price and gives one item")
 	press(KEY_PAGEDOWN)
 	check(game.item_page == 1 and game.item_rows() == Data.FOOD_ITEMS, "Page Down opens the food shelf")
 	await snap("34-food-shop")
 	press(KEY_1)
+	game.activate("confirm_trade")
 	check(game.coins == cash - Data.ITEMS.ball.price - Data.ITEMS.meal.price and game.bag.meal == 2, "The food shelf purchases one meal at its listed price")
+	press(KEY_ESCAPE)
 	press(KEY_ESCAPE)
 	if not use_site(Rooms.EXIT) or not use_site(Rooms.INN) or not use_site("inn"):
 		return
@@ -578,13 +590,7 @@ func test_campaign() -> void:
 	press(KEY_ESCAPE)
 	if not use_site("to_forest"):
 		return
-	var arrival: Dictionary = World.GATES.to_village_west
-	walk_to(Vector2(arrival.core_edge.x + 34, game.player.y))
-	var meadow_route := [
-		Vector2(154, 278), Vector2(235, 257), Vector2(322, 240), Vector2(418, 240),
-		Vector2(457, 260), Vector2(490, 316), Vector2(489, 371), Vector2(489, 427),
-	]
-	if not seek_wild_partner("milk_hen", meadow_route + [Vector2(614, 433)]):
+	if not seek_wild_partner("milk_hen"):
 		return
 	advance()
 	await snap("29-milk-hen-encounter")
@@ -599,7 +605,7 @@ func test_campaign() -> void:
 	check(first_deadline >= first_capture + Coop.LAY_INTERVAL and first_deadline <= Coop.now() + Coop.LAY_INTERVAL, "The first hen starts a fixed laying interval")
 	var members: int = game.party.size()
 	var carried: Array = game.carried.duplicate()
-	if not seek_wild_partner(Coop.HEN, []):
+	if not seek_wild_partner(Coop.HEN):
 		return
 	game.enemy.hp = 1
 	press(KEY_3)
@@ -610,14 +616,6 @@ func test_campaign() -> void:
 	if not check(game.coop.hens == 2 and game.bag.ball == balls - 2 and game.party.size() == members + 1 and game.carried == carried and captured.id == Coop.HEN and Data.member_key(captured) != Coop.HEN, "The second captured Milk Hen joins the roster as a separate individual"):
 		return
 	check(Save.read(save_path).coop.hens == 2 and game.coop.ready_at[0] == first_deadline and game.coop.ready_at[1] == 0, "Repeated captures save without resetting the active nest or starting a locked one")
-	meadow_route.reverse()
-	for step in meadow_route:
-		walk_to(step)
-		if game.state in [game.State.ENCOUNTER, game.State.BATTLE]:
-			advance()
-			press(KEY_6)
-			advance()
-			walk_to(step)
 	if not use_site("to_village_west"):
 		return
 	await test_nesting()
@@ -876,23 +874,14 @@ func test_food() -> void:
 	advance()
 	check(Save.read(save_path).bag.soda == 0, "The battle checkpoint records used drinks")
 
-func seek_wild_partner(id: String, route: Array) -> bool:
-	for point in route:
-		walk_to(point)
-		if game.state in [game.State.ENCOUNTER, game.State.BATTLE]:
-			advance()
-			if game.enemy.id == id:
-				return true
-			press(KEY_6)
-			advance()
-			walk_to(point)
+func seek_wild_partner(id: String) -> bool:
 	if not meet_visible_patrol(game.location, id):
 		return false
 	advance()
 	return check(game.enemy.get("id") == id, "The species seen in the field enters battle")
 
 func meet_visible_patrol(habitat: String, species: String) -> bool:
-	# Wait away from the spawn sites and approach only the displayed individual.
+	# Wait at a safe landmark and approach the actual visible individual wherever it appears.
 	for _cycle in range(600):
 		game.player = World.waypoint_arrival(game.location)
 		game.reset_trail()
@@ -900,8 +889,6 @@ func meet_visible_patrol(habitat: String, species: String) -> bool:
 		game.walk(Vector2.ZERO, 0.05, 0.7)
 		for animal: Dictionary in game.wildlife.visible:
 			if animal.zone != habitat or animal.id != species:
-				continue
-			if habitat in World.HABITAT and not World.HABITAT[habitat].has_point(animal.point):
 				continue
 			game.player = animal.point
 			game.reset_trail()
@@ -913,7 +900,7 @@ func meet_visible_patrol(habitat: String, species: String) -> bool:
 func test_milk_mouse() -> void:
 	if not use_site("to_desert") or not reach_site("to_coast"):
 		return
-	if not seek_wild_partner("milk_mouse", [Vector2(683, 260), Vector2(678, 285), Vector2(568, 290)]):
+	if not seek_wild_partner("milk_mouse"):
 		return
 	advance()
 	await snap("37-milk-mouse")
@@ -924,10 +911,9 @@ func test_milk_mouse() -> void:
 	check(game.member_index("milk_mouse") >= 0 and game.bag.ball == count - 1 and "milk_mouse" in Save.read(save_path).seen, "Milk Mouse joins the team and catalog when captured")
 
 func test_skate_cat() -> void:
-	walk_to(Vector2(game.player.x, 264))
 	if not use_site("to_coast"):
 		return
-	if not seek_wild_partner("skate_cat", [Vector2(160, 286), Vector2(178, 306), Vector2(180, 330), Vector2(220, 344), Vector2(181, 360)]):
+	if not seek_wild_partner("skate_cat"):
 		return
 	advance()
 	await snap("40-skate-cat")
@@ -951,16 +937,9 @@ func test_skate_cat() -> void:
 
 func test_maodie() -> void:
 	game.set_process(false)
-	for point in [Vector2(180, 330), Vector2(178, 292)]:
-		walk_to(point)
-		if game.state in [game.State.ENCOUNTER, game.State.BATTLE]:
-			advance()
-			press(KEY_6)
-			advance()
-			walk_to(point)
 	if not use_site("to_mine"):
 		return
-	if not seek_wild_partner("maodie", [Vector2(415, 289), Vector2(459, 292), Vector2(467, 321), Vector2(631, 332)]):
+	if not seek_wild_partner("maodie"):
 		return
 	advance()
 	await snap("42-maodie")
@@ -1165,7 +1144,9 @@ func run() -> void:
 			break
 		var member: Dictionary = game.active_member()
 		var can_finish: bool = Data.damage(member, game.enemy, 1) >= game.enemy.hp
-		press(KEY_4 if game.bag.supply > 0 and member.hp <= 10 and not can_finish else KEY_2)
+		var try_potion: bool = game.bag.supply == Data.KIT_SUPPLY and member.hp < Data.max_hp(member)
+		var low_hp: bool = game.bag.supply > 0 and member.hp <= 10 and not can_finish
+		press(KEY_4 if try_potion or low_hp else KEY_2)
 		advance()
 	check(game.state == game.State.EXPLORE and game.released and game.bag.supply < Data.KIT_SUPPLY, "Two review wins approve the build and the supply potion is usable")
 	await snap("08-approved")

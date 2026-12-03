@@ -123,7 +123,8 @@ func check_interaction(id: String) -> void:
 	game.interact()
 	var response: bool = game.state != game.State.EXPLORE or game.dialogue.presenting() or not game.note.is_empty()
 	match id:
-		"merchant", "dock_vendor": response = game.state == game.State.SHOP and game.shop_site == id
+		"merchant": response = game.state == game.State.SHOP_SERVICES and game.shop_site == id
+		"dock_vendor": response = game.state == game.State.SHOP and game.shop_site == id
 		"inn": response = game.state == game.State.INN_SERVICE
 		"map_reader", "tide_watcher": response = game.state == game.State.OBSERVATIONS
 		"priest": response = game.dialogue.presenting() and game.dialogue.speaker_name == "神父"

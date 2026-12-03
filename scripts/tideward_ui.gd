@@ -163,6 +163,11 @@ func centered(value: String, rect: Rect2, size: int, color: Color = TEXT, heavy:
 	var size_text := face.get_string_size(value, HORIZONTAL_ALIGNMENT_LEFT, -1, size)
 	write(value, rect.get_center() - size_text / 2, size, color, heavy)
 
+func fitted_font_size(value: String, width: float, size: int, heavy: bool = false) -> int:
+	var face := bold if heavy else font
+	var measured := face.get_string_size(value, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
+	return clampi(floori(size * width / maxf(1.0, measured)), 1, size)
+
 func pixel(value: String, pos: Vector2, size: int, color: Color = TEXT) -> void:
 	draw_string(PIXEL, pos + Vector2(0, PIXEL.get_ascent(size)), value, HORIZONTAL_ALIGNMENT_LEFT, -1, size, color)
 
@@ -255,8 +260,7 @@ func confirm_focus() -> void:
 	if not entry.is_empty() and entry.state == game.state:
 		game.activate(entry.action, entry.index)
 
-func button_at(viewport_point: Vector2) -> Dictionary:
-	var point: Vector2 = get_global_transform_with_canvas().affine_inverse() * viewport_point
+func button_at(point: Vector2) -> Dictionary:
 	for entry in buttons:
 		if entry.state == game.state and entry.rect.has_point(point):
 			var rect: Rect2 = entry.rect
@@ -267,7 +271,7 @@ func button_at(viewport_point: Vector2) -> Dictionary:
 
 func click(viewport_point: Vector2) -> void:
 	keyboard_focus = false
-	var entry := button_at(viewport_point)
+	var entry := button_at(get_global_transform_with_canvas().affine_inverse() * viewport_point)
 	if not entry.is_empty():
 		game.activate(entry.action, entry.index)
 
