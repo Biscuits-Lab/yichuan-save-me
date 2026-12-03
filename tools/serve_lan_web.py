@@ -13,7 +13,7 @@ import re
 import socket
 from threading import Lock
 import time
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, urlencode, urlsplit
 
 
 # Shared with scripts/lan/discovery.gd. Only the directory uses UDP.
@@ -169,12 +169,16 @@ class Handler(SimpleHTTPRequestHandler):
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()
             self.wfile.write(body)
-        elif url.path in ("/", "/index.html") and "1" not in parse_qs(url.query).get("lan", []):
-            self.send_response(HTTPStatus.FOUND)
-            self.send_header("Location", url.path + "?" + (url.query + "&" if url.query else "") + "lan=1")
-            self.end_headers()
-        else:
-            super().do_GET()
+            return
+        if url.path in ("/", "/index.html"):
+            query = parse_qs(url.query, keep_blank_values=True)
+            if query.get("lan") != ["1"] or query.get("directory") != ["1"]:
+                query.update(lan=["1"], directory=["1"])
+                self.send_response(HTTPStatus.FOUND)
+                self.send_header("Location", url.path + "?" + urlencode(query, doseq=True))
+                self.end_headers()
+                return
+        super().do_GET()
 
     def list_directory(self, path):
         self.send_error(HTTPStatus.NOT_FOUND)
@@ -212,7 +216,7 @@ def main() -> None:
     with ThreadingHTTPServer((args.bind, args.port), partial(Handler, directory=str(args.directory))) as server:
         server.rooms = Directory()
         for ip in share_addresses(args.bind):
-            print(f"http://{ip}:{server.server_port}/?lan=1", flush=True)
+            print(f"http://{ip}:{server.server_port}/?lan=1&directory=1", flush=True)
         try:
             server.serve_forever()
         except KeyboardInterrupt:

@@ -72,7 +72,7 @@ func _ready() -> void:
 		var location: Variant = Address.web_location()
 		if str(location.hash).begins_with("#room="):
 			entry_invite = str(location.hash).trim_prefix("#room=").left(Address.MAX_INVITE + 1024).uri_decode()
-		if Address.has_web_directory() or not entry_invite.is_empty():
+		if Address.web_flag("lan") or not entry_invite.is_empty():
 			_show_lobby.call_deferred(Phase.IDLE, _epoch)
 
 

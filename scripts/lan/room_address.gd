@@ -117,5 +117,9 @@ static func web_location() -> Variant:
 	return null
 
 
+static func web_flag(name: String) -> bool:
+	return OS.has_feature("web") and (name + "=1") in str(web_location().search).trim_prefix("?").split("&")
+
+
 static func has_web_directory() -> bool:
-	return OS.has_feature("web") and "lan=1" in str(web_location().search).trim_prefix("?").split("&")
+	return web_flag("directory")

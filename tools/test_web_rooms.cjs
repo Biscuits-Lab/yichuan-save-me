@@ -60,8 +60,11 @@ function observeChannels() {
 async function startPlayer(browser, url, label) {
     const context = await browser.newContext({ viewport: { width: 1280, height: 720 } });
     const page = await context.newPage();
-    const player = { page, label, rooms: [], context };
+    const player = { page, label, rooms: [], context, directoryRequests: 0 };
     await page.addInitScript(observeChannels);
+    page.on("request", request => {
+        if (["/lan-rtc", "/lan-rooms.json"].includes(new URL(request.url()).pathname)) player.directoryRequests++;
+    });
     page.on("pageerror", error => errors.push(label + ": " + error));
     page.on("console", message => {
         if (/^(?:SCRIPT ERROR|SHADER ERROR|ERROR):/.test(message.text())) errors.push(label + ": " + message.text());
@@ -110,7 +113,7 @@ async function runScenario(browser, directory) {
     const server = await serve(directory);
     const players = [];
     try {
-        const host = await startPlayer(browser, server.url, "host");
+        const host = await startPlayer(browser, server.url + "?lan=1", "host");
         players.push(host);
         await screenshot(host, directory ? "lan-entry" : "static-entry");
         await createRoom(host);
@@ -163,6 +166,7 @@ async function runScenario(browser, directory) {
             await host.page.mouse.click(152, 505);
             await until(async () => (await Promise.all(players.slice(1).map(g => g.page.evaluate(() => roomProbe.snapshots)))).every(n => n >= 5), "four-player battle on the static site");
             await screenshot(host, "static-host-match");
+            if (players.some(player => player.directoryRequests)) throw new Error("Static lobby requested a LAN directory");
             console.log("PASS: four isolated browsers started a match on a static site using invitations and replies, without a directory");
         }
         if (errors.length) throw new Error(errors.join("\n"));
