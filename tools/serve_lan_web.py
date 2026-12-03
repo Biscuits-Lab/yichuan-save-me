@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import errno
 from functools import partial
 from http import HTTPStatus
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -11,14 +12,42 @@ import json
 from pathlib import Path
 import re
 import socket
-from threading import Lock
+import struct
+import sys
+from threading import Event, Lock, Thread
 import time
 from urllib.parse import parse_qs, urlencode, urlsplit
+import webbrowser
 
 
 # Shared with scripts/lan/discovery.gd. Only the directory uses UDP.
 DISCOVERY_PORTS = range(24760, 24768)
 TAG = "yichuan/rooms/1"
+STUN_COOKIE = 0x2112A442
+
+
+def serve_binding(sock: socket.socket, stopped: Event) -> None:
+    """Answer STUN Binding requests with the sender's LAN endpoint (RFC 8489)."""
+    sock.settimeout(0.5)
+    while not stopped.is_set():
+        try:
+            data, peer = sock.recvfrom(2048)
+            if len(data) < 20:
+                continue
+            kind, length, cookie = struct.unpack_from("!HHI", data)
+            if kind != 1 or cookie != STUN_COOKIE or length != len(data) - 20 or length % 4:
+                continue
+            ip = ipaddress.IPv4Address(peer[0])
+            if not ip.is_private:
+                continue
+            attribute = struct.pack("!HHBBHI", 0x0020, 8, 0, 1, peer[1] ^ (cookie >> 16), int(ip) ^ cookie)
+            header = struct.pack("!HHI", 0x0101, len(attribute), cookie) + data[8:20]
+            sock.sendto(header + attribute, peer)
+        except TimeoutError:
+            continue
+        except OSError:
+            if stopped.is_set():
+                return
 
 
 def nearby_rooms() -> list[dict]:
@@ -81,7 +110,7 @@ class Directory:
             raise ValueError("Invalid room")
         now = time.monotonic()
         with self.rtc_lock:
-            for key in [k for k, client in self.browsers.items() if now - client["seen"] > 12]:
+            for key in [k for k, client in self.browsers.items() if now - client["seen"] > 25]:
                 del self.browsers[key]
             if route not in self.browsers and len(self.browsers) >= 64:
                 raise OverflowError("Room directory is full")
@@ -93,11 +122,18 @@ class Directory:
                 recipient = self.browsers.get(message["to"])
                 data = message.get("data")
                 serial = message.get("serial")
-                if recipient is None or len(recipient["inbox"]) >= 24 or not isinstance(data, dict):
+                if not isinstance(data, dict) or not re.fullmatch("[0-9a-f]{16}", message["to"]):
                     continue
                 if not isinstance(serial, str) or not re.fullmatch("[0-9a-f]{16}", serial):
                     continue
                 if data.get("kind") not in ("join", "offer", "answer", "busy") or len(json.dumps(data)) > 30000:
+                    continue
+                if data["kind"] == "join" and (recipient is None or recipient.get("advert", {}).get("id") != data.get("room")):
+                    if len(client["inbox"]) < 24:
+                        client["inbox"].append({"from": message["to"], "to": route, "serial": serial,
+                                                "data": {"kind": "gone", "room": data.get("room"), "seat": data.get("seat")}})
+                    continue
+                if recipient is None or len(recipient["inbox"]) >= 24:
                     continue
                 recipient["inbox"].append({"from": route, "to": message["to"], "serial": serial, "data": data})
             inbox = client["inbox"][:8]
@@ -140,6 +176,9 @@ class Handler(SimpleHTTPRequestHandler):
             if not isinstance(request, dict):
                 raise ValueError("Invalid request")
             response = self.server.rooms.exchange(request)
+            local_ip = self.connection.getsockname()[0]
+            response["share_ip"] = self.server.share_ip if ipaddress.ip_address(local_ip).is_loopback else local_ip
+            response["stun_port"] = self.server.stun_port
         except (ValueError, RecursionError):
             self.send_error(HTTPStatus.BAD_REQUEST)
             return
@@ -196,6 +235,16 @@ def share_addresses(bind: str) -> list[str]:
             addresses.append(route.getsockname()[0])
         except OSError:
             pass
+        if sys.platform.startswith("linux"):
+            # A LAN with no default route or DNS can still have usable interface addresses.
+            import fcntl
+            import struct
+            for _, name in socket.if_nameindex():
+                try:
+                    record = fcntl.ioctl(route.fileno(), 0x8915, struct.pack("256s", name.encode()[:15]))
+                    addresses.append(socket.inet_ntoa(record[20:24]))
+                except OSError:
+                    continue
     try:
         addresses.extend(item[4][0] for item in socket.getaddrinfo(socket.gethostname(), None, socket.AF_INET))
     except OSError:
@@ -204,23 +253,68 @@ def share_addresses(bind: str) -> list[str]:
     return [ip for ip in available if not ipaddress.ip_address(ip).is_link_local] or available or ["127.0.0.1"]
 
 
+def announce_service(bind: str, port: int, ip: str, stopped: Event) -> None:
+    if ipaddress.ip_address(ip).is_loopback:
+        return
+    packet = f"yichuan/web/1|{port}|{ip}".encode("ascii")
+    with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
+        sock.setsockopt(socket.SOL_SOCKET, socket.SO_BROADCAST, 1)
+        sock.bind((bind, 0))
+        while not stopped.is_set():
+            for target in ("255.255.255.255", "127.0.0.1"):
+                for discovery_port in DISCOVERY_PORTS:
+                    try:
+                        sock.sendto(packet, (target, discovery_port))
+                    except OSError:
+                        continue
+            stopped.wait(2)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     nearby = Path(__file__).resolve().parent / "web"
     parser.add_argument("--directory", type=Path, default=nearby if nearby.is_dir() else nearby.parent.parent / "build/web")
-    parser.add_argument("--port", type=int, default=8000)
+    parser.add_argument("--port", type=int, help="Default: 8000, or a free port if already in use.")
     parser.add_argument("--bind", default="0.0.0.0")
+    parser.add_argument("--open", action="store_true", help="Open the LAN lobby in the default browser.")
     args = parser.parse_args()
     if not (args.directory / "index.pck").is_file():
         parser.error(f"No full Web export in {args.directory}")
-    with ThreadingHTTPServer((args.bind, args.port), partial(Handler, directory=str(args.directory))) as server:
+    handler = partial(Handler, directory=str(args.directory))
+    try:
+        server = ThreadingHTTPServer((args.bind, 8000 if args.port is None else args.port), handler)
+    except OSError as error:
+        if args.port is not None or error.errno not in (errno.EADDRINUSE, 10048):
+            raise
+        server = ThreadingHTTPServer((args.bind, 0), handler)
+    with server, socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as binding:
         server.rooms = Directory()
-        for ip in share_addresses(args.bind):
+        addresses = share_addresses(server.server_address[0])
+        server.share_ip = addresses[0]
+        stopped = Event()
+        try:
+            binding.bind((server.server_address[0], server.server_port))
+        except OSError as error:
+            if error.errno not in (errno.EADDRINUSE, 10048):
+                raise
+            binding.bind((server.server_address[0], 0))
+        server.stun_port = binding.getsockname()[1]
+        resolver = Thread(target=serve_binding, args=(binding, stopped), daemon=True)
+        resolver.start()
+        announcer = Thread(target=announce_service, args=(server.server_address[0], server.server_port, server.share_ip, stopped), daemon=True)
+        announcer.start()
+        for ip in addresses:
             print(f"http://{ip}:{server.server_port}/?lan=1&directory=1", flush=True)
+        if args.open:
+            webbrowser.open(f"http://{server.share_ip}:{server.server_port}/?lan=1&directory=1")
         try:
             server.serve_forever()
         except KeyboardInterrupt:
             pass
+        finally:
+            stopped.set()
+            announcer.join()
+            resolver.join()
 
 
 if __name__ == "__main__":

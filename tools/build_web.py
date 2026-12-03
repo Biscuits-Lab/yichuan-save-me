@@ -12,6 +12,7 @@ import zipfile
 
 from build_windows import RemoteZip, URL
 from check_startup import ENGINE, ROOT, check_title, run_godot
+from package_lan_web import package_lan
 
 
 def fetch_template() -> None:
@@ -132,6 +133,8 @@ def main() -> None:
         revision = os.environ.get("GITHUB_SHA", "")[:12]
         release = f"{version}-{revision}" if re.fullmatch(r"[a-f0-9]{12}", revision) else version
         export_web(engine, project, output / "tideward", "tideward-web", f"tideward-{release}")
+    if not args.tideward_only:
+        print(f"Packaged LAN game: {package_lan(output)}", flush=True)
 
 
 if __name__ == "__main__":

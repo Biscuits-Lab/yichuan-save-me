@@ -25,10 +25,6 @@ var _room_list: VBoxContainer
 var _room_rows: Dictionary = {}
 var _empty_list: Label
 var _copy_invite: Button
-var _copy_reply: Button
-var _receive_reply: Button
-var _reply_input: LineEdit
-var _reply_callback: Variant
 var _share_text: LineEdit
 var _cancel: Button
 var _status: Label
@@ -71,8 +67,6 @@ func _ready() -> void:
 	var content := _column(scroll, 0)
 	content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_entry = _column(content, 10)
-	_copy_reply = _button(_entry, "复制入房回执", func(): _show_share(LanSession.rtc_reply(), "入房回执"))
-	_copy_reply.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	_build_profile()
 
 	var cards := HBoxContainer.new()
@@ -92,6 +86,8 @@ func _ready() -> void:
 	_host = _button(host_card, "开房", _create_room)
 	if OS.has_feature("web") and "webrtc" not in LanSession.supported_transports:
 		_label(host_card, "当前浏览器未提供 WebRTC，可用新版浏览器开房。", 15, Ui.MUTED).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	elif OS.has_feature("web") and not LanSession.Address.has_web_directory():
+		_label(host_card, "请打开房间服务分享的局域网游戏链接。", 15, Ui.MUTED).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 
 	var join_card := _card(cards)
 	_label(join_card, "附近的房间", 26)
@@ -110,8 +106,6 @@ func _ready() -> void:
 	_invite_field.text_submitted.connect(func(_value: String): _join_by_invite())
 	_invite_join = _button(invited, "用邀请加入", _join_by_invite)
 	_invite_field.text_changed.connect(func(_value: String): _invite_join.disabled = _invite_field.text.strip_edges().is_empty())
-	_invite_field.text = LanSession.entry_invite
-	LanSession.entry_invite = ""
 	var advanced_toggle := _button(_entry, "高级网络设置", func(): _advanced.visible = not _advanced.visible)
 	advanced_toggle.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	_advanced = _column(_entry, 4)
@@ -132,18 +126,29 @@ func _ready() -> void:
 	_room.add_child(actions)
 	_ready_or_start = _button(actions, "", _ready_clicked)
 	_copy_invite = _button(actions, "分享房间", _copy_room_invite)
-	_receive_reply = _button(actions, "接收回执", _paste_reply)
 	_button(actions, "离开房间", func(): LanSession.leave_room())
-	_reply_input = _field(_room, "", "粘贴朋友的入房回执后按回车", LanSession.Address.MAX_INVITE)
-	_reply_input.text_submitted.connect(_accept_reply)
-	_reply_input.hide()
 	_share_text = _field(_room, "", "", 0)
 	_share_text.editable = false
 	_share_text.hide()
 	LanSession.changed.connect(_refresh)
-	LanSession.invite_prepared.connect(_show_share)
+	LanSession.web_rooms.availability_changed.connect(_refresh)
+	LanSession.web_rooms.availability_changed.connect(_consume_invitation)
+	LanSession.invitation_opened.connect(_consume_invitation)
 	LanSession.discovery.rooms_changed.connect(_refresh_rooms)
 	_refresh()
+	_consume_invitation()
+
+
+func _consume_invitation() -> void:
+	if LanSession.entry_invite.is_empty() or LanSession.phase != LanSession.Phase.IDLE:
+		return
+	var invite := LanSession.entry_invite
+	if LanSession.Address.has_web_directory() and LanSession.Address.parse_invite(invite).get("scheme") == "rtc" and not LanSession.web_rooms.directory_online:
+		return
+	LanSession.entry_invite = ""
+	_invite_field.text = invite
+	if _commit_profile():
+		_join_invitation(invite)
 
 
 func _build_advanced() -> void:
@@ -316,9 +321,8 @@ func _refresh() -> void:
 	var backend = LanSession.Transports.make(_backend_id())
 	var hosting = LanSession.Transports.make(_host_backend())
 	_host.disabled = connecting or _modes.item_count == 0 or hosting == null or not hosting.can_host()
-	_copy_reply.visible = connecting and not LanSession.rtc_reply().is_empty()
-	if _copy_reply.visible:
-		_status.text = "正在连接。若未自动入房，请把入房回执发给房主。"
+	if OS.has_feature("web") and not LanSession.web_rooms.directory_online:
+		_host.disabled = true
 	_join.disabled = connecting or backend == null
 	_invite_field.editable = not connecting
 	_invite_join.disabled = connecting or _invite_field.text.strip_edges().is_empty()
@@ -332,7 +336,6 @@ func _refresh() -> void:
 	_cancel.visible = connecting
 	if not in_room:
 		_share_text.hide()
-		_reply_input.hide()
 		if LanSession.phase == LanSession.Phase.IDLE:
 			LanSession.discovery.browse()
 		_refresh_rooms()
@@ -342,12 +345,15 @@ func _refresh() -> void:
 	_room_title.text = "%s%s   %d / %d" % [spec.title, room_number, LanSession.players.size(), spec.max_players]
 	var transport_title: String = LanSession.Transports.SPECS[LanSession.transport_id].title
 	_copy_invite.visible = not LanSession.room_invite.is_empty()
-	_receive_reply.visible = LanSession.transport_id == "webrtc" and LanSession.is_host
-	_copy_invite.disabled = _receive_reply.visible and (LanSession.phase != LanSession.Phase.LOBBY or LanSession.players.size() >= int(spec.max_players))
+	_copy_invite.disabled = LanSession.phase != LanSession.Phase.LOBBY or LanSession.players.size() >= int(spec.max_players)
 	if LanSession.is_host:
-		_endpoint.text = "附近玩家可以点房间加入，也可以使用房间邀请。" if LanSession.discovery.advertising else "房间已开放，点「分享房间」可取得邀请。"
-		if _receive_reply.visible:
-			_endpoint.text = "点「分享房间」邀请朋友，也可从同一局域网页面的房间列表加入。" if LanSession.web_rooms.directory_online else "给每位朋友单独分享一条邀请。如果收到入房回执，点「接收回执」。"
+		_endpoint.text = "同一局域网的朋友可以点选房间，或通过邀请加入。"
+		if LanSession.transport_id == "webrtc" and not LanSession.web_rooms.directory_online:
+			_endpoint.text = "正在重新连接局域网房间服务…"
+			_copy_invite.disabled = true
+		elif LanSession.transport_id == "webrtc" and LanSession.web_rooms.published_room != LanSession.room_id:
+			_endpoint.text = "正在向局域网发布房间…"
+			_copy_invite.disabled = true
 	else:
 		_endpoint.text = "已连接房主   ·   %s" % transport_title
 	_update_roster(int(spec.max_players))
@@ -438,7 +444,11 @@ func _refresh_rooms() -> void:
 		button.tooltip_text = "点击加入网页房主的房间" if room.scheme == "rtc" else LanSession.Address.endpoint(room.address, room.port, room.scheme)
 		button.disabled = room.playing or full or LanSession.phase != LanSession.Phase.IDLE
 	_empty_list.visible = _room_rows.is_empty()
-	_empty_list.text = "正在寻找同一局域网内的房间…" if discovery.listing_available or LanSession.web_rooms.directory_online else "可开房或粘贴朋友的邀请加入。"
+	_empty_list.text = "正在寻找同一局域网内的房间…"
+	if OS.has_feature("web") and not LanSession.Address.has_web_directory():
+		_empty_list.text = "从局域网游戏链接进入后，这里会列出房间。"
+	elif OS.has_feature("web") and not LanSession.web_rooms.directory_online:
+		_empty_list.text = "正在连接局域网房间服务…"
 
 
 func _join_listed(id: String) -> void:
@@ -461,6 +471,8 @@ func _join_invitation(value: String) -> void:
 		_status.text = "邀请格式不完整，请粘贴房主复制的整条邀请。"
 	elif LanSession.Transports.for_scheme(info.scheme) not in LanSession.supported_transports:
 		_status.text = "此设备无法加入这种房间。浏览器可加入跨平台房间。"
+	elif info.scheme == "rtc" and not LanSession.Address.has_web_directory():
+		_status.text = "请打开房主从局域网游戏页面分享的邀请链接。"
 	else:
 		var error := LanSession.join_invite(value)
 		if error != OK:
@@ -474,24 +486,23 @@ func _join_error(error: Error) -> String:
 
 
 func _copy_room_invite() -> void:
-	if LanSession.transport_id == "webrtc":
-		_status.text = "正在生成房间邀请…"
-	if LanSession.prepare_invite() != OK:
-		_status.text = "暂时无法生成邀请，请检查房间人数或稍后重试。"
-
-
-func _show_share(value: String, title := "房间邀请") -> void:
-	var invite := value
+	var invite := LanSession.room_invite
 	if OS.has_feature("web"):
 		var location: Variant = LanSession.Address.web_location()
-		if title == "房间邀请" and not LanSession.Address.is_loopback(str(location.hostname)):
-			invite = str(location.href).get_slice("#", 0) + "#room=" + invite.uri_encode()
+		var origin := str(location.origin)
+		if LanSession.Address.is_loopback(str(location.hostname)):
+			origin = LanSession.web_rooms.share_origin
+		if origin.is_empty():
+			_status.text = "服务仅能从本机访问，请用局域网地址启动房间服务。"
+			return
+		invite = origin + str(location.pathname) + str(location.search) + "#room=" + invite.uri_encode()
 		var browser: Variant = Engine.get_singleton("JavaScriptBridge").get_interface("window")
 		if browser.yichuanShareInvite != null:
-			browser.yichuanShareInvite(invite, title)
-			if title == "房间邀请":
-				_status.text = "邀请已生成。"
+			browser.yichuanShareInvite(invite)
+			_status.text = "邀请已生成，朋友打开链接即可加入。"
 			return
+	elif LanSession.transport_id == "websocket" and not LanSession.discovery.web_origin.is_empty():
+		invite = LanSession.discovery.web_origin + "/?lan=1&directory=1#room=" + invite.uri_encode()
 	_share_text.text = invite
 	_share_text.show()
 	_share_text.grab_focus()
@@ -501,30 +512,6 @@ func _show_share(value: String, title := "房间邀请") -> void:
 		_status.text = "房间邀请已复制，发给同一局域网的朋友即可。"
 	else:
 		_status.text = "房间邀请已选中，可复制后分享。"
-
-
-func _paste_reply() -> void:
-	var bridge := Engine.get_singleton("JavaScriptBridge")
-	if bridge != null:
-		var browser: Variant = bridge.get_interface("window")
-		if browser.yichuanReceiveReply != null:
-			_reply_callback = bridge.create_callback(func(args: Array): _accept_reply(str(args[0])))
-			browser.yichuanReceiveReply(_reply_callback)
-			return
-	_reply_input.show()
-	_reply_input.grab_focus()
-
-
-func _accept_reply(value: String) -> void:
-	var error := LanSession.accept_rtc_reply(value)
-	if error == OK:
-		_status.text = "已接收回执，正在与玩家直连。"
-		_reply_input.clear()
-		_reply_input.hide()
-	elif error == ERR_ALREADY_IN_USE:
-		_status.text = "这条回执已经使用。"
-	else:
-		_status.text = "回执不属于当前邀请或已过期，请重新分享房间。"
 
 
 func _room_port() -> int:
