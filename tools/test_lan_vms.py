@@ -23,12 +23,14 @@ from zipfile import ZipFile
 
 import pycdlib
 
+from serve_lan_web import LOBBY_URL
 
 TOOLS = Path(__file__).resolve().parent
 IPS = [f"10.73.21.{i}" for i in (11, 12, 13, 14)]
 CONTROL_IP = "169.254.64.15"
-GAME_URL = "http://yichuan-game.local:24769/"
+GAME_URL = LOBBY_URL
 HOST_URL = "http://127.0.0.1:24769/"
+LIBRARY_URL = "http://127.0.0.1:8002/"
 
 
 def iso_image(path: Path, label: str, files: dict[str, bytes | Path]) -> None:
@@ -116,6 +118,7 @@ class Switch:
         self.udp = Counter()
         self.mdns_queries = Counter()
         self.mdns_answers = 0
+        self.provider_beacons = Counter()
 
     async def attach(self, reader, writer) -> None:
         self.ports.add(writer)
@@ -129,6 +132,8 @@ class Switch:
                 if len(frame) >= 42 and frame[12:14] == b"\x08\x00" and frame[23] == 17:
                     a, b = socket.inet_ntoa(frame[26:30]), socket.inet_ntoa(frame[30:34])
                     start = 14 + (frame[14] & 15) * 4 + 8
+                    if frame[start:].startswith(b"yichuan/providers/1 "):
+                        self.provider_beacons[a] += 1
                     if len(frame) > start + 12 and b"\x0cyichuan-game\x05local\x00" in frame[start+12:].lower():
                         if a in IPS and b == "224.0.0.251" and not frame[start+2] & 0x80:
                             self.mdns_queries[a] += 1
@@ -218,24 +223,43 @@ systemd-run --unit=yc-browser -p StandardError=journal+console /usr/bin/chromium
 """
     setup += "systemd-run --unit=yc-devtools -p StandardError=journal+console /usr/bin/python3 /opt/yc-proxy.py\n"
     extra = []
-    if index == 0:
+    if index in (0, 3):
         extra = ["-drive", f"file={pack},if=virtio,format=raw,readonly=on"]
+        if index == 3:
+            setup += """for i in $(seq 1 150); do
+    python3 -c "import urllib.request; urllib.request.urlopen(urllib.request.Request('http://yichuan-game.local:24769/lan-site', method='HEAD'), timeout=2)" && break
+    sleep 2
+done
+"""
         setup += """mkdir -p /mnt/yc /opt/yc
 mount -o ro /dev/disk/by-label/YCLAN /mnt/yc
 python3 -m zipfile -e /mnt/yc/game.zip /opt/yc
-systemd-run --unit=yc-game --setenv=BROWSER=/opt/yc-browser -p StandardError=journal+console -p StandardOutput=journal+console /usr/bin/python3 -u /opt/yc/start_game.py
+export XDG_RUNTIME_DIR=/run/user/0
+systemctl start user@0.service
+/usr/bin/python3 /opt/yc/tools/configure_lan_login.py enable
+systemctl --user is-enabled org.yichuan.lan-lobby.service
+# Start a fresh user session and verify the installed login unit brings the site back.
+systemctl restart user@0.service
+for i in $(seq 1 60); do
+    systemctl --user is-active --quiet org.yichuan.lan-lobby.service && break
+    sleep 1
+done
+systemctl --user is-active --quiet org.yichuan.lan-lobby.service
+echo YC_LOGIN_LOBBY=active > /dev/ttyS0
 if [ -f /mnt/yc/baseline.zip ]; then
     mkdir -p /opt/yc-baseline
     python3 -m zipfile -e /mnt/yc/baseline.zip /opt/yc-baseline
     systemd-run --unit=yc-baseline -p StandardError=journal+console /usr/bin/python3 -u /opt/yc-baseline/serve_lan_web.py --port 8001
 fi
 """
-    else:
-        setup += "/opt/yc-browser about:blank\n"
+    setup += "systemd-run --unit=yc-library /usr/bin/python3 -m http.server 8002 --bind 127.0.0.1 --directory /opt/yc-library\n/opt/yc-browser about:blank\n"
     setup += "echo YC_CLIENT_READY > /dev/ttyS0\n"
     config = work / (node + ".iso")
+    fixtures = [{"path": "/opt/yc-library/" + dest, "content": (TOOLS.parent / "web" / src).read_text(
+        encoding="utf-8").replace("$LAN_LOBBY_URL", LOBBY_URL)}
+        for src, dest in (("library.html", "index.html"), ("lan-entry.html", "blast/index.html"))]
     seed(config, node, {"write_files": [{"path": "/opt/yc-proxy.py", "content": PROXY},
-                                        {"path": "/opt/yc-browser", "content": browser, "permissions": "0755"}],
+                                        {"path": "/opt/yc-browser", "content": browser, "permissions": "0755"}, *fixtures],
                         "runcmd": [["bash", "-c", setup]]}, net)
     return node, devices, extra, config
 
@@ -245,7 +269,7 @@ async def play(args) -> None:
     output.mkdir(parents=True, exist_ok=False)
     pack = output / "game.iso"
     with ZipFile(args.game) as bundle:
-        assert {"start_game.py", "开始游戏.cmd", "web/index.pck", "lib/site-libs.zip"} <= set(bundle.namelist())
+        assert {"start_game.py", "tools/configure_lan_login.py", "web/index.pck", "lib/site-libs.zip"} <= set(bundle.namelist())
     files = {"game.zip": args.game.resolve()}
     if args.baseline:
         files["baseline.zip"] = args.baseline.resolve()
@@ -293,20 +317,28 @@ async def play(args) -> None:
                     raise RuntimeError(f"Missing kernel boot ID in {serial}")
                 boot_ids.append(match[1])
             assert len(set(boot_ids)) == 4
-            if f"YC_BROWSER_URL={HOST_URL}" not in serials[0].read_text(errors="replace"):
-                raise RuntimeError("The normal game launcher did not open its local player on the host")
+            if any("YC_LOGIN_LOBBY=active" not in serials[i].read_text(errors="replace") for i in (0, 3)):
+                raise RuntimeError("Both providers must start independently after login")
             (output / "machines.json").write_text(json.dumps(dict(zip(IPS, boot_ids)), indent=2))
             env = {**os.environ, "LAN_CDP": ",".join(endpoints), "LAN_OUTPUT": str(output),
-                   "LAN_URL": GAME_URL, "LAN_SITE_IP": IPS[0], "LAN_LOOPBACK": HOST_URL}
+                   "LAN_URL": GAME_URL, "LAN_SITE_IP": IPS[0], "LAN_LOOPBACK": HOST_URL, "LAN_LIBRARY": LIBRARY_URL}
             if args.baseline:
                 env["LAN_BASELINE"] = f"http://{IPS[0]}:8001/"
             try:
                 with (output / "browser-test.log").open("w", encoding="utf-8") as driver_log:
-                    await asyncio.to_thread(subprocess.run, ["node", str(TOOLS / "test_web_rooms.cjs")],
-                                            env=env, stdout=driver_log, stderr=subprocess.STDOUT, check=True, timeout=2400)
+                    driver = asyncio.create_task(asyncio.to_thread(
+                        subprocess.run, ["node", str(TOOLS / "test_web_rooms.cjs")],
+                        env=env, stdout=driver_log, stderr=subprocess.STDOUT, check=True, timeout=3000))
+                    while not driver.done():
+                        if (output / "power-off-a.request").exists() and vms[0].poll() is None:
+                            await asyncio.to_thread(stop, vms[0])
+                            (output / "power-off-a.done").touch()
+                        await asyncio.sleep(1)
+                    await driver
             finally:
                 (output / "traffic.json").write_text(json.dumps({f"{a} -> {b}": n for (a, b), n in switch.udp.items()}, indent=2))
                 (output / "mdns.json").write_text(json.dumps({"queries": switch.mdns_queries, "answers": switch.mdns_answers}, indent=2))
+                (output / "provider-beacons.json").write_text(json.dumps(switch.provider_beacons, indent=2))
             # A guest can use the unsolicited announcement already cached by its system resolver.
             assert switch.mdns_answers, "The host did not publish its lobby name on the LAN"
             for guest in IPS[1:]:

@@ -22,17 +22,28 @@
 
 原生大厅默认创建 WebSocket 房间，可以在「高级网络设置」选择 ENet。建房会从 24770 起查找可用游戏端口，邀请和列表记录实际端口。高级设置也支持指定端口、用 IP 直连或使用完整的 WebSocket URL。
 
-同一局域网运行一份房间服务即可。它提供游戏网页，维护附近的房间列表，并按玩家单独交换 WebRTC 连接信息。服务还提供局域网 STUN 地址查询，浏览器可通过它取得自己的 UDP 端点。默认使用与网页相同的数字端口，UDP 端口冲突时会自动选择并公布可用端口。房主和每位客机通过独立的数据通道直接收发游戏数据。服务重启后，打开着的大厅会自动重新登记房间。网络须允许设备互访。[STUN Binding 协议](https://www.rfc-editor.org/rfc/rfc8489.html)
+每台开房电脑都运行自己的房间服务，提供游戏网页、登记本机房间并按玩家交换 WebRTC 连接信息。各台电脑在局域网内交换房间列表。玩家从任意入口选择房间后，由创建该房间的电脑处理加入。服务也提供局域网 STUN 地址查询，浏览器通过它取得自己的 UDP 端点。默认使用与网页相同的数字端口，UDP 端口冲突时会自动选择并公布可用端口。房主和每位客机通过独立的数据通道直接收发游戏数据。[STUN Binding 协议](https://www.rfc-editor.org/rfc/rfc8489.html)
 
 原生大厅每秒通过 IPv4 UDP 广播查询房间，房主在 24760–24767 中使用一个发现端口，客机从应答来源取得地址。连续四秒未收到应答就移除该房间。局域网屏蔽广播、仅支持 IPv6 或本机发现端口都被占用时，可以使用房间邀请。[Godot PacketPeerUDP](https://docs.godotengine.org/en/4.5/classes/class_packetpeerudp.html)
 
 ### 从浏览器进入局域网房间列表
 
-1. 房主从标准浏览器版启动游戏。Windows x64 双击「开始游戏.cmd」，macOS 和 Linux 运行 `python3 start_game.py`（Python 3.9 或更高版本）。游戏会同时打开浏览器和局域网大厅。开房的这台电脑可以同时参加对局。[标准浏览器版](https://biscuits-lab.github.io/yichuan-save-me/browser-edition/)
-2. 朋友在游戏库选择「P2P多人demo-蹦蹦炸弹」，点「进入联机大厅」，或使用固定大厅书签。房主点「开房」，同一网络里的朋友在「附近的房间」点选、准备。多位房主可以各开一间，房主关房后，对应条目会消失。房主启动游戏的窗口保持运行即可。[固定大厅](http://yichuan-game.local:24769/)
-3. 断开外网时直接用书签进大厅。游戏资源、账号资料和联机协商都在本地。普通局域网 HTTP 使用静音模式。
+1. 每台想开房的电脑按下一节配置一次。以后登录即会在后台提供自己的房间。只加入的设备直接打开游戏网页。
+2. 任意玩家在网页游戏库选择「P2P多人demo-蹦蹦炸弹」并点「进入联机大厅」。在大厅点「开房」的人负责这局对战。其他玩家在「附近的房间」能看到每位房主的昵称、玩家 ID 和人数，点选对应房间加入，准备后由房主开始。[游戏库](https://biscuits-lab.github.io/yichuan-save-me/#blast)
+3. 断开外网时直接从书签进大厅。开房电脑也能收藏本机入口。普通局域网 HTTP 使用静音模式。[局域网房间列表](http://yichuan-game.local:24769/) · [本机大厅](http://127.0.0.1:24769/)
 
-首次启动的游戏通过 mDNS 发布 `yichuan-game.local`，并在 TCP 24769 提供网页和目录。其他电脑启动同一版本会查找并复用这个大厅。浏览器通过系统的局域网名称解析找到它。设备须处于同一可互访的网络，允许本地多播和游戏流量。访客 Wi-Fi 的客户端隔离会阻挡发现。[mDNS 协议](https://www.rfc-editor.org/rfc/rfc6762.html)
+### 配置大厅随登录启动
+
+只需在提供大厅的电脑上操作一次。在固定目录解压标准浏览器版，从该目录运行对应命令。Windows x64 使用包内运行时，macOS 和使用 systemd 的 Linux 使用 Python 3.9 或更高版本。命令会立即启用大厅，并设置当前用户登录时自动启动。可以关闭配置窗口，其他玩家只需使用浏览器。[标准浏览器版](https://biscuits-lab.github.io/yichuan-save-me/browser-edition/)
+
+| 系统 | 一次启用 | 取消随登录启动 |
+| --- | --- | --- |
+| Windows x64 | `.\runtime\python.exe tools\configure_lan_login.py enable` | `.\runtime\python.exe tools\configure_lan_login.py disable` |
+| macOS、Linux | `python3 tools/configure_lan_login.py enable` | `python3 tools/configure_lan_login.py disable` |
+
+Windows 使用当前用户的登录启动项，macOS 使用用户 LaunchAgent，Linux 使用 systemd 用户服务。配置后请保留游戏目录。Windows 取消配置后，当前会话的大厅会在注销时退出。
+
+每台已配置的电脑在 TCP 24769 提供网页。各主机通过局域网多播地址 `239.255.74.68:24768` 发布本机的房间和在线状态，其中一台通过 mDNS 公布固定入口 `yichuan-game.local`。该电脑离线后，其余主机会接手入口，每个仍在线的房间继续由原房主主持。网络须允许设备互访、IPv4 多播和 mDNS。[mDNS 协议](https://www.rfc-editor.org/rfc/rfc6762.html)
 
 从源码运行时，先执行 `python tools/build_web.py`，再执行 `python start_game.py`。发布产物为 `build/web/game-web.zip`，其中包含完整游戏库、Windows 便携运行时和发现组件。需要自定义绑定地址或端口的开发环境仍可运行 `tools/serve_lan_web.py`。[启动入口](../start_game.py)
 
@@ -77,9 +88,9 @@
 
 ## 验证
 
-网页联机的跨设备验收使用本机四台独立 QEMU 虚拟机。每台各运行一个 Chromium，独享操作系统、网卡和局域网 IP。游戏期间虚拟交换机没有外网出口。房主点击「开房」，三台客机依次从「附近的房间」点选加入并准备，由房主启动对局。第二局让三位客机依次打开同一条房间邀请。两次都核对房间人数和每位客机收到的对局快照。
+网页联机的跨设备验收使用四台独立的本地虚拟机，每台各运行一个 Chromium，拥有独立的系统、网卡和局域网 IP。虚拟交换机没有外网出口。两台电脑配置本机大厅并重新登录，另两台只用浏览器。测试核对两位同名房主的不同玩家 ID、从列表和邀请进入的四人对局、准备与对局快照。最后让两台主机各开一间，直接断开第一台虚拟机，再从网页找到并加入另一台仍在运行的原房间。
 
-安装 QEMU、Python 包 `pycdlib` 和 Node 包 `playwright` 后，用 Debian 12 amd64 genericcloud 镜像运行下面两步。第一步需要联网安装虚拟机里的浏览器，可以复用生成的磁盘。第二步只给房主虚拟机提供标准游戏，使用系统的 mDNS 解析，客机浏览器从固定入口进入。测试核对两间房同时出现、单独关房和四人开局，输出目录须为新目录。
+安装 QEMU、Python 包 `pycdlib` 和 Node 包 `playwright` 后，用 Debian 12 amd64 genericcloud 镜像运行下面两步。第一步需要联网安装虚拟机里的浏览器，可以复用生成的磁盘。第二步只给两台开房虚拟机提供标准游戏，使用系统的 mDNS 解析。输出目录须为新目录。
 
 ```text
 python tools/test_lan_vms.py --qemu <qemu-system-x86_64路径> --work <镜像目录> prepare <Debian镜像>

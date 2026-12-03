@@ -5,6 +5,7 @@ import argparse
 import errno
 from functools import partial
 from http import HTTPStatus
+from http.client import HTTPConnection, HTTPException
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import hashlib
 import ipaddress
@@ -24,6 +25,10 @@ import webbrowser
 DISCOVERY_PORTS = range(24760, 24768)
 TAG = "yichuan/rooms/1"
 STUN_COOKIE = 0x2112A442
+LOBBY_HOST = "yichuan-game.local"
+LOBBY_PORT = 24769
+LOBBY_URL = f"http://{LOBBY_HOST}:{LOBBY_PORT}/"
+LOCAL_LOBBY = f"http://127.0.0.1:{LOBBY_PORT}/"
 
 
 def serve_binding(sock: socket.socket, stopped: Event) -> None:
@@ -95,6 +100,11 @@ class Directory:
         self.rtc_lock = Lock()
         self.browsers: dict[str, dict] = {}
 
+    def local_rooms(self) -> list[dict]:
+        now = time.monotonic()
+        with self.rtc_lock:
+            return [v["advert"] for v in self.browsers.values() if v["advert"] and now - v["seen"] <= 25]
+
     def exchange(self, request: dict) -> dict:
         token = request.get("token")
         messages = request.get("messages")
@@ -160,21 +170,54 @@ class Directory:
 class Handler(SimpleHTTPRequestHandler):
     extensions_map = {**SimpleHTTPRequestHandler.extensions_map, ".wasm": "application/wasm"}
 
+    def _marker_origin(self):
+        origin = self.headers.get("Origin", "")
+        if not ipaddress.ip_address(self.client_address[0]).is_loopback:
+            return
+        hostname = urlsplit(origin).hostname or ""
+        try:
+            local = ipaddress.ip_address(hostname).is_private
+        except ValueError:
+            local = hostname == "localhost" or hostname.endswith(".local")
+        if origin == "https://biscuits-lab.github.io" or (local and urlsplit(origin).scheme in ("http", "https")):
+            self.send_header("Access-Control-Allow-Origin", origin)
+            self.send_header("Access-Control-Expose-Headers", "Yichuan-Site")
+            self.send_header("Access-Control-Allow-Methods", "HEAD")
+            self.send_header("Access-Control-Allow-Private-Network", "true")
+            self.send_header("Vary", "Origin")
+
+    def do_OPTIONS(self) -> None:
+        if urlsplit(self.path).path != "/lan-site":
+            self.send_error(HTTPStatus.NOT_FOUND)
+            return
+        self.send_response(HTTPStatus.NO_CONTENT)
+        self._marker_origin()
+        self.end_headers()
+
     def do_HEAD(self) -> None:
         if urlsplit(self.path).path == "/lan-site":
             self.send_response(HTTPStatus.NO_CONTENT)
+            self._marker_origin()
             self.send_header("Yichuan-Site", TAG)
+            if getattr(self.server, "providers", None):
+                self.send_header("Yichuan-Provider", self.server.providers.id)
+                self.send_header("Yichuan-Entry", "active" if self.server.providers.alias else "standby")
             self.send_header("Cache-Control", "no-store")
             self.end_headers()
             return
         super().do_HEAD()
 
     def do_POST(self) -> None:
-        if urlsplit(self.path).path != "/lan-rtc":
+        path = urlsplit(self.path).path
+        if path not in ("/lan-rtc", "/lan-peer-rtc"):
             self.send_error(HTTPStatus.NOT_FOUND)
             return
+        peers = getattr(self.server, "providers", None)
+        source = self.client_address[0]
+        local = ipaddress.ip_address(source).is_loopback or source in getattr(self.server, "host_addresses", ())
+        forwarded = path == "/lan-peer-rtc"
         origin = self.headers.get("Origin")
-        if origin and urlsplit(origin).netloc != self.headers.get("Host"):
+        if (origin and urlsplit(origin).netloc != self.headers.get("Host")) or (forwarded and (origin or not peers or not peers.has_address(source))):
             self.send_error(HTTPStatus.FORBIDDEN)
             return
         try:
@@ -184,14 +227,37 @@ class Handler(SimpleHTTPRequestHandler):
             request = json.loads(self.rfile.read(length))
             if not isinstance(request, dict):
                 raise ValueError("Invalid request")
-            response = self.server.rooms.exchange(request)
+            target = request.get("target_room", "")
+            if not isinstance(target, str) or (target and not re.fullmatch("[0-9a-f]{16}", target)):
+                raise ValueError("Invalid target room")
+            if request.get("advert") and peers and (not local or forwarded or target):
+                self.send_error(HTTPStatus.FORBIDDEN)
+                return
+            owner = peers.room_owner(target) if peers and target and not forwarded else None
+            if owner:
+                # Only a discovered provider can receive a guest's negotiation for its advertised room.
+                connection = HTTPConnection(owner, LOBBY_PORT, timeout=3)
+                try:
+                    connection.request("POST", "/lan-peer-rtc", body=json.dumps(request),
+                                       headers={"Content-Type": "application/json"})
+                    remote = connection.getresponse()
+                    if remote.status != HTTPStatus.OK:
+                        raise OSError("Room provider unavailable")
+                    response = json.loads(remote.read(384 * 1024))
+                finally:
+                    connection.close()
+            else:
+                response = self.server.rooms.exchange(request)
+            if peers and not forwarded and not target:
+                response["rooms"] = (response["rooms"] + peers.rooms())[:64]
+            response["can_host"] = local if peers else True
             local_ip = self.connection.getsockname()[0]
             response["share_ip"] = self.server.share_ip if ipaddress.ip_address(local_ip).is_loopback else local_ip
             response["stun_port"] = self.server.stun_port
         except (ValueError, RecursionError):
             self.send_error(HTTPStatus.BAD_REQUEST)
             return
-        except OverflowError:
+        except (OverflowError, OSError, HTTPException):
             self.send_error(HTTPStatus.SERVICE_UNAVAILABLE)
             return
         body = json.dumps(response, ensure_ascii=False).encode("utf-8")
@@ -220,6 +286,14 @@ class Handler(SimpleHTTPRequestHandler):
             return
         if url.path in ("/", "/index.html"):
             query = parse_qs(url.query, keep_blank_values=True)
+            source = self.client_address[0]
+            if (getattr(self.server, "providers", None) and not ipaddress.ip_address(source).is_loopback
+                    and (source in self.server.host_addresses or self.server.providers.has_address(source))):
+                self.send_response(HTTPStatus.FOUND)
+                self.send_header("Location", LOCAL_LOBBY + ("?" + url.query if url.query else ""))
+                self.send_header("Cache-Control", "no-store")
+                self.end_headers()
+                return
             if query.get("lan") != ["1"] or query.get("directory") != ["1"]:
                 query.update(lan=["1"], directory=["1"])
                 self.send_response(HTTPStatus.FOUND)
@@ -301,9 +375,12 @@ def main() -> None:
         serve_game(server, addresses, f"http://{addresses[0]}:{server.server_port}/" if args.open else "")
 
 
-def serve_game(server: ThreadingHTTPServer, addresses: list[str], browser_url: str) -> None:
+def serve_game(server: ThreadingHTTPServer, addresses: list[str], browser_url: str,
+               directory: Directory | None = None, providers=None) -> None:
     with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as binding:
-        server.rooms = Directory()
+        server.rooms = directory or Directory()
+        server.providers = providers
+        server.host_addresses = addresses
         server.share_ip = addresses[0]
         stopped = Event()
         try:

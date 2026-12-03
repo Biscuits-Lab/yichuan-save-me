@@ -12,6 +12,8 @@ const OFFLINE_GRACE_MS := 15000
 
 var address := ""
 var directory_online := false
+var local_host_available := false
+var target_room := ""
 var share_origin := ""
 var stun_url := ""
 var published_room := ""
@@ -68,6 +70,8 @@ func stop() -> void:
 	_last_success = 0
 	_busy = false
 	directory_online = false
+	local_host_available = false
+	target_room = ""
 	share_origin = ""
 	stun_url = ""
 	published_room = ""
@@ -114,7 +118,7 @@ func _process(_delta: float) -> void:
 	_next_http = now + INTERVAL
 	_sent = _outbox.slice(0, MAX_BATCH)
 	_posting_room = _advert.get("id", "")
-	var payload := JSON.stringify({"token":_secret, "advert":_advert, "messages":_sent})
+	var payload := JSON.stringify({"token":_secret, "advert":_advert, "messages":_sent, "target_room":target_room})
 	_busy = _http.request(_url, PackedStringArray(["Content-Type: application/json"]), HTTPClient.METHOD_POST, payload) == OK
 	if _busy:
 		_outbox = _outbox.slice(_sent.size())
@@ -136,9 +140,11 @@ func _exchange_completed(result: int, code: int, _headers: PackedStringArray, bo
 			if (port is float or port is int) and port == int(port) and Address.Transport.valid_port(int(port)):
 				stun_url = "stun:%s:%d" % [domain, int(port)]
 	var online := valid or (directory_online and code not in [404, 405, 501] and Time.get_ticks_msec() - _last_success < OFFLINE_GRACE_MS)
+	var can_publish := bool(parsed.data.get("can_host", true)) if valid else (online and local_host_available)
 	var published := _posting_room if valid else (published_room if online else "")
-	if directory_online != online or published_room != published:
+	if directory_online != online or published_room != published or can_publish != local_host_available:
 		directory_online = online
+		local_host_available = can_publish
 		published_room = published
 		availability_changed.emit()
 	if not valid:

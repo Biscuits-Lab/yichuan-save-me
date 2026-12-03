@@ -4,6 +4,7 @@ signal rooms_changed
 
 const Address = preload("res://scripts/lan/room_address.gd")
 const Modes = preload("res://scripts/lan/modes.gd")
+const Profile = preload("res://scripts/lan/profile.gd")
 const QUERY := "yichuan/rooms/1?"
 const TAG := "yichuan/rooms/1"
 const WEB_SERVICE := "yichuan/web/1"
@@ -194,6 +195,8 @@ func _remember(data: Variant, ip: String, now: int) -> void:
 		return
 	_seen[data.id] = now
 	var room := {"id": data.id, "mode": data.mode, "scheme": data.scheme, "port": int(data.port), "players": int(data.players), "host": data.host, "playing": data.playing, "address": ip}
+	if Profile.valid_account_id(data.get("host_id")):
+		room.host_id = data.host_id
 	if rtc:
 		room.route = data.route
 		room.invite = Address.rtc_invite(data.id, data.route)

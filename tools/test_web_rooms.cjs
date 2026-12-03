@@ -1,6 +1,6 @@
 // The local test driver controls one browser inside each of four independently booted VMs.
 const { chromium } = require("playwright");
-const { writeFileSync } = require("node:fs");
+const { existsSync, writeFileSync } = require("node:fs");
 const path = require("node:path");
 const { setTimeout: delay } = require("node:timers/promises");
 const output = process.env.LAN_OUTPUT;
@@ -49,10 +49,8 @@ async function startPlayer(browser, url, label) {
     const context = browser.contexts()[0];
     const site = new URL(server.url);
     site.hostname = server.ip;
-    const allowed = new Set([new URL(server.loopback).origin, new URL(server.url).origin, site.origin]);
-    const launched = routeName === "directory" && label === "host";
-    const page = launched ? context.pages().find(p => p.url().startsWith(url)) : await context.newPage();
-    if (!page) throw new Error("The host browser did not open the LAN lobby from the normal game launcher");
+    const allowed = new Set([new URL(server.loopback).origin, new URL(server.url).origin, site.origin, new URL(process.env.LAN_LIBRARY).origin]);
+    const page = await context.newPage();
     // A complete Godot WebAssembly boot can occupy an emulated CPU for several minutes.
     page.setDefaultTimeout(480000);
     page.setDefaultNavigationTimeout(480000);
@@ -87,7 +85,9 @@ async function startPlayer(browser, url, label) {
     page.on("response", async response => {
         if (response.url().endsWith("/lan-rtc") && response.ok()) {
             try {
-                player.rooms = (await response.json()).rooms;
+                const responseData = await response.json();
+                player.rooms = responseData.rooms;
+                player.canHost = responseData.can_host;
                 if (!player.directoryOnline && Array.isArray(player.rooms)) console.log(routeName, label, "LAN directory ready");
                 player.directoryOnline = Array.isArray(player.rooms);
             } catch (error) {
@@ -98,10 +98,15 @@ async function startPlayer(browser, url, label) {
     page.on("requestfailed", request => {
         if (request.url().includes("/lan-rtc")) console.log(label, "directory request:", request.failure()?.errorText);
     });
-    if (launched) await page.reload();
-    else await page.goto(url);
-    // An invitation must boot the game and take its seat without a guest click.
-    if (!new URL(url).hash) await page.locator("#start").click({ noWaitAfter: true });
+    if (routeName === "directory" || routeName === "provider-loss") {
+        await page.goto(process.env.LAN_LIBRARY);
+        await page.locator('.card[href="#blast"]').click();
+        await page.getByRole("link", { name: "进入联机大厅" }).click();
+        await page.waitForURL(target => [new URL(server.loopback).origin, new URL(server.url).origin].includes(target.origin));
+    } else {
+        await page.goto(url);
+        if (routeName === "previous-directory") await page.locator("#start").click({ noWaitAfter: true });
+    }
     try {
         await page.waitForFunction(() => document.querySelector("#launcher").hidden ||
             document.querySelector("#start").textContent === "重新加载", undefined, { timeout: 480000 });
@@ -181,7 +186,7 @@ async function runScenario(browsers, directory, name = directory ? "directory" :
     try {
         if (directory) {
             players.push(...await Promise.all(browsers.map((browser, i) => startPlayer(browser,
-                i === 0 && name === "directory" ? server.loopback : server.url, i === 0 ? "host" : "guest-" + i))));
+                server.url, i === 0 ? "host" : "guest-" + i))));
         } else {
             players.push(await startPlayer(browsers[0], server.loopback, "host"));
         }
@@ -196,15 +201,20 @@ async function runScenario(browsers, directory, name = directory ? "directory" :
             room = waiting.rooms.find(r => r.players === 1).id;
             if (name === "directory") {
                 const secondHost = players[3];
+                if (!host.canHost || !secondHost.canHost || waiting.canHost || players[2].canHost)
+                    throw new Error("Only the two configured PCs should offer hosting");
                 await createRoom(secondHost);
                 await until(() => waiting.rooms.length === 2 && players[2].rooms.length === 2, "two distinct hosts appear on both waiting devices");
                 await delay(900);
                 await screenshot(waiting, "two-rooms");
                 const ids = waiting.rooms.map(r => r.id);
+                const hosts = waiting.rooms.map(r => ({ name: r.host, account: r.host_id }));
                 if (new Set(ids).size !== 2 || !ids.includes(room)) throw new Error("Duplicate or missing LAN room");
+                if (hosts.some(h => !h.name || !h.account) || new Set(hosts.map(h => h.account)).size !== 2)
+                    throw new Error("Room creators must be identifiable even with identical nicknames");
                 await clickGame(secondHost, 460, 505);
                 await until(() => waiting.rooms.length === 1 && waiting.rooms[0].id === room, "only the closed room disappears");
-                writeFileSync(path.join(output, "room-list.json"), JSON.stringify({ entry: server.url, visible: ids, remaining: room }, null, 2));
+                writeFileSync(path.join(output, "room-list.json"), JSON.stringify({ entry: server.url, visible: ids, hosts, remaining: room }, null, 2));
             }
         } else {
             const invite = new URL(await copyDialog(host, 310, 505, "房间邀请"));
@@ -277,6 +287,42 @@ async function runScenario(browsers, directory, name = directory ? "directory" :
     }
 }
 
+async function verifyProviderLoss(browsers) {
+    routeName = "provider-loss";
+    const first = await startPlayer(browsers[0], server.url, "host-a");
+    const survivor = await startPlayer(browsers[3], server.url, "host-b");
+    const viewer = await startPlayer(browsers[1], server.url, "viewer");
+    await until(() => first.canHost && survivor.canHost && viewer.directoryOnline, "both independent providers online");
+    const marker = player => player.page.evaluate(async () => {
+        const res = await fetch("/lan-site", {method: "HEAD", cache: "no-store"});
+        return [res.headers.get("Yichuan-Provider"), res.headers.get("Yichuan-Entry")];
+    });
+    const [idA, roleA] = await marker(first);
+    const [idB, roleB] = await marker(survivor);
+    if (!idA || !idB || idA === idB || roleA !== "active" || roleB !== "standby")
+        throw new Error("Missing independent room providers or incorrect initial entry owner");
+    await createRoom(first);
+    await until(() => viewer.rooms.length === 1, "new room A visible");
+    const roomA = viewer.rooms[0].id;
+    await createRoom(survivor);
+    await until(() => viewer.rooms.length === 2, "A and B advertised on separate PCs");
+    const roomB = viewer.rooms.find(r => r.id !== roomA).id;
+    await viewer.page.close();
+    writeFileSync(path.join(output, "power-off-a.request"), "");
+    await until(() => existsSync(path.join(output, "power-off-a.done")), "first host VM powered off");
+    await until(async () => (await marker(survivor))[1] === "active", "surviving provider publishes the fixed LAN name");
+    const fresh = await startPlayer(browsers[2], server.url, "new-guest");
+    await until(() => fresh.rooms.length === 1 && fresh.rooms[0].id === roomB, "new player sees only the surviving room");
+    if ((await marker(fresh))[0] !== idB) throw new Error("The new player did not discover the surviving PC");
+    await clickGame(fresh, 720, 425);
+    await until(async () => survivor.publishedPlayers === 2 && await connected(fresh, 1), "new player joins B after A powers off");
+    await screenshot(survivor, "new-guest-joined");
+    writeFileSync(path.join(output, "provider-loss.json"), JSON.stringify({idA, idB, roomA, roomB, players: 2}, null, 2));
+    console.log("PASS: A powered off; a new player found B from the same website and joined its existing room");
+    await survivor.page.close();
+    await fresh.page.close();
+}
+
 async function main() {
     if (devices.length !== 4 || new Set(devices).size !== 4 || !server.url) {
         throw new Error("Run test_lan_vms.py with four independent guest machines");
@@ -290,6 +336,7 @@ async function main() {
         await runScenario(browsers, true);
         await runScenario(browsers, false);
         if (process.env.LAN_BASELINE) {
+            const currentUrl = server.url;
             server.url = process.env.LAN_BASELINE;
             try {
                 await runScenario(browsers, true, "previous-directory");
@@ -297,7 +344,9 @@ async function main() {
                 writeFileSync(path.join(output, "previous-directory-failure.txt"), String(error));
                 console.log("Previous build comparison:", error.message);
             }
+            server.url = currentUrl;
         }
+        await verifyProviderLoss(browsers);
     } finally {
         await Promise.all(browsers.map(browser => browser.close()));
     }

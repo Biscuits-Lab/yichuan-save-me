@@ -146,7 +146,7 @@
 						<img src="./covers/sandbox.webp" width="744" height="288" alt="">
 						<span class="caption"><span>像素旷野</span><i class="arrow" aria-hidden="true"></i></span>
 					</a>
-					<a class="card" href="#blast" data-route="./blast/?lan=1&amp;play=1" style="--accent:#ffb772">
+					<a class="card" href="#blast" data-route="./blast/" style="--accent:#ffb772">
 						<img src="./covers/blast.webp" width="744" height="288" alt="">
 						<span class="caption"><span>P2P多人demo-蹦蹦炸弹</span><i class="arrow" aria-hidden="true"></i></span>
 					</a>
@@ -217,6 +217,7 @@
 			detail.querySelector(".players").textContent = players;
 			detail.querySelector(".description").textContent = description;
 			detail.querySelector(".independent-save").hidden = selected.hash !== "#tideward";
+			enter.textContent = selected.hash === "#blast" ? "进入联机大厅" : "进入游戏";
 			enter.href = selected.dataset.route;
 			if (focus) enter.focus();
 		}

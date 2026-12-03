@@ -216,7 +216,7 @@
 				start.addEventListener("click", () => location.reload(), { once: true });
 			}
 		}, { once: true });
-		if ((invited && directory) || (pagesMode && query.get("play") === "1")) start.click();
+		if ((lobbyGame && lanEntry && directory) || (pagesMode && query.get("play") === "1")) start.click();
 	</script>
 </body>
 </html>

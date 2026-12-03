@@ -1,4 +1,4 @@
-"""Build the lightweight GitHub Pages library and four separate Web exports."""
+"""Build the Pages library, single-player games and entry to the LAN lobby."""
 
 import argparse
 import os
@@ -10,6 +10,7 @@ import tempfile
 
 from build_web import export_web, fetch_template, stage_tideward
 from check_startup import ENGINE, ROOT, run_godot
+from serve_lan_web import LOBBY_URL
 
 
 DUNGEON_ART = "assets/generated/dungeon"
@@ -28,13 +29,6 @@ MODES = {
             "assets/generated/sandbox", "assets/audio", f"{DUNGEON_ART}/icons",
             f"{DUNGEON_ART}/cast.png", f"{DUNGEON_ART}/heide-animations.png",
             f"{DUNGEON_ART}/items.png", f"{DUNGEON_ART}/jiahao.png", *SINGLE_PLAYER_SCRIPTS,
-        ),
-    ),
-    "blast": (
-        "蹦蹦炸弹", "scenes/lan/lobby.tscn", None,
-        (
-            "assets/generated/lan_blast", "assets/generated/tideward/starters",
-            "scripts/lan", "scripts/modes", "scenes/modes",
         ),
     ),
 }
@@ -60,7 +54,7 @@ def stage_mode(project: Path, mode: str) -> None:
     scripts = tuple(
         path.relative_to(ROOT).as_posix() for path in (ROOT / "scripts").glob(script_pattern)
         if path.suffix in (".gd", ".gdshader", ".gdshaderinc")
-    ) if script_pattern else ()
+    )
     copy_resources(project, (
         "assets/icon.svg", "assets/fonts", "scripts/web_library.gd", "web/shell.html",
         "export_presets.cfg", ".tools/export_templates/web_nothreads_release.zip",
@@ -138,6 +132,11 @@ def main() -> None:
         raise RuntimeError("Missing project version for the Pages library")
     library = (ROOT / "web/library.html").read_text(encoding="utf-8")
     (output / "index.html").write_text(library.replace("$GAME_VERSION", version[1]), encoding="utf-8")
+    # Bookmarks and existing invitations can still point at the old Pages game.
+    entry = output / "blast"
+    entry.mkdir(exist_ok=True)
+    landing = (ROOT / "web/lan-entry.html").read_text(encoding="utf-8")
+    (entry / "index.html").write_text(landing.replace("$LAN_LOBBY_URL", LOBBY_URL), encoding="utf-8")
     shutil.copyfile(ROOT / "assets/icon.svg", output / "icon.svg")
 
 

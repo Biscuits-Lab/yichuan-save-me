@@ -47,11 +47,15 @@ func save(account_id: String, name_text: String, avatar_id: String) -> Error:
 	return error
 
 
+static func valid_account_id(id: Variant) -> bool:
+	return id is String and not id.is_empty() and id.length() <= ID_MAX and _id_format.search(id) != null
+
+
 static func validated(account_id: Variant, name_text: Variant, avatar_id: Variant) -> Dictionary:
 	if not account_id is String or not name_text is String or not avatar_id is String:
 		return {}
 	var id: String = account_id.strip_edges()
-	if id.is_empty() or id.length() > ID_MAX or _id_format.search(id) == null:
+	if not valid_account_id(id):
 		return {}
 	if not Avatars.CATALOG.has(avatar_id):
 		return {}

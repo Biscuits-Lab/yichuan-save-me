@@ -46,7 +46,7 @@ func configure(signaling: Signaling, room_id: String) -> void:
 
 
 func create_host(_port: int, _bind_ip: String, limit: int, _tls: TLSOptions) -> Error:
-	if bus == null or not can_host() or not bus.directory_online:
+	if bus == null or not can_host() or not bus.local_host_available:
 		return ERR_UNAVAILABLE
 	_host = true
 	_limit = limit
@@ -69,6 +69,7 @@ func create_guest(invite: String, _port: int) -> Error:
 	error = _add_link(1, _host_route)
 	if error != OK:
 		return error
+	bus.target_room = room
 	_knock()
 	return OK
 

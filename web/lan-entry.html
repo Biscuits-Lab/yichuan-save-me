@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>蹦蹦炸弹 · 联机大厅</title>
+<p>正在打开联机大厅…</p>
+<p><a id="lobby" href="$LAN_LOBBY_URL">查看局域网房间</a> · <a id="local" href="http://127.0.0.1:24769/">打开本机大厅</a></p>
+<script>
+    const lobby = document.querySelector("#lobby");
+    const local = document.querySelector("#local");
+    if (location.hash.startsWith("#room=")) local.hash = lobby.hash = location.hash;
+    async function enterLobby() {
+        const timeout = new AbortController();
+        const timer = setTimeout(() => timeout.abort(), 1500);
+        let destination = lobby;
+        try {
+            const marker = await fetch(new URL("/lan-site", local.href), {
+                method: "HEAD", cache: "no-store", credentials: "omit", signal: timeout.signal,
+            });
+            if (marker.status === 204 && marker.headers.get("Yichuan-Site") === "yichuan/rooms/1") destination = local;
+        } catch {
+            // A join-only device gets its room list from an active LAN provider.
+        } finally {
+            clearTimeout(timer);
+        }
+        location.replace(destination.href);
+    }
+    enterLobby();
+</script>
+</html>

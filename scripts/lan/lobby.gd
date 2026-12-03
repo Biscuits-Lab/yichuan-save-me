@@ -327,8 +327,10 @@ func _refresh() -> void:
 	var backend = LanSession.Transports.make(_backend_id())
 	var hosting = LanSession.Transports.make(_host_backend())
 	_host.disabled = connecting or _modes.item_count == 0 or hosting == null or not hosting.can_host()
-	if OS.has_feature("web") and not LanSession.web_rooms.directory_online:
+	if OS.has_feature("web") and not LanSession.web_rooms.local_host_available:
 		_host.disabled = true
+		if LanSession.web_rooms.directory_online and LanSession.phase == LanSession.Phase.IDLE:
+			_status.text = "点选房间即可加入。要在这台电脑开房，请先配置本机大厅随登录启动。"
 	_join.disabled = connecting or backend == null
 	_invite_field.editable = not connecting
 	_invite_join.disabled = connecting or _invite_field.text.strip_edges().is_empty()
@@ -443,7 +445,8 @@ func _refresh_rooms() -> void:
 		var full: bool = room.players >= spec.max_players
 		var state := "对局中" if room.playing else ("已满" if full else "加入")
 		var line := button.get_child(0)
-		line.get_node("RoomTitle").text = "%s的房间  ·  %s  #%s" % [room.host, spec.title, id.right(6)]
+		var owner := "%s  @%s" % [room.host, room.host_id] if room.has("host_id") else str(room.host)
+		line.get_node("RoomTitle").text = "%s  ·  %s  #%s" % [owner, spec.title, id.right(6)]
 		var availability: Label = line.get_node("Availability")
 		availability.text = "%d/%d   %s" % [room.players, spec.max_players, state]
 		availability.add_theme_color_override("font_color", Ui.MUTED if room.playing or full else Ui.ACCENT)
@@ -455,6 +458,10 @@ func _refresh_rooms() -> void:
 		_empty_list.text = "进入局域网大厅后，这里会列出附近的房间。"
 	elif OS.has_feature("web") and not LanSession.web_rooms.directory_online:
 		_empty_list.text = "正在连接局域网房间服务…"
+	elif OS.has_feature("web") and LanSession.web_rooms.local_host_available:
+		_empty_list.text = "当前没有房间。你可以开房，等朋友加入。"
+	elif OS.has_feature("web"):
+		_empty_list.text = "当前没有房间。房主开房后会出现在这里。"
 
 
 func _join_listed(id: String) -> void:

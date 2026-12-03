@@ -66,7 +66,8 @@ def package_game(web: Path) -> Path:
     with ZipFile(verified_download(PYTHON_URL, PYTHON_SHA256)) as runtime, tempfile.TemporaryDirectory(dir=web.parent) as tmp:
         staged = Path(tmp) / output.name
         with ZipFile(staged, "w", ZIP_DEFLATED, compresslevel=3) as bundle:
-            for name in ("开始游戏.cmd", "start_game.py", "tools/serve_lan_web.py"):
+            for name in ("开始游戏.cmd", "start_game.py", "tools/serve_lan_web.py", "tools/lan_providers.py",
+                         "tools/configure_lan_login.py"):
                 bundle.write(ROOT / name, name)
             bundle.write(libs, "lib/site-libs.zip")
             for member in runtime.infolist():

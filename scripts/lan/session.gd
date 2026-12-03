@@ -259,7 +259,8 @@ func _update_advert() -> void:
 		var advert := {
 			"tag": Discovery.TAG, "id": room_id, "protocol": PROTOCOL_VERSION,
 			"scheme": _scheme, "port": port, "mode": mode_id, "version": room_mode().version, "invite": room_invite,
-			"host": players[HOST_ID].name, "players": players.size(), "playing": phase != Phase.LOBBY,
+			"host": players[HOST_ID].name, "host_id": players[HOST_ID].account_id,
+			"players": players.size(), "playing": phase != Phase.LOBBY,
 			"loopback_only": bound_address.begins_with("127."),
 		}
 		if _transport is Rtc:
@@ -310,6 +311,7 @@ func leave_room(reason := "") -> void:
 	var was_host := is_host
 	if was_host and _transport is Rtc:
 		web_rooms.announce({})
+	web_rooms.target_room = ""
 	phase = Phase.IDLE
 	is_host = false
 	mode_id = ""
@@ -573,11 +575,17 @@ func _prepare_match(epoch: int) -> void:
 		_begin_loading(epoch)
 
 
+func _refresh_load_deadline() -> void:
+	var wait_ms := Rtc.AUTO_MS if _transport is Rtc else LOAD_MS
+	# Let the host cancel a stalled match before a guest gives up on the room.
+	_deadline = Time.get_ticks_msec() + wait_ms + (0 if is_host else CONNECT_MS)
+
+
 func _begin_loading(epoch: int) -> void:
 	_epoch = epoch
 	phase = Phase.LOADING
 	notice = "正在加载对局…"
-	_deadline = Time.get_ticks_msec() + LOAD_MS
+	_refresh_load_deadline()
 	changed.emit()
 	_load_mode.call_deferred(epoch)
 
@@ -597,6 +605,7 @@ func _load_mode(epoch: int) -> void:
 		_load_failed()
 		return
 	_mode.configure(self, players.duplicate(true), local_player_id(), is_host)
+	_refresh_load_deadline()
 	if is_host:
 		_loaded[HOST_ID] = true
 		_send_initial_state()
@@ -616,6 +625,7 @@ func _mode_loaded(epoch: int) -> void:
 	var player_id := multiplayer.get_remote_sender_id()
 	if is_host and phase == Phase.LOADING and epoch == _epoch and players.has(player_id) and not _loaded.has(player_id):
 		_loaded[player_id] = true
+		_refresh_load_deadline()
 		_send_initial_state()
 
 
@@ -640,6 +650,7 @@ func _receive_initial(epoch: int, payload: PackedByteArray) -> void:
 	if payload.size() > MAX_RELIABLE_BYTES or not _mode.apply_state(payload):
 		leave_room("无法读取模式初始状态。")
 		return
+	_refresh_load_deadline()
 	_initial_ack.rpc_id(HOST_ID, epoch)
 
 
