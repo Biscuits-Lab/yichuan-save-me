@@ -36,7 +36,7 @@
 		p { margin: 0.6rem 0; }
 		.modes, .tideward-link { color: #a9cec5; }
 		.tideward-link { display: block; margin-top: 1rem; }
-		#lan-kit { display: block; margin-top: 0.75rem; color: #a9cec5; }
+		#lan-lobby { display: block; margin-top: 0.75rem; color: #a9cec5; }
 		.mobile-hint, #rotate-device { display: none; }
 		body[data-game="未刊之路"] .combined { display: none; }
 		@media (any-pointer: coarse) {
@@ -88,7 +88,7 @@
 			<p class="modes mobile-hint">横屏游玩。按住场景空白处唤出摇杆，拖动移动，点右侧按钮交互。</p>
 			<button id="start" type="button">开始游戏</button>
 			<a class="tideward-link combined" href="./tideward/">手机玩《未刊之路》</a>
-			<a id="lan-kit" class="combined" href="./lan-game.zip" download hidden>下载局域网联机包</a>
+			<a id="lan-lobby" class="combined" href="http://yichuan-game.local:24769/" hidden>局域网房间列表</a>
 			<progress id="progress" aria-label="下载进度" hidden></progress>
 			<p id="status" role="status"></p>
 			<noscript>请启用 JavaScript 后重新打开页面。</noscript>
@@ -142,10 +142,12 @@
 		const invited = mainGame && location.hash.startsWith("#room=");
 		const lanEntry = query.get("lan") === "1" || invited;
 		if (mainGame) {
+			const lobby = document.querySelector("#lan-lobby");
+			window.yichuanOpenLanLobby = () => location.assign(lobby.href);
+			lobby.hidden = directory;
 			start.textContent = invited ? "加入房间" : lanEntry ? "进入联机大厅" : "打开游戏库";
-			document.querySelector("#lan-kit").hidden = directory;
 			document.querySelector(".tideward-link").hidden = directory;
-			if (lanEntry && !directory) status.textContent = "局域网联机请打开房主分享的游戏链接。房主可下载联机包并启动服务。";
+			if (lanEntry && !directory) status.textContent = "点「局域网房间列表」查看同一网络里的房间。";
 		}
 		const lanHttp = mainGame && lanEntry &&
 			location.protocol === "http:" && !window.isSecureContext && !$GODOT_THREADS_ENABLED;

@@ -2154,6 +2154,11 @@ func start_tideward() -> void:
 	get_tree().change_scene_to_file("res://scenes/tideward.tscn")
 
 func open_lan_lobby() -> void:
+	if OS.has_feature("web") and not LanSession.Address.has_web_directory():
+		var browser: Variant = Engine.get_singleton("JavaScriptBridge").get_interface("window")
+		if browser.yichuanOpenLanLobby != null:
+			browser.yichuanOpenLanLobby()
+			return
 	if LanSession.available():
 		get_tree().change_scene_to_file(LanSession.LOBBY_SCENE)
 

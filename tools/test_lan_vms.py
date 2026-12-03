@@ -27,6 +27,8 @@ import pycdlib
 TOOLS = Path(__file__).resolve().parent
 IPS = [f"10.73.21.{i}" for i in (11, 12, 13, 14)]
 CONTROL_IP = "169.254.64.15"
+GAME_URL = "http://yichuan-game.local:24769/"
+HOST_URL = "http://127.0.0.1:24769/"
 
 
 def iso_image(path: Path, label: str, files: dict[str, bytes | Path]) -> None:
@@ -112,6 +114,8 @@ class Switch:
         self.ports = set()
         self.macs = {}
         self.udp = Counter()
+        self.mdns_queries = Counter()
+        self.mdns_answers = 0
 
     async def attach(self, reader, writer) -> None:
         self.ports.add(writer)
@@ -125,6 +129,12 @@ class Switch:
                 if len(frame) >= 42 and frame[12:14] == b"\x08\x00" and frame[23] == 17:
                     a, b = socket.inet_ntoa(frame[26:30]), socket.inet_ntoa(frame[30:34])
                     start = 14 + (frame[14] & 15) * 4 + 8
+                    if len(frame) > start + 12 and b"\x0cyichuan-game\x05local\x00" in frame[start+12:].lower():
+                        if a in IPS and b == "224.0.0.251" and not frame[start+2] & 0x80:
+                            self.mdns_queries[a] += 1
+                        if a == IPS[0] and frame[start-8:start-6] == b"\x14\xe9" and frame[start+2] & 0x80:
+                            if socket.inet_aton(IPS[0]) in frame[start+12:]:
+                                self.mdns_answers += 1
                     # Exclude STUN (both Binding queries and peer checks). DTLS 1.3 also uses compact records.
                     if a in IPS and b in IPS and len(frame) > start + 8 and frame[start+4:start+8] != bytes.fromhex("2112a442"):
                         self.udp[(a, b)] += 1
@@ -192,26 +202,40 @@ ip -br address > /dev/ttyS0
 ip route > /dev/ttyS0
 test -z "$(ip route show default)"
 test -z "$(ip -6 route show default)"
+# The cloud image uses systemd-resolved. Enable its normal multicast hostname
+# resolver on the game NIC; no static DNS/hosts record or browser mapping is used.
+mkdir -p /etc/systemd/resolved.conf.d
+printf '[Resolve]\\nMulticastDNS=resolve\\n' > /etc/systemd/resolved.conf.d/game-lan.conf
+systemctl restart systemd-resolved
+resolvectl mdns lan0 resolve
+ln -sfn /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf
+resolvectl status lan0 > /dev/ttyS0
 """
+    browser = """#!/bin/sh
+set -eu
+echo "YC_BROWSER_URL=$1" > /dev/ttyS0
+systemd-run --unit=yc-browser -p StandardError=journal+console /usr/bin/chromium --headless --no-sandbox --disable-dev-shm-usage --no-first-run --disable-background-networking --enable-unsafe-swiftshader --use-gl=angle --use-angle=swiftshader --disable-renderer-backgrounding --disable-background-timer-throttling --disable-backgrounding-occluded-windows --no-proxy-server --remote-debugging-port=9222 --user-data-dir=/tmp/yc-browser "$1"
+"""
+    setup += "systemd-run --unit=yc-devtools -p StandardError=journal+console /usr/bin/python3 /opt/yc-proxy.py\n"
     extra = []
     if index == 0:
         extra = ["-drive", f"file={pack},if=virtio,format=raw,readonly=on"]
         setup += """mkdir -p /mnt/yc /opt/yc
 mount -o ro /dev/disk/by-label/YCLAN /mnt/yc
-python3 -m zipfile -e /mnt/yc/lan.zip /opt/yc
-systemd-run --unit=yc-room -p StandardError=journal+console /usr/bin/python3 -u /opt/yc/serve_lan_web.py --port 8000
+python3 -m zipfile -e /mnt/yc/game.zip /opt/yc
+systemd-run --unit=yc-game --setenv=BROWSER=/opt/yc-browser -p StandardError=journal+console -p StandardOutput=journal+console /usr/bin/python3 -u /opt/yc/start_game.py
 if [ -f /mnt/yc/baseline.zip ]; then
     mkdir -p /opt/yc-baseline
     python3 -m zipfile -e /mnt/yc/baseline.zip /opt/yc-baseline
     systemd-run --unit=yc-baseline -p StandardError=journal+console /usr/bin/python3 -u /opt/yc-baseline/serve_lan_web.py --port 8001
 fi
 """
-    setup += """systemd-run --unit=yc-devtools -p StandardError=journal+console /usr/bin/python3 /opt/yc-proxy.py
-systemd-run --unit=yc-browser -p StandardError=journal+console /usr/bin/chromium --headless --no-sandbox --disable-dev-shm-usage --no-first-run --disable-background-networking --enable-unsafe-swiftshader --use-gl=angle --use-angle=swiftshader --disable-renderer-backgrounding --disable-background-timer-throttling --disable-backgrounding-occluded-windows --no-proxy-server --remote-debugging-port=9222 --user-data-dir=/tmp/yc-browser about:blank
-echo YC_CLIENT_READY > /dev/ttyS0
-"""
+    else:
+        setup += "/opt/yc-browser about:blank\n"
+    setup += "echo YC_CLIENT_READY > /dev/ttyS0\n"
     config = work / (node + ".iso")
-    seed(config, node, {"write_files": [{"path": "/opt/yc-proxy.py", "content": PROXY}],
+    seed(config, node, {"write_files": [{"path": "/opt/yc-proxy.py", "content": PROXY},
+                                        {"path": "/opt/yc-browser", "content": browser, "permissions": "0755"}],
                         "runcmd": [["bash", "-c", setup]]}, net)
     return node, devices, extra, config
 
@@ -220,9 +244,9 @@ async def play(args) -> None:
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=False)
     pack = output / "game.iso"
-    with ZipFile(args.kit) as bundle:
-        assert "serve_lan_web.py" in bundle.namelist() and "web/index.pck" in bundle.namelist()
-    files = {"lan.zip": args.kit.resolve()}
+    with ZipFile(args.game) as bundle:
+        assert {"start_game.py", "开始游戏.cmd", "web/index.pck", "lib/site-libs.zip"} <= set(bundle.namelist())
+    files = {"game.zip": args.game.resolve()}
     if args.baseline:
         files["baseline.zip"] = args.baseline.resolve()
     iso_image(pack, "YCLAN", files)
@@ -269,9 +293,11 @@ async def play(args) -> None:
                     raise RuntimeError(f"Missing kernel boot ID in {serial}")
                 boot_ids.append(match[1])
             assert len(set(boot_ids)) == 4
+            if f"YC_BROWSER_URL={HOST_URL}" not in serials[0].read_text(errors="replace"):
+                raise RuntimeError("The normal game launcher did not open its local player on the host")
             (output / "machines.json").write_text(json.dumps(dict(zip(IPS, boot_ids)), indent=2))
             env = {**os.environ, "LAN_CDP": ",".join(endpoints), "LAN_OUTPUT": str(output),
-                   "LAN_URL": f"http://{IPS[0]}:8000/", "LAN_LOOPBACK": "http://127.0.0.1:8000/"}
+                   "LAN_URL": GAME_URL, "LAN_SITE_IP": IPS[0], "LAN_LOOPBACK": HOST_URL}
             if args.baseline:
                 env["LAN_BASELINE"] = f"http://{IPS[0]}:8001/"
             try:
@@ -280,6 +306,9 @@ async def play(args) -> None:
                                             env=env, stdout=driver_log, stderr=subprocess.STDOUT, check=True, timeout=2400)
             finally:
                 (output / "traffic.json").write_text(json.dumps({f"{a} -> {b}": n for (a, b), n in switch.udp.items()}, indent=2))
+                (output / "mdns.json").write_text(json.dumps({"queries": switch.mdns_queries, "answers": switch.mdns_answers}, indent=2))
+            # A guest can use the unsolicited announcement already cached by its system resolver.
+            assert switch.mdns_answers, "The host did not publish its lobby name on the LAN"
             for guest in IPS[1:]:
                 assert min(switch.udp[(IPS[0], guest)], switch.udp[(guest, IPS[0])]) >= 5, guest
             print("PASS: four local VMs, separate kernel boot IDs, and direct LAN traffic to each guest.", flush=True)
@@ -293,7 +322,7 @@ def main() -> None:
     sub = p.add_subparsers(dest="task", required=True)
     sub.add_parser("prepare").add_argument("cloud_image", type=Path)
     test = sub.add_parser("play")
-    test.add_argument("kit", type=Path)
+    test.add_argument("game", type=Path)
     test.add_argument("output", type=Path)
     test.add_argument("--baseline", type=Path, help="Optional previous game and service ZIP for a room-list comparison")
     args = p.parse_args()

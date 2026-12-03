@@ -160,6 +160,15 @@ class Directory:
 class Handler(SimpleHTTPRequestHandler):
     extensions_map = {**SimpleHTTPRequestHandler.extensions_map, ".wasm": "application/wasm"}
 
+    def do_HEAD(self) -> None:
+        if urlsplit(self.path).path == "/lan-site":
+            self.send_response(HTTPStatus.NO_CONTENT)
+            self.send_header("Yichuan-Site", TAG)
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            return
+        super().do_HEAD()
+
     def do_POST(self) -> None:
         if urlsplit(self.path).path != "/lan-rtc":
             self.send_error(HTTPStatus.NOT_FOUND)
@@ -287,9 +296,14 @@ def main() -> None:
         if args.port is not None or error.errno not in (errno.EADDRINUSE, 10048):
             raise
         server = ThreadingHTTPServer((args.bind, 0), handler)
-    with server, socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as binding:
+    addresses = share_addresses(server.server_address[0])
+    with server:
+        serve_game(server, addresses, f"http://{addresses[0]}:{server.server_port}/" if args.open else "")
+
+
+def serve_game(server: ThreadingHTTPServer, addresses: list[str], browser_url: str) -> None:
+    with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as binding:
         server.rooms = Directory()
-        addresses = share_addresses(server.server_address[0])
         server.share_ip = addresses[0]
         stopped = Event()
         try:
@@ -305,8 +319,8 @@ def main() -> None:
         announcer.start()
         for ip in addresses:
             print(f"http://{ip}:{server.server_port}/?lan=1&directory=1", flush=True)
-        if args.open:
-            webbrowser.open(f"http://{server.share_ip}:{server.server_port}/?lan=1&directory=1")
+        if browser_url:
+            Thread(target=webbrowser.open, args=(browser_url,), daemon=True).start()
         try:
             server.serve_forever()
         except KeyboardInterrupt:

@@ -40,13 +40,52 @@ jobs:
             Write-Output $_.Name
             Get-Content -LiteralPath $_.FullName -Encoding UTF8 -Tail 25
           }
+      - name: Separate the portable game from the playable site
+        run: |
+          $asset = "game-web-$env:GITHUB_SHA.zip"
+          Move-Item -LiteralPath 'build/web/game-web.zip' -Destination "build/$asset"
+          $url = "$env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY/releases/download/browser-edition/$asset"
+          New-Item -ItemType Directory -Path 'build/web/browser-edition' -Force | Out-Null
+          "<!doctype html><html lang='zh-CN'><meta charset='utf-8'><title>毅川救我 · 标准浏览器版</title><p><a href='$url'>下载标准浏览器版</a></p></html>" | Set-Content 'build/web/browser-edition/index.html' -Encoding utf8
+      - uses: actions/upload-artifact@v4
+        with:
+          name: browser-edition
+          path: build/game-web-*.zip
+          compression-level: 0
+          retention-days: 1
       - uses: actions/upload-pages-artifact@v4
         with:
           path: build/web
 
-  deploy:
+  publish-browser-edition:
     if: github.ref == 'refs/heads/main'
     needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: browser-edition
+      - name: Publish the standard browser edition
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=browser-edition
+          asset="game-web-$GITHUB_SHA.zip"
+          if ! gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null; then
+            gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --latest=false \
+              --title "毅川救我 · 标准浏览器版" --notes "局域网浏览器版的完整游戏。每个构建以对应的提交号命名。"
+          fi
+          uploaded=$(gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json assets --jq ".assets[] | select(.name == \"$asset\" and .state == \"uploaded\") | .name")
+          if [[ "$uploaded" != "$asset" ]]; then
+            gh release upload "$tag" "$asset" --repo "$GITHUB_REPOSITORY" --clobber
+          fi
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: [build, publish-browser-edition]
     runs-on: ubuntu-latest
     permissions:
       pages: write

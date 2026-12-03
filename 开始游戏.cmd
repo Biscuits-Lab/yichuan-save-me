@@ -2,6 +2,8 @@
 chcp 65001 >nul
 setlocal
 cd /d "%~dp0"
+if exist "lib\site-libs.zip" goto start_web
+if /i "%~1"=="--web" goto start_web
 if exist "build\windows-v0.14.0-preview.3\毅川救我.exe" (
   start "" "build\windows-v0.14.0-preview.3\毅川救我.exe"
   exit /b 0
@@ -28,3 +30,15 @@ exit /b 0
 echo Godot asset import failed. See %import_log%.
 pause
 exit /b 1
+
+:start_web
+if exist "runtime\python.exe" (
+  "runtime\python.exe" -X utf8 "start_game.py"
+) else (
+  python -X utf8 "start_game.py"
+)
+if errorlevel 1 (
+  pause
+  exit /b 1
+)
+exit /b 0

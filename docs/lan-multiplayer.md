@@ -26,13 +26,15 @@
 
 原生大厅每秒通过 IPv4 UDP 广播查询房间，房主在 24760–24767 中使用一个发现端口，客机从应答来源取得地址。连续四秒未收到应答就移除该房间。局域网屏蔽广播、仅支持 IPv6 或本机发现端口都被占用时，可以使用房间邀请。[Godot PacketPeerUDP](https://docs.godotengine.org/en/4.5/classes/class_packetpeerudp.html)
 
-### 启动局域网服务
+### 从浏览器进入局域网房间列表
 
-1. 在房主或另一台电脑上解压[局域网联机包](https://biscuits-lab.github.io/yichuan-save-me/lan-game.zip)。Windows x64 可直接双击「启动局域网房间服务.cmd」。macOS 和 Linux 可在解压目录运行 `python3 serve_lan_web.py`（Python 3.9 或更高版本）。
-2. 让玩家打开启动窗口显示的游戏链接。保持这个窗口运行，一份服务可以列出多个房间。当默认端口 8000 被占用，服务会显示实际使用的端口。
-3. 进入大厅后选择「开房」，或在「附近的房间」点选。加入指定房间时，所有朋友都可以直接打开房主分享的同一条邀请。
+1. 房主从标准浏览器版启动游戏。Windows x64 双击「开始游戏.cmd」，macOS 和 Linux 运行 `python3 start_game.py`（Python 3.9 或更高版本）。游戏会同时打开浏览器和局域网大厅。开房的这台电脑可以同时参加对局。[标准浏览器版](https://biscuits-lab.github.io/yichuan-save-me/browser-edition/)
+2. 所有人点游戏首页的「局域网房间列表」或使用固定大厅书签。房主点「开房」，同一网络里的朋友在「附近的房间」点选、准备。多位房主可以各开一间，房主关房后，对应条目会消失。房主启动游戏的窗口保持运行即可。[固定大厅](http://yichuan-game.local:24769/)
+3. 断开外网时直接用书签进大厅。游戏资源、账号资料和联机协商都在本地。普通局域网 HTTP 使用静音模式。
 
-从源码运行时，先执行 `python tools/build_web.py`，再执行 `python tools/serve_lan_web.py --open`。使用 `--directory` 可指定已有的 Web 导出。打包会校验并收录 [Python 官方 Windows 便携运行时](https://www.python.org/downloads/release/python-31410/)。游戏、目录和 WebRTC 的连接协商均在局域网内完成。普通局域网 HTTP 使用静音模式，HTTPS 保留网页音频。[局域网服务源码](../tools/serve_lan_web.py)
+首次启动的游戏通过 mDNS 发布 `yichuan-game.local`，并在 TCP 24769 提供网页和目录。其他电脑启动同一版本会查找并复用这个大厅。浏览器通过系统的局域网名称解析找到它。设备须处于同一可互访的网络，允许本地多播和游戏流量。访客 Wi-Fi 的客户端隔离会阻挡发现。公网游戏首页提供通往本地大厅的入口。[mDNS 协议](https://www.rfc-editor.org/rfc/rfc6762.html)
+
+从源码运行时，先执行 `python tools/build_web.py`，再执行 `python start_game.py`。发布产物为 `build/web/game-web.zip`，其中包含完整游戏库、Windows 便携运行时和发现组件。需要自定义绑定地址或端口的开发环境仍可运行 `tools/serve_lan_web.py`。[启动入口](../start_game.py)
 
 ## 添加模式
 
@@ -77,11 +79,11 @@
 
 网页联机的跨设备验收使用本机四台独立 QEMU 虚拟机。每台各运行一个 Chromium，独享操作系统、网卡和局域网 IP。游戏期间虚拟交换机没有外网出口。房主点击「开房」，三台客机依次从「附近的房间」点选加入并准备，由房主启动对局。第二局让三位客机依次打开同一条房间邀请。两次都核对房间人数和每位客机收到的对局快照。
 
-安装 QEMU、Python 包 `pycdlib` 和 Node 包 `playwright` 后，用 Debian 12 amd64 genericcloud 镜像运行下面两步。第一步需要联网安装虚拟机里的浏览器，可以复用生成的磁盘。第二步使用实际交付的联机包，输出目录须为新目录。传入 `--baseline 旧版联机包.zip` 可在同四台机器上复测旧版房间列表。
+安装 QEMU、Python 包 `pycdlib` 和 Node 包 `playwright` 后，用 Debian 12 amd64 genericcloud 镜像运行下面两步。第一步需要联网安装虚拟机里的浏览器，可以复用生成的磁盘。第二步只给房主虚拟机提供标准游戏，使用系统的 mDNS 解析，客机浏览器从固定入口进入。测试核对两间房同时出现、单独关房和四人开局，输出目录须为新目录。
 
 ```text
 python tools/test_lan_vms.py --qemu <qemu-system-x86_64路径> --work <镜像目录> prepare <Debian镜像>
-python tools/test_lan_vms.py --qemu <qemu-system-x86_64路径> --work <镜像目录> play build/web/lan-game.zip <结果目录>
+python tools/test_lan_vms.py --qemu <qemu-system-x86_64路径> --work <镜像目录> play build/web/game-web.zip <结果目录>
 ```
 
 先用 Godot 导入项目，再运行 `python tools/test_lan.py`。测试用两个房主检查自动分配端口、网页房间列表和独立关房。随后分别用 ENet 和 WebSocket 跑四人两局，并从其他游戏进程检查列表加入、邀请加入、旧邀请失效、满房和开局状态、关房后移除、取消重连、资料保存及断线。可用 `--godot` 指定 Godot，或用 `--transport enet`、`--transport websocket` 选择对局传输。Windows 使用 `--capture output/previews/lan` 可在隔离桌面记录主菜单、房间列表和对局。
