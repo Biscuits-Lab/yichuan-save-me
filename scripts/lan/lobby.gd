@@ -87,7 +87,7 @@ func _ready() -> void:
 	if OS.has_feature("web") and "webrtc" not in LanSession.supported_transports:
 		_label(host_card, "当前浏览器未提供 WebRTC，可用新版浏览器开房。", 15, Ui.MUTED).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	elif OS.has_feature("web") and not LanSession.Address.has_web_directory():
-		_label(host_card, "请从游戏首页的「局域网房间列表」进入。", 15, Ui.MUTED).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_label(host_card, "请在游戏库选择「蹦蹦炸弹」，再点「进入联机大厅」。", 15, Ui.MUTED).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 
 	var join_card := _card(cards)
 	_label(join_card, "附近的房间", 26)
@@ -446,7 +446,7 @@ func _refresh_rooms() -> void:
 	_empty_list.visible = _room_rows.is_empty()
 	_empty_list.text = "正在寻找同一局域网内的房间…"
 	if OS.has_feature("web") and not LanSession.Address.has_web_directory():
-		_empty_list.text = "从游戏首页点「局域网房间列表」，即可查看当前房间。"
+		_empty_list.text = "进入局域网大厅后，这里会列出附近的房间。"
 	elif OS.has_feature("web") and not LanSession.web_rooms.directory_online:
 		_empty_list.text = "正在连接局域网房间服务…"
 

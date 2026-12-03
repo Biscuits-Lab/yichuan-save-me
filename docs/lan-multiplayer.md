@@ -29,10 +29,10 @@
 ### 从浏览器进入局域网房间列表
 
 1. 房主从标准浏览器版启动游戏。Windows x64 双击「开始游戏.cmd」，macOS 和 Linux 运行 `python3 start_game.py`（Python 3.9 或更高版本）。游戏会同时打开浏览器和局域网大厅。开房的这台电脑可以同时参加对局。[标准浏览器版](https://biscuits-lab.github.io/yichuan-save-me/browser-edition/)
-2. 所有人点游戏首页的「局域网房间列表」或使用固定大厅书签。房主点「开房」，同一网络里的朋友在「附近的房间」点选、准备。多位房主可以各开一间，房主关房后，对应条目会消失。房主启动游戏的窗口保持运行即可。[固定大厅](http://yichuan-game.local:24769/)
+2. 朋友在游戏库选择「P2P多人demo-蹦蹦炸弹」，点「进入联机大厅」，或使用固定大厅书签。房主点「开房」，同一网络里的朋友在「附近的房间」点选、准备。多位房主可以各开一间，房主关房后，对应条目会消失。房主启动游戏的窗口保持运行即可。[固定大厅](http://yichuan-game.local:24769/)
 3. 断开外网时直接用书签进大厅。游戏资源、账号资料和联机协商都在本地。普通局域网 HTTP 使用静音模式。
 
-首次启动的游戏通过 mDNS 发布 `yichuan-game.local`，并在 TCP 24769 提供网页和目录。其他电脑启动同一版本会查找并复用这个大厅。浏览器通过系统的局域网名称解析找到它。设备须处于同一可互访的网络，允许本地多播和游戏流量。访客 Wi-Fi 的客户端隔离会阻挡发现。公网游戏首页提供通往本地大厅的入口。[mDNS 协议](https://www.rfc-editor.org/rfc/rfc6762.html)
+首次启动的游戏通过 mDNS 发布 `yichuan-game.local`，并在 TCP 24769 提供网页和目录。其他电脑启动同一版本会查找并复用这个大厅。浏览器通过系统的局域网名称解析找到它。设备须处于同一可互访的网络，允许本地多播和游戏流量。访客 Wi-Fi 的客户端隔离会阻挡发现。[mDNS 协议](https://www.rfc-editor.org/rfc/rfc6762.html)
 
 从源码运行时，先执行 `python tools/build_web.py`，再执行 `python start_game.py`。发布产物为 `build/web/game-web.zip`，其中包含完整游戏库、Windows 便携运行时和发现组件。需要自定义绑定地址或端口的开发环境仍可运行 `tools/serve_lan_web.py`。[启动入口](../start_game.py)
 
