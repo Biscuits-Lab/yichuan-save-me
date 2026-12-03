@@ -6,6 +6,7 @@ const View = preload("res://scripts/dungeon_view.gd")
 const Audio = preload("res://scripts/audio.gd")
 const Atlas = preload("res://scripts/sprite_atlas.gd")
 const Gamepad = preload("res://scripts/gamepad.gd")
+const WebLibrary = preload("res://scripts/web_library.gd")
 const FLOOR_SAMPLE_DIRECTIONS: Array[Vector2] = [
 	Vector2.RIGHT, Vector2.LEFT, Vector2.UP, Vector2.DOWN,
 	Vector2(0.707, 0.707), Vector2(-0.707, 0.707), Vector2(0.707, -0.707), Vector2(-0.707, -0.707)
@@ -228,6 +229,8 @@ func _ready() -> void:
 	view = View.new()
 	view.game = self
 	add_child(view)
+	if OS.has_feature("pages_library"):
+		view.overlay.show_library_mode("dungeon")
 	load_record()
 	var args := OS.get_cmdline_user_args()
 	if "--check-startup" in args and state == "title" and view.overlay != null and view.overlay.is_visible_in_tree():
@@ -2148,12 +2151,16 @@ func toggle_inventory() -> void:
 		state = "inventory"
 
 func start_sandbox() -> void:
-	get_tree().change_scene_to_file("res://scenes/sandbox.tscn")
+	if not WebLibrary.open("sandbox"):
+		get_tree().change_scene_to_file("res://scenes/sandbox.tscn")
 
 func start_tideward() -> void:
-	get_tree().change_scene_to_file("res://scenes/tideward.tscn")
+	if not WebLibrary.open("tideward"):
+		get_tree().change_scene_to_file("res://scenes/tideward.tscn")
 
 func open_lan_lobby() -> void:
+	if WebLibrary.open("blast"):
+		return
 	if OS.has_feature("web") and not LanSession.Address.has_web_directory():
 		var browser: Variant = Engine.get_singleton("JavaScriptBridge").get_interface("window")
 		if browser.yichuanOpenLanLobby != null:

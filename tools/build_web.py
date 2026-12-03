@@ -118,7 +118,9 @@ def export_web(engine: Path, project: Path, output: Path, log_name: str, basenam
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--godot", type=Path, default=ENGINE)
-    parser.add_argument("--tideward-only", action="store_true", help="Build the standalone Tideward page only.")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--tideward-only", action="store_true", help="Build the standalone Tideward page only.")
+    modes.add_argument("--full-only", action="store_true", help="Build and package the complete browser edition only.")
     args = parser.parse_args()
     engine = args.godot.resolve()
     if not engine.is_file():
@@ -127,13 +129,14 @@ def main() -> None:
     output = ROOT / "build/web"
     if not args.tideward_only:
         export_web(engine, ROOT, output, "web")
-    with tempfile.TemporaryDirectory(prefix="tideward-web-") as staging:
-        project = Path(staging)
-        version = stage_tideward(project)
-        # Keep the page URL stable and give each release its own browser cache keys.
-        revision = os.environ.get("GITHUB_SHA", "")[:12]
-        release = f"{version}-{revision}" if re.fullmatch(r"[a-f0-9]{12}", revision) else version
-        export_web(engine, project, output / "tideward", "tideward-web", f"tideward-{release}")
+    if not args.full_only:
+        with tempfile.TemporaryDirectory(prefix="tideward-web-") as staging:
+            project = Path(staging)
+            version = stage_tideward(project)
+            # Keep the page URL stable and give each release its own browser cache keys.
+            revision = os.environ.get("GITHUB_SHA", "")[:12]
+            release = f"{version}-{revision}" if re.fullmatch(r"[a-f0-9]{12}", revision) else version
+            export_web(engine, project, output / "tideward", "tideward-web", f"tideward-{release}")
     if not args.tideward_only:
         print(f"Packaged browser edition: {package_game(output)}", flush=True)
 

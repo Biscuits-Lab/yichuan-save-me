@@ -3,6 +3,7 @@ extends Control
 const Ui = preload("res://scripts/lan/ui.gd")
 const Profile = preload("res://scripts/lan/profile.gd")
 const Avatars = preload("res://scripts/lan/avatars.gd")
+const WebLibrary = preload("res://scripts/web_library.gd")
 
 var _entry: VBoxContainer
 var _room: VBoxContainer
@@ -87,7 +88,10 @@ func _ready() -> void:
 	if OS.has_feature("web") and "webrtc" not in LanSession.supported_transports:
 		_label(host_card, "当前浏览器未提供 WebRTC，可用新版浏览器开房。", 15, Ui.MUTED).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	elif OS.has_feature("web") and not LanSession.Address.has_web_directory():
-		_label(host_card, "请在游戏库选择「蹦蹦炸弹」，再点「进入联机大厅」。", 15, Ui.MUTED).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		if OS.has_feature("pages_library"):
+			_button(host_card, "打开固定大厅", func(): JavaScriptBridge.get_interface("window").yichuanOpenLanLobby())
+		else:
+			_label(host_card, "请在游戏库选择「蹦蹦炸弹」，再点「进入联机大厅」。", 15, Ui.MUTED).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 
 	var join_card := _card(cards)
 	_label(join_card, "附近的房间", 26)
@@ -137,6 +141,8 @@ func _ready() -> void:
 	LanSession.discovery.rooms_changed.connect(_refresh_rooms)
 	_refresh()
 	_consume_invitation()
+	if "--check-startup" in OS.get_cmdline_user_args() and is_visible_in_tree():
+		print("STARTUP CHECK: title initialized")
 
 
 func _consume_invitation() -> void:
@@ -560,4 +566,5 @@ func _ready_clicked() -> void:
 
 func _back_to_title() -> void:
 	LanSession.leave_room()
-	get_tree().change_scene_to_file("res://scenes/main.tscn")
+	if not WebLibrary.open():
+		get_tree().change_scene_to_file("res://scenes/main.tscn")

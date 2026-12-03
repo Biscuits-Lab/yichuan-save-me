@@ -8,6 +8,7 @@ const Adventure = preload("res://scripts/sandbox_adventure.gd")
 const Fault = preload("res://scripts/sandbox_fault.gd")
 const Audio = preload("res://scripts/audio.gd")
 const Gamepad = preload("res://scripts/gamepad.gd")
+const WebLibrary = preload("res://scripts/web_library.gd")
 const REACH: float = 132.0
 var pad := Gamepad.new()
 var pad_aim := Vector2.ZERO
@@ -144,6 +145,8 @@ func _ready() -> void:
 	save_available = FileAccess.file_exists(save_path) or FileAccess.file_exists(save_path + ".bak")
 	refresh_merchant()
 	get_tree().auto_accept_quit = false
+	if "--check-startup" in OS.get_cmdline_user_args() and ui.is_visible_in_tree():
+		print("STARTUP CHECK: title initialized")
 	if "--sandbox-play" in OS.get_cmdline_user_args():
 		start_world(20261113)
 
@@ -1147,7 +1150,8 @@ func leave_mode() -> void:
 	if not save_before_exit():
 		return
 	get_tree().auto_accept_quit = true
-	get_tree().change_scene_to_file("res://scenes/main.tscn")
+	if not WebLibrary.open():
+		get_tree().change_scene_to_file("res://scenes/main.tscn")
 
 func save_before_exit() -> bool:
 	if state == "fault_transition":

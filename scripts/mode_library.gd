@@ -1,10 +1,9 @@
 extends RefCounted
 
-const Tideward = preload("res://scripts/tideward_data.gd")
 const LanModes = preload("res://scripts/lan/modes.gd")
 const MODES := {
 	"tideward": {
-		"name": Tideward.MODE_NAME, "genre": "伙伴收集 RPG", "players": "单人游戏", "play": "选择存档",
+		"name": "未刊之路", "genre": "伙伴收集 RPG", "players": "单人游戏", "play": "选择存档",
 		"cover": preload("res://assets/generated/mode_library/tideward.png"), "focus": Vector2(0.25, 0.60), "accent": Color("a4cc84"),
 		"portrait": Rect2(0.10, 0.31, 0.30, 0.42),
 		"about": "和伙伴一起从归档村出发，穿过雾杉林、沙海与海湾。沿途捕获新伙伴，通过回合制战斗找回散落的路图。",

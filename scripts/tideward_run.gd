@@ -236,6 +236,15 @@ var touch_controls: TouchControls
 
 func _ready() -> void:
 	standalone = ProjectSettings.get_setting("application/run/main_scene") == scene_file_path
+	if standalone and OS.has_feature("web") and OS.has_feature("pages_library"):
+		var location := JavaScriptBridge.get_interface("location")
+		if "library_save=1" in str(location.search).trim_prefix("?").split("&"):
+			var library_directory := OS.get_user_data_dir().get_base_dir().path_join("毅川救我")
+			for filename in Save.SLOT_FILES:
+				var path := library_directory.path_join(filename)
+				if FileAccess.file_exists(path) or FileAccess.file_exists(path + ".bak"):
+					save_directory = library_directory
+					break
 	get_tree().auto_accept_quit = false
 	game_window = get_window()
 	previous_scale_aspect = game_window.content_scale_aspect

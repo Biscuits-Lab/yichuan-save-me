@@ -37,7 +37,7 @@
 		.modes, .tideward-link { color: #a9cec5; }
 		.tideward-link { display: block; margin-top: 1rem; }
 		.mobile-hint, #rotate-device { display: none; }
-		body[data-game="未刊之路"] .combined { display: none; }
+		body:not([data-game="毅川救我"]) .combined { display: none; }
 		@media (any-pointer: coarse) {
 			body[data-game="未刊之路"] .mobile-hint { display: block; }
 		}
@@ -87,6 +87,7 @@
 			<p class="modes mobile-hint">横屏游玩。按住场景空白处唤出摇杆，拖动移动，点右侧按钮交互。</p>
 			<button id="start" type="button">开始游戏</button>
 			<a class="tideward-link combined" href="./tideward/">手机玩《未刊之路》</a>
+			<a id="library-link" class="tideward-link" href="../" hidden>返回游戏库</a>
 			<progress id="progress" aria-label="下载进度" hidden></progress>
 			<p id="status" role="status"></p>
 			<noscript>请启用 JavaScript 后重新打开页面。</noscript>
@@ -135,16 +136,35 @@
 		share.addEventListener("close", () => canvas.focus());
 		const config = $GODOT_CONFIG;
 		const mainGame = document.body.dataset.game === "毅川救我";
+		const pagesMode = document.body.dataset.pagesMode;
 		const query = new URLSearchParams(location.search);
 		const directory = query.get("directory") === "1";
-		const invited = mainGame && location.hash.startsWith("#room=");
+		const lobbyGame = mainGame || pagesMode === "blast";
+		const invited = lobbyGame && location.hash.startsWith("#room=");
 		const lanEntry = query.get("lan") === "1" || invited;
-		if (mainGame) {
-			window.yichuanOpenLanLobby = () => location.assign("http://yichuan-game.local:24769/");
-			start.textContent = invited ? "加入房间" : lanEntry ? "进入联机大厅" : "打开游戏库";
-			document.querySelector(".tideward-link").hidden = directory;
+		if (pagesMode) {
+			document.querySelector("#library-link").hidden = false;
+			let navigating = false;
+			window.yichuanOpenWebMode = async (mode, save) => {
+				if (navigating) return;
+				navigating = true;
+				try {
+					await save();
+					const routes = { sandbox: "../sandbox/?play=1", tideward: "../tideward/?play=1&library_save=1", blast: "../blast/?lan=1&play=1" };
+					location.assign(Object.hasOwn(routes, mode) ? routes[mode] : "../");
+				} catch (error) {
+					navigating = false;
+					console.error(error);
+					alert("存档暂时无法保存，请重试。");
+				}
+			};
 		}
-		const lanHttp = mainGame && lanEntry &&
+		if (lobbyGame) {
+			window.yichuanOpenLanLobby = () => location.assign("http://yichuan-game.local:24769/");
+			start.textContent = invited ? "加入房间" : lanEntry || pagesMode === "blast" ? "进入联机大厅" : "打开游戏库";
+			document.querySelector(".tideward-link.combined").hidden = directory;
+		}
+		const lanHttp = lobbyGame && lanEntry &&
 			location.protocol === "http:" && !window.isSecureContext && !$GODOT_THREADS_ENABLED;
 		if (lanHttp) status.textContent = "局域网 HTTP 页面使用静音模式。";
 		document.querySelector(".game-icon").src = config.executable + ".icon.png";
@@ -196,7 +216,7 @@
 				start.addEventListener("click", () => location.reload(), { once: true });
 			}
 		}, { once: true });
-		if (invited && directory) start.click();
+		if ((invited && directory) || (pagesMode && query.get("play") === "1")) start.click();
 	</script>
 </body>
 </html>

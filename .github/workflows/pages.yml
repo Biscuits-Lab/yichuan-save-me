@@ -31,8 +31,10 @@ jobs:
           Expand-Archive -LiteralPath $archive -DestinationPath $editorDir
           $editor = Join-Path $editorDir ($name + '_console.exe')
           "GODOT_EDITOR=$editor" >> $env:GITHUB_ENV
-      - name: Export the web game
-        run: python tools/build_web.py --godot "$env:GODOT_EDITOR"
+      - name: Export the portable browser edition
+        run: python tools/build_web.py --full-only --godot "$env:GODOT_EDITOR"
+      - name: Export the Pages game library
+        run: python tools/build_pages.py --godot "$env:GODOT_EDITOR"
       - name: Report Godot logs on export failure
         if: failure()
         run: |
@@ -45,8 +47,8 @@ jobs:
           $asset = "game-web-$env:GITHUB_SHA.zip"
           Move-Item -LiteralPath 'build/web/game-web.zip' -Destination "build/$asset"
           $url = "$env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY/releases/download/browser-edition/$asset"
-          New-Item -ItemType Directory -Path 'build/web/browser-edition' -Force | Out-Null
-          "<!doctype html><html lang='zh-CN'><meta charset='utf-8'><title>毅川救我 · 标准浏览器版</title><p><a href='$url'>下载标准浏览器版</a></p></html>" | Set-Content 'build/web/browser-edition/index.html' -Encoding utf8
+          New-Item -ItemType Directory -Path 'build/pages/browser-edition' -Force | Out-Null
+          "<!doctype html><html lang='zh-CN'><meta charset='utf-8'><title>毅川救我 · 标准浏览器版</title><p><a href='$url'>下载标准浏览器版</a></p></html>" | Set-Content 'build/pages/browser-edition/index.html' -Encoding utf8
       - uses: actions/upload-artifact@v4
         with:
           name: browser-edition
@@ -55,7 +57,7 @@ jobs:
           retention-days: 1
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: build/web
+          path: build/pages
 
   publish-browser-edition:
     if: github.ref == 'refs/heads/main'
