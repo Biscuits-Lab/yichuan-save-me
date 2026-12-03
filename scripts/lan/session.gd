@@ -1,6 +1,7 @@
 extends Node
 
 signal changed
+signal invite_prepared(value: String)
 
 const Modes = preload("res://scripts/lan/modes.gd")
 const Mode = preload("res://scripts/lan/mode.gd")
@@ -9,6 +10,8 @@ const Transports = preload("res://scripts/lan/transports.gd")
 const Profile = preload("res://scripts/lan/profile.gd")
 const Address = preload("res://scripts/lan/room_address.gd")
 const Discovery = preload("res://scripts/lan/discovery.gd")
+const Rtc = preload("res://scripts/lan/rtc_transport.gd")
+const Signaling = preload("res://scripts/lan/rtc_signaling.gd")
 const LOBBY_SCENE := "res://scenes/lan/lobby.tscn"
 const HOST_ID := 1
 const DEFAULT_PORT := 24770
@@ -33,6 +36,7 @@ var notice := ""
 var supported_transports: Array[String] = []
 var profile := Profile.new()
 var discovery := Discovery.new()
+var web_rooms := Signaling.new()
 var room_id := ""
 var room_invite := ""
 var entry_invite := ""
@@ -53,6 +57,9 @@ var _initial_applied: Dictionary = {}
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(discovery)
+	add_child(web_rooms)
+	web_rooms.advertised.connect(discovery.remember_browser_room)
+	web_rooms.withdrawn.connect(discovery.forget_browser_room)
 	changed.connect(_update_advert)
 	supported_transports = Transports.available_ids()
 	set_process(false)
@@ -64,7 +71,7 @@ func _ready() -> void:
 	if OS.has_feature("web"):
 		var location: Variant = Address.web_location()
 		if str(location.hash).begins_with("#room="):
-			entry_invite = str(location.hash).trim_prefix("#room=").uri_decode().left(1024)
+			entry_invite = str(location.hash).trim_prefix("#room=").left(Address.MAX_INVITE + 1024).uri_decode()
 		if Address.has_web_directory() or not entry_invite.is_empty():
 			_show_lobby.call_deferred(Phase.IDLE, _epoch)
 
@@ -82,6 +89,8 @@ func room_mode() -> Dictionary:
 
 
 func host_quick(id: String, backend: String) -> Error:
+	if backend == "webrtc":
+		return host_room(id, "", 0, "*", backend)
 	for candidate in range(DEFAULT_PORT, DEFAULT_PORT + 16):
 		var error := host_room(id, "", candidate, "*", backend)
 		if error not in [ERR_ALREADY_IN_USE, ERR_CANT_CREATE, FAILED]:
@@ -93,15 +102,19 @@ func host_room(id: String, name_text := "", room_port := DEFAULT_PORT, bind_ip :
 	var transport := Transports.make(backend)
 	if phase != Phase.IDLE or transport == null or not transport.can_host():
 		return ERR_UNAVAILABLE
-	if not Modes.SPECS.has(id) or not Transport.valid_port(room_port):
+	if not Modes.SPECS.has(id) or (not transport is Rtc and not Transport.valid_port(room_port)):
 		return ERR_INVALID_PARAMETER
 	var max_players := int(Modes.SPECS[id].max_players)
 	var min_players := int(Modes.SPECS[id].min_players)
 	if min_players < 2 or min_players > max_players or max_players > 32:
 		return ERR_INVALID_PARAMETER
+	var new_room := Address.new_id()
+	if transport is Rtc:
+		_setup_rtc(transport, new_room)
 	# Reserve one remote transport slot so a full room can reply to a join request.
 	var error := transport.create_host(room_port, bind_ip, max_players, tls)
 	if error != OK:
+		transport.close()
 		return error
 	is_host = true
 	_epoch = 0
@@ -109,9 +122,9 @@ func host_room(id: String, name_text := "", room_port := DEFAULT_PORT, bind_ip :
 	bound_address = bind_ip
 	mode_id = id
 	transport_id = backend
-	room_id = Address.new_id()
+	room_id = new_room
 	_scheme = transport.room_scheme(backend, tls)
-	room_invite = Address.invite(room_id, _scheme, port, Address.local_ips(bind_ip))
+	room_invite = Address.rtc_invite(room_id, web_rooms.address) if transport is Rtc else Address.invite(room_id, _scheme, port, Address.local_ips(bind_ip))
 	var host_profile := _room_profile(name_text)
 	host_profile.slot = 0
 	host_profile.ready = true
@@ -124,7 +137,10 @@ func host_room(id: String, name_text := "", room_port := DEFAULT_PORT, bind_ip :
 		# Guests exchange all mode traffic with the host. The room owns the roster.
 		multiplayer.server_relay = false
 	multiplayer.multiplayer_peer = transport.peer
-	discovery.advertise(bind_ip, port)
+	if transport is Rtc:
+		discovery.stop()
+	else:
+		discovery.advertise(bind_ip, port)
 	set_process(true)
 	changed.emit()
 	return OK
@@ -132,6 +148,40 @@ func host_room(id: String, name_text := "", room_port := DEFAULT_PORT, bind_ip :
 
 func join_room(address: String, name_text := "", room_port := DEFAULT_PORT, backend := "enet") -> Error:
 	return _start_join(PackedStringArray([address]), name_text, room_port, backend, "")
+
+
+func _setup_rtc(transport: Rtc, id: String) -> void:
+	transport.configure(web_rooms, id)
+	transport.invite_ready.connect(func(value: String): invite_prepared.emit(value))
+	transport.reply_ready.connect(func(): changed.emit())
+	transport.problem.connect(_rtc_problem.bind(transport), CONNECT_DEFERRED)
+
+
+func _rtc_problem(reason: String, source: Rtc) -> void:
+	if source != _transport:
+		return
+	if phase == Phase.CONNECTING:
+		leave_room(reason)
+	else:
+		notice = reason
+		changed.emit()
+
+
+func prepare_invite() -> Error:
+	if _transport is Rtc and is_host:
+		return _transport.make_invite()
+	invite_prepared.emit(room_invite)
+	return OK
+
+
+func rtc_reply() -> String:
+	return _transport.answer if _transport is Rtc else ""
+
+
+func accept_rtc_reply(value: String) -> Error:
+	if not _transport is Rtc or not is_host or phase != Phase.LOBBY:
+		return ERR_UNAVAILABLE
+	return _transport.accept_reply(value)
 
 
 func join_invite(value: String) -> Error:
@@ -142,6 +192,12 @@ func join_invite(value: String) -> Error:
 	var transport := Transports.make(backend)
 	if transport == null:
 		return ERR_UNAVAILABLE
+	if transport is Rtc:
+		# Rebuild the canonical entry if the user pasted a full webpage URL.
+		var invite := Address.rtc_invite(info.id, info.route)
+		if info.seat:
+			invite += "/%d/%s" % [info.seat, Address.encode_sdp(info.offer)]
+		return _start_join(PackedStringArray([invite]), "", 0, backend, info.id)
 	var addresses := PackedStringArray()
 	var discovered: Dictionary = discovery.rooms.get(info.id, {})
 	if not discovered.is_empty() and discovered.scheme == info.scheme and discovered.port == info.port:
@@ -192,23 +248,35 @@ func _connect_next() -> Error:
 		var address := _remaining_addresses[0]
 		_remaining_addresses.remove_at(0)
 		var transport := Transports.make(transport_id)
+		if transport is Rtc:
+			_setup_rtc(transport, room_id)
 		error = transport.create_guest(address, port)
 		if error == OK:
 			_transport = transport
 			multiplayer.multiplayer_peer = transport.peer
-			_deadline = Time.get_ticks_msec() + (CONNECT_MS if _remaining_addresses.is_empty() else 1800)
+			var wait_ms := CONNECT_MS if _remaining_addresses.is_empty() else 1800
+			if transport is Rtc:
+				wait_ms = Rtc.MANUAL_MS if Address.parse_invite(address).get("seat", 0) else Rtc.AUTO_MS
+			_deadline = Time.get_ticks_msec() + wait_ms
 			break
+		transport.close()
 	return error
 
 
 func _update_advert() -> void:
-	if is_host and discovery.advertising:
-		discovery.update_advert({
+	if is_host and (discovery.advertising or _transport is Rtc):
+		var advert := {
 			"tag": Discovery.TAG, "id": room_id, "protocol": PROTOCOL_VERSION,
 			"scheme": _scheme, "port": port, "mode": mode_id, "version": room_mode().version, "invite": room_invite,
 			"host": players[HOST_ID].name, "players": players.size(), "playing": phase != Phase.LOBBY,
 			"loopback_only": bound_address.begins_with("127."),
-		})
+		}
+		if _transport is Rtc:
+			_transport.accepting = phase == Phase.LOBBY and players.size() < int(room_mode().max_players)
+			advert.route = web_rooms.address
+			web_rooms.announce(advert)
+		else:
+			discovery.update_advert(advert)
 
 
 func set_ready(ready: bool) -> void:
@@ -249,6 +317,8 @@ func return_to_lobby(reason := "") -> void:
 func leave_room(reason := "") -> void:
 	var was_in_mode := phase in [Phase.LOADING, Phase.PLAYING]
 	var was_host := is_host
+	if was_host and _transport is Rtc:
+		web_rooms.announce({})
 	phase = Phase.IDLE
 	is_host = false
 	mode_id = ""
@@ -306,6 +376,8 @@ func publish_state(adapter: Mode, payload: PackedByteArray, latest_only: bool, t
 
 
 func _process(_delta: float) -> void:
+	if _transport != null:
+		_transport.tick()
 	var now := Time.get_ticks_msec()
 	if _deadline > 0 and now >= _deadline:
 		if is_host:

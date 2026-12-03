@@ -53,6 +53,9 @@ func browse() -> void:
 	stop()
 	browsing = true
 	if OS.has_feature("web"):
+		if "webrtc" in get_parent().supported_transports:
+			get_parent().web_rooms.open()
+			set_process(true)
 		var location: Variant = Address.web_location()
 		if not Address.has_web_directory():
 			return
@@ -135,10 +138,23 @@ func _directory_received(result: int, status: int, _headers: PackedStringArray, 
 			_remember(entry, entry.address, Time.get_ticks_msec())
 
 
+func remember_browser_room(data: Dictionary) -> void:
+	if browsing and data.get("scheme") == "rtc" and Address.valid_id(data.get("route")):
+		_remember(data, "", Time.get_ticks_msec())
+
+
+func forget_browser_room(id: String, route: String) -> void:
+	if rooms.has(id) and rooms[id].get("route") == route:
+		_seen.erase(id)
+		rooms.erase(id)
+		rooms_changed.emit()
+
+
 func _remember(data: Variant, ip: String, now: int) -> void:
 	if not data is Dictionary or data.get("tag") != TAG or not Address.valid_id(data.get("id")):
 		return
-	if not ip.is_valid_ip_address() or not Modes.SPECS.has(data.get("mode")) or not data.get("scheme") is String:
+	var rtc: bool = data.get("scheme") == "rtc" and ip.is_empty() and Address.valid_id(data.get("route"))
+	if (not rtc and not ip.is_valid_ip_address()) or not Modes.SPECS.has(data.get("mode")) or not data.get("scheme") is String:
 		return
 	var session := get_parent()
 	if session.Transports.for_scheme(data.scheme) not in session.supported_transports:
@@ -146,7 +162,7 @@ func _remember(data: Variant, ip: String, now: int) -> void:
 	var spec: Dictionary = Modes.SPECS[data.mode]
 	if data.get("version") != spec.version or data.get("protocol") != session.PROTOCOL_VERSION:
 		return
-	if not (data.get("port") is float or data.get("port") is int) or not Address.Transport.valid_port(int(data.port)) or data.port != int(data.port):
+	if not (data.get("port") is float or data.get("port") is int) or data.port != int(data.port) or (not rtc and not Address.Transport.valid_port(int(data.port))):
 		return
 	if not (data.get("players") is float or data.get("players") is int) or data.players < 1 or data.players > spec.max_players or data.players != int(data.players):
 		return
@@ -156,8 +172,12 @@ func _remember(data: Variant, ip: String, now: int) -> void:
 		return
 	_seen[data.id] = now
 	var room := {"id": data.id, "mode": data.mode, "scheme": data.scheme, "port": int(data.port), "players": int(data.players), "host": data.host, "playing": data.playing, "address": ip}
-	room.invite = Address.invite(data.id, data.scheme, int(data.port), PackedStringArray([ip]))
-	if data.get("invite") is String:
+	if rtc:
+		room.route = data.route
+		room.invite = Address.rtc_invite(data.id, data.route)
+	else:
+		room.invite = Address.invite(data.id, data.scheme, int(data.port), PackedStringArray([ip]))
+	if not rtc and data.get("invite") is String:
 		var advertised := Address.parse_invite(data.invite)
 		if advertised.get("id") == data.id and advertised.scheme == data.scheme and advertised.port == int(data.port):
 			room.invite = data.invite

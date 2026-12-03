@@ -1,10 +1,11 @@
-"""Serve a Web export and its nearby WebSocket rooms on the same LAN."""
+"""Serve the game, nearby native rooms and WebRTC signaling on the same LAN."""
 from __future__ import annotations
 
 import argparse
 from functools import partial
 from http import HTTPStatus
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import hashlib
 import ipaddress
 import json
 from pathlib import Path
@@ -62,6 +63,47 @@ class Directory:
         self.lock = Lock()
         self.rooms: list[dict] = []
         self.expires = 0.0
+        self.rtc_lock = Lock()
+        self.browsers: dict[str, dict] = {}
+
+    def exchange(self, request: dict) -> dict:
+        token = request.get("token")
+        messages = request.get("messages")
+        advert = request.get("advert")
+        if not isinstance(token, str) or not re.fullmatch("[0-9a-f]{32}", token):
+            raise ValueError("Invalid mailbox")
+        if not isinstance(messages, list) or len(messages) > 8 or not isinstance(advert, dict):
+            raise ValueError("Invalid signaling request")
+        route = hashlib.sha256(token.encode("ascii")).hexdigest()[:16]
+        if advert and (advert.get("route") != route or advert.get("scheme") != "rtc"
+                       or not isinstance(advert.get("id"), str) or not re.fullmatch("[0-9a-f]{16}", advert["id"])
+                       or len(json.dumps(advert)) > 1500):
+            raise ValueError("Invalid room")
+        now = time.monotonic()
+        with self.rtc_lock:
+            for key in [k for k, client in self.browsers.items() if now - client["seen"] > 12]:
+                del self.browsers[key]
+            if route not in self.browsers and len(self.browsers) >= 64:
+                raise OverflowError("Room directory is full")
+            client = self.browsers.setdefault(route, {"inbox": []})
+            client.update(seen=now, advert=advert)
+            for message in messages:
+                if not isinstance(message, dict) or not isinstance(message.get("to"), str):
+                    continue
+                recipient = self.browsers.get(message["to"])
+                data = message.get("data")
+                serial = message.get("serial")
+                if recipient is None or len(recipient["inbox"]) >= 24 or not isinstance(data, dict):
+                    continue
+                if not isinstance(serial, str) or not re.fullmatch("[0-9a-f]{16}", serial):
+                    continue
+                if data.get("kind") not in ("join", "offer", "answer", "busy") or len(json.dumps(data)) > 30000:
+                    continue
+                recipient["inbox"].append({"from": route, "to": message["to"], "serial": serial, "data": data})
+            inbox = client["inbox"][:8]
+            del client["inbox"][:len(inbox)]
+            return {"rooms": [v["advert"] for k, v in self.browsers.items() if k != route and v["advert"]],
+                    "messages": inbox}
 
     def for_client(self, client_ip: str, local_ip: str) -> list[dict]:
         with self.lock:
@@ -81,6 +123,36 @@ class Directory:
 
 class Handler(SimpleHTTPRequestHandler):
     extensions_map = {**SimpleHTTPRequestHandler.extensions_map, ".wasm": "application/wasm"}
+
+    def do_POST(self) -> None:
+        if urlsplit(self.path).path != "/lan-rtc":
+            self.send_error(HTTPStatus.NOT_FOUND)
+            return
+        origin = self.headers.get("Origin")
+        if origin and urlsplit(origin).netloc != self.headers.get("Host"):
+            self.send_error(HTTPStatus.FORBIDDEN)
+            return
+        try:
+            length = int(self.headers.get("Content-Length", "0"))
+            if self.headers.get_content_type() != "application/json" or not 0 < length <= 250000:
+                raise ValueError("Invalid request body")
+            request = json.loads(self.rfile.read(length))
+            if not isinstance(request, dict):
+                raise ValueError("Invalid request")
+            response = self.server.rooms.exchange(request)
+        except (ValueError, RecursionError):
+            self.send_error(HTTPStatus.BAD_REQUEST)
+            return
+        except OverflowError:
+            self.send_error(HTTPStatus.SERVICE_UNAVAILABLE)
+            return
+        body = json.dumps(response, ensure_ascii=False).encode("utf-8")
+        self.send_response(HTTPStatus.OK)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
 
     def do_GET(self) -> None:
         url = urlsplit(self.path)

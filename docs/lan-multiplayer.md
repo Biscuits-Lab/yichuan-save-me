@@ -18,12 +18,15 @@
 | --- | --- | --- |
 | ENet / UDP | 支持 ENet 的 Godot 原生构建 | 使用 ENet 的原生构建 |
 | WebSocket / TCP | 支持 WebSocket 监听的 Godot 原生构建 | 原生构建和浏览器 |
+| WebRTC 数据通道 | 支持 WebRTC 的浏览器 | 支持 WebRTC 的浏览器 |
 
-大厅默认创建 WebSocket 房间，原生玩家可以在「高级网络设置」选择 ENet。建房会从 24770 起查找可用游戏端口，邀请和列表记录实际端口。高级设置也支持指定端口、用 IP 直连或使用完整的 WebSocket URL。
+原生大厅默认创建 WebSocket 房间，可以在「高级网络设置」选择 ENet。建房会从 24770 起查找可用游戏端口，邀请和列表记录实际端口。高级设置也支持指定端口、用 IP 直连或使用完整的 WebSocket URL。
+
+网页大厅点「开房」即可成为房主。网页房间通过 WebRTC 数据通道直连，同一局域网内可以离线对战。使用本项目的局域网网页服务时，从附近列表点选房间即可自动连通。同一浏览器内同站点的标签页也可自动发现房间。在 GitHub Pages 等静态站点上，房主点「分享房间」为每位朋友生成一条五分钟有效的邀请。朋友打开邀请并确认加入，把「复制入房回执」得到的文字发回给房主。房主点「接收回执」粘贴即可。已连接的玩家会出现在房间名单中。
 
 原生大厅每秒通过 IPv4 UDP 广播查询房间，房主在 24760–24767 中使用一个发现端口，客机从应答来源取得地址。连续四秒未收到应答就移除该房间。局域网屏蔽广播、仅支持 IPv6 或本机发现端口都被占用时，可以使用房间邀请。[Godot PacketPeerUDP](https://docs.godotengine.org/en/4.5/classes/class_packetpeerudp.html)
 
-要让浏览器也能选房，在同一局域网的一台电脑运行 `python tools/build_web.py`，再运行 `python tools/serve_lan_web.py`，将输出的游戏链接分享给玩家。打开该链接后，点「进入联机大厅」就能看到附近的 WebSocket 房间。对局时浏览器直接连接房主。通过普通 HTTP 局域网地址打开时，单线程网页版使用静音模式，HTTPS 页面保留网页音频。可用 `--directory` 指定现成的完整游戏 Web 导出目录。[局域网网页服务](../tools/serve_lan_web.py)
+要让浏览器也能选房，在同一局域网的一台电脑运行 `python tools/build_web.py`，再运行 `python tools/serve_lan_web.py`，将输出的游戏链接分享给玩家。打开该链接后，点「进入联机大厅」可以找到附近的 WebSocket 房间，以及使用同一个网页服务的 WebRTC 房间。服务只传递房间和连接信息，对局时浏览器直接连接房主。通过普通 HTTP 局域网地址打开时，单线程网页版使用静音模式，HTTPS 页面保留网页音频。可用 `--directory` 指定现成的完整游戏 Web 导出目录。[局域网网页服务](../tools/serve_lan_web.py)
 
 使用 Web 局域网预览包时，解压后运行包内的 `python serve_lan_web.py` 即可。普通 HTTPS 静态站点可从主菜单进大厅并粘贴邀请，使用可信证书保护的 WSS。局域网 HTTP 静态站点可直接打开带房间的网页邀请，连接普通 WebSocket 房间。为房主启用 TLS 时，可向 `LanSession.host_room(..., "websocket", tls_options)` 传入 `TLSOptions.server(...)`，或使用提供 TLS 的 WebSocket 代理。域名和路径形式的代理入口可在高级设置粘贴完整地址。[Godot Web 网络支持](https://docs.godotengine.org/en/4.5/tutorials/export/exporting_for_web.html#networking)
 

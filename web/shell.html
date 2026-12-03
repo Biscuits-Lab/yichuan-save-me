@@ -99,7 +99,8 @@
 			<input id="room-invite" type="text" readonly>
 			<div>
 				<button id="copy-invite" type="button">复制邀请</button>
-				<button type="submit">完成</button>
+				<button id="apply-reply" type="button" hidden>接入玩家</button>
+				<button id="close-share" type="submit">完成</button>
 			</div>
 		</form>
 	</dialog>
@@ -113,14 +114,36 @@
 		const share = document.querySelector("#room-share");
 		const invite = document.querySelector("#room-invite");
 		const copyInvite = document.querySelector("#copy-invite");
-		window.yichuanShareInvite = (value) => {
+		const applyReply = document.querySelector("#apply-reply");
+		let receiveReply = null;
+		function openShare(value, title, callback) {
+			receiveReply = callback;
+			document.querySelector("#room-share-label").textContent = title;
+			document.querySelector("#close-share").textContent = callback ? "取消" : "完成";
+			copyInvite.textContent = title === "入房回执" ? "复制回执" : "复制邀请";
+			copyInvite.hidden = !!callback;
+			applyReply.hidden = !callback;
+			invite.readOnly = !callback;
 			invite.value = value;
-			copyInvite.textContent = "复制邀请";
-			share.showModal();
+			invite.maxLength = 24576;
+			if (!share.open) share.showModal();
 			invite.focus();
 			invite.select();
 			invite.scrollLeft = 0;
-		};
+		}
+		window.yichuanShareInvite = (value, title = "房间邀请") => openShare(value, title, null);
+		window.yichuanReceiveReply = callback => openShare("", "粘贴朋友发来的入房回执", callback);
+		applyReply.addEventListener("click", () => {
+			if (!receiveReply || !invite.value.trim()) return;
+			receiveReply(invite.value.trim());
+			share.close();
+		});
+		invite.addEventListener("keydown", event => {
+			if (event.key === "Enter" && receiveReply) {
+				event.preventDefault();
+				applyReply.click();
+			}
+		});
 		copyInvite.addEventListener("click", async () => {
 			invite.focus();
 			invite.select();
@@ -132,7 +155,7 @@
 				copyInvite.textContent = "请复制已选文字";
 			}
 		});
-		share.addEventListener("close", () => canvas.focus());
+		share.addEventListener("close", () => { receiveReply = null; canvas.focus(); });
 		const config = $GODOT_CONFIG;
 		const lanEntry = new URLSearchParams(location.search).get("lan") === "1" || location.hash.startsWith("#room=");
 		if (document.body.dataset.game === "毅川救我") start.textContent = lanEntry ? "进入联机大厅" : "打开游戏库";

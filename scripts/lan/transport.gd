@@ -35,6 +35,10 @@ func create_guest(_address: String, _port: int) -> Error:
 	return ERR_UNAVAILABLE
 
 
+func tick() -> void:
+	pass
+
+
 func close() -> void:
 	if peer != null:
 		peer.close()

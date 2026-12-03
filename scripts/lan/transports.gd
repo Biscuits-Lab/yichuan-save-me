@@ -4,6 +4,7 @@ const Provider = preload("res://scripts/lan/transport.gd")
 const SPECS := {
 	"enet": {"title": "ENet  ·  UDP", "script": preload("res://scripts/lan/enet_transport.gd")},
 	"websocket": {"title": "WebSocket  ·  跨平台", "schemes": ["ws", "wss"], "script": preload("res://scripts/lan/websocket_transport.gd")},
+	"webrtc": {"title": "WebRTC  ·  网页直连", "schemes": ["rtc"], "script": preload("res://scripts/lan/rtc_transport.gd")},
 }
 
 
