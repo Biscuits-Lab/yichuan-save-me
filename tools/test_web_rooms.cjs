@@ -184,7 +184,7 @@ async function main() {
                     "--disable-background-timer-throttling", "--disable-backgrounding-occluded-windows", "--no-proxy-server"]
             }));
         }
-        await runScenario(browsers, false);
+        if (process.env.LAN_REPLAY !== "directory") await runScenario(browsers, false);
         await runScenario(browsers, true);
     } finally {
         await Promise.all(browsers.map(browser => browser.close()));
