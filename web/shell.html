@@ -137,6 +137,10 @@
 		const config = $GODOT_CONFIG;
 		const mainGame = document.body.dataset.game === "毅川救我";
 		const pagesMode = document.body.dataset.pagesMode;
+		const embedded = pagesMode && window.frameElement?.hasAttribute("data-library-game");
+		function notifyLibrary(action, data = {}) {
+			if (embedded) window.parent.postMessage({ type: "yichuan-game", action, ...data }, location.origin);
+		}
 		const query = new URLSearchParams(location.search);
 		const directory = query.get("directory") === "1";
 		const lobbyGame = mainGame || pagesMode === "blast";
@@ -150,6 +154,10 @@
 				navigating = true;
 				try {
 					await save();
+					if (embedded) {
+						notifyLibrary("open-mode", { mode });
+						return;
+					}
 					const routes = { sandbox: "../sandbox/?play=1", tideward: "../tideward/?play=1&library_save=1", blast: "../blast/?lan=1&play=1" };
 					location.assign(Object.hasOwn(routes, mode) ? routes[mode] : "../");
 				} catch (error) {
@@ -173,6 +181,7 @@
 			start.hidden = true;
 			progress.hidden = false;
 			status.textContent = "正在下载游戏…";
+			notifyLibrary("progress", { loaded: 0, total: 0 });
 			try {
 				if (typeof Engine === "undefined") {
 					throw new Error("游戏脚本加载失败");
@@ -197,6 +206,7 @@
 					canvas,
 					args,
 					onProgress(loaded, total) {
+						notifyLibrary("progress", { loaded, total });
 						if (total > 0) {
 							progress.max = total;
 							progress.value = loaded;
@@ -207,15 +217,18 @@
 				launcher.hidden = true;
 				document.body.classList.add("playing");
 				canvas.focus();
+				notifyLibrary("ready");
 			} catch (error) {
 				console.error(error);
 				status.textContent = error.message || String(error);
+				notifyLibrary("error", { error: status.textContent });
 				progress.hidden = true;
 				start.hidden = false;
 				start.textContent = "重新加载";
 				start.addEventListener("click", () => location.reload(), { once: true });
 			}
 		}, { once: true });
+		if (embedded) launcher.hidden = true;
 		if ((lobbyGame && lanEntry && directory) || (pagesMode && query.get("play") === "1")) start.click();
 	</script>
 </body>

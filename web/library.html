@@ -74,6 +74,15 @@
 		.enter:hover { background: #bee9be; }
 		.enter::before { border: solid transparent; border-width: 8px 0 8px 12px; border-left-color: currentColor; content: ""; }
 		.independent-save { display: inline-block; margin: 10px 0 0 12px; color: var(--ink); text-decoration: underline; }
+		.download-panel { width: min(100%, 340px); padding: 13px 15px; background: var(--top); border: 1px solid var(--line); border-radius: 4px; }
+		.download-panel p { margin: 0; line-height: 1.5; }
+		.download-panel progress { display: block; width: 100%; height: 12px; margin: 10px 0; accent-color: #9ad99c; }
+		.download-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+		.download-controls button { padding: 4px 10px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 4px; }
+		.download-controls button:hover { border-color: var(--blue); }
+		#download-size { margin-left: auto; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+		.game-frame { position: fixed; z-index: 1; inset: 0; width: 100%; height: 100%; border: 0; opacity: 0; pointer-events: none; }
+		.game-frame.is-playing { opacity: 1; pointer-events: auto; }
 		.detail h2 { margin: 27px 0 10px; font-size: 23px; }
 		.description { color: var(--muted); line-height: 1.6; }
 		footer { justify-content: space-between; gap: 16px; min-height: 55px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
@@ -159,8 +168,19 @@
 						<div class="genre"></div>
 						<h1 id="detail-title"></h1>
 						<p class="players"></p>
-						<a class="enter">进入游戏</a>
-						<a class="independent-save" href="./tideward/?play=1" hidden>使用独立网页版存档</a>
+						<div id="launch-links">
+							<a class="enter">进入游戏</a>
+							<a class="independent-save" href="./tideward/?play=1" hidden>使用独立网页版存档</a>
+						</div>
+						<div id="download-panel" class="download-panel" hidden>
+							<p id="download-status" role="status"></p>
+							<progress id="download-progress" aria-label="游戏下载进度"></progress>
+							<div class="download-controls">
+								<button type="button" id="retry-download" hidden>重试</button>
+								<button type="button" id="cancel-download">取消</button>
+								<span id="download-size" aria-hidden="true"></span>
+							</div>
+						</div>
 					</div>
 				</div>
 				<h2>玩法简介</h2>
@@ -191,10 +211,80 @@
 		const overview = document.querySelector("#overview");
 		const detail = document.querySelector("#detail");
 		const enter = detail.querySelector(".enter");
+		const launchLinks = document.querySelector("#launch-links");
+		const downloadPanel = document.querySelector("#download-panel");
+		const downloadStatus = document.querySelector("#download-status");
+		const downloadProgress = document.querySelector("#download-progress");
+		const downloadSize = document.querySelector("#download-size");
+		const retryDownload = document.querySelector("#retry-download");
+		const cancelDownload = document.querySelector("#cancel-download");
+		const librarySections = document.querySelectorAll("body > header, .layout, body > footer");
+		const keyboardHint = document.querySelector("#keyboard-hint");
 		const guide = document.querySelector("#guide");
 		const guideButton = document.querySelector("#guide-button");
 		let lastCard;
+		let gameFrame;
+		let launchUrl;
+		function removeGame() {
+			gameFrame?.remove();
+			gameFrame = null;
+			for (const section of librarySections) section.inert = false;
+		}
+		function resetDownload() {
+			removeGame();
+			launchUrl = null;
+			downloadPanel.hidden = true;
+			launchLinks.hidden = false;
+		}
+		function downloadFailed(message) {
+			removeGame();
+			downloadStatus.textContent = message;
+			downloadProgress.hidden = true;
+			downloadSize.textContent = "";
+			retryDownload.hidden = false;
+			retryDownload.focus();
+		}
+		function startDownload(url) {
+			resetDownload();
+			launchUrl = url;
+			launchLinks.hidden = true;
+			downloadPanel.hidden = false;
+			downloadStatus.textContent = "正在连接…";
+			downloadProgress.hidden = false;
+			downloadProgress.removeAttribute("value");
+			downloadSize.textContent = "";
+			retryDownload.hidden = true;
+			keyboardHint.textContent = "Esc 返回全部游戏";
+			cancelDownload.focus();
+
+			const frame = document.createElement("iframe");
+			frame.className = "game-frame";
+			frame.dataset.libraryGame = "";
+			frame.title = detail.querySelector("#detail-title").textContent;
+			frame.allow = "autoplay; fullscreen";
+			frame.tabIndex = -1;
+			frame.src = url;
+			frame.addEventListener("load", () => {
+				if (frame === gameFrame && !frame.contentDocument?.body?.dataset.pagesMode) {
+					downloadFailed("游戏页面加载失败，请重试。");
+				}
+			});
+			gameFrame = frame;
+			document.body.append(frame);
+		}
+		function showDownloadProgress(loaded, total) {
+			downloadStatus.textContent = total > 0 && loaded >= total ? "正在启动游戏…" : "正在下载游戏…";
+			if (total > 0) {
+				downloadProgress.max = total;
+				downloadProgress.value = Math.min(loaded, total);
+			}
+			const megabytes = bytes => (bytes / 1_000_000).toFixed(1);
+			downloadSize.textContent = total > 0
+				? `${megabytes(loaded)} / ${megabytes(total)} MB`
+				: loaded > 0 ? `${megabytes(loaded)} MB` : "";
+		}
 		function showPage(focus) {
+			resetDownload();
 			const selected = cards.find(card => card.hash === location.hash);
 			overview.hidden = Boolean(selected);
 			detail.hidden = !selected;
@@ -202,7 +292,7 @@
 				if (link.hash === (selected?.hash ?? "#all")) link.setAttribute("aria-current", "page");
 				else link.removeAttribute("aria-current");
 			}
-			document.querySelector("#keyboard-hint").textContent = selected
+			keyboardHint.textContent = selected
 				? "Enter 进入游戏　 Esc 返回全部游戏" : "方向键 浏览　 Enter 查看详情";
 			if (!selected) {
 				if (focus && lastCard) lastCard.focus({ preventScroll: true });
@@ -223,6 +313,45 @@
 		}
 		showPage(false);
 		addEventListener("hashchange", () => showPage(true));
+		launchLinks.addEventListener("click", event => {
+			const link = event.target.closest("a");
+			if (!link || lastCard?.hash === "#blast" || event.button !== 0 ||
+				event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+			event.preventDefault();
+			startDownload(link.href);
+		});
+		retryDownload.addEventListener("click", () => startDownload(launchUrl));
+		cancelDownload.addEventListener("click", () => showPage(true));
+		addEventListener("message", event => {
+			const message = event.data;
+			if (!gameFrame || event.source !== gameFrame.contentWindow ||
+				event.origin !== location.origin || message?.type !== "yichuan-game") return;
+			switch (message.action) {
+				case "progress":
+					showDownloadProgress(message.loaded, message.total);
+					break;
+				case "ready":
+					if (guide.open) guide.close();
+					gameFrame.classList.add("is-playing");
+					for (const section of librarySections) section.inert = true;
+					gameFrame.focus();
+					break;
+				case "error":
+					downloadFailed(message.error);
+					break;
+				case "open-mode": {
+					const card = cards.find(link => link.hash === `#${message.mode}`);
+					if (card?.hash === "#blast") {
+						location.assign(card.dataset.route);
+						break;
+					}
+					history.pushState(null, "", card?.hash ?? "#all");
+					showPage(true);
+					if (card) startDownload(enter.href);
+					break;
+				}
+			}
+		});
 		guideButton.addEventListener("click", () => guide.showModal());
 		addEventListener("keydown", event => {
 			if (event.key === "F1") {
