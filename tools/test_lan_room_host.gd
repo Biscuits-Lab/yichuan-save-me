@@ -24,7 +24,8 @@ func _run() -> void:
 		quit(1)
 		return
 	current_scene._copy_invite.pressed.emit()
-	if current_scene._share_text.text != session.room_invite or not current_scene._share_text.visible:
+	var shared := Session.Address.parse_invite(current_scene._share_text.text)
+	if shared != Session.Address.parse_invite(session.room_invite) or not current_scene._share_text.visible:
 		push_error("The Share button did not expose the complete room invitation")
 		quit(1)
 		return

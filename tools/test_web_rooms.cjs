@@ -1,15 +1,15 @@
-// Launched by test_lan_network.py. Every Chromium process lives on its own virtual LAN device.
+// The local test driver controls one browser inside each of four independently booted VMs.
 const { chromium } = require("playwright");
 const { writeFileSync } = require("node:fs");
 const path = require("node:path");
 const { setTimeout: delay } = require("node:timers/promises");
 const output = process.env.LAN_OUTPUT;
-const namespaces = (process.env.LAN_NAMESPACES || "").split(",");
+const devices = (process.env.LAN_CDP || "").split(",");
 const errors = [];
 let routeName;
 const server = { url: process.env.LAN_URL, loopback: process.env.LAN_LOOPBACK };
 
-async function until(check, label, timeout = 25000) {
+async function until(check, label, timeout = 90000) {
     const end = Date.now() + timeout;
     do {
         if (errors.length) throw new Error(errors.join("\n"));
@@ -21,10 +21,15 @@ async function until(check, label, timeout = 25000) {
 
 // Observe the browser's real channels without replacing the game protocol or sending test packets.
 function observeChannels() {
-    window.roomProbe = { connections: [], snapshots: 0, sent: 0 };
+    window.roomProbe = { connections: [], states: [], snapshots: 0, sent: 0 };
     const create = RTCPeerConnection.prototype.createDataChannel;
     RTCPeerConnection.prototype.createDataChannel = function (...args) {
-        if (!window.roomProbe.connections.includes(this)) window.roomProbe.connections.push(this);
+        if (!window.roomProbe.connections.includes(this)) {
+            window.roomProbe.connections.push(this);
+            this.addEventListener("connectionstatechange", () => {
+                roomProbe.states.push([Math.round(performance.now() / 1000), this.connectionState]);
+            });
+        }
         const channel = create.apply(this, args);
         channel.addEventListener("message", event => {
             const size = event.data.byteLength ?? event.data.size;
@@ -40,26 +45,34 @@ function observeChannels() {
 }
 
 async function startPlayer(browser, url, label) {
-    const context = await browser.newContext({ viewport: { width: 1280, height: 720 } });
+    console.log(routeName, label, "opening", new URL(url).origin);
+    const context = browser.contexts()[0];
     const allowed = new Set([new URL(server.loopback).origin, new URL(server.url).origin]);
-    await context.route("**/*", route => {
-        const target = new URL(route.request().url());
-        if (["http:", "https:"].includes(target.protocol) && !allowed.has(target.origin)) {
-            errors.push("Unexpected external request: " + target.origin);
-            return route.abort();
-        }
-        return route.continue();
-    });
     const page = await context.newPage();
-    const player = { page, label, rooms: [], context, directoryRequests: 0, publishedPlayers: 0, events: [] };
+    // A complete Godot WebAssembly boot can occupy an emulated CPU for several minutes.
+    page.setDefaultTimeout(480000);
+    page.setDefaultNavigationTimeout(480000);
+    await page.setViewportSize({ width: 640, height: 360 });
+    const player = { page, label, rooms: [], directoryOnline: false, publishedPlayers: 0, rosterChanges: [], events: [] };
     await page.addInitScript(observeChannels);
     page.on("request", request => {
-        if (new URL(request.url()).pathname === "/lan-rtc") {
-            player.directoryRequests++;
+        const target = new URL(request.url());
+        if (["http:", "https:"].includes(target.protocol) && !allowed.has(target.origin)) {
+            errors.push(label + " requested an external origin: " + target.origin);
+        }
+        if (target.pathname === "/lan-rtc") {
             const body = request.postDataJSON();
-            if (body?.advert?.id) player.publishedPlayers = body.advert.players;
+            if (body?.advert?.id && body.advert.players !== player.publishedPlayers) {
+                player.publishedPlayers = body.advert.players;
+                player.rosterChanges.push(player.publishedPlayers);
+                console.log(routeName, label, "published roster", player.publishedPlayers);
+            }
             for (const message of body?.messages || []) {
-                if (player.events.length < 40) player.events.push([message.data.kind, message.data.seat]);
+                if (player.events.length < 40) {
+                    const candidates = (message.data.sdp || "").split(/\r?\n/)
+                        .filter(line => line.startsWith("a=candidate:")).map(line => line.split(" ")[4]);
+                    player.events.push([message.data.kind, message.data.seat, ...candidates]);
+                }
             }
         }
     });
@@ -69,29 +82,54 @@ async function startPlayer(browser, url, label) {
     });
     page.on("response", async response => {
         if (response.url().endsWith("/lan-rtc") && response.ok()) {
-            try { player.rooms = (await response.json()).rooms; } catch { /* page closing */ }
+            try {
+                player.rooms = (await response.json()).rooms;
+                if (!player.directoryOnline && Array.isArray(player.rooms)) console.log(routeName, label, "LAN directory ready");
+                player.directoryOnline = Array.isArray(player.rooms);
+            } catch (error) {
+                if (!page.isClosed() && !player.directoryOnline) console.log(label, "directory response:", error.message);
+            }
         }
+    });
+    page.on("requestfailed", request => {
+        if (request.url().includes("/lan-rtc")) console.log(label, "directory request:", request.failure()?.errorText);
     });
     await page.goto(url);
     // An invitation must boot the game and take its seat without a guest click.
-    if (!new URL(url).hash) await page.locator("#start").click();
-    await page.locator("#launcher").waitFor({ state: "hidden", timeout: 100000 });
+    if (!new URL(url).hash) await page.locator("#start").click({ noWaitAfter: true });
+    try {
+        await page.waitForFunction(() => document.querySelector("#launcher").hidden ||
+            document.querySelector("#start").textContent === "重新加载", undefined, { timeout: 480000 });
+        if (!await page.locator("#launcher").isHidden()) throw new Error(await page.locator("#status").textContent());
+    } catch (error) {
+        await screenshot(player, "load-failed-" + label).catch(() => {});
+        console.error(label, "launcher:", await page.locator("#status").textContent({ timeout: 5000 }).catch(() => "unresponsive"));
+        throw error;
+    }
+    console.log(routeName, label, "game started");
     await delay(1100);
     return player;
 }
 
 async function screenshot(player, name) {
-    await player.page.screenshot({ path: path.join(output, routeName + "-" + name + ".png"), timeout: 12000 });
+    await player.page.screenshot({ path: path.join(output, routeName + "-" + name + ".png"), timeout: 30000 });
+}
+
+async function clickGame(player, x, y) {
+    // Layout coordinates correspond to the project's logical 1280 x 720 viewport.
+    const screen = player.page.viewportSize();
+    await player.page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
+    await player.page.mouse.click(x * screen.width / 1280, y * screen.height / 720);
 }
 
 async function createRoom(player) {
-    await player.page.mouse.click(220, 500);
+    await clickGame(player, 220, 500);
     await until(() => player.publishedPlayers === 1, "room opened and advertised");
     await delay(750);
 }
 
 async function copyDialog(player, x, y, title) {
-    await player.page.mouse.click(x, y);
+    await clickGame(player, x, y);
     await player.page.locator("#room-share[open]").waitFor({ timeout: 15000 });
     if (await player.page.locator("#room-share-label").textContent() !== title) throw new Error("Missing " + title);
     const value = await player.page.locator("#room-invite").inputValue();
@@ -103,89 +141,143 @@ async function connected(player, n) {
     return player.page.evaluate(count => roomProbe.connections.filter(c => c.connectionState === "connected").length === count, n);
 }
 
-async function runScenario(browsers, directory) {
-    routeName = directory ? "directory" : "invitation";
+async function inspectLanIce(browser) {
+    const page = await browser.contexts()[0].newPage();
+    try {
+        await page.goto(server.url + "lan-rooms.json");
+        return await page.evaluate(async () => {
+            const token = [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, "0")).join("");
+            const response = await fetch("/lan-rtc", { method: "POST", headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ token, advert: {}, messages: [] }) });
+            const config = await response.json();
+            const pc = new RTCPeerConnection({ iceServers: [{ urls: "stun:" + config.share_ip + ":" + config.stun_port }] });
+            try {
+                const candidates = [];
+                const end = new Promise(resolve => {
+                    pc.onicecandidate = e => e.candidate ? candidates.push([e.candidate.type, e.candidate.address]) : resolve();
+                    setTimeout(resolve, 12000);
+                });
+                pc.createDataChannel("ice-check");
+                await pc.setLocalDescription(await pc.createOffer());
+                await end;
+                return candidates;
+            } finally {
+                pc.close();
+            }
+        });
+    } finally {
+        await page.close();
+    }
+}
+
+async function runScenario(browsers, directory, name = directory ? "directory" : "invitation") {
+    routeName = name;
     const players = [];
     try {
-        const host = await startPlayer(browsers[0], directory ? server.url : server.loopback, "host");
-        players.push(host);
-        if (directory) players.push(await startPlayer(browsers[1], server.url, "waiting-guest"));
-        await until(() => host.directoryRequests > 0, "host finds LAN service");
+        if (directory) {
+            players.push(...await Promise.all(browsers.map((browser, i) => startPlayer(browser, server.url, i === 0 ? "host" : "guest-" + i))));
+        } else {
+            players.push(await startPlayer(browsers[0], server.loopback, "host"));
+        }
+        const host = players[0];
+        await until(() => host.directoryOnline, "host finds LAN service");
         await createRoom(host);
         await screenshot(host, "host-room");
-        const invite = new URL(await copyDialog(host, 310, 505, "房间邀请"));
-        const token = decodeURIComponent(invite.hash.slice(6));
-        if (invite.origin !== new URL(server.url).origin || !/^ycroom:\/\/[a-f0-9]{16}\/rtc\/[a-f0-9]{16}$/.test(token)) {
-            throw new Error("Invitation must carry the LAN service origin and a reusable room route");
-        }
-        const room = token.split("/")[2];
-        const next = new URL(await copyDialog(host, 310, 505, "房间邀请"));
-        if (next.href !== invite.href) throw new Error("Sharing changed the room link");
+        let room;
         if (directory) {
-            const more = await Promise.all([1, 2].map(i => startPlayer(browsers[i + 1], server.url, "guest-" + i)));
-            players.push(...more);
+            const waiting = players[1];
+            await until(() => waiting.rooms.some(r => r.players === 1), "waiting guest sees the newly opened room");
+            room = waiting.rooms.find(r => r.players === 1).id;
         } else {
-            for (let seat = 1; seat <= 3; seat++) {
-                const guest = await startPlayer(browsers[seat], invite.href, "guest-" + seat);
-                players.push(guest);
-                await until(async () => host.publishedPlayers === seat + 1 && await connected(host, seat) && await connected(guest, 1), "room member " + (seat + 1));
-                console.log("Room member " + (seat + 1) + " connected with the original link");
+            const invite = new URL(await copyDialog(host, 310, 505, "房间邀请"));
+            const token = decodeURIComponent(invite.hash.slice(6));
+            if (invite.origin !== new URL(server.url).origin || !/^ycroom:\/\/[a-f0-9]{16}\/rtc\/[a-f0-9]{16}$/.test(token)) {
+                throw new Error("Invitation must carry the LAN service origin and a reusable room route");
             }
+            room = token.split("/")[2];
+            const next = new URL(await copyDialog(host, 310, 505, "房间邀请"));
+            if (next.href !== invite.href) throw new Error("Sharing changed the room link");
+            const invited = await Promise.all(browsers.slice(1).map(async (browser, index) => {
+                await delay(index * 18000);
+                return startPlayer(browser, invite.href, "guest-" + (index + 1));
+            }));
+            players.push(...invited);
         }
         const guests = players.slice(1);
-        await Promise.all(guests.map(async guest => {
+        for (const [index, guest] of guests.entries()) {
             if (directory) {
                 await until(() => guest.rooms.some(r => r.id === room), "new room appears for " + guest.label);
                 await delay(450);
-                await guest.page.mouse.click(720, 425);
+                await clickGame(guest, 720, 425);
             }
             await until(() => connected(guest, 1), "guest joined " + guest.label);
-            await delay(750);
-            await guest.page.mouse.click(153, 505);
-        }));
+            if (directory) {
+                await until(() => host.publishedPlayers === index + 2, "directory confirms room member " + (index + 2));
+                console.log(routeName + ": room member " + (index + 2) + " confirmed by host");
+            }
+        }
         await until(async () => host.publishedPlayers === 4 && await connected(host, 3), "four confirmed roster seats");
+        await screenshot(host, "four-joined");
+        for (const guest of guests) await clickGame(guest, 153, 505);
         await delay(800);
         await screenshot(host, "four-ready");
-        await host.page.mouse.click(152, 505);
+        await clickGame(host, 152, 505);
         await until(async () => (await Promise.all(guests.map(g => g.page.evaluate(() => roomProbe.snapshots)))).every(n => n >= 5),
             "each guest receives battle snapshots");
-        const localOnly = await host.page.evaluate(() => roomProbe.connections.every(c => c.getConfiguration().iceServers.length === 0));
+        const localOnly = await host.page.evaluate(ip => roomProbe.connections.every(c => c.getConfiguration().iceServers
+            .every(s => [s.urls].flat().every(url => url.startsWith("stun:" + ip + ":")))), new URL(server.url).hostname);
         if (!localOnly) throw new Error("LAN rooms used an external ICE server");
         const snapshots = await Promise.all(guests.map(g => g.page.evaluate(() => roomProbe.snapshots)));
-        writeFileSync(path.join(output, routeName + ".json"), JSON.stringify({ room, roster: host.publishedPlayers, snapshots }, null, 2));
+        if (directory && host.rosterChanges.join(",") !== "1,2,3,4") throw new Error("Unexpected room sizes: " + host.rosterChanges);
+        const paths = await Promise.all(guests.map(g => g.page.evaluate(async () => {
+            const pc = roomProbe.connections.find(c => c.connectionState === "connected");
+            const stats = await pc.getStats();
+            const transport = [...stats.values()].find(s => s.type === "transport" && s.selectedCandidatePairId);
+            const pair = stats.get(transport?.selectedCandidatePairId) ||
+                [...stats.values()].find(s => s.type === "candidate-pair" && s.nominated && s.state === "succeeded");
+            const remote = stats.get(pair.remoteCandidateId);
+            return { address: remote.address, protocol: remote.protocol, type: remote.candidateType,
+                sent: pair.bytesSent, received: pair.bytesReceived };
+        })));
+        if (paths.some(p => p.protocol !== "udp" || p.type === "relay" || !p.sent || !p.received)) throw new Error("Missing direct UDP traffic");
+        writeFileSync(path.join(output, routeName + ".json"), JSON.stringify({ room, roster: host.rosterChanges, snapshots, paths }, null, 2));
         await screenshot(host, "four-playing");
         console.log("PASS: four players on LAN-only HTTP started a match via " + (directory ? "automatic discovery" : "the same link with zero guest clicks"));
         if (errors.length) throw new Error(errors.join("\n"));
     } catch (error) {
         for (const player of players) {
             await screenshot(player, "failed-" + player.label).catch(() => {});
-            console.error(player.label, "published roster", player.publishedPlayers, "directory", player.directoryRequests, "signals", player.events, await player.page.evaluate(() => roomProbe.connections.map(c => ({
+            console.error(player.label, "published roster", player.publishedPlayers, "directory", player.directoryOnline, "signals", player.events, await player.page.evaluate(() => ({ states: roomProbe.states, connections: roomProbe.connections.map(c => ({
                 state: c.connectionState, gathering: c.iceGatheringState, local: c.localDescription?.type, remote: c.remoteDescription?.type
-            }))).catch(() => null));
+            })) })).catch(() => null));
         }
         throw error;
     } finally {
-        for (const player of players) await player.context.close();
+        for (const player of players) await player.page.close();
     }
 }
 
 async function main() {
-    if (process.platform !== "linux" || namespaces.length !== 4 || new Set(namespaces).size !== 4 || !server.url) {
-        throw new Error("Run test_lan_network.py with four isolated network namespaces");
+    if (devices.length !== 4 || new Set(devices).size !== 4 || !server.url) {
+        throw new Error("Run test_lan_vms.py with four independent guest machines");
     }
     const browsers = [];
     try {
-        for (const namespace of namespaces) {
-            browsers.push(await chromium.launch({
-                executablePath: process.env.LAN_CHROME_WRAPPER,
-                env: { ...process.env, LAN_DEVICE: namespace },
-                headless: true,
-                args: ["--enable-unsafe-swiftshader", "--use-gl=angle", "--use-angle=swiftshader", "--disable-renderer-backgrounding",
-                    "--disable-background-timer-throttling", "--disable-backgrounding-occluded-windows", "--no-proxy-server"]
-            }));
-        }
-        if (process.env.LAN_REPLAY !== "directory") await runScenario(browsers, false);
+        for (const device of devices) browsers.push(await chromium.connectOverCDP(device));
+        const ice = await Promise.all(browsers.map(inspectLanIce));
+        writeFileSync(path.join(output, "ice.json"), JSON.stringify(ice, null, 2));
+        console.log("LAN ICE candidates", JSON.stringify(ice));
         await runScenario(browsers, true);
+        await runScenario(browsers, false);
+        if (process.env.LAN_BASELINE) {
+            server.url = process.env.LAN_BASELINE;
+            try {
+                await runScenario(browsers, true, "previous-directory");
+            } catch (error) {
+                writeFileSync(path.join(output, "previous-directory-failure.txt"), String(error));
+                console.log("Previous build comparison:", error.message);
+            }
+        }
     } finally {
         await Promise.all(browsers.map(browser => browser.close()));
     }

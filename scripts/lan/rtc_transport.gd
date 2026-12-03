@@ -5,7 +5,8 @@ signal problem(reason: String)
 const Address = preload("res://scripts/lan/room_address.gd")
 const Signaling = preload("res://scripts/lan/rtc_signaling.gd")
 const CHANNELS := [MultiplayerPeer.TRANSFER_MODE_UNRELIABLE_ORDERED, MultiplayerPeer.TRANSFER_MODE_UNRELIABLE_ORDERED]
-const AUTO_MS := 25000
+const AUTO_MS := 60000
+const ROSTER_MS := 25000
 
 var bus: Signaling
 var room := ""
@@ -74,8 +75,9 @@ func create_guest(invite: String, _port: int) -> Error:
 
 func _add_link(id: int, route: String) -> Error:
 	var conn := WebRTCPeerConnection.new()
-	# Host candidates on the LAN are sufficient. The room can open completely offline.
-	var error := conn.initialize({"iceServers":[]})
+	# A local Binding server also works when the browser suppresses host candidates.
+	var servers := [] if bus.stun_url.is_empty() else [{"urls":[bus.stun_url]}]
+	var error := conn.initialize({"iceServers":servers})
 	if error != OK:
 		return error
 	conn.session_description_created.connect(_created.bind(id))
@@ -116,13 +118,11 @@ func _receive_signal(sender: String, data: Dictionary) -> void:
 	var kind: Variant = data.get("kind")
 	if _host:
 		if kind == "join":
-			if not accepting:
+			if _links.has(id) and _links[id].route == sender:
+				if not _links[id].applied and not _links[id].complete.is_empty():
+					_send_description(id)
+			elif not accepting or _offer(id, sender) != OK:
 				bus.send(sender, {"room":room, "seat":id, "kind":"busy"})
-			elif not _links.has(id):
-				if _offer(id, sender) != OK:
-					bus.send(sender, {"room":room, "seat":id, "kind":"busy"})
-			elif _links[id].route == sender and not _links[id].complete.is_empty():
-				_send_description(id)
 		elif kind == "answer" and _links.has(id) and _links[id].route == sender:
 			if data.get("sdp") is String:
 				_apply(id, "answer", data.sdp)

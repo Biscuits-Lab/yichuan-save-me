@@ -132,6 +132,7 @@ func _ready() -> void:
 	_share_text.hide()
 	LanSession.changed.connect(_refresh)
 	LanSession.web_rooms.availability_changed.connect(_refresh)
+	LanSession.web_rooms.availability_changed.connect(_consume_invitation)
 	LanSession.invitation_opened.connect(_consume_invitation)
 	LanSession.discovery.rooms_changed.connect(_refresh_rooms)
 	_refresh()
@@ -142,6 +143,8 @@ func _consume_invitation() -> void:
 	if LanSession.entry_invite.is_empty() or LanSession.phase != LanSession.Phase.IDLE:
 		return
 	var invite := LanSession.entry_invite
+	if LanSession.Address.has_web_directory() and LanSession.Address.parse_invite(invite).get("scheme") == "rtc" and not LanSession.web_rooms.directory_online:
+		return
 	LanSession.entry_invite = ""
 	_invite_field.text = invite
 	if _commit_profile():

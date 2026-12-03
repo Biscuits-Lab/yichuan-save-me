@@ -406,7 +406,7 @@ func _connected_to_host() -> void:
 			"account_id": _local_profile.account_id,
 			"avatar_id": _local_profile.avatar_id,
 		}
-		_deadline = Time.get_ticks_msec() + CONNECT_MS
+		_deadline = Time.get_ticks_msec() + (Rtc.ROSTER_MS if _transport is Rtc else CONNECT_MS)
 		_request_seat.rpc_id(HOST_ID, PROTOCOL_VERSION, details, _local_profile.name)
 
 
@@ -436,7 +436,7 @@ func _peer_connected(player_id: int) -> void:
 	if _pending.size() + players.size() > int(room_mode().max_players):
 		multiplayer.multiplayer_peer.disconnect_peer(player_id)
 		return
-	_pending[player_id] = Time.get_ticks_msec() + CONNECT_MS
+	_pending[player_id] = Time.get_ticks_msec() + (Rtc.ROSTER_MS if _transport is Rtc else CONNECT_MS)
 
 
 func _peer_disconnected(player_id: int) -> void:

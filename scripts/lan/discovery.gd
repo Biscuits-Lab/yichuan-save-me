@@ -11,6 +11,7 @@ const FIRST_PORT := 24760
 const PORT_COUNT := 8
 const POLL_MS := 1000
 const EXPIRE_MS := 4000
+const WEB_EXPIRE_MS := 25000
 const MAX_ROOMS := 64
 
 var rooms: Dictionary = {}
@@ -66,7 +67,7 @@ func browse() -> void:
 			return
 		_directory_url = str(location.origin) + "/lan-rooms.json"
 		_http = HTTPRequest.new()
-		_http.timeout = 3.0
+		_http.timeout = 12.0
 		_http.body_size_limit = 65536
 		add_child(_http)
 		_http.request_completed.connect(_directory_received)
@@ -129,7 +130,8 @@ func _process(_delta: float) -> void:
 					_remember(json.data, _socket.get_packet_ip(), now)
 	if browsing:
 		for id: String in _seen.keys():
-			if now - int(_seen[id]) >= EXPIRE_MS:
+			var lifetime := WEB_EXPIRE_MS if rooms[id].scheme == "rtc" else EXPIRE_MS
+			if now - int(_seen[id]) >= lifetime:
 				_seen.erase(id)
 				rooms.erase(id)
 				rooms_changed.emit()

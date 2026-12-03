@@ -12,6 +12,8 @@ import json
 from pathlib import Path
 import re
 import socket
+import struct
+import sys
 from threading import Event, Lock, Thread
 import time
 from urllib.parse import parse_qs, urlencode, urlsplit
@@ -21,6 +23,31 @@ import webbrowser
 # Shared with scripts/lan/discovery.gd. Only the directory uses UDP.
 DISCOVERY_PORTS = range(24760, 24768)
 TAG = "yichuan/rooms/1"
+STUN_COOKIE = 0x2112A442
+
+
+def serve_binding(sock: socket.socket, stopped: Event) -> None:
+    """Answer STUN Binding requests with the sender's LAN endpoint (RFC 8489)."""
+    sock.settimeout(0.5)
+    while not stopped.is_set():
+        try:
+            data, peer = sock.recvfrom(2048)
+            if len(data) < 20:
+                continue
+            kind, length, cookie = struct.unpack_from("!HHI", data)
+            if kind != 1 or cookie != STUN_COOKIE or length != len(data) - 20 or length % 4:
+                continue
+            ip = ipaddress.IPv4Address(peer[0])
+            if not ip.is_private:
+                continue
+            attribute = struct.pack("!HHBBHI", 0x0020, 8, 0, 1, peer[1] ^ (cookie >> 16), int(ip) ^ cookie)
+            header = struct.pack("!HHI", 0x0101, len(attribute), cookie) + data[8:20]
+            sock.sendto(header + attribute, peer)
+        except TimeoutError:
+            continue
+        except OSError:
+            if stopped.is_set():
+                return
 
 
 def nearby_rooms() -> list[dict]:
@@ -83,7 +110,7 @@ class Directory:
             raise ValueError("Invalid room")
         now = time.monotonic()
         with self.rtc_lock:
-            for key in [k for k, client in self.browsers.items() if now - client["seen"] > 12]:
+            for key in [k for k, client in self.browsers.items() if now - client["seen"] > 25]:
                 del self.browsers[key]
             if route not in self.browsers and len(self.browsers) >= 64:
                 raise OverflowError("Room directory is full")
@@ -151,6 +178,7 @@ class Handler(SimpleHTTPRequestHandler):
             response = self.server.rooms.exchange(request)
             local_ip = self.connection.getsockname()[0]
             response["share_ip"] = self.server.share_ip if ipaddress.ip_address(local_ip).is_loopback else local_ip
+            response["stun_port"] = self.server.stun_port
         except (ValueError, RecursionError):
             self.send_error(HTTPStatus.BAD_REQUEST)
             return
@@ -207,6 +235,16 @@ def share_addresses(bind: str) -> list[str]:
             addresses.append(route.getsockname()[0])
         except OSError:
             pass
+        if sys.platform.startswith("linux"):
+            # A LAN with no default route or DNS can still have usable interface addresses.
+            import fcntl
+            import struct
+            for _, name in socket.if_nameindex():
+                try:
+                    record = fcntl.ioctl(route.fileno(), 0x8915, struct.pack("256s", name.encode()[:15]))
+                    addresses.append(socket.inet_ntoa(record[20:24]))
+                except OSError:
+                    continue
     try:
         addresses.extend(item[4][0] for item in socket.getaddrinfo(socket.gethostname(), None, socket.AF_INET))
     except OSError:
@@ -249,11 +287,20 @@ def main() -> None:
         if args.port is not None or error.errno not in (errno.EADDRINUSE, 10048):
             raise
         server = ThreadingHTTPServer((args.bind, 0), handler)
-    with server:
+    with server, socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as binding:
         server.rooms = Directory()
         addresses = share_addresses(server.server_address[0])
         server.share_ip = addresses[0]
         stopped = Event()
+        try:
+            binding.bind((server.server_address[0], server.server_port))
+        except OSError as error:
+            if error.errno not in (errno.EADDRINUSE, 10048):
+                raise
+            binding.bind((server.server_address[0], 0))
+        server.stun_port = binding.getsockname()[1]
+        resolver = Thread(target=serve_binding, args=(binding, stopped), daemon=True)
+        resolver.start()
         announcer = Thread(target=announce_service, args=(server.server_address[0], server.server_port, server.share_ip, stopped), daemon=True)
         announcer.start()
         for ip in addresses:
@@ -267,6 +314,7 @@ def main() -> None:
         finally:
             stopped.set()
             announcer.join()
+            resolver.join()
 
 
 if __name__ == "__main__":

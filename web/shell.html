@@ -173,9 +173,12 @@
 					throw new Error("此浏览器缺少运行游戏所需的功能：" + missing.join("、"));
 				}
 				const engine = new Engine(config);
+				const args = [...(config.args || [])];
+				if (mainGame && lanEntry) args.push("res://scenes/lan/lobby.tscn");
+				if (lanHttp) args.push("--audio-driver", "Dummy", "--", "--no-audio");
 				await engine.startGame({
 					canvas,
-					...(lanHttp ? { args: [...(config.args || []), "--audio-driver", "Dummy", "--", "--no-audio"] } : {}),
+					args,
 					onProgress(loaded, total) {
 						if (total > 0) {
 							progress.max = total;

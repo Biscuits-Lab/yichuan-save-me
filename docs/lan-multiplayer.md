@@ -22,7 +22,7 @@
 
 原生大厅默认创建 WebSocket 房间，可以在「高级网络设置」选择 ENet。建房会从 24770 起查找可用游戏端口，邀请和列表记录实际端口。高级设置也支持指定端口、用 IP 直连或使用完整的 WebSocket URL。
 
-同一局域网运行一份房间服务即可。它提供游戏网页，维护附近的房间列表，并按玩家单独交换 WebRTC 连接信息。房主和每位客机各有独立的数据通道，后加入的玩家使用新的连接。游戏数据由房主和客机直接收发。服务退出并重新启动后，打开着的大厅会自动重新登记房间。网络须允许设备互访。
+同一局域网运行一份房间服务即可。它提供游戏网页，维护附近的房间列表，并按玩家单独交换 WebRTC 连接信息。服务还提供局域网 STUN 地址查询，浏览器可通过它取得自己的 UDP 端点。默认使用与网页相同的数字端口，UDP 端口冲突时会自动选择并公布可用端口。房主和每位客机通过独立的数据通道直接收发游戏数据。服务重启后，打开着的大厅会自动重新登记房间。网络须允许设备互访。[STUN Binding 协议](https://www.rfc-editor.org/rfc/rfc8489.html)
 
 原生大厅每秒通过 IPv4 UDP 广播查询房间，房主在 24760–24767 中使用一个发现端口，客机从应答来源取得地址。连续四秒未收到应答就移除该房间。局域网屏蔽广播、仅支持 IPv6 或本机发现端口都被占用时，可以使用房间邀请。[Godot PacketPeerUDP](https://docs.godotengine.org/en/4.5/classes/class_packetpeerudp.html)
 
@@ -74,6 +74,15 @@
 传输适配器创建 Godot `MultiplayerPeer`，声明本平台可用的角色和消息能力。新增传输时实现 `transport.gd` 的方法，并在 `transports.gd` 注册。默认以传输 ID 标识邀请，并将发现的 IP 和端口传给适配器。需要地址前缀的传输可登记 `schemes`，实现 `room_scheme()` 和 `guest_address()`。房间发现、邀请、准备、加载确认和退出清理由框架统一管理，模式作者只需注册自己的玩法。[传输接口](../scripts/lan/transport.gd) · [会话](../scripts/lan/session.gd)
 
 ## 验证
+
+网页联机的跨设备验收使用本机四台独立 QEMU 虚拟机。每台各运行一个 Chromium，独享操作系统、网卡和局域网 IP。游戏期间虚拟交换机没有外网出口。房主点击「开房」，三台客机依次从「附近的房间」点选加入并准备，由房主启动对局。第二局让三位客机依次打开同一条房间邀请。两次都核对房间人数和每位客机收到的对局快照。
+
+安装 QEMU、Python 包 `pycdlib` 和 Node 包 `playwright` 后，用 Debian 12 amd64 genericcloud 镜像运行下面两步。第一步需要联网安装虚拟机里的浏览器，可以复用生成的磁盘。第二步使用实际交付的联机包，输出目录须为新目录。传入 `--baseline 旧版联机包.zip` 可在同四台机器上复测旧版房间列表。
+
+```text
+python tools/test_lan_vms.py --qemu <qemu-system-x86_64路径> --work <镜像目录> prepare <Debian镜像>
+python tools/test_lan_vms.py --qemu <qemu-system-x86_64路径> --work <镜像目录> play build/web/lan-game.zip <结果目录>
+```
 
 先用 Godot 导入项目，再运行 `python tools/test_lan.py`。测试用两个房主检查自动分配端口、网页房间列表和独立关房。随后分别用 ENet 和 WebSocket 跑四人两局，并从其他游戏进程检查列表加入、邀请加入、旧邀请失效、满房和开局状态、关房后移除、取消重连、资料保存及断线。可用 `--godot` 指定 Godot，或用 `--transport enet`、`--transport websocket` 选择对局传输。Windows 使用 `--capture output/previews/lan` 可在隔离桌面记录主菜单、房间列表和对局。
 

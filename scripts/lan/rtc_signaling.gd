@@ -8,10 +8,12 @@ signal availability_changed
 const Address = preload("res://scripts/lan/room_address.gd")
 const INTERVAL := 700
 const MAX_BATCH := 8
+const OFFLINE_GRACE_MS := 15000
 
 var address := ""
 var directory_online := false
 var share_origin := ""
+var stun_url := ""
 var published_room := ""
 var _secret := ""
 var _open := false
@@ -24,6 +26,7 @@ var _seen := {}
 var _advert := {}
 var _posting_room := ""
 var _next_http := 0
+var _last_success := 0
 var _listed := {}
 
 
@@ -39,7 +42,7 @@ func open() -> void:
 	address = _secret.sha256_text().left(16)
 	_url = str(Address.web_location().origin) + "/lan-rtc"
 	_http = HTTPRequest.new()
-	_http.timeout = 4.0
+	_http.timeout = 12.0
 	_http.body_size_limit = 384 * 1024
 	add_child(_http)
 	_http.request_completed.connect(_exchange_completed)
@@ -62,9 +65,11 @@ func stop() -> void:
 	_http = null
 	_url = ""
 	_open = false
+	_last_success = 0
 	_busy = false
 	directory_online = false
 	share_origin = ""
+	stun_url = ""
 	published_room = ""
 	_listed.clear()
 	_outbox.clear()
@@ -76,9 +81,12 @@ func stop() -> void:
 func send(target: String, data: Dictionary) -> void:
 	if not _open or not Address.valid_id(target):
 		return
-	var envelope := _envelope(target, data)
 	if not _url.is_empty() and _outbox.size() < 32:
-		_outbox.append(envelope)
+		# A retry can be queued while an earlier poll is still in flight on a slow browser.
+		for pending: Dictionary in _sent + _outbox:
+			if pending.to == target and pending.data == data:
+				return
+		_outbox.append(_envelope(target, data))
 		_next_http = 0
 
 
@@ -118,14 +126,19 @@ func _exchange_completed(result: int, code: int, _headers: PackedStringArray, bo
 	var valid := result == HTTPRequest.RESULT_SUCCESS and code == 200 and parsed.parse(body.get_string_from_utf8()) == OK
 	valid = valid and parsed.data is Dictionary and parsed.data.get("rooms") is Array and parsed.data.get("messages") is Array
 	if valid:
+		_last_success = Time.get_ticks_msec()
 		var host_ip: Variant = parsed.data.get("share_ip", "")
 		if host_ip is String and host_ip.is_valid_ip_address() and not Address.is_loopback(host_ip):
 			var location: Variant = Address.web_location()
 			var domain: String = "[%s]" % host_ip if ":" in host_ip else host_ip
 			share_origin = str(location.protocol) + "//" + domain + (":" + str(location.port) if str(location.port) != "" else "")
-	var published := _posting_room if valid else ""
-	if directory_online != valid or published_room != published:
-		directory_online = valid
+			var port: Variant = parsed.data.get("stun_port")
+			if (port is float or port is int) and port == int(port) and Address.Transport.valid_port(int(port)):
+				stun_url = "stun:%s:%d" % [domain, int(port)]
+	var online := valid or (directory_online and code not in [404, 405, 501] and Time.get_ticks_msec() - _last_success < OFFLINE_GRACE_MS)
+	var published := _posting_room if valid else (published_room if online else "")
+	if directory_online != online or published_room != published:
+		directory_online = online
 		published_room = published
 		availability_changed.emit()
 	if not valid:
