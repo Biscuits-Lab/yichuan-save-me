@@ -8,13 +8,8 @@ const Monsters = preload("res://scripts/tideward_monsters.gd")
 const Rooms = preload("res://scripts/tideward_rooms.gd")
 const Encounters = preload("res://scripts/tideward_encounters.gd")
 const Motion = preload("res://scripts/tideward_village_motion.gd")
+const Capture = preload("res://scripts/tideward_capture.gd")
 const FOOD_ART = preload("res://assets/generated/tideward/meal-items.png")
-const BALL_PIXELS := [
-	"0000011111100000", "0001123333211000", "0012334444332100", "0123344433333210",
-	"0123333333333210", "1233311111133321", "1233124444213321", "1223124334213221",
-	"1233124444213321", "1223311111133221", "0122233333222210", "0122222222222210",
-	"0012222222222100", "0001122222211000", "0000011111100000",
-]
 const VIAL_PIXELS := [
 	"0000011111100000", "0000124444210000", "0000123333210000", "0000011111100000",
 	"0000012442100000", "0000112442110000", "0001223333221000", "0012333333332100",
@@ -45,10 +40,11 @@ func _init(surface: Node2D) -> void:
 	view = surface
 	game = ui.game
 	for id in Data.GEAR_ITEMS:
-		item_stamps[id] = make_item_stamp(id)
+		if id != "ball":
+			item_stamps[id] = make_item_stamp(id)
 
 func make_item_stamp(id: String) -> ImageTexture:
-	var pattern := BALL_PIXELS if id == "ball" else (SCROLL_PIXELS if id in ["level", "rank"] else VIAL_PIXELS)
+	var pattern := SCROLL_PIXELS if id in ["level", "rank"] else VIAL_PIXELS
 	var tone: Color = Data.ITEMS[id].color
 	var palette := [Color("56392b"), tone.darkened(0.28), tone, Color("ffefd4")]
 	var image := Image.create_empty(16, 16, false, Image.FORMAT_RGBA8)
@@ -323,7 +319,9 @@ func draw_carried_details(id: String, slot: int) -> void:
 func item_icon(id: String, rect: Rect2, surface: CanvasItem = null) -> void:
 	var target: CanvasItem = ui if surface == null else surface
 	var index := Data.FOOD_ITEMS.find(id)
-	if index >= 0:
+	if id == "ball":
+		target.draw_texture_rect_region(Capture.BALL, rect, Capture.CLOSED)
+	elif index >= 0:
 		target.draw_texture_rect_region(FOOD_ART, rect, Rect2(index * 64, 0, 64, 64))
 	else:
 		target.draw_texture_rect(item_stamps[id], rect, false)

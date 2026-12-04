@@ -1,0 +1,23 @@
+{
+  "asset": "res://assets/generated/tideward/capture-ball.png",
+  "generator": "ImageGen (built-in), transparent background",
+  "prompt": "Use case: stylized-concept. Production game sprite for the Chinese pixel RPG 《未刊之路》. One closed, perfectly round palm-sized mechanical capture ball seen straight from the front, centered on a genuinely transparent square canvas. Warm honey-amber enamel upper shell and muted antique brass lower shell, separated by a narrow dark horizontal seam exactly through the equator. A single small luminous turquoise square jewel in a chunky bronze bezel centered on the equator is the latch. Distinct small ivory upper-left highlight and deep chestnut lower-right outline. Hand-placed chunky 32-by-32 style pixel clusters, hard stair-stepped silhouette, limited 10-color SNES inventory palette, no gradient or anti-aliased outline. The ball should read from 32 pixels away, simple bold material planes, nearly circular silhouette, no projections. No red-and-white color scheme. Only the isolated closed object, no floor, cast shadow, halo, extra sprite, letters, or effects. Transparent padding on every side.",
+  "thrower": {
+    "asset": "res://assets/generated/tideward/capture-thrower.png",
+    "reference": "res://assets/generated/dungeon/hero.png",
+    "prompt": "Use case: stylized-concept. Production action sprite strip for the Chinese pixel RPG 《未刊之路》. The reference sheet shows the exact playable orange Shiba explorer. Match the existing character exactly: large square-ish orange and cream dog head, black nose, triangular ears, sturdy tiny chibi body, deep navy travel clothes, red neckerchief trailing behind, little tan backpack. Create one horizontal row of THREE distinct, clean side-view poses for a right-handed overarm throw toward screen RIGHT. Same zoom, character size, clear 3/4 back-side view facing RIGHT, two distinct feet at the same baseline, separate poses with wide transparent gaps. LEFT: anticipating, weight on rear foot, near/front-visible paw visibly cocked backward and UP beside and to the LEFT of its ear, preparing a toss. MIDDLE: strong step forward, the same near paw extended diagonally forward and UP to the RIGHT beyond the muzzle, pointing toward the projectile path; the paw must be clearly visible in front of the head. RIGHT: completed follow-through, body rolled slightly forward, tossing arm down in front and eyes watching toward the upper right. Each character alone, EMPTY paws, no ball or other prop in any frame, no swoosh, no trails or effects, no ground plane, genuinely transparent background. Only three figures, no headers, borders, captions or shadows on the ground. Crisp small-game pixel clusters with the same soft warm shaded pixel-RPG appearance and dark brown outline as the provided reference. Arrange in three equally spaced cells across a wide horizontal 3:1 sheet; do not crop any ear, scarf, tail or paw.",
+    "atlas": "三格各 96 × 80 像素。脚底中心固定为 (48, 75)，分别绘制举爪蓄力、伸爪出手和向前随动。捕获球由战斗程序独立绘制。"
+  },
+  "atlas": {
+    "cell": [
+      48,
+      48
+    ],
+    "frames": [
+      "闭合球",
+      "上壳和锁扣",
+      "下壳"
+    ],
+    "assembly": "按原图透明边界裁切，以最近邻缩至 46 像素，四周留 1 像素。沿接缝拆出上下壳，锁扣归上壳。叠合后逐像素还原闭合球。"
+  }
+}

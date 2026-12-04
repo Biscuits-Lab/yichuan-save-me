@@ -1424,6 +1424,12 @@ func draw_battle_scene() -> void:
 		var arrival := smoothstep(0.0, 1.0, game.battle_ink_coverage())
 		enemy_foot.x += 48.0 * arrival
 		player_foot.x -= 36.0 * arrival
+	if game.capture_sequence != null:
+		draw_rect(scene_bounds, Color(Color("15252b"), game.capture_sequence.shade()))
+		game.capture_sequence.draw_thrower(self, player_foot)
+		draw_battler(player, player_foot, 0, 3.08)
+		game.capture_sequence.draw(self, opponent, player_foot, enemy_foot, scale_factor)
+		return
 	draw_battler(opponent, enemy_foot, 1, scale_factor)
 	draw_battler(player, player_foot, 0, 3.08)
 

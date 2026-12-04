@@ -8,7 +8,15 @@ var music: AudioStreamPlayer
 var fading_music: AudioStreamPlayer
 var music_transition: Tween
 var music_style: String = ""
-var samples: Dictionary = {}
+var samples: Dictionary = {
+	"capture_throw": preload("res://assets/audio/capture/throw.wav"),
+	"capture_pull": preload("res://assets/audio/capture/pull.wav"),
+	"capture_shut": preload("res://assets/audio/capture/shut.wav"),
+	"capture_land": preload("res://assets/audio/capture/land.wav"),
+	"capture_rock": preload("res://assets/audio/capture/rock.wav"),
+	"capture_seal": preload("res://assets/audio/capture/seal.wav"),
+	"capture_escape": preload("res://assets/audio/capture/escape.wav"),
+}
 const RATE: int = 22050
 const MUSIC_VOLUME: float = -25.0
 const FLOOR_MUSIC: Dictionary = {

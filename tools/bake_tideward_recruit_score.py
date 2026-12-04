@@ -10,8 +10,8 @@ TAU = math.tau
 OUT = Path(__file__).resolve().parents[1] / "assets/audio/recruit"
 
 
-def render(name, duration, sample):
-    OUT.mkdir(parents=True, exist_ok=True)
+def render(name, duration, sample, directory=OUT):
+    directory.mkdir(parents=True, exist_ok=True)
     noise = random.Random(491)
     frames = bytearray()
     previous = 0.0
@@ -23,7 +23,7 @@ def render(name, duration, sample):
         value = sample(t, grain)
         ramp = min(1, t / .003, (duration - t) / .018)
         frames.extend(struct.pack("<h", round(28500 * math.tanh(value) * ramp)))
-    with wave.open(str(OUT / (name + ".wav")), "wb") as stream:
+    with wave.open(str(directory / (name + ".wav")), "wb") as stream:
         stream.setparams((1, 2, RATE, len(frames) // 2, "NONE", "not compressed"))
         stream.writeframes(frames)
 

@@ -14,6 +14,7 @@ const AtlasGraph = preload("res://scripts/tideward_atlas_graph.gd")
 const MapLayout = preload("res://scripts/tideward_map_layout.gd")
 const Monsters = preload("res://scripts/tideward_monsters.gd")
 const Combat = preload("res://scripts/tideward_combat.gd")
+const Capture = preload("res://scripts/tideward_capture.gd")
 const Supplies = preload("res://scripts/tideward_supplies.gd")
 const Chronicle = preload("res://scripts/tideward_chronicle.gd")
 const Rooms = preload("res://scripts/tideward_rooms.gd")
@@ -225,6 +226,7 @@ var anim_action := {}
 var striking := false
 var hit_side := -1
 var knockout_started := -1.0
+var capture_sequence: Capture
 var hit_damage := 0
 var battle_tactics: Array[Dictionary] = [{}, {}]
 var battle_members: Array[String] = []
@@ -399,6 +401,8 @@ func _notification(what: int) -> void:
 		if save_pending_defeat():
 			get_tree().quit()
 		return
+	if state == State.BATTLE and capture_sequence != null and capture_sequence.result == Capture.Result.CAUGHT:
+		_process(timer)
 	if state == State.BATTLE_CLOSING:
 		# Finish the pending result or recovery save if the window closes during the wipe.
 		_process(timer)
@@ -434,6 +438,8 @@ func _process(delta: float) -> void:
 				sync_followers()
 		if timer > 0.0:
 			var elapsed := minf(timer, delta)
+			if state == State.BATTLE and capture_sequence != null:
+				capture_sequence.advance(elapsed, audio)
 			timer -= elapsed
 			if state == State.CROSSING:
 				if is_boundary_crossing():
@@ -1755,6 +1761,7 @@ func begin_battle(id: String, level: int, round_index: int = 0, story: bool = fa
 
 func _enter_battle(id: String, level: int, round_index: int, story: bool, calibration: bool) -> void:
 	knockout_started = -1.0
+	capture_sequence = null
 	var from_encounter := state == State.ENCOUNTER
 	encounter_reveal_until = clock + ENCOUNTER_REVEAL_TIME
 	enemy = Data.encounter_member(id, level)
@@ -2060,6 +2067,7 @@ func resolve_strike(player_turn: bool) -> void:
 		wait_for(0.22, enemy_turn)
 
 func enemy_turn() -> void:
+	capture_sequence = null
 	var move := next_enemy_skill()
 	turn += 1
 	play_attack(false, move)
@@ -2207,14 +2215,16 @@ func recruit() -> void:
 	if not can_act() or not recruit_blocker().is_empty():
 		return
 	bag.ball -= 1
+	capture_sequence = Capture.new(dialogue.reduced_motion)
 	battle_line = "投出了宠物捕获球！"
 	battle_detail = "捕获率 %d%%" % catch_chance()
-	audio.sfx("select")
-	wait_for(0.65, resolve_recruit)
+	wait_for(capture_sequence.suspense_duration(), resolve_recruit)
 
 func resolve_recruit() -> void:
 	var name: String = Data.creature(enemy.id).name
-	if rng.randi_range(1, 100) <= catch_chance():
+	var caught := rng.randi_range(1, 100) <= catch_chance()
+	capture_sequence.reveal(caught)
+	if caught:
 		var member: Dictionary = enemy.duplicate()
 		member.hp = maxi(member.hp, ceili(Data.max_hp(member) / 2.0))
 		var key := add_partner(member)
@@ -2229,13 +2239,14 @@ func resolve_recruit() -> void:
 			focus_catalog(key)
 		if not reward.is_empty():
 			battle_detail += "  ·  " + reward
-		audio.sfx("win")
+		audio.sfx("capture_seal")
 		var result := "鸡窝已登记 %d 只奶鸡。回归档村可以查看产蛋。" % coop.hens if member.id == Coop.HEN else battle_line
-		wait_for(1.20, end_battle.bind(result, "", reward))
+		wait_for(Capture.SEAL_TIME, end_battle.bind(result, "", reward))
 	else:
 		battle_line = "%s从捕获球里跳了出来。" % name
 		battle_detail = "继续削弱它可以提高捕获率。"
-		wait_for(0.72, enemy_turn)
+		audio.sfx("capture_escape")
+		wait_for(Capture.ESCAPE_TIME, enemy_turn)
 
 func complete_meme_encounter(id: String) -> String:
 	if id in meme_cleared:
@@ -2284,6 +2295,7 @@ func end_battle(result: String, speaker: String = "", reward: String = "") -> vo
 func _return_to_field(result: String, speaker: String = "", reward: String = "", persist: bool = true) -> void:
 	state = State.FIELD_RETURN
 	knockout_started = -1.0
+	capture_sequence = null
 	trial_round = 0
 	chapter_battle = false
 	inner_trial = false
