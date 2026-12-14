@@ -30,7 +30,7 @@
 
 1. 每台想开房的电脑按下一节配置一次。以后登录即会在后台提供自己的房间。只加入的设备直接打开游戏网页。
 2. 任意玩家在网页游戏库选择「P2P多人demo-蹦蹦炸弹」并点「进入联机大厅」。在大厅点「开房」的人负责这局对战。其他玩家在「附近的房间」能看到每位房主的昵称、玩家 ID 和人数，点选对应房间加入，准备后由房主开始。[游戏库](https://biscuits-lab.github.io/yichuan-save-me/#blast)
-3. 断开外网时直接从书签进大厅。开房电脑也能收藏本机入口。普通局域网 HTTP 使用静音模式。[局域网房间列表](http://yichuan-game.local:24769/) · [本机大厅](http://127.0.0.1:24769/)
+3. 断开外网时，房主打开[本机大厅](http://127.0.0.1:24769/)，加入的玩家打开[局域网房间列表](http://yichuan-game.local:24769/)。若网络无法解析 `.local`，使用房主点「分享房间」生成的邀请即可直接加入。普通局域网 HTTP 使用静音模式。
 
 ### 配置大厅随登录启动
 
@@ -43,7 +43,13 @@
 
 Windows 使用当前用户的登录启动项，macOS 使用用户 LaunchAgent，Linux 使用 systemd 用户服务。配置后请保留游戏目录。Windows 取消配置后，当前会话的大厅会在注销时退出。
 
-每台已配置的电脑在 TCP 24769 提供网页。各主机通过局域网多播地址 `239.255.74.68:24768` 发布本机的房间和在线状态，其中一台通过 mDNS 公布固定入口 `yichuan-game.local`。该电脑离线后，其余主机会接手入口，每个仍在线的房间继续由原房主主持。网络须允许设备互访、IPv4 多播和 mDNS。[mDNS 协议](https://www.rfc-editor.org/rfc/rfc6762.html)
+每台已配置的电脑在 TCP 24769 提供网页。各主机通过局域网多播地址 `239.255.74.68:24768` 发布本机的房间和在线状态。优先由正在开房的电脑通过 mDNS 公布固定入口 `yichuan-game.local`，同等条件下由当前发布者继续提供入口。该电脑离线后，其余主机会接手入口，每个仍在线的房间继续由原房主主持。房间邀请直接指向创建者的局域网地址，收到邀请的电脑即使也运行着大厅，仍会打开邀请指定的主机。[mDNS 协议](https://www.rfc-editor.org/rfc/rfc6762.html)
+
+### 检查房主网络
+
+Windows 的域网络或专用网络需要放行入站流量时，在标准浏览器版解压目录用管理员 PowerShell 运行 `./tools/configure_lan_firewall.ps1`。它只为包内的 `runtime/pythonw.exe` 配置所选网卡的 IPv4 子网。多张网卡可用 `-InterfaceIndex` 指定，`-WhatIf` 可预览，`-Remove` 可删除脚本创建的规则。地址或网卡变更后重新运行。网页和信令使用 TCP 24769，局域网 STUN 默认使用 UDP 24769，房间多播与 mDNS 分别使用 UDP 24768 和 5353。对局由浏览器协商自己的 WebRTC 数据通道，局域网还需允许玩家间的 UDP 通信。
+
+房主在等候界面可以看到其他设备是否已访问网页和大厅。本机也能查看 [大厅状态](http://127.0.0.1:24769/lan-status)。`rooms` 是本机开放的房间数，`page_seconds` 和 `lobby_seconds` 分别是其他设备上一次访问游戏页面、成功交换大厅数据距今的秒数。`null` 表示服务启动后尚未观察到对应请求。这两个时间反映整台主机的访问情况。若同事点开页面时两项都没有更新，先检查网页可达性。若显示「房主已响应」后仍无法加入，再查双方 WebRTC 直连。
 
 从源码运行时，先执行 `python tools/build_web.py`，再执行 `python start_game.py`。发布产物为 `build/web/game-web.zip`，其中包含完整游戏库、Windows 便携运行时和发现组件。需要自定义绑定地址或端口的开发环境仍可运行 `tools/serve_lan_web.py`。[启动入口](../start_game.py)
 
@@ -52,6 +58,8 @@ Windows 使用当前用户的登录启动项，macOS 使用用户 LaunchAgent，
 1. 在模式注册表中声明稳定的 ID、显示名、场景路径、联机协议版本和人数。房主计入人数，范围为 2–32 人。[模式注册表](../scripts/lan/modes.gd)
 2. 在模式场景根节点下添加名为 `LanMode` 的直接子节点。让其脚本继承基础适配器。场景根节点可按需使用 `Control`、`Node2D` 或 `Node3D`。[基础适配器](../scripts/lan/mode.gd)
 3. 实现模式所需的回调。蹦蹦炸弹把规则、适配器和画面分别放在示例目录中。[示例适配器](../scripts/modes/blast_arena/mode.gd) · [示例规则](../scripts/modes/blast_arena/rules.gd)
+
+浏览器版的联机入口按需加载 `index.lan.pck`。它自动包含 `scenes/modes`、`scripts/modes`、`assets/generated/lan_*` 下的模式文件，以及大厅、头像和字体。其他目录的共享资源在 `export_lobby()` 中加入即可。返回游戏库时才加载完整游戏包。[网页导出](../tools/build_web.py)
 
 | 回调或方法 | 用途 |
 | --- | --- |

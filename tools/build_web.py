@@ -35,6 +35,21 @@ def fetch_template() -> None:
         staged.replace(target)
 
 
+def copy_resources(project: Path, paths: tuple[str, ...]) -> None:
+    for name in paths:
+        source = ROOT / name
+        target = project / name
+        if source.is_dir():
+            shutil.copytree(source, target, dirs_exist_ok=True)
+        else:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(source, target)
+            for suffix in (".import", ".uid"):
+                sidecar = source.with_name(source.name + suffix)
+                if sidecar.is_file():
+                    shutil.copy2(sidecar, target.with_name(target.name + suffix))
+
+
 def stage_tideward(project: Path) -> str:
     # Keep the Tideward resource tree, including maps and assets loaded by path at runtime.
     for name in (
@@ -115,6 +130,34 @@ def export_web(engine: Path, project: Path, output: Path, log_name: str, basenam
     print(f"Built: {output}", flush=True)
 
 
+def export_lobby(engine: Path, output: Path) -> None:
+    """Use the same Web runtime and profile, without sending single-player art to each guest."""
+    with tempfile.TemporaryDirectory(dir=ROOT / ".tools", prefix="lan-export-") as tmp:
+        project = Path(tmp)
+        artwork = tuple(path.relative_to(ROOT).as_posix() for path in (ROOT / "assets/generated").glob("lan_*"))
+        copy_resources(project, (
+            "scenes/lan", "scenes/modes", "scripts/lan", "scripts/modes", "scripts/web_library.gd",
+            "assets/icon.svg", "assets/fonts", "assets/generated/tideward/starters", *artwork,
+            "export_presets.cfg", "web/shell.html", ".tools/export_templates/web_nothreads_release.zip",
+        ))
+        config = (ROOT / "project.godot").read_text(encoding="utf-8")
+        config = re.sub(r'^run/main_scene=.*$', 'run/main_scene="res://scenes/lan/lobby.tscn"', config, flags=re.MULTILINE)
+        (project / "project.godot").write_text(config, encoding="utf-8")
+        run_godot(engine, ROOT / ".tools/lan-import.log", "--path", str(project), "--import")
+        check_title(engine, ROOT / ".tools/lan-startup.log", "--path", str(project))
+        pack = output / "index.lan.pck"
+        run_godot(engine, ROOT / ".tools/lan-export.log", "--path", str(project), "--export-pack", "Web", str(pack))
+        size = pack.stat().st_size
+        if not size:
+            raise RuntimeError("Empty multiplayer pack")
+        html = output / "index.html"
+        page = html.read_text(encoding="utf-8")
+        if page.count('"index.pck":') != 1:
+            raise RuntimeError("Web export is missing the main pack size")
+        html.write_text(page.replace('"index.pck":', f'"index.lan.pck":{size},"index.pck":'), encoding="utf-8")
+        print(f"Multiplayer: {size / 1_000_000:.1f} MB PCK", flush=True)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--godot", type=Path, default=ENGINE)
@@ -129,6 +172,7 @@ def main() -> None:
     output = ROOT / "build/web"
     if not args.tideward_only:
         export_web(engine, ROOT, output, "web")
+        export_lobby(engine, output)
     if not args.full_only:
         with tempfile.TemporaryDirectory(prefix="tideward-web-") as staging:
             project = Path(staging)

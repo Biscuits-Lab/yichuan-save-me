@@ -166,6 +166,13 @@ func join_room(address: String, name_text := "", room_port := DEFAULT_PORT, back
 func _setup_rtc(transport: Rtc, id: String) -> void:
 	transport.configure(web_rooms, id)
 	transport.problem.connect(_rtc_problem.bind(transport), CONNECT_DEFERRED)
+	transport.negotiating.connect(_rtc_negotiating.bind(transport))
+
+
+func _rtc_negotiating(source: Rtc) -> void:
+	if phase == Phase.CONNECTING and _transport == source:
+		notice = "房主已响应，正在建立 P2P 直连…"
+		changed.emit()
 
 
 func _rtc_problem(reason: String, source: Rtc) -> void:
@@ -376,7 +383,10 @@ func _process(_delta: float) -> void:
 		if is_host:
 			return_to_lobby("等待玩家加载超时。")
 		elif phase == Phase.CONNECTING:
-			_retry_or_leave("连接超时。请确认房间仍在开放，并连接同一局域网。")
+			if _transport is Rtc:
+				_retry_or_leave(_transport.timeout_reason())
+			else:
+				_retry_or_leave("连接超时。请确认房间仍在开放，并连接同一局域网。")
 		else:
 			leave_room("等待联机响应超时。")
 	for player_id: int in _pending.keys():

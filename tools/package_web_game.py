@@ -59,7 +59,7 @@ def discovery_libraries() -> Path:
 
 def package_game(web: Path) -> Path:
     output = web / "game-web.zip"
-    for name in ("index.html", "index.js", "index.wasm", "index.pck"):
+    for name in ("index.html", "index.js", "index.wasm", "index.pck", "index.lan.pck"):
         if not (web / name).is_file():
             raise FileNotFoundError(web / name)
     libs = discovery_libraries()
@@ -67,7 +67,7 @@ def package_game(web: Path) -> Path:
         staged = Path(tmp) / output.name
         with ZipFile(staged, "w", ZIP_DEFLATED, compresslevel=3) as bundle:
             for name in ("开始游戏.cmd", "start_game.py", "tools/serve_lan_web.py", "tools/lan_providers.py",
-                         "tools/configure_lan_login.py"):
+                         "tools/configure_lan_login.py", "tools/configure_lan_firewall.ps1"):
                 bundle.write(ROOT / name, name)
             bundle.write(libs, "lib/site-libs.zip")
             for member in runtime.infolist():

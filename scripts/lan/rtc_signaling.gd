@@ -17,6 +17,7 @@ var target_room := ""
 var share_origin := ""
 var stun_url := ""
 var published_room := ""
+var guest_activity := ""
 var _secret := ""
 var _open := false
 var _http: HTTPRequest
@@ -75,6 +76,7 @@ func stop() -> void:
 	share_origin = ""
 	stun_url = ""
 	published_room = ""
+	guest_activity = ""
 	_listed.clear()
 	_outbox.clear()
 	_sent.clear()
@@ -142,10 +144,12 @@ func _exchange_completed(result: int, code: int, _headers: PackedStringArray, bo
 	var online := valid or (directory_online and code not in [404, 405, 501] and Time.get_ticks_msec() - _last_success < OFFLINE_GRACE_MS)
 	var can_publish := bool(parsed.data.get("can_host", true)) if valid else (online and local_host_available)
 	var published := _posting_room if valid else (published_room if online else "")
-	if directory_online != online or published_room != published or can_publish != local_host_available:
+	var activity := _guest_activity(parsed.data.get("guests")) if valid else guest_activity
+	if directory_online != online or published_room != published or can_publish != local_host_available or activity != guest_activity:
 		directory_online = online
 		local_host_available = can_publish
 		published_room = published
+		guest_activity = activity
 		availability_changed.emit()
 	if not valid:
 		if code in [404, 405, 501]:
@@ -166,3 +170,15 @@ func _exchange_completed(result: int, code: int, _headers: PackedStringArray, bo
 	_listed = listed
 	for envelope in parsed.data.messages.slice(0, MAX_BATCH):
 		_receive(envelope)
+
+
+func _guest_activity(stats: Variant) -> String:
+	if not stats is Dictionary:
+		return ""
+	var lobby: Variant = stats.get("lobby_seconds")
+	var page: Variant = stats.get("page_seconds")
+	if (lobby is float or lobby is int) and lobby < 10:
+		return "有其他设备正在访问本机大厅，等待玩家加入。"
+	if (page is float or page is int) and page < 90:
+		return "其他设备已打开本机网页，等待大厅加载。"
+	return "本机正在提供大厅，暂未收到其他设备的访问。"

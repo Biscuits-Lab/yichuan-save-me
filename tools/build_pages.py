@@ -8,7 +8,7 @@ import shutil
 import subprocess
 import tempfile
 
-from build_web import export_web, fetch_template, stage_tideward
+from build_web import copy_resources, export_web, fetch_template, stage_tideward
 from check_startup import ENGINE, ROOT, run_godot
 from serve_lan_web import LOBBY_URL
 
@@ -32,21 +32,6 @@ MODES = {
         ),
     ),
 }
-
-
-def copy_resources(project: Path, paths: tuple[str, ...]) -> None:
-    for name in paths:
-        source = ROOT / name
-        target = project / name
-        if source.is_dir():
-            shutil.copytree(source, target, dirs_exist_ok=True)
-        else:
-            target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(source, target)
-            for suffix in (".import", ".uid"):
-                sidecar = source.with_name(source.name + suffix)
-                if sidecar.is_file():
-                    shutil.copy2(sidecar, target.with_name(target.name + suffix))
 
 
 def stage_mode(project: Path, mode: str) -> None:

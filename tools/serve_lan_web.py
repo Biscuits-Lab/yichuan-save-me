@@ -99,6 +99,22 @@ class Directory:
         self.expires = 0.0
         self.rtc_lock = Lock()
         self.browsers: dict[str, dict] = {}
+        self.last_guest_page = 0.0
+        self.last_guest_poll = 0.0
+
+    def guest_activity(self, page: bool) -> None:
+        with self.rtc_lock:
+            if page:
+                self.last_guest_page = time.monotonic()
+            else:
+                self.last_guest_poll = time.monotonic()
+
+    def guest_status(self) -> dict:
+        """Only the local host sees these ages. Never retain addresses or invitations."""
+        with self.rtc_lock:
+            now = time.monotonic()
+            return {name: int(now - stamp) if stamp else None for name, stamp in
+                    (("page_seconds", self.last_guest_page), ("lobby_seconds", self.last_guest_poll))}
 
     def local_rooms(self) -> list[dict]:
         now = time.monotonic()
@@ -170,6 +186,19 @@ class Directory:
 class Handler(SimpleHTTPRequestHandler):
     extensions_map = {**SimpleHTTPRequestHandler.extensions_map, ".wasm": "application/wasm"}
 
+    def _local_client(self) -> bool:
+        source = self.client_address[0]
+        return ipaddress.ip_address(source).is_loopback or source in getattr(self.server, "host_addresses", ())
+
+    def _json(self, data) -> None:
+        body = json.dumps(data, ensure_ascii=False).encode("utf-8")
+        self.send_response(HTTPStatus.OK)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
     def _marker_origin(self):
         origin = self.headers.get("Origin", "")
         if not ipaddress.ip_address(self.client_address[0]).is_loopback:
@@ -214,7 +243,7 @@ class Handler(SimpleHTTPRequestHandler):
             return
         peers = getattr(self.server, "providers", None)
         source = self.client_address[0]
-        local = ipaddress.ip_address(source).is_loopback or source in getattr(self.server, "host_addresses", ())
+        local = self._local_client()
         forwarded = path == "/lan-peer-rtc"
         origin = self.headers.get("Origin")
         if (origin and urlsplit(origin).netloc != self.headers.get("Host")) or (forwarded and (origin or not peers or not peers.has_address(source))):
@@ -230,7 +259,7 @@ class Handler(SimpleHTTPRequestHandler):
             target = request.get("target_room", "")
             if not isinstance(target, str) or (target and not re.fullmatch("[0-9a-f]{16}", target)):
                 raise ValueError("Invalid target room")
-            if request.get("advert") and peers and (not local or forwarded or target):
+            if request.get("advert") and (not local or forwarded or target):
                 self.send_error(HTTPStatus.FORBIDDEN)
                 return
             owner = peers.room_owner(target) if peers and target and not forwarded else None
@@ -250,7 +279,11 @@ class Handler(SimpleHTTPRequestHandler):
                 response = self.server.rooms.exchange(request)
             if peers and not forwarded and not target:
                 response["rooms"] = (response["rooms"] + peers.rooms())[:64]
-            response["can_host"] = local if peers else True
+            response["can_host"] = local
+            if local and request.get("advert"):
+                response["guests"] = self.server.rooms.guest_status()
+            elif not local and not forwarded:
+                self.server.rooms.guest_activity(page=False)
             local_ip = self.connection.getsockname()[0]
             response["share_ip"] = self.server.share_ip if ipaddress.ip_address(local_ip).is_loopback else local_ip
             response["stun_port"] = self.server.stun_port
@@ -260,44 +293,36 @@ class Handler(SimpleHTTPRequestHandler):
         except (OverflowError, OSError, HTTPException):
             self.send_error(HTTPStatus.SERVICE_UNAVAILABLE)
             return
-        body = json.dumps(response, ensure_ascii=False).encode("utf-8")
-        self.send_response(HTTPStatus.OK)
-        self.send_header("Content-Type", "application/json; charset=utf-8")
-        self.send_header("Cache-Control", "no-store")
-        self.send_header("Content-Length", str(len(body)))
-        self.end_headers()
-        self.wfile.write(body)
+        self._json(response)
 
     def do_GET(self) -> None:
         url = urlsplit(self.path)
+        if url.path == "/lan-status":
+            if not ipaddress.ip_address(self.client_address[0]).is_loopback:
+                self.send_error(HTTPStatus.FORBIDDEN)
+                return
+            self._json({"share_ip": self.server.share_ip, "stun_port": self.server.stun_port,
+                        "rooms": len(self.server.rooms.local_rooms()), **self.server.rooms.guest_status()})
+            return
         if url.path == "/lan-rooms.json":
             try:
                 rooms = self.server.rooms.for_client(self.client_address[0], self.connection.getsockname()[0])
             except OSError:
                 self.send_error(HTTPStatus.SERVICE_UNAVAILABLE)
                 return
-            body = json.dumps(rooms, ensure_ascii=False).encode("utf-8")
-            self.send_response(HTTPStatus.OK)
-            self.send_header("Content-Type", "application/json; charset=utf-8")
-            self.send_header("Cache-Control", "no-store")
-            self.send_header("Content-Length", str(len(body)))
-            self.end_headers()
-            self.wfile.write(body)
+            self._json(rooms)
             return
         if url.path in ("/", "/index.html"):
             query = parse_qs(url.query, keep_blank_values=True)
-            source = self.client_address[0]
-            if (getattr(self.server, "providers", None) and not ipaddress.ip_address(source).is_loopback
-                    and (source in self.server.host_addresses or self.server.providers.has_address(source))):
-                self.send_response(HTTPStatus.FOUND)
-                self.send_header("Location", LOCAL_LOBBY + ("?" + url.query if url.query else ""))
-                self.send_header("Cache-Control", "no-store")
-                self.end_headers()
-                return
-            if query.get("lan") != ["1"] or query.get("directory") != ["1"]:
+            # A visitor may also run a lobby. A URL fragment (the invitation)
+            # never reaches HTTP, so never redirect a visitor to their loopback.
+            if not self._local_client():
+                self.server.rooms.guest_activity(page=True)
+            if query.get("library") != ["1"] and (query.get("lan") != ["1"] or query.get("directory") != ["1"]):
                 query.update(lan=["1"], directory=["1"])
                 self.send_response(HTTPStatus.FOUND)
                 self.send_header("Location", url.path + "?" + urlencode(query, doseq=True))
+                self.send_header("Cache-Control", "no-store")
                 self.end_headers()
                 return
         super().do_GET()

@@ -329,7 +329,7 @@ func _refresh() -> void:
 	_host.disabled = connecting or _modes.item_count == 0 or hosting == null or not hosting.can_host()
 	if OS.has_feature("web") and not LanSession.web_rooms.local_host_available:
 		_host.disabled = true
-		if LanSession.web_rooms.directory_online and LanSession.phase == LanSession.Phase.IDLE:
+		if LanSession.web_rooms.directory_online and LanSession.phase == LanSession.Phase.IDLE and _status.text.is_empty():
 			_status.text = "点选房间即可加入。要在这台电脑开房，请先配置本机大厅随登录启动。"
 	_join.disabled = connecting or backend == null
 	_invite_field.editable = not connecting
@@ -362,6 +362,8 @@ func _refresh() -> void:
 		elif LanSession.transport_id == "webrtc" and LanSession.web_rooms.published_room != LanSession.room_id:
 			_endpoint.text = "正在向局域网发布房间…"
 			_copy_invite.disabled = true
+		elif LanSession.transport_id == "webrtc" and LanSession.players.size() == 1 and not LanSession.web_rooms.guest_activity.is_empty():
+			_endpoint.text = LanSession.web_rooms.guest_activity
 	else:
 		_endpoint.text = "已连接房主   ·   %s" % transport_title
 	_update_roster(int(spec.max_players))
@@ -502,9 +504,10 @@ func _copy_room_invite() -> void:
 	var invite := LanSession.room_invite
 	if OS.has_feature("web"):
 		var location: Variant = LanSession.Address.web_location()
-		var origin := str(location.origin)
-		if LanSession.Address.is_loopback(str(location.hostname)):
-			origin = LanSession.web_rooms.share_origin
+		# Pin the invitation to the owner even if the shared LAN name moves.
+		var origin := LanSession.web_rooms.share_origin
+		if origin.is_empty() and not LanSession.Address.is_loopback(str(location.hostname)):
+			origin = str(location.origin)
 		if origin.is_empty():
 			_status.text = "服务仅能从本机访问，请用局域网地址启动房间服务。"
 			return
@@ -573,5 +576,8 @@ func _ready_clicked() -> void:
 
 func _back_to_title() -> void:
 	LanSession.leave_room()
+	if OS.has_feature("web") and not ResourceLoader.exists("res://scenes/main.tscn"):
+		JavaScriptBridge.get_interface("window").location.assign("/?library=1&directory=1")
+		return
 	if not WebLibrary.open():
 		get_tree().change_scene_to_file("res://scenes/main.tscn")

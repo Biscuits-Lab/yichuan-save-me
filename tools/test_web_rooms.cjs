@@ -55,10 +55,11 @@ async function startPlayer(browser, url, label) {
     page.setDefaultTimeout(480000);
     page.setDefaultNavigationTimeout(480000);
     await page.setViewportSize({ width: 640, height: 360 });
-    const player = { page, label, rooms: [], directoryOnline: false, publishedPlayers: 0, rosterChanges: [], events: [] };
+    const player = { page, label, rooms: [], directoryOnline: false, publishedPlayers: 0, rosterChanges: [], events: [], packs: [] };
     await page.addInitScript(observeChannels);
     page.on("request", request => {
         const target = new URL(request.url());
+        if (target.pathname.endsWith(".pck")) player.packs.push(target.pathname);
         if (["http:", "https:"].includes(target.protocol) && !allowed.has(target.origin)) {
             errors.push(label + " requested an external origin: " + target.origin);
         }
@@ -117,6 +118,10 @@ async function startPlayer(browser, url, label) {
         throw error;
     }
     console.log(routeName, label, "game started");
+    if (routeName !== "previous-directory" && (player.packs.includes("/index.pck") || !player.packs.includes("/index.lan.pck")))
+        throw new Error(label + " loaded unexpected game packs: " + player.packs);
+    if (routeName === "invitation" && new URL(page.url()).origin !== new URL(url).origin)
+        throw new Error("Invitation left the room owner's lobby on " + label);
     await delay(1100);
     return player;
 }
@@ -227,10 +232,10 @@ async function runScenario(browsers, directory, name = directory ? "directory" :
             room = token.split("/")[2];
             const next = new URL(await copyDialog(host, 310, 505, "房间邀请"));
             if (next.href !== invite.href) throw new Error("Sharing changed the room link");
-            const invited = await Promise.all(browsers.slice(1).map(async (browser, index) => {
-                await delay(index * 18000);
-                return startPlayer(browser, invite.href, "guest-" + (index + 1));
-            }));
+            // All three guests can open the same invitation simultaneously,
+            // including a PC running its own independent lobby.
+            const invited = await Promise.all(browsers.slice(1).map((browser, index) =>
+                startPlayer(browser, invite.href, "guest-" + (index + 1))));
             players.push(...invited);
         }
         const guests = players.slice(1);
@@ -247,6 +252,13 @@ async function runScenario(browsers, directory, name = directory ? "directory" :
             }
         }
         await until(async () => host.publishedPlayers === 4 && await connected(host, 3), "four confirmed roster seats");
+        if (name !== "previous-directory") {
+            const status = await host.page.evaluate(async () => (await fetch("/lan-status")).json());
+            if (status.rooms !== 1 || status.lobby_seconds == null || status.lobby_seconds > 15)
+                throw new Error("Missing activity at the room owner's lobby: " + JSON.stringify(status));
+            const visible = await guests[0].page.evaluate(async () => (await fetch("/lan-status")).status);
+            if (visible !== 403) throw new Error("Remote users must not see host diagnostics");
+        }
         await screenshot(host, "four-joined");
         for (const guest of guests) await clickGame(guest, 153, 505);
         await delay(800);

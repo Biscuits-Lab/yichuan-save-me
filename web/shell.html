@@ -146,6 +146,9 @@
 		const lobbyGame = mainGame || pagesMode === "blast";
 		const invited = lobbyGame && location.hash.startsWith("#room=");
 		const lanEntry = query.get("lan") === "1" || invited;
+		if (mainGame && lanEntry && directory && config.fileSizes["index.lan.pck"]) {
+			config.mainPack = "index.lan.pck";
+		}
 		if (pagesMode) {
 			document.querySelector("#library-link").hidden = false;
 			let navigating = false;
@@ -172,7 +175,7 @@
 			start.textContent = invited ? "加入房间" : lanEntry || pagesMode === "blast" ? "进入联机大厅" : "打开游戏库";
 			document.querySelector(".tideward-link.combined").hidden = directory;
 		}
-		const lanHttp = lobbyGame && lanEntry &&
+		const lanHttp = lobbyGame && (lanEntry || directory) &&
 			location.protocol === "http:" && !window.isSecureContext && !$GODOT_THREADS_ENABLED;
 		if (lanHttp) status.textContent = "局域网 HTTP 页面使用静音模式。";
 		document.querySelector(".game-icon").src = config.executable + ".icon.png";
@@ -229,7 +232,8 @@
 			}
 		}, { once: true });
 		if (embedded) launcher.hidden = true;
-		if ((lobbyGame && lanEntry && directory) || (pagesMode && query.get("play") === "1")) start.click();
+		if ((lobbyGame && lanEntry && directory) || (pagesMode && query.get("play") === "1") ||
+			(mainGame && query.get("library") === "1")) start.click();
 	</script>
 </body>
 </html>

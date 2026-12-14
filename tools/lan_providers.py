@@ -103,11 +103,13 @@ class Providers:
                 peer["rooms"][item["id"]] = item
 
     def should_publish_name(self):
+        hosting = bool(self.local_rooms())
         with self.lock:
-            owners = [k for k, p in self.peers.items() if p["alias"]]
-            if self.alias:
-                owners.append(self.id)
-            return self.id == min(owners or [self.id, *self.peers])
+            # Prefer actual room hosts. Among equals keep the current owner to
+            # avoid changing the LAN name while guests are loading the game.
+            candidates = [(not hosting, not self.alias, self.id)]
+            candidates.extend((not p["rooms"], not p["alias"], key) for key, p in self.peers.items())
+            return min(candidates)[2] == self.id
 
     def rooms(self):
         with self.lock:

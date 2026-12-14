@@ -1,6 +1,7 @@
 extends "res://scripts/lan/transport.gd"
 
 signal problem(reason: String)
+signal negotiating
 
 const Address = preload("res://scripts/lan/room_address.gd")
 const Signaling = preload("res://scripts/lan/rtc_signaling.gd")
@@ -89,7 +90,7 @@ func _add_link(id: int, route: String) -> Error:
 		return error
 	_links[id] = {
 		"conn":conn, "route":route, "description":"", "ice":[],
-		"complete":"", "applied":false, "expires":Time.get_ticks_msec() + AUTO_MS,
+		"complete":"", "applied":false, "remote_ice":{}, "expires":Time.get_ticks_msec() + AUTO_MS,
 	}
 	return OK
 
@@ -140,11 +141,27 @@ func _apply(id: int, kind: String, description: String) -> Error:
 	if not _links.has(id) or description.length() > 24576 or not description.begins_with("v=0") or not "m=application " in description or not "a=candidate:" in description:
 		return ERR_INVALID_PARAMETER
 	var link: Dictionary = _links[id]
+	var mid := ""
+	var candidates := PackedStringArray()
+	for line in description.split("\n", false):
+		if line.begins_with("a=mid:"):
+			mid = line.strip_edges().trim_prefix("a=mid:")
+		elif line.begins_with("a=candidate:"):
+			candidates.append(line.strip_edges().trim_prefix("a="))
 	if link.applied:
-		return ERR_ALREADY_IN_USE
+		# Repeated descriptions can contain candidates from slower interfaces.
+		for candidate in candidates:
+			if not link.remote_ice.has(candidate) and link.remote_ice.size() < 64:
+				link.conn.add_ice_candidate(mid, 0, candidate)
+				link.remote_ice[candidate] = true
+		return OK
 	var error: Error = link.conn.set_remote_description(kind, description)
 	if error == OK:
 		link.applied = true
+		for candidate in candidates:
+			link.remote_ice[candidate] = true
+		if not _host:
+			negotiating.emit()
 	return error
 
 
@@ -159,6 +176,7 @@ func _created(kind: String, description: String, id: int) -> void:
 func _candidate(_mid: String, index: int, candidate: String, id: int) -> void:
 	if _links.has(id) and index == 0 and candidate.begins_with("candidate:") and candidate not in _links[id].ice:
 		_links[id].ice.append(candidate)
+		_links[id].complete = ""
 
 
 func _send_description(id: int) -> void:
@@ -180,11 +198,14 @@ func tick() -> void:
 		if conn.get_connection_state() == WebRTCPeerConnection.STATE_CONNECTED:
 			link.expires = 0
 		elif (link.expires > 0 and now >= int(link.expires)) or conn.get_connection_state() in [WebRTCPeerConnection.STATE_CLOSED, WebRTCPeerConnection.STATE_FAILED]:
-			_remove(id)
 			if not _host:
-				problem.emit("未能与房主直连，请确认双方在同一局域网并获取新邀请。")
+				problem.emit(timeout_reason() if link.expires > 0 else "与房主的 P2P 连接已断开。")
+			_remove(id)
 			continue
-		if link.description.is_empty() or not link.complete.is_empty() or conn.get_gathering_state() != WebRTCPeerConnection.GATHERING_STATE_COMPLETE:
+		if link.description.is_empty() or not link.complete.is_empty() or link.expires == 0:
+			continue
+		var gathered := conn.get_gathering_state() == WebRTCPeerConnection.GATHERING_STATE_COMPLETE
+		if not gathered and link.ice.is_empty():
 			continue
 		# Deliver all host candidates with the negotiated data channel through the LAN directory.
 		var full: String = link.description.replace("a=end-of-candidates\r\n", "").strip_edges() + "\r\n"
@@ -196,8 +217,18 @@ func tick() -> void:
 			_remove(id)
 			problem.emit("浏览器未提供可用的局域网连接地址，请检查网络后重新邀请。")
 			continue
-		link.complete = full + "a=end-of-candidates\r\n"
+		link.complete = full + ("a=end-of-candidates\r\n" if gathered else "")
 		_send_description(id)
+
+
+func timeout_reason() -> String:
+	if not bus.directory_online:
+		return "大厅连接中断，请检查房主电脑是否在线。"
+	if _links.has(1) and not _links[1].applied:
+		return "已连接大厅，房主未响应。请确认房间仍在开放。"
+	if _links.has(1) and _links[1].expires == 0:
+		return "已直连房主，等待房间确认超时。"
+	return "已收到房主响应，P2P 直连超时。请检查双方的局域网 UDP 通信。"
 
 
 func _remove(id: int) -> void:
