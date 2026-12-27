@@ -19,29 +19,6 @@ var _burst_origin := Vector3.ZERO
 var wave_age:=1.
 var wave_center:=Vector3.ZERO
 var wave_radius:=0.
-var _burst_age := 1.0
-var _impacts: Array[Dictionary] = []
-var _tracks := [[], [], [], []]
-var _dust: Array[Dictionary] = []
-var _prev_root := Vector3.ZERO
-var _speed := [0.0, 0.0, 0.0, 0.0]
-
-func setup(context) -> void:
-	game = context
-	_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
-	_mat.vertex_color_use_as_albedo = true
-	_mat.vertex_color_is_srgb = true
-	var canvas := MeshInstance3D.new()
-	canvas.name = "Ink"
-	canvas.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	canvas.mesh = _mesh
-	add_child(canvas)
-	canvas.top_level = true
-	canvas.global_transform = Transform3D.IDENTITY
-	clear()
-
 func shock(center:Vector3,radius:float):
 	wave_age=0.
 	wave_radius=radius
@@ -61,9 +38,34 @@ func wave(t:float):
 		var p:=pos+d*r
 		_tri(p-d*.99,p+Vector3.UP*(1.4-t)+d*.3,p+Vector3.UP*.13,Color(AMBER,alpha*.78))
 
+var _burst_age := 1.0
+var _impacts: Array[Dictionary] = []
+var _tracks := [[], [], [], []]
+var _dust: Array[Dictionary] = []
+var _prev_root := Vector3.ZERO
+var _speed := [0.0, 0.0, 0.0, 0.0]
+
+func setup(context) -> void:
+	_slam_paint.shader = SKY_INK
+	game = context
+	_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	_mat.vertex_color_use_as_albedo = true
+	_mat.vertex_color_is_srgb = true
+	var canvas := MeshInstance3D.new()
+	canvas.name = "Ink"
+	canvas.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	canvas.mesh = _mesh
+	add_child(canvas)
+	canvas.top_level = true
+	canvas.global_transform = Transform3D.IDENTITY
+	clear()
+
 func clear() -> void:
+	_release_slam()
 	_flight.clear()
-	_ring_age=RING_TIME
+	_ring_age = RING_TIME
 	_clock = 0.0
 	for echo in _echoes:echo.hide()
 	_next_print=0.
@@ -120,6 +122,10 @@ func _process(dt:float) -> void:
 	if is_instance_valid(boss) and not boss.down and not game.end:
 		_draw_seal(boss)
 		if not game.shock.active and boss.attack>0.:_draw_telegraph(boss)
+	if _slam_time < 1.:
+		_draw_slam(_slam_time)
+		_slam_time += dt
+		if _slam_time >= 1.:_release_slam()
 	if not _flight.is_empty():_draw_flight()
 	if _ring_age<RING_TIME:
 		_draw_detonation(_ring_age/RING_TIME)
@@ -146,7 +152,7 @@ func _process(dt:float) -> void:
 			_impacts.remove_at(i)
 		else:
 			_draw_contact(hit,t)
-	if (game.burst_time > 0.0 or game.move or game.dash or (game.shock.active and game.shock.successes)) and not game.end and is_instance_valid(game.hero):
+	if (game.burst_time > 0.0 or game.move or game.dash or (game.shock.active and not game.shock.beat)) and not game.end and is_instance_valid(game.hero):
 		_draw_tracks(dt)
 	else:
 		_speed.fill(0.0)
@@ -222,8 +228,6 @@ func _draw_scuff(puff:Dictionary,t:float) -> void:
 		_tri(chip-width,chip+width*0.52,chip+n*width.length()*1.28,Color(tint,0.88*fade))
 		_tri(chip-width,chip+width*0.52,chip-axis*0.11*(1.0-q),Color(tint,0.45*fade))
 
-# The landing ring and the two charge rails use exactly the same radii
-# and heading as game.boss_contact(). Both disappear on an interrupt.
 func _draw_telegraph(bot) -> void:
 	if bot.current=="Quake":
 		var impact:float=Pear.TABLE.Quake.beats[0]
@@ -536,3 +540,66 @@ func _draw_echoes():
 			continue
 		var strength:=smoothstep(.0,.035,age)*(1.-smoothstep(.05,.155,age))
 		echo.get_child(0).material_override.set_shader_parameter("strength",strength)
+
+# The deck and both ramps share a single animated overlay; the existing ink
+# batch only draws airborne fragments, never a giant plane through characters.
+const SKY_INK := preload("res://code/sky_impact.gdshader")
+var _slam_paint := ShaderMaterial.new()
+var _slam_surfaces: Array[MeshInstance3D] = []
+var _slam_center := Vector3.ZERO
+var _slam_time := 1.
+
+func sky_slam(center:Vector3) -> void:
+	if game.paused or not center.is_finite():return
+	_release_slam()
+	_slam_center = center
+	_slam_time = 0.
+	wave_age = 1.
+	_ring_age = RING_TIME
+	_burst_age = 1.
+	_slam_paint.set_shader_parameter("epicentre",Vector2(center.x,center.z))
+	_slam_paint.set_shader_parameter("elapsed",0.)
+	var basin:Node = game.stage.get_node_or_null("Basin")
+	if not basin:return
+	for node in basin.get_children():
+		if node is MeshInstance3D and node.material_overlay == null:
+			node.material_overlay = _slam_paint
+			_slam_surfaces.append(node)
+
+func _release_slam() -> void:
+	for part in _slam_surfaces:
+		if is_instance_valid(part) and part.material_overlay == _slam_paint:
+			part.material_overlay = null
+	_slam_surfaces.clear()
+	_slam_time = 1.
+
+func _draw_slam(t:float) -> void:
+	_slam_paint.set_shader_parameter("elapsed",t)
+	if t >= .55:return
+	var progress := clampf(t/.55,0.,1.)
+	var fade := 1.-smoothstep(.52,1.,progress)
+	var crown := 1.-smoothstep(.13,.31,t)
+	var high := Vector3.UP
+	for i in 19:
+		var seed := .5+.5*sin(i*132.72)
+		var angle := TAU*(float(i)+seed*.52)/19.
+		var axis := Vector3(cos(angle),0.,sin(angle))
+		var lateral := axis.cross(high)
+		var kick := .67+seed*.8
+		var origin := _slam_center+high*.083+axis*(.39+seed*.27)
+		if crown>0. and i%3!=0:
+			var at := origin+axis*t*(2.1+seed)
+			var tip := at+(axis*(1.14+seed)+high*(.30+seed*.61))*crown
+			var wing := lateral*crown*.113
+			_tri(at-wing,at+wing,tip,Color(INK,.86*crown))
+			_tri(at,at+wing,tip-.055*axis,Color(GOLD,.95*crown))
+			_tri(at+wing,at+high*.12*crown,tip-.13*axis,Color(IVORY,.91*crown))
+		# Ballistic flecks, all below the head line. One batch for the burst.
+		var arc := progress*(1.-progress)
+		var p := origin+axis*kick*(progress*3.4)+high*(arc*(2.0+3.6*seed))
+		var tangent := (axis*kick+high*((1.-2.*progress)*1.7)).normalized()
+		var extent := (.056+.088*seed)*fade
+		var wing := lateral*extent*.48
+		var tip := p+tangent*extent
+		_tri(p-wing,p+wing,tip,Color(INK,fade))
+		_tri(p-wing,p-tangent*extent*1.48,p+wing,Color(VERMILION if i%2 else GOLD,fade))

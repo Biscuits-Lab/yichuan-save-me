@@ -18,6 +18,18 @@ func check() -> void:
         root.add_child(scene)
         await process_frame
         await physics_frame
+        var strip = scene.get_node("CanalRow")
+        verify(strip.has_node("CanalWalk") and strip.has_node("Intake"), "Opening street and service wall")
+        verify(strip.WEST.size()==10 and strip.EAST.size()==10 and strip.REAR.size()==7, "27 additional houses")
+        verify(strip.find_children("*","CollisionObject3D",true,false).is_empty(), "Street must not add collision")
+        for row in ["West", "East", "Rear"]:
+            var inward: Vector3 = {"West":Vector3.RIGHT, "East":Vector3.LEFT, "Rear":Vector3.FORWARD}[row]
+            var boundary := 28. if row=="Rear" else 21.
+            for index in (2 if row=="Rear" else 3):
+                var part := strip.get_node(row+str(index)) as MeshInstance3D
+                verify(part.mesh.get_surface_count()==1 and part.global_basis.z.dot(inward)>.999, "Street faces arena "+part.name)
+                var box: AABB = part.global_transform * part.mesh.get_aabb()
+                verify(box.get_support(inward).dot(inward) < -boundary, "Street clearance "+part.name+" "+str(box))
         var space := scene.get_world_3d().direct_space_state
         var spawns: Array[Vector3] = scene.get("enemy_spawns").duplicate()
         var marks := scene.get_node("TrainingMarks")

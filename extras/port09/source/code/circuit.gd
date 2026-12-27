@@ -1,17 +1,34 @@
 extends RefCounted
 ## Port 09 has three consecutive waves in a single arena.
-const FILE := "user://yichuan_port09.cfg"
+const FILE := "user://yichuan_port09_act.cfg"
+const WAVES := [3,5,7]
+const TOTAL := 15
+# Horizontal offsets and depth from the player's position. Leave a gap in the
+# middle so the lead actor stays visible over the player's shoulders.
+const FORMATIONS := [
+	[Vector2(1.15,6.8),Vector2(-3.4,8.2),Vector2(4.15,8.7)],
+	[Vector2(-1.68,6.9),Vector2(1.63,7.15),Vector2(-4.65,9.1),Vector2(4.61,8.8),Vector2(-.42,10.6)],
+	[Vector2(-3.75,6.95),Vector2(3.74,7.2),Vector2(-1.29,6.45),Vector2(1.25,6.84),Vector2(-5.76,9.88),Vector2(5.62,9.44),Vector2(.74,9.1)]
+]
 var g
+var breach=preload("res://code/breach_fx.gd").new()
+var arriving:=false
+var reveal:=0.
+var entry_axis:=Vector3.FORWARD
+
+func intermission()->bool:
+	return g.route and (wave_delay>0. or reveal>0.)
 var wave_delay:=0.0
 var verify:=false
 
 func setup(context):
 	g=context
+	g.add_child(breach)
 	verify=OS.get_cmdline_user_args().has("--verify")
 	if not verify:
 		var cfg:=ConfigFile.new()
 		if cfg.load(FILE)==OK:
-			g.high_score=maxi(0,int(cfg.get_value("arcade","high_score",0)))
+			g.high_score=maxf(0.,float(cfg.get_value("arcade","high_score",0)))
 
 func enter():
 	if not g.route and not g.trial and not g.end:
@@ -25,56 +42,113 @@ func restart():
 	g.wave=0
 	g.elite=null
 	g.burst_time=0
-	wave_delay=0
-	g.run_score=0
+	wave_delay=0.
+	arriving=false
+	reveal=0.
+	breach.clear()
+	g.assisted=g.perfect_mode
 	g.run_time=0.0
 	g.run_best=0
 	g.energy=0.0
 	g.fx.clear()
 
+# The decorative crates and service equipment have no physics body.
+# These footprints in the basin include room for a monster's shoulders.
+const EQUIPMENT:=[
+	Rect2(-10.7,-19.8,6.75,5.55),Rect2(5.1,-20.8,6.9,5.65),
+	Rect2(-10.95,-1.8,4.65,5.45),Rect2(5.35,1.25,5.8,6.6),
+	Rect2(-12.75,16.2,5.7,5.65),Rect2(6.05,18.2,4.9,4.65)]
+
+func lane_open(origin:Vector3,at:Vector3)->bool:
+	var dest:=Vector2(at.x,at.z)
+	var player:=Vector2(origin.x,origin.z)
+	for box:Rect2 in EQUIPMENT:
+		if box.has_point(dest):return false
+		if box.has_point(player):continue
+		for j in range(1,7):
+			if box.has_point(dest.lerp(player,j/7.)):return false
+	return true
+
+func formation()->Array[Vector3]:
+	var positions:Array[Vector3]=[]
+	var origin:Vector3=g.flat(g.player.position)
+	# Turn the entire fan away from the walls rather than clamping enemies
+	# individually onto one another or letting them surface inside a ramp.
+	for angle in [0.,.52,-.52,1.05,-1.05,1.57,-1.57,2.1,-2.1,2.62,-2.62,PI]:
+		var axis:Vector3=g.forward().rotated(Vector3.UP,angle)
+		var side:=axis.cross(Vector3.UP)
+		positions.clear()
+		for lane in FORMATIONS[g.wave-1]:
+			var at:Vector3=origin+side*lane.x+axis*lane.y
+			if absf(at.x)>10.9 or absf(at.z)>24.8 or not lane_open(origin,at):break
+			positions.append(at)
+		if positions.size()==WAVES[g.wave-1]:return positions
+	# From a raised outer deck the fan needs to start farther into the basin.
+	positions.clear()
+	var inward:Vector3=(-origin).normalized()
+	for lane in FORMATIONS[g.wave-1]:
+		positions.append(origin.limit_length(10.)+inward*lane.y+inward.cross(Vector3.UP)*lane.x)
+	return positions
+
 func spawn_wave():
+	if g.route and g.wave>=WAVES.size():return
 	g.wave+=1
-	var limit:int=mini(7,3*g.wave) if g.route else 7
-	for i in range(g.foes.size(),limit):
-		var at:Vector3=g.stage.enemy_spawns[i]
-		var boss:bool=g.route==1 and i==6
-		# Re-enter along the central fighting strip, ahead of the player's camera.
-		if g.route and g.wave>1:
-			var fwd:Vector3=g.forward()
-			var right:=fwd.cross(Vector3.UP)
-			var offset:=float(i-4)
-			var dest:Vector3=g.player.position+fwd*(6.4 if boss else 5.8+absf(offset)*1.5)
-			if not boss:dest+=right*offset*3.25
-			at=Vector3(clampf(dest.x,-11,11),0.0,clampf(dest.z,-21,21))
-			if g.player.position.distance_to(at)<2.8:
-				at.z+=6.5 if at.z<0 else -6.5
-		g.spawn_enemy(at,boss)
-	if g.route and g.wave>1:
-		g.sfx.cue("prime" if g.elite else "sync",.45,.83 if g.elite else .92)
-		g.locked=g.elite if g.elite else g.pick()
-		g.cue=""
-		g.verdict="REDLINE" if g.elite else "WAVE  02"
-		g.verdict_t=.94
-		g.attack_gate=1.0
-		if g.elite:g.start_boss_intro()
+	if not g.route:
+		for at in g.stage.enemy_spawns:g.spawn_enemy(at,false)
+		return
+	arriving=true
+	var positions:=formation()
+	var center:=Vector3.ZERO
+	for point in positions:center+=point
+	entry_axis=g.flat(center/positions.size()-g.player.position).normalized()
+	if g.wave>1:
+		g.yaw=atan2(-entry_axis.x,-entry_axis.z)
+		if g.flight.active:
+			g.flight_axis=-entry_axis.rotated(Vector3.UP,-g.flight.elapsed*.39)
+			g.flight.origin=g.player.position
+			g.flight.phase=0.
+	reveal=0.
+	for i in positions.size():
+		var boss:bool=g.wave==WAVES.size() and i==positions.size()-1
+		g.spawn_enemy(positions[i],boss)
+		var bot=g.foes.back()
+		bot.surface_after(.076*i)
+		breach.open(bot.spawn,.076*i,boss,bot.serial)
+		wave_delay=maxf(wave_delay,bot.rise_duration-bot.rise_clock)
+	g.verdict="REDLINE" if g.elite else "WAVE  %02d"%g.wave
+	g.verdict_t=1.1
+	g.attack_gate=1.25-.1*(g.wave-1)
 
 func step(dt:float,wall:float):
 	if g.end:return
-	if not g.shock.active:g.burst_time=maxf(0,g.burst_time-dt)
+	if not g.shock.active and not g.flight.active:g.burst_time=maxf(0,g.burst_time-dt)
 	if not g.route:return
 	g.run_time+=wall
-	if wave_delay>0:
-		wave_delay=maxf(wave_delay-dt,0)
+	breach.advance(wall)
+	reveal=maxf(0.,reveal-wall)
+	if arriving:
+		wave_delay=0.
+		for bot in g.foes:
+			if not bot.emerging:continue
+			bot.rise(wall)
+			wave_delay=maxf(wave_delay,bot.rise_duration-bot.rise_clock)
+		if wave_delay<=0.:
+			arriving=false
+			reveal=.52
+			if g.elite and g.wave==WAVES.size():g.start_boss_intro()
+			if g.wave>1 and not g.locked and not g.flight.active:
+				g.locked=g.elite if g.elite and not g.elite.down else g.pick()
+	elif wave_delay>0 and not g.eyes.mode and not g.shock.active:
+		wave_delay=maxf(wave_delay-wall,0)
 		if wave_delay==0:spawn_wave()
 
-func earn(amount:float,score:int):
+func earn(amount:float):
 	if g.end:return
 	if g.burst_time<=0:g.energy=minf(100,g.energy+amount)
-	if g.route:g.run_score+=roundi(score*g.style.multiplier())
 
 func hit():
 	g.run_best=maxi(g.run_best,g.chain)
-	earn(12.0,100+mini(20,g.chain)*15+(50 if g.burst_time>0 else 0))
+	earn(12. if g.shock.active or g.flight.active else 5.)
 
 func activate():
 	if g.energy<100 or g.burst_time>0:return
@@ -86,20 +160,19 @@ func activate():
 	g.sfx.cue("charge",.74,.85)
 	g.sfx.cue("up",.41,1.24)
 	g.fx.burst()
-	g.panels.cut("燃","OVERDRIVE")
+	g.panels.cut("停","TIME STOP")
 
-func on_ko(enemy):
-	earn(8,1250 if g.elite==enemy else 400)
-	if g.kills==g.foes.size() and g.kills<7:
-		wave_delay=.67
+func on_ko(_enemy):
+	earn(8.)
+	if g.kills==g.foes.size() and g.kills<TOTAL:
+		wave_delay=.32
 
 func finish():
-	g.run_score+=roundi(g.life)*5+maxi(0,1800-int(g.run_time*18))
 	g.grade=g.style.result(g.run_score)
-	if g.run_score<=g.high_score:return
+	if g.assisted or g.run_score<=g.high_score:return
 	g.new_record=true
 	g.high_score=g.run_score
 	if verify:return
 	var cfg:=ConfigFile.new()
 	cfg.set_value("arcade","high_score",g.high_score)
-	if cfg.save(FILE)!=OK:push_warning("Could not save the 毅川揍我 score.")
+	if cfg.save(FILE)!=OK:push_warning("Could not save the Lunatic score.")

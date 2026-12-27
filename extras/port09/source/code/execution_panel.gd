@@ -2,7 +2,7 @@ extends RefCounted
 ## A facing pair of close-ups, sampled from the live, shared combat world.
 const PAPER:=preload("res://code/execution_panel.gdshader")
 const TARGET_LAYER:=8
-const LENGTH:=30.
+const DURATION:=.36
 const WIDTH:=.86
 var game
 var host:Control
@@ -77,10 +77,9 @@ func close():
 		pages[i].hide()
 		views[i].render_target_update_mode=SubViewport.UPDATE_DISABLED
 
-func update()->bool:
-	var flight=game.flight
-	if not flight.active or not flight.finale or not is_instance_valid(actor) or flight.beat_in_section>=.86:return false
-	compose(clampf(flight.beat_in_section/.86,0.,1.))
+func update(seconds:float)->bool:
+	if seconds>=DURATION or not is_instance_valid(actor):return false
+	compose(clampf(seconds/DURATION,0.,1.))
 	return true
 
 func shot(i:int,aim:Vector3,offset:Vector3,angle:float,roll:float):

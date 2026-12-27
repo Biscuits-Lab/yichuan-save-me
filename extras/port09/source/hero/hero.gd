@@ -3,7 +3,15 @@ extends Node3D
 ## Matches the 60 Hz combat timeline. Translation and turning belong to the pawn.
 const INK := preload("res://hero/ink.gdshader")
 const CONTOUR := preload("res://hero/contour.gdshader")
-const LOOPS := ["Guard", "Run", "Walk"]
+const LOOPS := ["Guard", "Run", "Walk", "WalkBack"]
+# Travel per support phase, in metres. A full gait cycle contains two steps.
+const FORWARD_STEP := .625
+const BACK_STEP := .48
+const SIDE_STEP := .34
+const GAITS := ["Walk", "WalkBack", "Run"]
+const RUN_STEP := 1.36
+const RUN_BACK_STEP := .84
+const RUN_SIDE_STEP := .89
 @onready var player: AnimationPlayer = $Model/AnimationPlayer
 @onready var skeleton: Skeleton3D = $Model/Skeleton3D
 @onready var body: MeshInstance3D = $Model/Skeleton3D/FistMesh
@@ -18,6 +26,12 @@ func _ready() -> void:
     _music_pose.active = false
     skeleton.add_child(_music_pose)
     _style_walk()
+    _stride_pose.active = false
+    _stride_pose.rig = self
+    skeleton.add_child(_stride_pose)
+    _block.rig=self
+    _block.active=false
+    skeleton.add_child(_block)
     for name_id in LOOPS:
         player.get_animation(name_id).loop_mode = Animation.LOOP_LINEAR
     var contour := ShaderMaterial.new()
@@ -35,6 +49,13 @@ func _ready() -> void:
     body.extra_cull_margin = 1.35
     play_move("Guard", 0.0)
     player.advance(0.0)
+    for index in skeleton.get_bone_count():
+        _slam_home.append(skeleton.get_bone_pose(index))
+    for foot in ["foot_r","foot_l"]:
+        _slam_shoes.append(skeleton.get_bone_global_pose(skeleton.find_bone(foot)).basis)
+    _slam_pose.active = false
+    _slam_pose.rig = self
+    skeleton.add_child(_slam_pose)
     set_process(false)
 
 func play_move(move: String, blend: float = 0.05, speed: float = 1.0) -> void:
@@ -47,8 +68,16 @@ func play_move(move: String, blend: float = 0.05, speed: float = 1.0) -> void:
         return
     if move_name == move and player.is_playing():
         player.seek(0.0, true)
+    # Preserve the support phase when changing cadence, including transitions
+    # back to a walk after a run. The current clips need not have equal lengths.
+    var change_gait := move in GAITS and move_name in GAITS
+    var phase := player.current_animation_position/maxf(.001,player.current_animation_length) if change_gait else 0.
+    _support.clear()
+    _stride_pose.active = false
     move_name = move
     player.play(move, maxf(0.0, blend))
+    if change_gait:
+        player.seek(phase*player.current_animation_length,true)
     if move == "Hit":
         _flash = 0.46
         set_process(true)
@@ -198,9 +227,10 @@ class MusicPose:
         var s := get_skeleton()
         if s == null or phase <= 0. or phase >= 2. or clip.is_empty():
             return
-        var kick := clip in ["K1", "K2", "K3", "Dive"]
+        var kick := clip in ["K1", "K2", "K3", "Dive", "Finish"]
         var heavy := clip in ["Hammer", "Reap", "K3", "Dive"]
-        var side := -1. if clip == "K2" else 1.
+        var left_lead := clip in ["R", "Shear", "HookFromLow"]
+        var side := -1. if left_lead or clip in ["K2","Finish"] else 1.
         var variant := 1. if variation % 2 == 0 else -1.
         var power := (.77 + .23 * accent) * (1. if heavy else .86)
         # Reverse the torso before the strike and carry the momentum past it.
@@ -236,6 +266,11 @@ class MusicPose:
             var swing := side * (strike*.40 - .18*gather) * power
             _turn(s, "upperarm_r", -.13*gather, swing, .18*strike*power)
             _turn(s, "upperarm_l", -.13*gather, swing, -.18*strike*power)
+        elif left_lead:
+            # Mirror the counterbalance for a striking left hand. The fist
+            # returns to the exact contact key while the right covers the jaw.
+            _turn(s, "upperarm_l", -.24*gather*power, .12*gather*power, -.142*gather)
+            _turn(s, "upperarm_r", .106*strike, -.18*strike*power, .17*strike)
         elif clip not in ["Hammer", "Rush"]:
             # Pull the rear elbow behind the ribs on the wind-up, then flare
             # the counterbalancing guard as the leading fist extends.
@@ -300,12 +335,154 @@ func _style_walk() -> void:
         _loose_arm(-1,phase)
         for bone in keys:
             walk.track_set_key_value(keys[bone],i,skeleton.get_bone_pose_rotation(bone))
+    # The rear foot takes weight first on a retreat. Bake this separately
+    # so the AnimationPlayer can blend to a planted stance or a strike.
+    var retreat: Animation = walk.duplicate()
+    var legs := {}
+    for side in ["_r","_l"]:
+        for link in ["thigh","calf","foot"]:
+            var bone := skeleton.find_bone(link+side)
+            legs[bone] = retreat.find_track(NodePath("Skeleton3D:"+link+side),Animation.TYPE_ROTATION_3D)
+        player.seek(walk.length*(.25 if side=="_r" else .75),true)
+        _soles.append(skeleton.get_bone_global_pose(skeleton.find_bone("foot"+side)).basis)
+    var pelvis := skeleton.find_bone("pelvis")
+    var pelvis_track := retreat.find_track(NodePath("Skeleton3D:pelvis"),Animation.TYPE_POSITION_3D)
+    for i in count:
+        var cycle := float(i)/float(count-1)
+        player.seek(walk.length*cycle,true)
+        var hip := skeleton.get_bone_pose_position(pelvis)
+        hip.y = .815 + (hip.y-.815)*.48
+        skeleton.set_bone_pose_position(pelvis,hip)
+        retreat.track_set_key_value(pelvis_track,i,hip)
+        _place_steps(cycle,Vector3.BACK,BACK_STEP,true)
+        for bone in legs:
+            retreat.track_set_key_value(legs[bone],i,skeleton.get_bone_pose_rotation(bone))
     player.stop()
     var library := AnimationLibrary.new()
+    library.add_animation(&"WalkBack",retreat)
     for clip in source.get_animation_list():
         library.add_animation(clip,walk if clip==&"Walk" else source.get_animation(clip))
     player.remove_animation_library(&"")
     player.add_animation_library(&"",library)
+
+# For locked strafes, move the planted sole along the actual local travel
+# line instead of rotating the chest away from the opponent.
+class StridePose:
+    extends SkeletonModifier3D
+    var rig
+    var line: Vector3
+    var stride: float
+    func _process_modification() -> void:
+        var player: AnimationPlayer = rig.player
+        if active and player.current_animation_length > 0.:
+            var phase := player.current_animation_position/player.current_animation_length
+            if rig.move_name=="Run":
+                rig._run_steps(phase,line,stride)
+            else:
+                rig._place_steps(phase,line,stride,rig.move_name=="WalkBack")
+
+var _stride_pose := StridePose.new()
+var _soles: Array[Basis] = []
+
+func step_length(line: Vector3) -> float:
+    var stride := lerpf(BACK_STEP if move_name=="WalkBack" else FORWARD_STEP,SIDE_STEP,line.x*line.x)
+    _stride_pose.line = line
+    if move_name=="Run":
+        stride=lerpf(RUN_BACK_STEP if line.z>0. else RUN_STEP,RUN_SIDE_STEP,line.x*line.x)
+        _stride_pose.stride=stride
+        _stride_pose.influence=1.
+        _stride_pose.active=true
+        return stride
+    _stride_pose.stride = stride
+    # Ignore sub-degree lock tracking error and ease away from authored
+    # foot lifts near a straight path. Retreat uses the same foot solver.
+    _stride_pose.influence = smoothstep(.01,.13 if move_name=="WalkBack" else .24,absf(line.x))
+    _stride_pose.active = _stride_pose.influence > 0.
+    return stride
+
+# The imported sprint has one nine-frame support per eighteen-frame step.
+# The upper body still plays the original clip. Shorter lateral and retreat
+# steps keep both knees bent and let the chest stay oriented to the lock.
+var _support:Dictionary={}
+
+func _run_steps(phase:float,line:Vector3,stride:float) -> void:
+    var lateral:=line.x*line.x
+    var backing:=maxf(0.,line.z)
+    var compact:=clampf(lateral+backing,0.,1.)
+    var torso:=skeleton.find_bone("spine_01")
+    var pose:=skeleton.get_bone_global_pose(torso)
+    var bank:=Basis.from_euler(Vector3(.11*lateral+.245*backing,-.13*line.x,-.145*line.x))
+    pose.basis=bank*pose.basis
+    skeleton.set_bone_global_pose(torso,pose)
+    var neck:=skeleton.find_bone("neck_01")
+    var mask:=skeleton.get_bone_global_pose(neck)
+    mask.basis=bank.inverse().slerp(Basis.IDENTITY,.26)*mask.basis
+    skeleton.set_bone_global_pose(neck,mask)
+    for side in [1,-1]:
+        var suffix:="_r" if side>0 else "_l"
+        if compact>.01 and _slam_home.size()>0:
+            for part in ["upperarm","lowerarm","hand"]:
+                var arm:=skeleton.find_bone(part+suffix)
+                var value:=skeleton.get_bone_pose(arm)
+                skeleton.set_bone_pose(arm,value.interpolate_with(_slam_home[arm],compact*.53))
+        var thigh:=skeleton.find_bone("thigh"+suffix)
+        var calf:=skeleton.find_bone("calf"+suffix)
+        var foot:=skeleton.find_bone("foot"+suffix)
+        var hip:=skeleton.get_bone_global_pose(thigh).origin
+        var q:=fposmod(phase*2.+(0. if side>0 else 1.),2.)
+        var t:=clampf((q-.5)/1.5,0.,1.)
+        # Constant-speed stance. Heel recovery trails behind the hip,
+        # followed by the knee driving through and a short braking swing.
+        var offset:=.25-minf(q,.5)
+        offset+=.5*smoothstep(0.,1.,t)-lerpf(1.6,.4,compact)*t*(1.-t)*(1.-2.*t)
+        var lift:=sin(PI*t)
+        var ankle:=Vector3(side*(.13+.101*lateral),.089,side*.115*lateral)
+        ankle+=line*(stride*offset)
+        ankle.y+=lift*lift*lerpf(.37-.11*(t-.5),.19,compact)
+        var sole:=_soles[0 if side>0 else 1]
+        var roll:=-.76*lift*lift*(1.-.64*compact)*(1.-t)
+        var shoe:=Basis(Vector3.UP,-line.x*.28)*Basis(Vector3.RIGHT,roll)*sole
+        var world:=skeleton.global_transform
+        if q<=.5:
+            # Pin on first contact so lock-on yaw does not rotate the sole
+            # across the floor. Reset after teleport or a sharp reversal.
+            if _support.has(side):
+                var planted:Transform3D=world.affine_inverse()*_support[side]
+                if planted.origin.distance_to(ankle)<.18 and planted.origin.distance_to(hip)<.855:
+                    ankle=planted.origin
+                    shoe=planted.basis.orthonormalized()
+            _support[side]=world*Transform3D(shoe,ankle)
+        elif t<.24 and _support.has(side):
+            var departing:Transform3D=world.affine_inverse()*_support[side]
+            shoe=departing.basis.orthonormalized().slerp(shoe,smoothstep(0.,.24,t))
+        else:
+            _support.erase(side)
+        ankle=hip+(ankle-hip).limit_length(.855)
+        var pole:=Vector3(side*.27+.27*line.x,.02,-1.)
+        var knee:=_bend_joint(hip,ankle,pole,.433413,.422179)
+        _limb(thigh,calf,foot,knee,ankle,Vector3.LEFT)
+        skeleton.set_bone_global_pose(foot,Transform3D(shoe,ankle))
+
+func _place_steps(cycle: float, line: Vector3, stride: float, retreat: bool) -> void:
+    for side in [1,-1]:
+        var suffix := "_r" if side>0 else "_l"
+        var thigh := skeleton.find_bone("thigh"+suffix)
+        var calf := skeleton.find_bone("calf"+suffix)
+        var foot := skeleton.find_bone("foot"+suffix)
+        var hip := skeleton.get_bone_global_pose(thigh).origin
+        var q := fposmod(cycle*2.+(1. if (side>0)==retreat else 0.),2.)
+        var swing := maxf(0.,q-1.)
+        var lift := sin(PI*swing)
+        var side_weight := line.x*line.x
+        var ankle := Vector3(side*(.13+.065*side_weight),.088,side*.082*side_weight)
+        # Constant-speed support. During swing the toe lifts, passes under
+        # the hip, then decelerates into the next short placement.
+        ankle += line*stride*(.5-q if q<=1. else smoothstep(0.,1.,swing)-.5)
+        ankle.y += .094*lift*lift
+        var knee := _bend_joint(hip,ankle,Vector3(.3*side,0.,-1.),.433413,.422179)
+        _limb(thigh,calf,foot,knee,ankle,Vector3.LEFT)
+        var shoe := Basis(Vector3.RIGHT,-.212*lift*lift)*_soles[0 if side>0 else 1]
+        skeleton.set_bone_global_pose(foot,Transform3D(shoe,ankle))
 
 func _loose_arm(side: int, phase: float) -> void:
     var suffix := "_r" if side>0 else "_l"
@@ -329,3 +506,105 @@ func _loose_arm(side: int, phase: float) -> void:
     var fist := skeleton.get_bone_global_pose(hand)
     fist.basis = Basis(Vector3.RIGHT,-.1 + .066*side*sin(phase-.28))*turn*skeleton.get_bone_global_rest(hand).basis
     skeleton.set_bone_global_pose(hand,fist)
+
+# Full-body finisher. The animation player owns ascent and recovery. Once
+# airborne, the slam replaces the base poses with one continuous spine arc
+# and limb targets so the Rise / Dive clip change is invisible at the apex.
+class SlamPose:
+    extends SkeletonModifier3D
+    var rig
+    var t := 0.
+
+    func _process_modification() -> void:
+        if active and t > 0. and t < 1.4:
+            rig._shape_slam(t)
+
+var _slam_pose := SlamPose.new()
+var _slam_home: Array[Transform3D] = []
+var _slam_shoes: Array[Basis] = []
+
+func set_slam_motion(t: float) -> void:
+    _slam_pose.t = t
+    _slam_pose.active = t > 0. and t < 1.4 and player.active
+    if _slam_pose.active:
+        _music_pose.active = false
+        _slam_pose.influence = smoothstep(.09,.35,t)*(1.-smoothstep(1.15,1.40,t))
+
+func _shape_slam(t: float) -> void:
+    for i in _slam_home.size():
+        skeleton.set_bone_pose(i,_slam_home[i])
+    var load := smoothstep(.25,.73,t)
+    var pitch := smoothstep(.74,1.00,t)
+    var land := smoothstep(.84,1.,t)
+    var recoil := smoothstep(1.0,1.062,t) - smoothstep(1.075,1.22,t)
+    var recover := smoothstep(1.10,1.38,t)
+    var body := skeleton.find_bone("pelvis")
+    var hip := Vector3(.0,.83-.366*land-.044*recoil+.245*recover,-.02-.044*land)
+    skeleton.set_bone_pose_position(body,hip)
+    var tilt := .035+.17*load-1.51*pitch-.042*recoil+.73*recover
+    var yaw := -.68*load+1.21*pitch-.3*recover
+    var bank := .26*load-.42*pitch
+    for key in ["spine_01","spine_03","neck_01"]:
+        var fraction := -.56 if key=="neck_01" else .5
+        var index := skeleton.find_bone(key)
+        var pose := skeleton.get_bone_global_pose(index)
+        pose.basis = Basis.from_euler(Vector3(tilt,yaw,bank)*fraction)*pose.basis
+        skeleton.set_bone_global_pose(index,pose)
+    for side in [1,-1]:
+        var right: bool = side == 1
+        var suffix := "_r" if right else "_l"
+        var thigh := skeleton.find_bone("thigh"+suffix)
+        var calf := skeleton.find_bone("calf"+suffix)
+        var foot := skeleton.find_bone("foot"+suffix)
+        var air := Vector3(.255,.43,.41) if right else Vector3(-.28,.46,-.16)
+        air.y += .115*sin(PI*load)
+        var contact := Vector3(.24,.089,.555) if right else Vector3(-.345,.089,-.422)
+        var shoe := air.lerp(contact,smoothstep(.716,.99,t))
+        var origin := skeleton.get_bone_global_pose(thigh).origin
+        var axis := Vector3(side*.65,.04,-1.)
+        var knee := _bend_joint(origin,shoe,axis,.4575,.417)
+        _limb(thigh,calf,foot,knee,shoe,Vector3.LEFT)
+        var sole := Basis(Vector3.RIGHT,-.55*(1.-land))*_slam_shoes[0 if right else 1]
+        skeleton.set_bone_global_pose(foot,Transform3D(sole,shoe))
+        var arm := skeleton.find_bone("upperarm"+suffix)
+        var elbow := skeleton.find_bone("lowerarm"+suffix)
+        var hand := skeleton.find_bone("hand"+suffix)
+        var shoulder := skeleton.get_bone_global_pose(arm).origin
+        var reach := Vector3(.108,.43,-.117).lerp(Vector3(.105,.469,.104),load)
+        var fist := Vector3(.09,.102,-.655)
+        var swing := smoothstep(.755,.993,t)
+        var wrist := (shoulder+reach).lerp(fist,swing)
+        wrist += Vector3(.148,.136,-.30)*sin(PI*swing)
+        if right:
+            wrist = wrist.lerp(shoulder+Vector3(.16,-.18,-.23),recover)
+        else:
+            var brace := Vector3(-.18,-.25,-.285).lerp(Vector3(-.32,.029,.32),pitch)
+            wrist = shoulder + brace.lerp(Vector3(-.15,-.19,-.27),recover)
+        wrist = shoulder+(wrist-shoulder).limit_length(.529)
+        var pole := Vector3(side,-.40,.38)
+        var bend := _bend_joint(shoulder,wrist,pole,.271,.261)
+        _limb(arm,elbow,hand,bend,wrist,Vector3(.81,.58*side,.09*side).normalized())
+
+# Secondary pose, layered over the planted stance or moving feet.
+class Cover extends SkeletonModifier3D:
+    var rig
+    func _process_modification() -> void:
+        var sk:=get_skeleton()
+        if not sk:return
+        var head:=sk.get_bone_global_pose(sk.find_bone("head")).origin
+        for side in [-1,1]:
+            var suffix:="_r" if side>0 else "_l"
+            var arm:=sk.find_bone("upperarm"+suffix)
+            var forearm:=sk.find_bone("lowerarm"+suffix)
+            var hand:=sk.find_bone("hand"+suffix)
+            var shoulder:=sk.get_bone_global_pose(arm).origin
+            var wrist:=head+Vector3(side*.145,-.016 if side>0 else .035,-.248 if side>0 else -.285)
+            var elbow:Vector3=rig._bend_joint(shoulder,wrist,Vector3(side*.27,-1.,-.35),.271,.261)
+            rig._limb(arm,forearm,hand,elbow,wrist,Vector3(.81,.58*side,.09*side).normalized())
+
+var _block:=Cover.new()
+var _cover_weight:=0.
+func cover(held:bool,wall:float) -> void:
+    _cover_weight=move_toward(_cover_weight,1. if held else 0.,wall*(11. if held else 18.))
+    _block.active=_cover_weight>0.
+    _block.influence=smoothstep(0.,1.,_cover_weight)

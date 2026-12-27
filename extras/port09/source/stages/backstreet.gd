@@ -1,5 +1,5 @@
 extends Node3D
-## Painted service alley beyond the north retaining wall. All dimensions in metres.
+## Port 09 painted row houses, facing inwards around the quay. All dimensions in metres.
 const PAPER = Color("ffedc9")
 const SAND = Color("dfc994")
 const INK = Color("29283a")
@@ -19,19 +19,174 @@ var st:=SurfaceTool.new()
 var rng:=RandomNumberGenerator.new()
 static var baked: ArrayMesh
 
+# Local +Z is the street front. Offsets and floor heights follow the existing
+# warehouse roofs and the lowered sections either side of the loading gates.
+# Centre along row, facade setback, width, floors, plinth, plaster, door, balcony level.
+const BRICK=Color("cf6955")
+const LAGOON=Color("4998a6")
+const APRICOT=Color("ffc069")
+const MINT=Color("a2d8bf")
+const WEST:=[
+	[-24.1,-.65,5.5,3,4.45,SAND,SKY,1],
+	[-18.59,.04,5.35,2,4.45,LAGOON,YOLK,0],
+	[-13.36,-.37,5.02,3,4.45,ROSE,STEEL,1],
+	[-7.40,-1.12,5.84,2,4.22,SAND,RUST,0],
+	[-2.54,-.15,4.69,3,4.22,SEA,RED,1],
+	[2.57,.02,5.20,3,2.45,PAPER,SKY,2],
+	[7.92,-.28,5.38,3,2.45,RED,YOLK,0],
+	[13.36,-.90,5.36,2,4.45,MINT,BRICK,1],
+	[18.80,-.38,5.38,3,4.45,APRICOT,SEA,0],
+	[24.12,.24,5.17,2,4.45,LAGOON,ROSE,1]]
+const EAST:=[
+	[-24.12,-.41,5.45,2,4.45,ROSE,STEEL,0],
+	[-18.33,.08,5.98,3,4.45,PAPER,SKY,1],
+	[-12.48,-1.26,5.32,2,4.46,SEA,RUST,0],
+	[-7.35,-.13,4.78,3,4.23,BRICK,PAPER,1],
+	[-2.42,-.95,4.98,3,.93,SAND,RED,2],
+	[2.83,.05,5.30,2,.93,LAGOON,APRICOT,1],
+	[8.24,-.50,5.32,4,.93,PAPER,RUST,2],
+	[13.74,-.18,5.28,3,4.45,RED,YOLK,0],
+	[19.28,.25,5.60,2,4.45,SEA,RUST,1],
+	[24.51,-.94,4.80,3,4.45,SAND,SKY,0]]
+const REAR:=[
+	[-17.60,-.46,5.60,2,4.45,SEA,YOLK,0],
+	[-11.63,.04,5.98,3,4.45,SAND,STEEL,1],
+	[-3.58,-.67,4.18,3,1.04,RED,YOLK,0],
+	[.72,-.14,4.22,4,1.04,MINT,BRICK,2],
+	[5.44,-.09,5.04,2,4.25,PAPER,SEA,1],
+	[10.62,-.78,5.32,3,4.45,APRICOT,RUST,0],
+	[16.38,.08,5.95,3,4.45,LAGOON,PAPER,2]]
+
+static var streets:Dictionary={}
+
 func _ready() -> void:
-	var building:=MeshInstance3D.new()
 	var mat:=ShaderMaterial.new()
 	mat.shader=MAT
-	building.name="CanalWalk"
-	building.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	building.material_override=mat
 	if baked==null:
 		_build_strip()
 		baked=st.commit()
 		st.clear()
-	building.mesh=baked
+	_place("CanalWalk",baked,mat,Vector3.ZERO,0.)
+	_row("West",WEST,Vector3(-24.15,0,0),PI*.5,7903,mat)
+	_row("East",EAST,Vector3(24.15,0,0),-PI*.5,8989,mat)
+	_row("Rear",REAR,Vector3(0,0,31.05),PI,9631,mat)
+	if not streets.has("Intake"):
+		st.begin(Mesh.PRIMITIVE_TRIANGLES)
+		_service_wall()
+		st.index()
+		streets["Intake"]=st.commit()
+		st.clear()
+	_place("Intake",streets["Intake"],mat,Vector3(-13.095,0,0),PI*.5)
+
+func _place(label:String,mesh:ArrayMesh,mat:ShaderMaterial,at:Vector3,angle:float):
+	var building:=MeshInstance3D.new()
+	building.name=label
+	building.mesh=mesh
+	building.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	building.material_override=mat
+	building.position=at
+	building.rotation.y=angle
 	add_child(building)
+
+func _row(label:String,plans:Array,at:Vector3,angle:float,seed_id:int,mat:ShaderMaterial):
+	# Cull in short blocks. Geometry is generated once, never per round or per frame.
+	for start in range(0,plans.size(),4):
+		var key:=label+str(start/4)
+		if not streets.has(key):
+			st.begin(Mesh.PRIMITIVE_TRIANGLES)
+			for i in range(start,mini(plans.size(),start+4)):
+				rng.seed=seed_id+293*i
+				_build_home(plans[i],seed_id+i)
+			if start==0:
+				if label=="Rear":_stairs(-7.16,.82)
+				_feeders(plans)
+			st.index()
+			streets[key]=st.commit()
+			st.clear()
+		_place(key,streets[key],mat,at,angle)
+
+func _build_home(plan:Array,index:int):
+	var x:float=plan[0]
+	var z:float=plan[1]
+	var w:float=plan[2]
+	var levels:int=plan[3]
+	var floor_y:float=plan[4]
+	var wall:Color=plan[5]
+	var balcony:int=plan[7]
+	var p:=Vector3(x,floor_y,z)
+	var top:=p+Y*(1.03+levels*2.92)
+	_house(x,z,w,levels,wall,plan[6],floor_y)
+	if index%4==0:
+		# A few ground-floor shops break up the rows of residential doorways.
+		var bay:=p+Vector3(0,2.18,.32)
+		_box(bay,Vector3(3.19,2.98,.08),INK)
+		var shutter:=wall.lerp(STEEL,.62)
+		for j in 14:
+			_face(bay+Y*(1.26-j*.195)+Z*.062,X*2.98,Y*.194,shutter.lightened(.04*(j%2)))
+		var glass:=bay+Y*.52+Z*.10
+		_box(glass,Vector3(2.56,.46,.04),INK)
+		for j in 4:_face(glass+X*(j-1.5)*.618+Z*.034,X*.543,Y*.348,SKY)
+		for j in 3:
+			_face(bay+Vector3(.65+j*.207,-.72,.11),X*.108,X*.24+Y*.285,APRICOT)
+	# A concrete foundation and access walk bridge the varying warehouse depths.
+	var depth:=1.84-z
+	_box(Vector3(x,(floor_y-1.)*.5,z-2.4),Vector3(w-.03,floor_y+1.,4.78),STEEL)
+	_box(p+Z*depth*.45+Y*.25,Vector3(w+.018,.36,depth*1.08),STEEL)
+	_box(p+Z*depth*.45+Y*.44,Vector3(w+.024,.09,depth*1.09),SAND)
+	if balcony:
+		_escape(p+Y*(3.7+(balcony-1)*2.92),w-.11)
+	else:
+		_canopy(p+Y*3.81,plan[6])
+	if index%3!=0:
+		_vine(top+X*(w*.5-.5)+Z*.42,rng.randf_range(1.38,2.6))
+	if index%4==1:_bike(p+Vector3(w*.5-.84,.48,.62))
+	if index%4==2:_cistern(top-X*.86-Z*1.44)
+	if index%3==0:
+		var sign_at:=p+Vector3(w*.5-.34,4.94,.58)
+		_box(sign_at,Vector3(.18,2.06,.73),INK)
+		_box(sign_at,Vector3(.206,1.91,.61),APRICOT)
+		for j in 4:
+			var center:=sign_at+Y*(.62-.4*j)
+			_face(center+Z*.381,X*.124,Y*.236,PAPER)
+			_box(center,Vector3(.215,.105,.29),BRICK)
+
+func _canopy(p:Vector3,tone:Color):
+	var edge:=p+Vector3(0,-.43,1.11)
+	for i in 11:
+		var start:=p+X*((i-5)*.26)
+		var end:=edge+X*((i-5)*.26)
+		var c:=PAPER if i%2==1 else tone.darkened(.13)
+		_face((start+end)*.5,X*.26,end-start,c)
+		_face(end-Y*.096,X*.26,Y*.192,c.darkened(.23))
+	for side in [-1,1]:
+		var brace:Vector3=X*side*1.33
+		_line(p+brace-Y*.91,edge+brace,.039,INK)
+
+func _cistern(p:Vector3):
+	for side in [-1,1]:
+		_box(p+X*side*.52+Y*.29,Vector3(.09,.60,.09),STEEL)
+	_box(p+Y*.58,Vector3(1.65,.12,1.63),INK)
+	for i in 14:
+		var a:=X.rotated(Y,i*TAU/14.)
+		var b:=X.rotated(Y,(i+1)*TAU/14.)
+		var c:=SAND.lerp(STEEL,.28+.26*a.x)
+		_face(p+(a+b)*.36+Y*1.34,(b-a)*.72,Y*1.42,c)
+		for h in [.68,1.44,2.02]:
+			_line(p+a*.734+Y*h,p+b*.734+Y*h,.063,INK)
+	_box(p+Y*2.085,Vector3(1.52,.11,1.52),STEEL)
+	_line(p+Y*2.15,p+Y*2.53,.11,INK)
+
+func _feeders(plans:Array):
+	var last:=Vector3.ZERO
+	for i in plans.size():
+		var plan:Array=plans[i]
+		var at:=Vector3(plan[0]-plan[2]*.5+.32,plan[4]+3.2+plan[3]*.97,plan[1]+.96)
+		_line(at-Z*.96,at,.072,INK)
+		_box(at,Vector3(.114,.39,.15),PAPER)
+		if i>0:
+			_wire(last,at,.53,.034)
+			_wire(last-Y*.12,at-Y*.12,.72,.022)
+		last=at
 
 func _build_strip() -> void:
 	rng.seed=31997
@@ -145,8 +300,8 @@ func _unit(p:Vector3) -> void:
 	for j in 5:_face(fan+X*.55-Y*(j*.05),X*.153,Y*.022,STEEL)
 	_wire(p+Vector3(.47,-.3,.22),p+Vector3(.91,.47,.12),.49,.033)
 
-func _house(x:float,z:float,w:float,stories:int,wall:Color,door:Color) -> void:
-	var p:=Vector3(x,0,z)
+func _house(x:float,z:float,w:float,stories:int,wall:Color,door:Color,base_y:=0.) -> void:
+	var p:=Vector3(x,base_y,z)
 	var h:=1.03+stories*2.92
 	var roof:=p+Y*h
 	_box(p+Y*(h*.5-1.)-Z*2.45,Vector3(w,h+2.,4.9),wall)
@@ -284,3 +439,38 @@ func _bike(p:Vector3) -> void:
 	_line(b,fork+Y*.19,.047,STEEL)
 	_line(fork+Y*.19,fork+Y*.19-X*.22,.062,INK)
 	_box(seat+Y*.046,Vector3(.29,.07,.174),INK)
+
+func _service_wall() -> void:
+	# Low-contrast intake bays. The existing orange datum stays visible below.
+	var rim:=STEEL.lerp(SKY,.39)
+	var slot:=rim.lerp(INK,.38)
+	var enamel:=rim.lerp(SEA,.29)
+	var lip:=enamel.lerp(PAPER,.18)
+	for side in [-1.,1.]:
+		var sill:=Vector3(side*3.43,2.035,.006)
+		_face(sill,X*4.39,Y*1.44,slot)
+		_face(sill+Z*.006,X*4.31,Y*1.36,rim)
+		for bay in [-1.,1.]:
+			var center:Vector3=sill+X*(bay*1.058)+Z*.012
+			_face(center,X*2.008,Y*1.14,slot)
+			for row in 5:
+				var vane:=center+Y*(.431-.212*row)+Z*.013
+				_face(vane,X*1.93,Y*.145-Z*.022,enamel)
+				_face(vane-Y*.064+Z*.012,X*1.93,Y*.017,lip)
+		_box(sill+Y*.729+Z*.013,Vector3(4.47,.065,.036),enamel)
+		for i in 3:
+			var slash:=sill+Vector3(side*(1.65+i*.162),-.841,.010)
+			_face(slash,X*.097,Y*.123+X*(side*.071),RUST.lerp(YOLK,.48))
+	# Port number, painted as a single stencil with broken corners.
+	_face(Vector3(0,2.035,.008),X*1.94,Y*1.44,slot)
+	_face(Vector3(0,2.035,.016),X*1.864,Y*1.36,rim)
+	var paint:=PAPER.lerp(SEA,.24)
+	for digit in 2:
+		var p:=Vector3(-.356+.712*digit,2.035,.025)
+		for n in [-1.,1.]:
+			_face(p+Y*(n*.466),X*.484,Y*.118,paint)
+			_face(p+Y*(n*.23)+X*.226,X*.126,Y*.408,paint)
+		_face(p+X*-.226+Y*(.23*digit),X*.126,Y*(.888-.48*digit),paint)
+		if digit==1:_face(p,X*.434,Y*.114,paint)
+		for n in [-1.,1.]:
+			_face(p+X*((2.*digit-1.)*.504)+Y*(n*.575),X*.049,Y*.049,lip)

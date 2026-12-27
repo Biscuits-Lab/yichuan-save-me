@@ -15,7 +15,7 @@ func _initialize():
 	run.call_deferred()
 
 func watchdog():
-	for i in 900:
+	for i in 1200:
 		await process_frame
 		if finished:return
 	push_error("INTRO_TEST timed out")
@@ -41,6 +41,8 @@ func begin_wave() -> bool:
 		other.down = true
 		other.rig.visible = false
 	game.circuit.spawn_wave()
+	check(game.circuit.arriving and game.intro_left==0. and game.elite!=null and game.elite.emerging,"boss must surface before its pose")
+	if not check(await preload("res://qa/release_fight.gd").await_entrance(game),"entrance follows third-wave surfacing"):return false
 	return check(game.wave == 3 and game.elite != null and game.locked == game.elite and game.intro_left > 0 and game.elite.current == "Entrance", "only the third wave locks on and starts Entrance")
 
 func verify_pose(sk:Skeleton3D):
@@ -61,7 +63,7 @@ func verify_pose(sk:Skeleton3D):
 	check(guard.y > hips.y + .16 and guard.y < hips.y + .65 and absf(guard.x - hips.x) < .46 and guard.z < hips.z - .31, "left hand draws in to guard the belly")
 
 func verify_timing():
-	if not begin_wave():return
+	if not await begin_wave():return
 	var boss = game.elite
 	var ap:AnimationPlayer = boss.rig.player
 	if not check(ap.current_animation == "Entrance" and ap.is_playing(), "the rig plays the entrance clip"):return
@@ -104,13 +106,13 @@ func verify_timing():
 	check(game.life == game.MAX_LIFE - 21, "the first palm can actually hit")
 
 func verify_cleanup():
-	if not begin_wave():return
+	if not await begin_wave():return
 	await step(20)
 	# Simulate one late physics update crossing the last animation tick.
 	game._physics_process(game.intro_left + .04)
 	await step(2)
 	check(game.intro_left == 0 and game.elite.current != "Entrance" and not game.elite.bound, "a late frame releases the boss")
-	if not begin_wave():return
+	if not await begin_wave():return
 	await step(16)
 	game.menu(true)
 	game.route = 0

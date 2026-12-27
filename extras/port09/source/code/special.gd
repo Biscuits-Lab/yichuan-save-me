@@ -1,130 +1,165 @@
 extends RefCounted
-## Validate the target before spending its gauge. The shockwave has no QTE.
-const RADIUS:=8.5
-const RECHARGE:=8.
-const CONTACT:=[0,23]
-const LENGTH:=[0,46]
+## Trigger skills have independent timers. Only a face-button chord can
+## claim a broken target. Commit a QTE result at the actual impact marker.
+const LIFT:=2
+const DROP:=3
+const THROW:=4
+const KICK:=5
+const DURATION:={LIFT:3.,DROP:4.5}
+const FACES:={JOY_BUTTON_X:"□",JOY_BUTTON_Y:"△",JOY_BUTTON_A:"×",JOY_BUTTON_B:"○"}
+const WINDOW:=.90
 var game
-var kind:=0
-var clock:=0
-var cooldown:=0.
-var victims:=0
-var exit_to_relay:=false
-var hint:=""
-var hint_time:=0.
+var cooldowns:={LIFT:0.,DROP:0.}
+var qte:=false
+var target
+var branch:=0
+var key:=""
+var index:=0
+var left:=0.
+var elapsed:=0.
+var flash:=0.
+var lethal:=false
 
 func reset():
-	kind=0
-	clock=0
-	exit_to_relay=false
-	cooldown=0
-	victims=0
-	hint_time=0
-	hint=""
+	cancel()
+	for id in DURATION:cooldowns[id]=0.
 
-func eligible(bot)->bool:
-	if not is_instance_valid(bot) or bot.down or bot.air>.01 or bot.bound:return false
-	if absf(bot.position.y-game.player.position.y)>1.15 or game.gap(bot)>3.6:return false
-	if bot.execution<1.:return false
-	return game.can_see(bot)
+func cancel():
+	qte=false
+	target=null
+	branch=0
+	lethal=false
+	key=""
+	index=0
+	left=0.
+	elapsed=0.
+	flash=0.
 
-func find_victim():
+func matches(bot,request:int)->bool:
+	return request in [THROW,KICK] and is_instance_valid(bot) and not bot.down and bot.hp==0. and bot.break_key=="CORE"
+
+func committed(bot,request:int)->bool:
+	return not qte and bot==target and branch==request and matches(bot,request)
+
+func consume(bot)->bool:
+	var success:bool=lethal and target==bot
+	cancel()
+	return success
+
+func ready(bot)->bool:
+	if game.end or game.dash or game.floor_time<=0. or game.shock.active or game.slam.active or game.flight.active:return false
+	if not is_instance_valid(bot) or bot.down or bot.bound or bot.emerging or bot.air>.12 or bot.hp>0. or bot.break_key.is_empty():return false
+	return game.gap(bot)<=3.15 and game.can_see(bot)
+
+func candidate():
+	if qte or game.tech_kind or game.stun>0. or game.paused or game.intro_active or game.life<=0.:return null
 	if is_instance_valid(game.locked) and not game.locked.down:
-		return game.locked if eligible(game.locked) else null
-	if eligible(game.target):return game.target
-	var result
-	var best:=3.61
-	for bot in game.foes:
-		if eligible(bot) and game.gap(bot)<best:
-			best=game.gap(bot)
-			result=bot
-	return result
-
-func decline(reason:String)->bool:
-	hint=reason
-	hint_time=.85
-	return false
+		return game.locked if ready(game.locked) else null
+	if ready(game.target):return game.target
+	var closest=null
+	for foe in game.foes:
+		if ready(foe) and (closest==null or game.gap(foe)<game.gap(closest)):closest=foe
+	return closest
 
 func begin(request:int)->bool:
-	if kind or request<1 or request>3 or game.paused or game.end or game.life<=0 or game.shock.active or game.stun>0 or game.dash:return false
-	if game.floor_time<=0 or game.player.velocity.y>1.:return decline("落地后发动")
-	if request==1 and cooldown>0:return decline("震潮冷却中")
-	var target=find_victim() if request!=1 else null
-	if request!=1 and not target:return decline("靠近处决条已满的目标")
+	var bot=candidate()
+	if not matches(bot,request):return false
+	cancel()
+	target=bot
+	game.locked=bot
+	branch=request
+	qte=true
+	left=WINDOW
+	key=FACES.values().pick_random()
+	game.face(bot.position)
+	bot.face_hero()
+	bot.release_brace()
+	bot.advect=Vector3.ZERO
+	bot.attack=0.
+	bot.stagger=.5
+	bot.dazed=0.
+	game.reactions.clear()
+	game.panels.clear()
 	game.pad.discard()
+	game.set_guard(false)
 	game.cancel_attack()
+	game.dash=0
+	game.counter=false
 	game.relay_queued=false
-	game.relay_t=0
+	game.relay_t=0.
 	game.verdict_t=0.
-	hint_time=0
 	game.player.velocity=Vector3.ZERO
 	game.action_fraction=0.
-	if target:
-		game.shock.begin(request,target)
-		return true
-	cooldown=RECHARGE
-	kind=1
-	clock=0
-	victims=0
-	exit_to_relay=false
-	game.sfx.cue("prime",.40,.88)
-	game.pose("Hammer",.048,26./23.,true)
-	game.history.append("震潮")
-	if game.history.size()>64:game.history.pop_front()
+	game.pose("Guard",.075,.65,true)
+	game.pad.buzz(.44,.28,.06)
 	return true
 
-func tick(dt:float):
-	cooldown=maxf(0,cooldown-dt)
-	hint_time=maxf(0,hint_time-dt)
-
-func advance():
-	clock+=1
-	if clock==CONTACT[1]:impact()
-	if clock>=LENGTH[1]:
-		kind=0
-		game.pose("Guard",.11)
-		if exit_to_relay:game.offer_relay()
-
-func impact():
-	var epicenter:Vector3=game.player.position
-	var targets:=[]
-	game.fx.shock(epicenter,RADIUS)
-	game.sfx.cue("crush",.82,.86)
-	for bot in game.foes:
-		if not bot.down and not bot.bound and game.gap(bot)<=RADIUS and absf(bot.position.y+bot.air-epicenter.y)<2.35 and game.can_see(bot):
-			targets.append(bot)
-	victims=targets.size()
-	game.contact_world=epicenter+Vector3.UP*.6
-	game.flash=.74
-	game.impulse=1.15
-	game.impulse_recoil=1.15
-	game.impact_side=1
-	game.fx.scuff(epicenter,-game.player.basis.z,1.27)
-	if victims==0:
-		game.pad.buzz(.21,.34,.053)
+func receive(button:int):
+	if not qte or game.paused or not FACES.has(button):return
+	if FACES[button]!=key and not game.perfect_mode:
+		resolve(false)
 		return
-	game.pad.buzz(.90,1.,.16)
-	game.stop=.122*game.hit_stop_scale
-	game.hero.seek_frame(26.)
-	game.hero.set_frozen(game.stop>0)
-	game.contacts+=1
-	game.chain+=victims
-	game.best=maxi(game.best,game.chain)
-	game.chain_t=game.combo_grace
-	game.style.unique[16]=true
-	game.style.hits_since_evade=true
-	game.style.gain(19.+minf(4,victims)*3.,"震潮")
-	game.circuit.hit()
-	for bot in targets:
-		var dir:Vector3=game.flat(bot.position-epicenter).normalized()
-		if dir.is_zero_approx():dir=-game.player.basis.z
-		var point:Vector3=bot.aim(.99)-dir*.25
-		game.add_ink(point,true,1.)
-		game.fx.contact(point,true,1.)
-		bot.take(2.6*game.normal_damage_scale,4,"Crush",dir)
-		bot.advect=dir*(2.8 if bot.champion else 4.18)
-		bot.stagger=.92
-		if game.stop>0 and bot.air<=0.:bot.brace(game.stop)
-		if bot.down:
-			game.credit(bot)
-			exit_to_relay=true
+	var point:Vector3=target.aim(1.40)
+	game.fx.contact(point,index==1,1. if index==0 else -1.)
+	game.add_ink(point,index==1,1.)
+	game.impulse=.37 if index==0 else .65
+	game.sfx.cue("body" if index==0 else "counter",.69,1.1)
+	game.pad.buzz(.56 if index==0 else .84,.4 if index==0 else .83,.095)
+	flash=1.
+	if index==1:
+		resolve(true)
+		return
+	index=1
+	left=WINDOW
+	var choices:=FACES.values()
+	choices.erase(key)
+	key=choices.pick_random()
+	game.pose("Shear" if branch==THROW else "K1",.052,.86,true)
+	target.animate("Hook" if branch==THROW else "Sweep",.04,.73,true)
+	target.stagger=.72
+
+func resolve(success:bool):
+	qte=false
+	key=""
+	left=0.
+	lethal=success
+	if not committed(target,branch) or not ready(target):
+		cancel()
+		return
+	if branch==THROW:
+		if not game.begin_throw(target):cancel()
+	else:
+		game.shock.begin(KICK,target)
+		if not game.shock.active:cancel()
+	if lethal:game.begin_finishing_shot()
+
+func advance(dt:float):
+	for id in DURATION:
+		cooldowns[id]=maxf(0.,cooldowns[id]-dt)
+		if cooldowns[id]<.0001:cooldowns[id]=0.
+	flash=maxf(0.,flash-4.*dt)
+	if not qte:return
+	if game.end or not matches(target,branch) or game.life<=0.:
+		cancel()
+		return
+	elapsed+=dt
+	left=maxf(0.,left-dt)
+	if left<.0001:resolve(false)
+
+func approach(dt:float):
+	var p=game.player
+	var delta:Vector3=game.flat(target.position-p.position)
+	game.face(target.position)
+	target.face_hero()
+	p.velocity=delta.normalized()*clampf((delta.length()-1.11)/maxf(.07,dt),-2.,10.)
+	if elapsed<.2 and delta.length()>1.52:game.pose("Run",.05,.85)
+	elif not index and game.anim=="Run":game.pose("Guard",.07,.67)
+
+func camera(to:Vector3,sight:Vector3,wide:float)->Array:
+	var forward:Vector3=-game.player.basis.z
+	var side:Vector3=game.player.basis.x*(1. if branch==KICK else -1.)
+	var mix_in:=smoothstep(0.,.18,elapsed)
+	var arc:=smoothstep(0.,1.65,elapsed)
+	var focus:Vector3=game.player.position.lerp(target.position,.61)+Vector3.UP*1.29
+	var eye:=focus+side*(2.65-.47*arc)-forward*(1.44-.84*arc)+Vector3.UP*(.34-.48*arc)
+	return [to.lerp(eye,mix_in),sight.lerp(focus,mix_in),lerpf(wide,49.-2.*arc,mix_in)]

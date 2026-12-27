@@ -153,6 +153,7 @@ func verify_boss():
 		other.down = true
 		other.rig.visible = false
 	game.circuit.spawn_wave()
+	if not check(await preload("res://qa/release_fight.gd").await_entrance(game),"entrance follows the breach"):return
 	boss = game.elite
 	if not check(boss != null and boss.rig.has_method("track_eyes"), "wave three has gaze controls"):return
 	sk = boss.rig.skeleton

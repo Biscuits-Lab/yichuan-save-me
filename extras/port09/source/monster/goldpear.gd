@@ -30,13 +30,20 @@ func _ready():
 	play_move("Idle",0.)
 	set_process(false)
 
+# Expose the same anchors for the throw camera and break marker as Monster A.
+const ANCHORS:={
+	&"pelvis":&"hips", &"spine_01":&"belly", &"neck_01":&"head",
+	&"upperarm_l":&"armL", &"upperarm_r":&"armR",
+}
+
 func point(bone:StringName)->Vector3:
-	var idx:=skeleton.find_bone(bone)
+	var idx:=skeleton.find_bone(ANCHORS.get(bone,bone))
 	if idx<0:return global_position
 	return skeleton.global_transform*skeleton.get_bone_global_pose(idx).origin
 
 func play_move(move:String,blend:=.05,speed:=1.0):
-	var clip:=StringName(move)
+	# The frog has a squash landing rather than the humanoid bounce clip.
+	var clip:=&"AirKO" if move=="FloorBounce" else StringName(move)
 	if not player.has_animation(clip):
 		push_error("Missing 奶蛙王 animation "+move)
 		return

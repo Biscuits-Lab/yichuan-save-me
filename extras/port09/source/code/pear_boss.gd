@@ -18,53 +18,39 @@ func _physics_process(dt:float):
 
 func promote():
 	process_physics_priority=5
-	champion=true
-	execution=0.
-	max_hp=48.0
-	display_hp=max_hp
-	hp=max_hp
-	rig.scale=Vector3.ONE*1.16
-	rig.redline(false)
-	wait=1.0
-	bar=99
+	super.promote()
 
-func take(damage:float,move:int,anim:String,dir:Vector3):
-	var prior:=hp
-	super.take(damage,move,anim,dir)
-	if hp>0 and hp<=max_hp*.5 and prior>max_hp*.5:
-		pattern=0
-		rig.redline(true)
-		game.sfx.cue("prime",.45,.74)
-
-func animate_reply(gap:float):
-	var clip:="Belly" if gap>Pear.NEAR else "Palm"
+func reset():
+	pattern=0
+	rushed=false
 	beat=0
-	attack_start=global_position
-	stride=clampf(gap-1.10,0.,Pear.TABLE[clip].stride)
-	animate(clip,.045,float(Pear.TABLE[clip].beats[0])/.47,true)
+	super.reset()
 
-func fight(dt:float,gap:float,delta:Vector3)->Vector3:
+func enter_redline():
+	pattern=0
+	super.enter_redline()
+
+func fight(dt:float,gap:float,delta:Vector3,aggressive:bool)->Vector3:
 	if attack>0:return advance_attack(dt,gap)
 	face_hero()
 	var clip:=choose_move(gap)
-	if game.enemies_attack and clip!="" and wait<=0 and game.attack_gate<=0 and not game.shock.active and game.can_see(self):
+	if aggressive and game.stun<=0. and clip!="" and wait<=0 and game.attack_gate<=0 and game.can_see(self):
 		begin_attack(clip)
-	elif game.pursuit(self,gap) and gap>1.40:
-		animate("Run",.14)
-		return delta.normalized()*minf(3.65,(gap-1.35)*4)
-	else:
-		animate("Idle",.18)
-	return Vector3.ZERO
+		return Vector3.ZERO
+	return approach(dt,gap,delta)
 
 func choose_move(gap:float)->String:
 	if gap>Pear.FAR:return ""
 	if gap>Pear.NEAR:return "" if rushed else "Belly"
-	if hp<=max_hp*.5:return "DoublePalm" if pattern%2==0 else "Quake"
+	if enraged():return "DoublePalm" if pattern%2==0 else "Quake"
 	return Pear.PATTERN[pattern%Pear.PATTERN.size()]
 
 func begin_attack(clip:String):
-	if down or bound or air>0. or stagger>0 or not Pear.TABLE.has(clip):return
+	if down or bound or air>0. or stagger>0 or not break_key.is_empty() or not Pear.TABLE.has(clip):return
 	var spec:Dictionary=Pear.TABLE[clip]
+	charging=false
+	charge_speed=0.
+	game.pad.buzz(.15,.12,.038)
 	rushed=clip=="Belly"
 	if not rushed:pattern+=1
 	beat=0
@@ -79,7 +65,6 @@ func begin_attack(clip:String):
 
 func warning_progress()->float:
 	if not attack or not Pear.TABLE.has(current):return 0.
-	if game.riposte_target==self:return attack/.47 if attack<.47 else 0.
 	var beats:Array=Pear.TABLE[current].beats
 	if beat>=beats.size():return 0.
 	var start:float=0. if beat==0 else beats[beat-1]
@@ -123,8 +108,9 @@ func advance_attack(dt:float,gap:float)->Vector3:
 			beat+=1
 		elif attack>spec.close or game.boss_contact(self,current,beat):
 			beat+=1
+		if attack<=0.:return Vector3.ZERO # A parry cancels the remaining drive and beats.
 	if attack>=spec.duration:
 		attack=0
-		wait=.30 if hp<=max_hp*.5 else .54
+		wait=.30 if enraged() else .54
 		animate("Idle",.10)
 	return -basis.z*(distance/dt)

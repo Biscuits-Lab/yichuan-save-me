@@ -1,5 +1,6 @@
 extends Control
-## Both openings follow gameplay frames, including scene pause and restarts.
+## Live portraits and hero strips share the six-second time stop clock.
+const SALVO_DURATION:=.4
 var salvo=preload("res://code/st_salvo.gd").new()
 var execution=preload("res://code/execution_panel.gd").new()
 var mode:=0
@@ -24,20 +25,21 @@ func clear():
 func play(kind:int):
 	if kind<1 or kind>3:return
 	clear()
-	if kind==1:salvo.open()
-	elif not execution.open(kind):
-		kind=1
+	if kind>1 and execution.open(kind):
+		mode=kind
+	else:
+		mode=1
 		salvo.open()
-	mode=kind
 	show()
 	set_process(true)
 
 func _process(_delta:float):
 	var flight=salvo.game.flight
-	if not flight.active or not flight.finale or flight.beat_in_section>=1.76:
+	var seconds:float=flight.elapsed-flight.FINALE_AT
+	if not flight.active or not flight.finale or seconds>=execution.DURATION+SALVO_DURATION:
 		clear()
 		return
 	if mode>1:
-		if execution.update():return
+		if execution.update(seconds):return
 		play(1)
-	salvo.frame(clampf((flight.beat_in_section-.86)/.90,0.,1.))
+	salvo.frame(clampf((seconds-execution.DURATION)/SALVO_DURATION,0.,1.))

@@ -51,21 +51,26 @@ func verify_lineup():
 	check(game.wave == 1 and all_regular(3), "first wave has three original monsters")
 	# Exercise the actual spawn code independently of the combat progression test.
 	game.circuit.spawn_wave()
-	check(game.wave == 2 and all_regular(6), "second wave adds three more original monsters")
+	check(game.wave == 2 and all_regular(8), "second wave adds five more original monsters")
 	game.circuit.spawn_wave()
-	if not check(game.wave == 3 and game.foes.size() == 7 and game.elite == game.foes[6], "third wave adds one boss"):return
+	if not check(game.wave == 3 and game.foes.size() == 15 and game.elite == game.foes[14], "third wave adds six guards and one boss"):return
 	var originals := 0
 	for foe in game.foes:
 		if not foe.champion and foe.rig.scene_file_path == REGULAR:originals += 1
-	check(originals == 6 and game.elite.champion and game.elite.rig.scene_file_path == BOSS, "only the third-wave boss uses Goldpear")
+	check(originals == 14 and game.elite.champion and game.elite.rig.scene_file_path == BOSS, "only the third-wave boss uses Goldpear")
+	check(game.foes.all(func(foe):return foe.hp==foe.max_hp and foe.display_hp==foe.max_hp and foe.max_hp==(48. if foe.champion else 18.)),"fourteen ordinary foes at 18 HP and the Milk Frog King at 48 HP")
+	check(game.foes.all(func(foe):return foe.finishes==0 and foe.SEALS==2),"all enemies spawn with two seals")
 
 func place(pattern:int, distance:float):
 	game.route = 1
 	game.reset_round(false)
 	for other in game.foes:
+		other.emerging = false
+		other.down = true
 		other.bound = true
 		other.wait = 20.0
 		other.position = game.stage.enemy_spawns[other.serial+3]
+	game.attack_gate=0.
 	game.spawn_enemy(game.stage.enemy_spawns[0],true)
 	bot = game.elite
 	bot.bound = true
@@ -166,7 +171,7 @@ func counterplay():
 	if not await advance_to(.38):return
 	game.command("shift")
 	await step(3)
-	check(game.life == game.MAX_LIFE and game.perfect_dodge and game.cue.is_empty() and not game.shock.active and game.style.meter > 0, "perfect dodge opens a real-time counter with no QTE")
+	check(game.life == game.MAX_LIFE and game.perfect_dodge and not game.special.qte and not game.shock.active and game.style.meter == 0. and game.energy==23., "perfect dodge earns energy without a QTE or a free point")
 	game.command("P")
 	await step(28)
 	check(game.history.has("R") and bot.hp < bot.max_hp and game.life == game.MAX_LIFE, "counter reaches the attacker")
@@ -184,7 +189,7 @@ func counterplay():
 	var line:Vector3 = -bot.basis.z
 	game.locked = null
 	game.forced_input = Vector2.RIGHT
-	# Walking at 1.88 m/s cannot clear 0.72 m in 0.24 seconds. Sidestep
+	# Sidestep
 	# after the charge locks on and check the actual lane before contact.
 	game.command("shift")
 	await step(13)
@@ -203,7 +208,7 @@ func counterplay():
 	game.command("shift")
 	game.forced_input = Vector2.ZERO
 	await step(13)
-	check(game.perfect_dodge and game.life == game.MAX_LIFE and game.energy == 23 and game.run_score == 250, "continuous rush contact can award only one perfect dodge")
+	check(game.perfect_dodge and game.life == game.MAX_LIFE and game.energy == 23 and game.run_score == 0, "continuous rush contact can award only one perfect dodge")
 
 func tactics():
 	await place(1,1.1)
@@ -216,15 +221,19 @@ func tactics():
 
 func throw_king():
 	await place(0,1.25)
-	game.tech_unlocked=true
-	if not check(game.combo_special(2) and game.tech_target==bot and bot.bound,"shoulder throw grabs the frog rig"):return
+	var q=game.special
+	check(bot.hp==48. and not game.special_input(q.THROW),"a healthy boss resists the throw")
+	bot.take(bot.hp,1,"Jab",Vector3.FORWARD)
+	if not check(game.special_input(q.THROW) and q.qte and q.target==bot,"broken boss opens shoulder-throw QTE"):return
+	q.receive(JOY_BUTTON_X if q.key!="□" else JOY_BUTTON_Y)
+	if not check(game.tech_kind==2 and game.tech_target==bot and bot.bound,"a missed QTE starts a one-seal shoulder throw"):return
 	await step(31)
-	check(bot.hp==48. and bot.rig.global_transform.is_finite() and not bot.rig.player.active,"boss lift stays finite and has no early damage")
-	for tick in 86:
+	check(bot.hp==0. and not bot.finishes and bot.rig.global_transform.is_finite() and not bot.rig.player.active,"boss lift stays finite and spends no seal before impact")
+	for tick in 120:
 		if not game.tech_kind:break
 		await step()
 	check(not game.tech_kind and not bot.bound and bot.rig.player.active and game.hero.player.active,"boss throw releases both rigs")
-	check(is_equal_approx(bot.hp,48.-8.*game.normal_damage_scale) and not bot.down and game.contacts==1,"boss survives one scaled throw")
+	check(bot.hp==48. and bot.finishes==1 and not bot.down and game.contacts==1,"boss survives one failed-QTE throw and recovers a full bar")
 	check(bot.position.is_finite() and absf(bot.position.x)<21. and absf(bot.position.z)<28.,"boss lands inside the arena")
 
 func run():
