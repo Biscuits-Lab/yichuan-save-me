@@ -58,7 +58,6 @@ func begin(request:int)->bool:
 	game.verdict_t=0.
 	hint_time=0
 	game.player.velocity=Vector3.ZERO
-	game.pad.sprint=false
 	game.action_fraction=0.
 	if target:
 		game.shock.begin(request,target)
@@ -72,7 +71,6 @@ func begin(request:int)->bool:
 	game.pose("Hammer",.048,26./23.,true)
 	game.history.append("震潮")
 	if game.history.size()>64:game.history.pop_front()
-	if game.show_panels:game.eyes.play(1)
 	return true
 
 func tick(dt:float):
@@ -123,7 +121,7 @@ func impact():
 		var point:Vector3=bot.aim(.99)-dir*.25
 		game.add_ink(point,true,1.)
 		game.fx.contact(point,true,1.)
-		bot.take(2.6,4,"Crush",dir)
+		bot.take(2.6*game.normal_damage_scale,4,"Crush",dir)
 		bot.advect=dir*(2.8 if bot.champion else 4.18)
 		bot.stagger=.92
 		if game.stop>0 and bot.air<=0.:bot.brace(game.stop)

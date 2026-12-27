@@ -20,13 +20,48 @@ var style=Style.new()
 var pursuit_weight:=0.
 var pursuit_wall:=0.
 @export_group("")
-# Real-time beat grid, independent of hit stops, without a soundtrack dependency.
-const BEAT_SEC:=60.0/140.0
-const DOWNBEAT:=.015
+# Use wall time for the music and the judgement grid, including hit stop.
+const BPM:=126.
+const BEAT_SEC:=60.0/BPM
+const DOWNBEAT:=.015*140./BPM
 var music_time:=0.
-var beat_audio:=true
-const loop_base:=0.
+var music_on:=true
+var music:=AudioStreamPlayer.new()
+var latency:=0.
+var loop_base:=0.
+var audio_pos:=0.
+var audible_clock:=false
 @export var enemies_attack:=false
+@export var auto_music:=true
+@export_range(.05,1.,.05) var normal_damage_scale:=.20
+const MUSIC_HITS:=3
+var rhythm_hits:=0
+var rhythm_time:=0.
+var music_target
+var riposte_target
+var riposte_time:=0.
+const PARRY_WINDOW:=.14
+var riposte_due:=0.
+var reply_guard:=0.
+var reply_held:=false
+var guarding:=false
+var evade_time:=0.
+var evade_cooldown:=0.
+var defense_text:=""
+var defense_t:=0.
+var tech_kind:=0
+var tech_frame:=0
+var tech_target
+var tech_unlocked:=false
+var unlock_time:=0.
+var drop_queued:=false
+var drop_active:=false
+var drop_next:=false
+var shoulder_throw
+var intro_active:=false
+var intro_age:=0.
+var intro_rise:=0.
+var getting_up:=false
 var tempo:=1.
 var action_fraction:=0.
 var fx=Surge.new()
@@ -43,16 +78,23 @@ const CONTROLS:="user://yichuan_controls.cfg"
 func save_rumble():
 	if testing or not pad.real_session:return
 	var settings:=ConfigFile.new()
+	settings.load(CONTROLS)
 	settings.set_value("controls","rumble",rumble_strength)
+	settings.set_value("controls","music_rumble",music_rumble)
 	if settings.save(CONTROLS)!=OK:push_warning("Could not save controller settings")
 
 func special_input(kind:int)->bool:
-	if shock.active or intro_left>0.:return false
+	if intro_active or intro_left>0. or flight.active or tech_kind or shock.active or music_target!=null:return false
 	return special.begin(kind)
 
 var pad=DualPad.new()
+var flight=preload("res://code/beat_flight.gd").new()
+var lens=preload("res://code/fight_camera.gd").new()
+var flight_axis:=Vector3.BACK
+
 @export_group("手柄")
-@export_range(0.,1.,.05) var rumble_strength:=.80
+@export_range(0.,1.,.05) var rumble_strength:=1.0
+@export_range(0.,1.,.05) var music_rumble:=.80
 @onready var post:ShaderMaterial=$Post/Print.material
 @export_group("漫画镜头")
 @export_range(0.0,1.0,0.01) var print_strength:=0.90
@@ -113,8 +155,10 @@ var time_left:=45.0
 var best:=0
 var kills:=0
 var end:=0
-var life:=100.0
-var life_lag:=100.0
+const MAX_LIFE:=150.0
+const TRIAL_HEAL_CAP:=MAX_LIFE*.80
+var life:=MAX_LIFE
+var life_lag:=MAX_LIFE
 var chain:=0
 var chain_t:=0.0
 var contacts:=0
@@ -141,6 +185,7 @@ var counter:=false
 var perfect_dodge:=false
 var jumps:=0
 var air_used:=false
+var air_form:=false
 var air_dodge:=false
 var jump_t:=0.0
 var cancelled:=false
@@ -170,6 +215,40 @@ var shot:=0.0
 var camera_cut:=false
 var floor_time:=0.0
 
+const MUSIC_DB:=-11.0
+
+func toggle_music():
+	music_on=not music_on
+	music.volume_db=MUSIC_DB if music_on else -80.
+	if not music_on:pad.stop_music_rumble()
+
+func setup_music():
+	music.name="BEEF"
+	music.playback_type=AudioServer.PLAYBACK_TYPE_STREAM
+	music.process_mode=Node.PROCESS_MODE_PAUSABLE
+	add_child(music)
+	var song:AudioStreamOggVorbis=load("res://audio/BEEF_126.ogg")
+	song.loop=true
+	song.bpm=BPM
+	music.stream=song
+	music.volume_db=MUSIC_DB
+	audible_clock=not testing
+	latency=clampf(AudioServer.get_output_latency(),0.,.5)
+	if audible_clock or OS.get_cmdline_user_args().has("--music"):
+		music.play()
+
+func advance_music(wall:float):
+	music_time+=wall
+	if not audible_clock or not music.playing:return
+	var now:=music.get_playback_position()
+	if now<audio_pos-1.:
+		# Keep absolute time monotonic across a music loop. Re-align future
+		# prompts to the first kick rather than carrying a partial beat.
+		loop_base+=music.stream.get_length()
+	audio_pos=now
+	var played:=loop_base+now+AudioServer.get_time_since_last_mix()-latency
+	music_time=maxf(music_time-wall,played)
+
 func _ready():
 	for k in ACTIONS:
 		var ev:=InputEventKey.new()
@@ -186,9 +265,11 @@ func _ready():
 		bind_key(k,ev)
 	testing=OS.get_cmdline_user_args().has("--verify")
 	if not testing:
+		get_tree().auto_accept_quit=false
 		var settings:=ConfigFile.new()
 		if settings.load(CONTROLS)==OK:
-			rumble_strength=clampf(float(settings.get_value("controls","rumble",.8)),0.,1.)
+			rumble_strength=clampf(float(settings.get_value("controls","rumble",rumble_strength)),0.,1.)
+			music_rumble=clampf(float(settings.get_value("controls","music_rumble",music_rumble)),0.,1.)
 	process_mode=Node.PROCESS_MODE_ALWAYS
 	$ST.process_mode=Node.PROCESS_MODE_PAUSABLE
 	$SFX.process_mode=Node.PROCESS_MODE_PAUSABLE
@@ -206,6 +287,9 @@ func _ready():
 	eyes.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	eyes.process_mode=Node.PROCESS_MODE_PAUSABLE
 	eyes.setup(self)
+	setup_music()
+	flight.game=self
+	lens.setup(stage)
 	pad.setup(self)
 	post.set_shader_parameter("grade",print_strength)
 	fx.process_mode=Node.PROCESS_MODE_PAUSABLE
@@ -223,7 +307,64 @@ func _ready():
 	reset_round(mode=="timed")
 	if not testing and not OS.has_feature("web"):Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
 
+func intro_input(event:InputEvent):
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode==KEY_F6:
+		toggle_music()
+		return
+	if getting_up:return
+	if event is InputEventJoypadButton and event.button_index==JOY_BUTTON_X and event.pressed:
+		pad.device=event.device
+		pad.active=true
+	elif event is InputEventKey and event.pressed and not event.echo and (event.keycode in [KEY_ENTER,KEY_KP_ENTER,KEY_G] or event.physical_keycode==KEY_G):
+		pad.use_keyboard()
+	else:return
+	getting_up=true
+	pad.buzz(.44,.32,.08)
+
+func skip_intro():
+	if not intro_active:return
+	intro_active=false
+	intro_rise=1.
+	getting_up=false
+	hero.meditate(intro_age,1.)
+	for bot in foes:bot.visible=true
+	pad.reset()
+	pose("Guard",.08,1.,true)
+	camera_step(1.,true)
+	hud.queue_redraw()
+
+func intro_step(dt:float):
+	intro_age+=dt
+	if getting_up:intro_rise=minf(1.,intro_rise+dt/1.25)
+	if intro_rise>=1.:
+		skip_intro()
+		return
+	hero.meditate(intro_age,intro_rise)
+	# Orbit in front of ST with the skyline behind him. Pull around the
+	# shoulder as his weight settles on his feet and reveal the arena.
+	var push:=smoothstep(0.,4.,intro_age)
+	var rise:=smoothstep(.16,1.,intro_rise)
+	var sweep:=smoothstep(.15,.96,intro_rise)
+	var angle:=lerpf(-.36-.055*sin(intro_age*.65),PI+.29,sweep)
+	var arm:=Vector3.FORWARD.rotated(Vector3.UP,angle)
+	var right:=arm.cross(Vector3.UP)
+	var focus_y:=lerpf(.50,1.15,rise)
+	var dist:=lerpf(2.57-.28*push+.026*sin(intro_age*.88),4.028,rise)
+	var apex:=.52*sin(rise*PI)
+	var offset:=lerpf(.55,-.26,rise)
+	var pivot:=player.position+Vector3.UP*focus_y
+	var center:=pivot+right*offset+Vector3.FORWARD*.72*rise
+	cam.position=pivot+arm*dist+Vector3.UP*(lerpf(.31+.14*(1.-push),1.053,rise)+apex)
+	cam.look_at(center,Vector3.UP)
+	cam.fov=lerpf(39.,51.,rise)
+	if intro_rise>.30:
+		for bot in foes:bot.visible=true
+	hud.queue_redraw()
+
 func _exit_tree():
+	if not testing:get_tree().auto_accept_quit=true
+	music.stop()
+	music.stream=null
 	pad.shutdown()
 
 func bind_key(k:String,event:InputEvent):
@@ -238,15 +379,37 @@ func bind_key(k:String,event:InputEvent):
 func reset_round(challenge:bool):
 	sfx.clear_mix()
 	intro_left=0.
+	flight.reset()
 	if paused:menu(false)
 	if challenge:route=0
+	end_tech()
+	tech_unlocked=false
+	unlock_time=0.
+	guarding=false
+	evade_time=0.
+	evade_cooldown=0.
+	defense_t=0.
+	defense_text=""
+	drop_active=false
+	drop_queued=false
+	drop_next=false
 	win_beat=0
+	music_target=null
+	rhythm_hits=0
+	rhythm_time=0.
+	riposte_time=0.
+	riposte_target=null
+	riposte_due=0.
+	reply_guard=0.
+	reply_held=false
 	shock.reset()
 	pursuit_weight=0.
 	pursuit_wall=0.
 	post.set_shader_parameter("pursuit",0.)
 	post.set_shader_parameter("final_ink",0.)
+	post.set_shader_parameter("surge",0.)
 	special.reset()
+	fx.clear()
 	eyes.clear()
 	panels.clear()
 	reactions.clear()
@@ -266,8 +429,8 @@ func reset_round(challenge:bool):
 	target=null
 	redirect=null
 	trial=challenge
-	life=100.0
-	life_lag=100.0
+	life=MAX_LIFE
+	life_lag=MAX_LIFE
 	end=0
 	tally=0
 	kills=0
@@ -337,7 +500,10 @@ func pose(key:String,blend:=.05,speed:=1.0,replay:=false):
 		hero.play_move(key,blend,speed)
 
 func menu(enabled:bool,show_help:=false):
-	if enabled:pad.reset()
+	if enabled:
+		reply_held=false
+		guarding=false
+		pad.reset()
 	else:pad.stop_rumble()
 	paused=enabled
 	help=show_help
@@ -346,20 +512,41 @@ func menu(enabled:bool,show_help:=false):
 		Input.mouse_mode=Input.MOUSE_MODE_VISIBLE if enabled else Input.MOUSE_MODE_CAPTURED
 	hud.queue_redraw()
 
+var closing:=false
+func stop_playback():
+	# The Vorbis mixer retains a playback reference until the next audio mix.
+	# Allow the device to drain before quitting, including from the pause menu.
+	if closing:return
+	closing=true
+	paused=true
+	pad.stop_rumble()
+	music.stream_paused=false
+	music.stop()
+	await get_tree().create_timer(.10,true,false,true).timeout
+
 func _notification(what):
-	if what==NOTIFICATION_APPLICATION_FOCUS_OUT and is_node_ready() and not testing:
+	if what==NOTIFICATION_WM_CLOSE_REQUEST and is_node_ready() and not testing:
+		if closing:return
+		await stop_playback()
+		get_tree().quit()
+		return
+	if what==NOTIFICATION_APPLICATION_FOCUS_OUT and is_node_ready() and not testing and not intro_active:
 		menu(true)
 
 func _input(event):
-	if not is_node_ready() or testing:return
+	if not is_node_ready() or testing or closing:return
+	if intro_active:
+		intro_input(event)
+		get_viewport().set_input_as_handled()
+		return
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode==KEY_F6:
-		beat_audio=not beat_audio
+		toggle_music()
 		hud.queue_redraw()
 		return
 	if OS.has_feature("web") and not paused and event is InputEventMouseButton and event.pressed and Input.mouse_mode!=Input.MOUSE_MODE_CAPTURED:
 		Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
 	if (paused or end) and event.is_pressed() and not event.is_echo():
-		if (event is InputEventKey and event.keycode==KEY_BACKSPACE) or (event is InputEventJoypadButton and event.button_index==JOY_BUTTON_DPAD_UP):
+		if (event is InputEventKey and event.keycode==KEY_BACKSPACE) or (event is InputEventJoypadButton and event.button_index in [JOY_BUTTON_TOUCHPAD,JOY_BUTTON_BACK]):
 			get_viewport().set_input_as_handled()
 			get_tree().paused=false
 			get_tree().change_scene_to_file("res://Start.tscn")
@@ -372,7 +559,7 @@ func _input(event):
 		get_viewport().set_input_as_handled()
 		return
 	if event is InputEventMouseMotion:
-		if not paused and locked==null and not shock.active:
+		if not paused and locked==null and not shock.active and not flight.active:
 			yaw-=event.relative.x*.0026
 			pitch=clampf(pitch+event.relative.y*.002,-.14,.53)
 		return
@@ -406,6 +593,19 @@ func _input(event):
 		if event.is_action_pressed("st_P"):menu(false)
 		return
 	if event is InputEventKey:
+		var physical:int=event.physical_keycode if event.physical_keycode else event.keycode
+		if flight.active:
+			if event.pressed:flight.tap()
+			return
+		if physical==KEY_F:
+			if not event.pressed:reply_held=false
+			if event.pressed and riposte_target!=null:guard_reply()
+			else:set_guard(event.pressed)
+			return
+		if physical==KEY_Z and event.pressed:
+			if riposte_target!=null:evade_reply()
+			else:evade_note()
+			return
 		if shock.active and event.pressed:
 			var key_id:int=event.physical_keycode if event.physical_keycode else event.keycode
 			if key_id in [KEY_Q,KEY_E]:
@@ -419,6 +619,9 @@ func _input(event):
 			if event.is_action_pressed("st_attack_"+key):
 				pad.press(key)
 				return
+	if flight.active:
+		if event is InputEventMouseButton and event.pressed:flight.tap()
+		return
 	for key in ["X","P","K","lock","middle","next","previous","switch","C","R","shift","jump"]:
 		if event.is_action_pressed("st_"+key):
 			get_viewport().set_input_as_handled()
@@ -493,12 +696,151 @@ func answer(key:String)->bool:
 	cue=""
 	tally+=1
 	circuit.earn(9.0 if clean else 4.0,180 if clean else 75)
-	if clean:life=minf(100,life+3)
+	if clean:life=minf(MAX_LIFE,life+3)
 	style.sync(clean)
 	verdict="PERFECT" if clean else "GOOD"
 	verdict_t=.31
 	sfx.cue("perfect" if clean else "sync",.44 if clean else .29)
 	return true
+
+func set_guard(held:bool):
+	guarding=held and not paused and not end and not tech_kind and not intro_active and not (shock.active and shock.beat==10)
+	if guarding:
+		pad.buzz(.20,.27,.047)
+		if (not shock.active and not move and not dash) or (shock.active and shock.beat):
+			pose("Guard",.05)
+
+func evade_note():
+	if paused or end or intro_active or tech_kind or evade_cooldown>0. or stun>0.:return
+	if not shock.active and riposte_time<=0.:
+		command("shift")
+		return
+	if shock.active and shock.beat==10:return
+	evade_time=.38
+	evade_cooldown=.61
+	pad.buzz(.45,.08,.048)
+	if not shock.active or shock.beat or shock.retry_beat:
+		pose("DL" if pad.move_axis().x<0. else "DR",.038,1.3,true)
+		fx.scuff(player.position,player.basis.x,.78)
+
+func defended(evade:bool):
+	defense_t=.7
+	defense_text="闪避成功" if evade else "格挡成功"
+	var point:Vector3=player.position+Vector3.UP*1.34-player.basis.z*.4
+	fx.contact(point,false,-1. if evade else 1.)
+	add_ink(point,false,1.)
+	impulse=.26 if evade else .48
+	pad.buzz(.62 if evade else .48,.12 if evade else .82,.07 if evade else .094)
+	style.gain(15. if evade else 9.,defense_text)
+	circuit.earn(12.,175 if evade else 125)
+	if not evade:pose("Guard",.04,1.,true)
+
+func trigger_drop():
+	if intro_left>0. or flight.active or paused or end or tech_kind or stun>0. or shock.active or special.kind:return
+	if relay_t>0.:
+		command("R")
+		return
+	if move:
+		if queued or not confirmed or not is_instance_valid(target) or target.down:return
+		queued=8 if move in [6,7,9] else 4
+		drop_queued=true
+		return
+	drop_next=true
+	strike(4 if floor_time>0. else 8)
+	drop_next=false
+
+func combo_special(kind:int)->bool:
+	if intro_left>0. or flight.active or paused or end or tech_kind or shock.active or special.kind or music_target!=null:return false
+	if not tech_unlocked:return special.decline("连段击杀一名敌人解锁")
+	if stun>0. or dash or floor_time<=0. or player.velocity.y>1.:return false
+	var bot=locked
+	if not is_instance_valid(bot) or bot.down or bot.bound or gap(bot)>2.45 or not can_see(bot):
+		bot=pick(2.45)
+	if not is_instance_valid(bot) or bot.air>.1 or bot.bound or absf(player.position.y-bot.position.y)>.8:
+		return special.decline("靠近地面目标")
+	cancel_attack()
+	clear_riposte()
+	pad.discard()
+	guarding=false
+	locked=bot
+	face(bot.position)
+	tech_target=bot
+	tech_kind=kind
+	tech_frame=0
+	player.velocity=Vector3.ZERO
+	bot.release_brace()
+	bot.dazed=0.
+	bot.advect=Vector3.ZERO
+	bot.attack=0.
+	bot.bound=true
+	pad.buzz(.4,.3,.055)
+	if kind==2:
+		if not shoulder_throw:shoulder_throw=load("res://code/throw_move.gd").new()
+		panels.cut("摔","SHOULDER THROW")
+		shoulder_throw.start(self,bot)
+	else:
+		panels.cut("扫","LOW SWEEP")
+		pose("K1",.043,.72,true)
+		bot.face_hero()
+		bot.animate("Idle",.05)
+	return true
+
+func end_tech():
+	if shoulder_throw and shoulder_throw.active:shoulder_throw.reset()
+	if is_instance_valid(tech_target):tech_target.bound=false
+	tech_target=null
+	tech_kind=0
+	tech_frame=0
+
+func tech_step(dt:float):
+	if not is_instance_valid(tech_target) or end:
+		end_tech()
+		return
+	tech_frame+=1
+	player.velocity=Vector3.ZERO
+	if tech_kind==2:
+		shoulder_throw.advance(dt)
+		if shoulder_throw.active:return
+	else:
+		if tech_frame<13:
+			player.velocity=-player.basis.z*clampf((gap(tech_target)-1.05)*20.,0.,10.)
+		if tech_frame==14:
+			tech_impact(tech_target,3)
+			for foe in foes:
+				if foe!=tech_target and not foe.down and gap(foe)<2.22 and can_see(foe):
+					foe.take(4.8*normal_damage_scale,11,"Sweep",flat(foe.position-player.position).normalized())
+					foe.knock_flat()
+					if foe.down:credit(foe)
+		if tech_frame<40:return
+	end_tech()
+	pose("Guard",.12)
+
+func tech_impact(bot,kind:int):
+	if not is_instance_valid(bot) or bot.down:return
+	var heavy:=kind==2
+	bot.bound=false
+	var point:Vector3=bot.aim(.21 if heavy else .33)
+	bot.take((8. if heavy else 5.2)*normal_damage_scale,4 if heavy else 11,"Crush" if heavy else "Sweep",-player.basis.z)
+	bot.knock_flat()
+	chain+=1
+	contacts+=1
+	chain_t=combo_grace
+	best=maxi(best,chain)
+	style.gain(35. if heavy else 28.,"过肩摔" if heavy else "扫腿")
+	circuit.hit()
+	history.append("ShoulderThrow" if heavy else "LegSweep")
+	if history.size()>64:history.pop_front()
+	fx.shock(bot.position,2. if heavy else 1.38)
+	fx.contact(point,true,1.)
+	contact_world=point
+	add_ink(point,true,-1.)
+	impulse=1.21 if heavy else .91
+	impulse_recoil=impulse
+	flash=.83
+	stop=(.126 if heavy else .084)*hit_stop_scale
+	hero.set_frozen(true)
+	pad.buzz(.81,.98 if heavy else .85,.129)
+	if bot.down:credit(bot)
 
 func rush_available()->bool:
 	return not end and not special.kind and not shock.active and life>0 and locked!=null and not locked.down and not move and not dash and not stun and floor_time>0 and rush_cd<=0 and gap(locked)<=8.75 and absf(locked.position.y-player.position.y)<1.03 and can_see(locked)
@@ -510,14 +852,14 @@ func hint_key()->String:
 # context-sensitive strings, so both schemes share the same hit confirms.
 const OPEN={"G":1,"H":2,"J":4,"K":11,"L":12,"B":6,"N":13,"M":14}
 const FOLLOW={
-	1:[2,11,12,6,4], 2:[13,4,6,12], 11:[2,12,6,13],
-	12:[4,13,6,14], 13:[14,4], 15:[2,12,4,13], 5:[2,13,6],
-	4:[1,6,13], 14:[4], 6:[9,7,8], 9:[7,8], 7:[8]
+	1:[2,11,12,6,4,14], 2:[13,4,6,12,14], 3:[1,4,11,14], 11:[2,12,6,13,4,14],
+	12:[1,4,11,13,6,14], 13:[1,11,14,4], 15:[2,12,4,13,14], 5:[2,13,6,11,14],
+	4:[1,4,6,13,11,14], 14:[1,4,14,11], 6:[9,7,8,4,12], 9:[7,8,4,12], 7:[8,4,12]
 }
 func direct(key:String):
-	if intro_left>0.:return
+	if intro_left>0. or flight.active:return
 	if shock.active and shock.handle(key):return
-	if special.kind:return
+	if special.kind or tech_kind:return
 	if paused or end or life<=0 or stun>0:return
 	if dash:
 		if key in ["G","K"]:command("P" if key=="G" else "K")
@@ -532,6 +874,8 @@ func direct(key:String):
 	if move in [6,7,9] or (not move and floor_time<=0):
 		if key=="B":id=9
 		elif key=="G":id=7
+		elif pad.active and key=="J":id=4
+		elif pad.active and key=="K":id=12
 		elif key in ["M","K","J"]:id=8
 		else:return
 	if move:
@@ -550,9 +894,9 @@ func direct(key:String):
 		strike(id)
 
 func command(key:String):
-	if intro_left>0.:return
+	if intro_left>0. or flight.active:return
 	if shock.active and shock.handle(key):return
-	if special.kind:return
+	if special.kind or tech_kind:return
 	if end or life<=0 or paused:return
 	if key in ["lock","middle"]:
 		locked=pick() if not locked else null
@@ -638,6 +982,9 @@ func command(key:String):
 	elif key in ["P","K","F"]:
 		strike({"P":1,"K":11,"F":6}[key])
 func cancel_attack():
+	air_form=false
+	drop_queued=false
+	drop_active=false
 	queued_ability=false
 	ability=false
 	hero.set_frozen(false)
@@ -656,7 +1003,10 @@ func cancel_attack():
 func strike(id:int,chosen=null,enhanced:=false):
 	var prev:=move
 	var old=target
+	var falling:bool=drop_next or (drop_queued and id==queued)
 	cancel_attack()
+	air_form=id in [4,12] and (prev in [6,7,9] or (not prev and floor_time<=0.))
+	drop_active=falling or id==10
 	move=id
 	ability=enhanced
 	if enhanced or id==5:
@@ -692,8 +1042,9 @@ func strike(id:int,chosen=null,enhanced:=false):
 		var step=gap(target)-stand
 		if step>(.22 if prev>0 else .03):step_dist=step
 	var clip:String=Moves.clip(prev,id)
+	if air_form and id==4:clip="Reap"
 	var natural:=Moves.BRIDGES.has("%d:%d"%[prev,id]) or (prev==1 and id==2) or (prev==11 and id==12) or (prev==12 and id==13) or (prev==13 and id==14)
-	pose(clip,.04 if natural else (.09 if id in [2,4,12,13,14] else .055),1.0,true)
+	pose(clip,.04 if natural else (.09 if id in [2,4,12,13,14] else .055),21./26. if air_form and id==4 else 1.0,true)
 	history.append(clip)
 	if history.size()>64:history.pop_front()
 	if id==15:sfx.cue("knee",.36)
@@ -714,6 +1065,9 @@ func attack_step(dt:float):
 	if move==4 and frame==5:sfx.cue("prime",.46)
 	if move in [4,6,10,13,14,15] and frame==data[9] and player.is_on_floor():
 		fx.scuff(player.position,step_dir,1.0 if move in [4,14,15] else .67)
+	if air_form and frame<data[2] and target and target.air>.05 and not target.down and gap(target)<2.6:
+		var lift:float=target.position.y+target.air-player.position.y
+		player.velocity.y=clampf(lift*16.,-9.,9.)
 	if move==8:
 		var spike_target=target and target.air>.05 and not target.down and gap(target)<2.1
 		if frame<data[2] and spike_target:
@@ -764,7 +1118,7 @@ func impact(power:float,sound:String,reaction:String,pause:float,height:float,se
 	for e in foes:
 		if e.down or gap(e)>radius:continue
 		if move in [9,10,15] and e!=target:continue
-		if absf(player.position.y-e.position.y-e.air)>(2.15 if move in [7,8,9,10] else 1.35):continue
+		if absf(player.position.y-e.position.y-e.air)>(2.15 if air_form or move in [7,8,9,10] else 1.35):continue
 		if gap(e)>.2 and fwd.dot(flat(e.position-player.position).normalized())<range_cos:continue
 		if can_see(e):
 			if e==target:victims.push_front(e)
@@ -781,7 +1135,7 @@ func impact(power:float,sound:String,reaction:String,pause:float,height:float,se
 	style.hit(move,second)
 	circuit.hit()
 	stop=pause*hit_stop_scale+(.016 if ability else .0)
-	if hero.has_method("seek_frame"):hero.seek_frame(float(frame))
+	if hero.has_method("seek_frame"):hero.seek_frame(float(frame)*(21./26. if air_form and move==4 else 1.))
 	hero.set_frozen(true)
 	impulse=clampf(.45+pause*6,.62,1.23)
 	impact_side=-1 if move in [2,12] or second else 1
@@ -790,12 +1144,20 @@ func impact(power:float,sound:String,reaction:String,pause:float,height:float,se
 	impulse_recoil=impulse
 	sfx.cue(sound,.92 if pause>=.09 else .81,1.12 if move==15 or (move==14 and not second) else 1.)
 	pad.contact(move,second,ability)
+	# Count landed attack contacts, never the number of enemies touched.
+	if auto_music and not shock.active and not end:
+		rhythm_time=combo_grace
+		rhythm_hits=mini(MUSIC_HITS,rhythm_hits+1)
+		if rhythm_hits>=MUSIC_HITS:music_target=target
 	var knocked:=false
 	for e in victims:
 		var point:Vector3=e.aim(height)-fwd*(.46 if e.champion else .28)
 		add_ink(point,pause>=.09,impact_side)
 		fx.contact(point,pause>=.09 or move==8 or ability,impact_side)
-		e.take(power*(1.35 if burst_time>0 else 1.0)*(1.18 if ability else 1.),move,reaction,fwd)
+		var damage:=power*normal_damage_scale*(1.35 if burst_time>0 else 1.0)*(1.18 if ability else 1.)
+		if e==music_target:damage=minf(damage,maxf(0.,e.hp-.05))
+		e.take(damage,move,reaction,fwd)
+		if drop_active and e!=music_target:e.knock_flat()
 		if e.air<=0 and not e.bound:e.brace(stop)
 		if (move==4 or (move==14 and second)) and e.air<=0:fx.scuff(e.position,fwd,.92)
 		if e.down:
@@ -813,11 +1175,126 @@ func impact(power:float,sound:String,reaction:String,pause:float,height:float,se
 	jump_t=jump_cancel_window if not target.down and move not in [8,10] else 0.0
 	if knocked:offer_relay()
 
+func clear_meter():
+	rhythm_hits=0
+	rhythm_time=0.
+	music_target=null
+
+func enter_music():
+	var bot=music_target
+	clear_meter()
+	if not is_instance_valid(bot) or bot.down or end or shock.active or gap(bot)>3.65 or not can_see(bot):return
+	var style_id:=2 if move>=11 or move in [6,7,9] else 3
+	pad.discard()
+	cancel_attack()
+	dash=0
+	counter=false
+	relay_queued=false
+	relay_t=0
+	verdict_t=0.
+	player.velocity=Vector3.ZERO
+	if bot.air>0.:bot.vy=minf(bot.vy,0.)
+	action_fraction=0.
+	shock.begin(style_id,bot)
+
+func clear_riposte():
+	if is_instance_valid(riposte_target):
+		riposte_target.attack=0.
+		riposte_target.lunge=false
+	riposte_target=null
+	riposte_time=0.
+	riposte_due=0.
+	reply_guard=0.
+	reply_held=false
+
+func evade_reply():
+	if paused or end or not shock.retry_beat or not is_instance_valid(riposte_target):return
+	if riposte_target.attack>=.47 or stun>0.:return
+	if absf(riposte_due-music_time)>PARRY_WINDOW:
+		evade_note()
+		return
+	var source=riposte_target
+	shock.finish()
+	clear_riposte()
+	pad.discard()
+	guarding=false
+	evade_time=0.
+	defense_t=.92
+	defense_text="完美闪避"
+	style.gain(25.,defense_text)
+	pad.buzz(.86,.52,.105)
+	pose("DL",.025,1.34,true)
+	fx.scuff(player.position,player.basis.x,1.15)
+	# Start the aerial sequence.
+	begin_flight(source)
+
+func begin_flight(source):
+	flight_axis=flat(cam.position-player.position).normalized()
+	if flight_axis.length()<.5:flight_axis=player.basis.z
+	flight.start(source)
+
+func guard_reply():
+	if paused or end or not shock.retry_beat or not is_instance_valid(riposte_target):return
+	if riposte_target.attack>=.47 or stun>0.:return
+	var perfect:bool=absf(riposte_due-music_time)<=PARRY_WINDOW
+	pose("Guard",.038,1.,true)
+	evade_time=0.
+	if not perfect:
+		reply_guard=.42
+		reply_held=true
+		pad.buzz(.30,.32,.052)
+		return
+	var point:Vector3=player.position+Vector3.UP*1.34-player.basis.z*.57
+	shock.parry()
+	defense_t=1.32
+	defense_text="完美格挡"
+	flash=.70
+	contact_world=point
+	impulse=.75
+	impulse_recoil=impulse
+	fx.contact(point,true,-1.)
+	add_ink(point,true,-1.)
+	pad.buzz(.93,.98,.124)
+	style.gain(22.,"完美格挡")
+	circuit.earn(16.,280)
+	panels.cut("破","PERFECT GUARD",1)
+
+func miss_beat(bot):
+	clear_meter()
+	if not is_instance_valid(bot) or bot.down or end or life<=0:return
+	verdict="断拍"
+	verdict_t=.66
+	pad.discard()
+	pad.buzz(.19,.64,.079)
+	guarding=false
+	riposte_target=bot
+	bot.dazed=0.
+	var first:float=loop_base+DOWNBEAT
+	var ready_time:float=music_time+(.98 if bot.air>.1 or not player.is_on_floor() else .57)
+	riposte_due=first+ceil((ready_time-first)/BEAT_SEC)*BEAT_SEC
+	riposte_time=riposte_due-music_time+1.1
+	reply_guard=0.
+	reply_held=false
+	evade_time=0.
+	locked=bot
+	player.velocity.y=minf(0.,player.velocity.y)
+	bot.release_brace()
+	bot.stagger=0.
+	bot.attack=0.
+	bot.vy=minf(0.,bot.vy)
+	bot.slam=false
+	bot.combo=false
+	bot.wait=0.
+	bot.face_hero()
+
 func credit(e):
 	if end:return
 	kills+=1
+	if not tech_unlocked and (shock.active or chain>=2):
+		tech_unlocked=true
+		unlock_time=3.1
 	if locked==e:locked=null
-	if trial and chain>=2 and life<80:life=minf(80,life+10)
+	if trial and chain>=2 and life<TRIAL_HEAL_CAP:life=minf(TRIAL_HEAL_CAP,life+10)
 	if route:circuit.on_ko(e)
 	if (route or trial) and kills>=7:
 		if route:
@@ -855,6 +1332,8 @@ func pursuit(bot,g:float)->bool:
 	return closer<3
 
 func interrupt():
+	flight.reset()
+	end_tech()
 	shock.finish()
 	special.kind=0
 	eyes.clear()
@@ -869,10 +1348,15 @@ func interrupt():
 	dash=0
 
 func incoming(bot):
-	if not enemies_attack:return
-	if life<=0 or special.kind or shock.active or end or gap(bot)>2.3 or not can_see(bot):return
+	if flight.active:return
+	if not enemies_attack and bot!=riposte_target:return
+	var beat_reply:bool=shock.active and shock.retry_beat>0 and riposte_target==bot
+	if life<=0 or special.kind or (shock.active and not beat_reply) or end or gap(bot)>2.3 or not can_see(bot):return
 	var facing:Vector3=-bot.basis.z
 	if facing.dot(flat(player.position-bot.position).normalized())<.15:return
+	if evade_time>0. or guarding or (beat_reply and (reply_guard>0. or reply_held)):
+		defended(evade_time>0.)
+		return
 	if dash>0 and dash<=18:
 		if dash<11:
 			perfect_dodge=true
@@ -882,12 +1366,14 @@ func incoming(bot):
 			sfx.cue("parry",.64)
 		return
 	if player.position.y-bot.position.y>1.25 or stun>0:return
-	interrupt()
 	life=maxf(life-(21 if bot==elite else 14),0)
+	if not beat_reply or life<=0.:
+		interrupt()
+		clear_meter()
+		chain=0
+		style.hurt()
+		player.velocity=facing*3.3
 	stun=.34
-	chain=0
-	style.hurt()
-	player.velocity=facing*3.3
 	impulse=.89
 	impact_side=-1
 	pad.buzz(.28,.68,.105)
@@ -899,7 +1385,7 @@ func incoming(bot):
 # True consumes the contact, even on a dodge. A moving belly charge may
 # test the lane over several ticks but can award exactly one parry or hit.
 func boss_contact(bot,clip:String,beat:int)->bool:
-	if not enemies_attack or life<=0 or shock.active or special.kind or end or bot.down or bot.bound:return false
+	if flight.active or not enemies_attack or life<=0 or shock.active or special.kind or end or bot.down or bot.bound:return false
 	var spec:Dictionary=Pear.TABLE[clip]
 	var offset:=flat(player.position-bot.position)
 	if offset.length()>Pear.reach(clip):return false
@@ -910,6 +1396,9 @@ func boss_contact(bot,clip:String,beat:int)->bool:
 	if not can_see(bot):return false
 	var altitude:float=player.position.y-bot.position.y
 	if absf(altitude)>(.35 if radial else (1.0 if clip=="Belly" else 1.25)):return false
+	if evade_time>0. or guarding:
+		defended(evade_time>0.)
+		return true
 	if dash>0 and dash<=18:
 		if dash<11:
 			perfect_dodge=true
@@ -920,6 +1409,7 @@ func boss_contact(bot,clip:String,beat:int)->bool:
 		return true
 	if stun>0:return true
 	interrupt()
+	clear_meter()
 	var damage:float=spec.damage[beat]
 	life=maxf(life-damage,0)
 	stun=spec.stun[beat]
@@ -992,11 +1482,11 @@ func tick_intro(dt:float):
 	var center:Vector3=elite.global_position+Vector3.UP*lerpf(.89,1.06,smoothstep(.79,1.,t))
 	var sight:=center+side*.65
 	var orbit:=front*cos(angle)-side*sin(angle)
-	var lens:=sight+orbit*lerpf(5.04,4.88,slide)+Vector3.UP*lerpf(1.58,.94,slide)
-	var ray:=PhysicsRayQueryParameters3D.create(center,lens,1)
+	var intro_eye:=sight+orbit*lerpf(5.04,4.88,slide)+Vector3.UP*lerpf(1.58,.94,slide)
+	var ray:=PhysicsRayQueryParameters3D.create(center,intro_eye,1)
 	if get_world_3d().direct_space_state.intersect_ray(ray):
-		lens=center+front*4.85+Vector3.UP*.68
-	cam.global_position=lens
+		intro_eye=center+front*4.85+Vector3.UP*.68
+	cam.global_position=intro_eye
 	cam.look_at(sight)
 	cam.fov=36.3
 
@@ -1012,6 +1502,7 @@ func cue_progress()->float:
 	return clampf(cue_age/(maxf(cue_span,.001)*(.69 if pursuing() else 1.)),0.,1.)
 
 func follow_tempo()->float:
+	if flight.active:return 1.
 	if special.kind==1 and special.clock<special.CONTACT[1]:return .60
 	if end or stun>0 or queued or stop>0 or dash or cue.is_empty():return 1.
 	if pursuing():
@@ -1022,14 +1513,29 @@ func follow_tempo()->float:
 
 func _physics_process(dt):
 	if paused or not is_node_ready():return
+	var wall:float=dt
+	advance_music(wall)
 	if intro_left>0.:
 		tick_intro(dt)
 		return
-	var wall:float=dt
-	if beat_audio and shock.active and shock.beat>0 and music_time<shock.due and music_time+wall>=shock.due:
-		sfx.cue("sync",.26,1.22)
-	music_time+=wall
+	if intro_active:
+		intro_step(wall)
+		pad._haptic_step(wall)
+		return
+	if music_target!=null and stop<=0.:enter_music()
+	unlock_time=maxf(0.,unlock_time-wall)
+	evade_time=maxf(0.,evade_time-wall)
+	evade_cooldown=maxf(0.,evade_cooldown-wall)
+	defense_t=maxf(0.,defense_t-wall)
+	reply_guard=maxf(0.,reply_guard-wall)
 	pad.advance(wall)
+	if flight.active:
+		var old_finale:bool=flight.finale
+		flight.update(wall)
+		if not old_finale and flight.finale and show_panels:
+			reactions.clear()
+			panels.clear()
+			eyes.play(2)
 	tempo=follow_tempo()
 	var holding:=pursuing()
 	if holding:pursuit_wall+=wall
@@ -1037,12 +1543,18 @@ func _physics_process(dt):
 	dt*=tempo
 	special.tick(wall)
 	clock+=dt
+	rhythm_time=maxf(0.,rhythm_time-dt)
+	if rhythm_time<=0. and music_target==null:rhythm_hits=0
+	if riposte_target!=null:
+		riposte_time=maxf(0.,riposte_time-dt)
+		if not is_instance_valid(riposte_target) or riposte_target.down or riposte_time<=0. or end:
+			clear_riposte()
 	style.step(dt)
 	win_beat=maxf(win_beat-dt,0)
 	circuit.step(dt,wall)
 	if intro_left>0.:return
 	attack_gate=maxf(attack_gate-dt,0)
-	chain_t=maxf(chain_t-dt,0)
+	if not shock.active and not flight.active:chain_t=maxf(chain_t-dt,0)
 	rush_cd=maxf(rush_cd-dt,0)
 	dash_cd=maxf(dash_cd-dt,0)
 	jump_t=maxf(jump_t-dt,0)
@@ -1052,7 +1564,7 @@ func _physics_process(dt):
 	stun=maxf(stun-dt,0)
 	if not chain_t:
 		chain=0
-	life_lag=move_toward(life_lag,life,dt*30)
+	life_lag=move_toward(life_lag,life,dt*MAX_LIFE*.30)
 	if cue:
 		cue_age+=dt
 		if holding:cue_age=minf(cue_age,cue_span*.72)
@@ -1092,12 +1604,19 @@ func _physics_process(dt):
 	if was_stopped:
 		stop=maxf(stop-dt,0)
 		if not stop:hero.set_frozen(false)
+	elif flight.active:
+		flight.advance(dt)
+	elif tech_kind:
+		tech_step(dt)
 	elif special.kind:
 		if tick:special.advance()
 	elif shock.active:
 		if tick:shock.advance(dt)
 	elif life<=0 or stun>0:
 		player.velocity=player.velocity.move_toward(Vector3.ZERO,dt*12)
+	elif evade_time>0. and riposte_time>0. and not move:
+		player.velocity.x=0.
+		player.velocity.z=0.
 	elif dash:
 		dash+=1
 		var drive=dash_dir*11.2*clampf((13.-dash)/9.,0,1)
@@ -1120,11 +1639,13 @@ func _physics_process(dt):
 		player.position.x=clampf(player.position.x,-20.5,20.5)
 		player.position.z=clampf(player.position.z,-27.4,27.4)
 		if player.position.y< -4:player.position=stage.player_spawn+Vector3.UP*.1
-	hero.set_pace(tempo)
+	var walk_scale:=clampf(flat(player.velocity).length()/2.07,.13,1.05) if anim=="Walk" else 1.
+	hero.set_pace(tempo*walk_scale)
+	if not flight.active:shock.animate_hero()
 	for bot in foes:
 		bot.step(dt)
-		if bot.brace_time<=0.:bot.rig.player.speed_scale=tempo
-	if locked and not shock.active and not move and not special.kind and not dash:face(locked.position)
+		if bot.brace_time<=0.:bot.rig.player.speed_scale=1. if bot.down and bot.air>0. and shock.active and shock.beat==10 else tempo
+	if locked and not shock.active and not flight.active and not move and not special.kind and not tech_kind and not dash:face(locked.position)
 	impulse=maxf(0,impulse-8.0*dt)
 	for i in range(sparks.size()-1,-1,-1):
 		sparks[i].age+=dt
@@ -1135,17 +1656,20 @@ func _physics_process(dt):
 	if $Post.visible:
 		post.set_shader_parameter("pursuit",pursuit_weight)
 		post.set_shader_parameter("final_ink",shock.final_ink)
+		post.set_shader_parameter("accent",shock.feedback if shock.active and shock.last_sync else 0.)
 		post.set_shader_parameter("punch",flash*flash)
 		post.set_shader_parameter("heat",minf(burst_time*2.,1.))
+		var surge:=0.
+		if flight.finale:
+			surge=(1.-smoothstep(7.42,8.,flight.beat_in_section))*(.78+.22*impulse)
+		post.set_shader_parameter("surge",surge)
 		if flash>0.01 and not cam.is_position_behind(contact_world):
 			post.set_shader_parameter("epicenter",cam.unproject_position(contact_world)/get_viewport().get_visible_rect().size)
 	hud.queue_redraw()
 
 func locomotion(dt:float):
 	var dir:=direction() if not end else Vector3.ZERO
-	var run:bool=pad.sprint if pad.active else Input.is_action_pressed("st_shift")
-	var speed:=9.6 if run else 6.0
-	var drive=dir*speed
+	var drive:=dir*1.88
 	for other in foes:
 		if other.down or other.air>.35 or gap(other)>(1.11 if other.champion else .86):continue
 		var approach:=flat(other.position-player.position).normalized()
@@ -1157,7 +1681,7 @@ func locomotion(dt:float):
 	if not floor_time:
 		pose("Jump",.16)
 	elif drive.length()>.15:
-		pose("Run" if drive.length()>3.0 else "Walk",.14,1.88 if run else 1.30,true)
+		pose("Walk",.14)
 		walk_sound+=dt*drive.length()
 		if walk_sound==dt*drive.length() and player.is_on_floor():fx.scuff(player.position,dir,.38)
 		if walk_sound>1.67:
@@ -1167,7 +1691,7 @@ func locomotion(dt:float):
 func camera_step(dt:float,cut:=false):
 	if shock.active and shock.beat==10:
 		yaw=player.rotation.y
-	elif locked:
+	elif locked and tech_kind!=2 and not flight.active:
 		var line=flat(locked.global_position-player.position)
 		if line.length()>.1:
 			yaw=lerp_angle(yaw,atan2(-line.x,-line.z),1.0 if cut else 1.0-exp(-dt*10.))
@@ -1194,11 +1718,47 @@ func camera_step(dt:float,cut:=false):
 		if special.kind==1:
 			to+=span*(Vector3.UP*2.95-fwd*1.8)
 			wide+=span*13.
-	if shock.active:
+	if flight.active:
+		# Keep a stable world-space orbit while ST reverses direction between foes.
+		var turn:=flight_axis.rotated(Vector3.UP,(flight.section-1.+flight.beat_in_section*.125)*.76)
+		var dest:Vector3=flight.target.aim(1.1) if is_instance_valid(flight.target) else pivot
+		var separation:Vector3=dest-pivot
+		var lead:Vector3=separation.limit_length(5.6)*.34
+		var swing:=sin(PI*flight.phase)
+		var push:=smoothstep(0.,.72,flight.phase)*(1.-smoothstep(.77,1.,flight.phase))
+		sight=pivot+lead
+		sight.y-=.29
+		# Damp the up-down kick arc and keep the launch point in view.
+		var lag:Vector3=(flight.origin-player.position).limit_length(3.1)
+		sight+=lag*.27
+		to=sight+turn*(5.1+.39*lead.length()-.51*push)+Vector3.UP*(2.28+.54*swing+.53*lead.length())
+		wide=57.+5.*swing+(4. if flight.finale else 0.)
+	elif shock.active and not shock.retry_beat:
 		var framing=shock.camera(to,sight,wide)
 		to=framing[0]
 		sight=framing[1]
 		wide=framing[2]
+	elif tech_kind and is_instance_valid(tech_target):
+		var focus_point:Vector3=(tech_target.position+player.position)*.5+Vector3.UP*.90
+		if tech_kind==2:
+			var arc:=sin(PI*clampf((tech_frame-20.)/40.,0.,1.))
+			focus_point.y+=.48*arc
+			wide+=6.*arc
+		var focus_mix:=smoothstep(0.,7.,tech_frame)
+		to=to.lerp(focus_point+right*3.28-fwd*1.35+Vector3.UP*.61,focus_mix)
+		sight=sight.lerp(focus_point,focus_mix)
+	elif is_instance_valid(riposte_target) and riposte_time>0.:
+		# Carry the cut to the side of the punch, leaving room for a dodge.
+		var elapsed:float=riposte_target.attack
+		var blend:=smoothstep(0.,.16,elapsed)*(1.-smoothstep(.72,1.14,elapsed))
+		blend*=1.-smoothstep(2.1,3.4,gap(riposte_target))
+		var center:Vector3=pivot.lerp(riposte_target.aim(1.10),.52)
+		var axis:Vector3=flat(riposte_target.position-player.position).normalized()
+		var shoulder:Vector3=axis.cross(Vector3.UP)
+		var dolly:=smoothstep(.14,.47,elapsed)
+		to=to.lerp(center+shoulder*(3.36-.44*dolly)-axis*1.26+Vector3.UP*(.52-.37*dolly),blend)
+		sight=sight.lerp(center,blend)
+		wide=lerpf(wide,49.,blend)
 	elif win_beat>0 and last_drop:
 		var v:float=1.0-win_beat/.76
 		var axis:Vector3=-player.basis.z
@@ -1214,28 +1774,11 @@ func camera_step(dt:float,cut:=false):
 		var drift:=pursuit_weight*sin(pursuit_wall*1.26)
 		to+=right*drift*.16+Vector3.UP*drift*.045
 		wide-=pursuit_weight*2.4
-	var rc=PhysicsRayQueryParameters3D.create(pivot,to,1)
-	var block=get_world_3d().direct_space_state.intersect_ray(rc)
-	if block:
-		to=block.position+block.normal*.17
 	var recovery:=maxf(0.,impulse_recoil-impulse)*camera_impact_scale
 	to+=kick*(fwd*.155+right*(.067 if leg_impact else .037)*impact_side+Vector3.UP*(.018-.061*climb))-recovery*(fwd*.103+right*.035*impact_side-Vector3.UP*.023*climb)
-	cam.global_position=to
-	if cam.global_position.distance_squared_to(sight)>.01:
-		cam.look_at(sight)
-	cam.rotate_object_local(Vector3.FORWARD,shock.roll+kick*(.014 if leg_impact else .008)*impact_side)
-	cam.fov=wide-1.56*kick+.55*recovery
-	# Only fade bodies lying between the camera and ST, never the locked target.
-	var ray:Vector3=pivot-to
-	var dist_sq:=ray.length_squared()
-	if dist_sq>.01:
-		for bot in foes:
-			if (bot.down and not bot.champion) or bot==locked or bot==target or bot==reactions.actor:
-				bot.rig.silhouette(false)
-				continue
-			var chest:Vector3=bot.rig.point(&"belly") if bot.down and bot.champion else bot.aim()
-			var t:=ray.dot(chest-to)/dist_sq
-			var closest:Vector3=to+t*ray
-			var width:=.88 if bot.rig.ghosted else .71
-			if bot.champion:width*=1.33
-			bot.rig.silhouette(t>.02 and t<.94 and absf(closest.y-chest.y)<1.32 and flat(closest-chest).length()<width)
+	var roll:float=shock.roll+kick*(.014 if leg_impact else .008)*impact_side
+	if flight.active:roll=.046*camera_impact_scale*sin(flight.beat_in_section*PI*.5)
+	var wall:=dt/maxf(tempo,.00001) if not cut else dt
+	var eye:Vector3=lens.frame(self,pivot,to,sight,wide-1.56*kick+.55*recovery,roll,wall,cut,flight.active)
+	var focus_enemy=flight.target if flight.active else (shock.target if shock.active else (tech_target if tech_kind else (target if move else locked)))
+	lens.show_fighters(self,eye,pivot,focus_enemy)

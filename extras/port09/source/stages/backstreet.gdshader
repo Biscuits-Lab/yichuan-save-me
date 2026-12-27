@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode unshaded,cull_disabled,fog_disabled;
+#include "res://stages/sightlines.gdshaderinc"
 varying vec3 position_ws;
 
 void vertex(){
@@ -21,6 +22,7 @@ float blot(vec2 p){
 }
 
 void fragment(){
+	if (clear_view && occludes_fight(position_ws, CAMERA_POSITION_WORLD, FRAGCOORD.xy)) { discard; }
 	vec3 ink=vec3(.119,.135,.167);
 	vec3 paint=COLOR.rgb;
 	vec2 coord=vec2(position_ws.x+.729*position_ws.z,position_ws.y+.14*position_ws.z);

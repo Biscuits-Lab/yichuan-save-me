@@ -18,7 +18,7 @@ const SPECIAL:={
 }
 var game
 var active:=false
-var sprint:=false
+var guard_held:=false
 var device:=-1
 var left:=Vector2.ZERO
 var right:=Vector2.ZERO
@@ -40,21 +40,36 @@ var priority:=0
 var transient_lock:=0.
 var hardware_enabled:=false
 
+# Eighth-note bass / percussion envelope, measured from the local MP3.
+const MUSIC_MAP=preload("res://audio/beef_haptics.json")
+const MUSIC_PRIORITY:=-1
+var music_slot:=-1
+var music_loop:=-1.
+var music_levels:Array=[]
+
+
 # Fast/light motor, low/heavy motor, duration in seconds. Two one-shot
 # commands per contact keep the controller from buzzing across the full combo.
-const JAB:=[Vector3(.73,.13,.027),Vector3(.23,.09,.018)]
-const HOOK:=[Vector3(.74,.36,.030),Vector3(.17,.26,.034)]
-const SWEEP:=[Vector3(.43,.53,.031),Vector3(.12,.33,.036)]
-const BOOT:=[Vector3(.56,.77,.035),Vector3(.15,.43,.045)]
-const RISE:=[Vector3(.41,.68,.031),Vector3(.59,.19,.035)]
-const HEAVY:=[Vector3(.87,.98,.038),Vector3(.10,.57,.064)]
-const AIR:=[Vector3(.61,.16,.023),Vector3(.12,.12,.017)]
-const DROP:=[Vector3(.53,.82,.034),Vector3(.11,.47,.038)]
+const JAB:=[Vector3(.86,.17,.030),Vector3(.28,.11,.019)]
+const HOOK:=[Vector3(.86,.42,.034),Vector3(.20,.31,.038)]
+const SWEEP:=[Vector3(.49,.63,.033),Vector3(.15,.38,.042)]
+const BOOT:=[Vector3(.64,.86,.042),Vector3(.18,.52,.051)]
+const RISE:=[Vector3(.49,.81,.033),Vector3(.71,.24,.045)]
+const HEAVY:=[Vector3(.92,1.,.046),Vector3(.14,.61,.071)]
+const AIR:=[Vector3(.73,.19,.027),Vector3(.15,.16,.022)]
+const DROP:=[Vector3(.61,.95,.040),Vector3(.13,.59,.058)]
 const CONTACTS:={1:JAB,2:HOOK,3:HOOK,4:HEAVY,5:HEAVY,6:RISE,7:AIR,8:DROP,
-	9:RISE,10:HEAVY,11:SWEEP,12:BOOT,13:BOOT,14:SWEEP,15:BOOT}
+	9:RISE,10:HEAVY,11:SWEEP,12:SWEEP,13:BOOT,14:BOOT,15:BOOT}
 
 func setup(context):
 	game=context
+	var track:Dictionary=MUSIC_MAP.data
+	# The pitch-preserving edit changes seconds per beat, not the beat indices.
+	var stretch:float=track.bpm/game.BPM
+	if absf(track.duration*stretch-game.music.stream.get_length())<.05 and is_equal_approx(track.downbeat*stretch,game.DOWNBEAT) and track.division==2:
+		music_levels=track.levels
+	else:
+		push_warning("Music rumble disabled: beat map does not match the current track.")
 	real_session=not game.testing
 	hardware_enabled=real_session and not OS.get_cmdline_user_args().has("--verify")
 	if not real_session:return
@@ -77,20 +92,21 @@ func connection(id:int,connected:bool):
 	for axis in [JOY_AXIS_TRIGGER_LEFT,JOY_AXIS_TRIGGER_RIGHT]:
 		trigger_locks.erase(Vector2i(id,axis))
 	if device!=id:return
-	var pause_loss:bool=active and not game.end
+	var pause_loss:bool=active and not game.end and not game.intro_active
 	reset()
 	device=-1
 	active=false
 	if pause_loss:game.menu(true,true)
 
 func reset():
+	game.reply_held=false
+	_release_guard()
 	discard()
 	stop_rumble()
 	held.clear()
 	latched.clear()
 	left=Vector2.ZERO
 	right=Vector2.ZERO
-	sprint=false
 	switched=false
 
 func discard():
@@ -113,17 +129,18 @@ func stop_rumble():
 	priority=0
 	transient_lock=0.
 
-func adjust_rumble(step:int):
+func adjust_rumble(step:int,music_only:=false):
 	if not game.paused or not active or step==0:return
 	stop_rumble()
-	var current:=clampi(roundi(game.rumble_strength*5.),0,5)
-	var level:=clampi(current+signi(step),0,5)
-	game.rumble_strength=level*.2
+	var current:float=game.music_rumble if music_only else game.rumble_strength
+	var level:=clampi(roundi(current*5.)+signi(step),0,5)
+	if music_only:game.music_rumble=level*.2
+	else:game.rumble_strength=level*.2
 	if not OS.get_cmdline_user_args().has("--verify"):game.save_rumble()
-	# Paused games have no simulation clock. Hand the controller a finite
-	# duration directly and never leave a pending aftershock in the queue.
-	if level>0 and _can_send():
-		Input.start_joy_vibration(device,.34*game.rumble_strength,.52*game.rumble_strength,.066)
+	# A bounded preview while paused. Never queue a deferred tail.
+	if level>0 and game.rumble_strength>0. and _can_send():
+		var gain:float=game.rumble_strength*(game.music_rumble if music_only else 1.)
+		Input.start_joy_vibration(device,(.15 if music_only else .43)*gain,.60*gain,.071)
 
 func _drive(v:Vector2,seconds:float):
 	motors=v.clamp(Vector2.ZERO,Vector2.ONE)*clampf(game.rumble_strength,0.,1.)
@@ -146,9 +163,9 @@ func sync_beat(perfect:bool,streak:int):
 	# A short click on the real-time clock. Actual hits always take priority.
 	var gain:=clampf(float(streak)/8.,0.,1.)
 	if perfect:
-		_strike(Vector3(.48+.23*gain,.13+.14*gain,.022),Vector3(.11,.09,.016),0)
+		_strike(Vector3(.74+.21*gain,.31+.19*gain,.033),Vector3(.21,.18+.13*gain,.024),0)
 	else:
-		_strike(Vector3(.29,.055,.018),Vector3(.07,.025,.009),0)
+		_strike(Vector3(.34,.095,.021),Vector3(.10,.048,.012),0)
 
 func pursuit_pulse(side:int):
 	# SDL exposes weak/strong motors, so distinguish sides by cadence and mass.
@@ -184,7 +201,48 @@ func buzz(weak:float,strong:float,seconds:float):
 	var weight:=4 if strong>=.93 else (3 if strong>=.8 else 2)
 	_strike(Vector3(weak,strong,attack),Vector3(weak*.22,strong*.53,duration-attack),weight)
 
+func stop_music_rumble():
+	if priority==MUSIC_PRIORITY and pulse>0.:stop_rumble()
+
+func _music_step():
+	# Use the latency-corrected playback clock, not simulation time. Consume each
+	# position once, even if skipped due to a hit, mute, pause or dropped frame.
+	if not game.music.playing or game.music.stream_paused or music_levels.is_empty():
+		stop_music_rumble()
+		return
+	if music_loop!=game.loop_base:
+		music_loop=game.loop_base
+		music_slot=-1
+	var position:float=game.music_time-music_loop-game.DOWNBEAT
+	var stride:float=game.BEAT_SEC*.5
+	var slot:=floori(position/stride)
+	var fresh:=slot>music_slot
+	music_slot=maxi(music_slot,slot)
+	if not active or device<0 or game.intro_active or game.paused or game.end or not game.music_on or game.rumble_strength<=0. or game.music_rumble<=0.:
+		stop_music_rumble()
+		return
+	if not fresh or slot<0 or slot>=music_levels.size() or pulse>0. or position-slot*stride>.045:return
+	var sample:Array=music_levels[slot]
+	var peak:=maxi(int(sample[0]),int(sample[1]))
+	var offbeat:=slot%2!=0
+	if peak<(144 if offbeat else 16):return
+	var bass:=float(sample[0])/255.
+	var attack:=float(sample[1])/255.
+	var gain:float=game.music_rumble
+	if offbeat:gain*=.54
+	elif slot%8==0:gain*=1.12
+	var click:=gain*(.075+.38*attack)
+	var thump:=gain*(.115+.54*bass)
+	# Keep the upbeat short and the low-frequency decay well clear of the next tap.
+	var head:=.025 if offbeat else .036
+	var decay:=.021 if offbeat else .027+.032*bass
+	_strike(Vector3(click,thump,head),Vector3(click*.23,thump*.52,decay),MUSIC_PRIORITY)
+
 func _haptic_step(dt:float):
+	_age_haptics(dt)
+	_music_step()
+
+func _age_haptics(dt:float):
 	transient_lock=maxf(0.,transient_lock-dt)
 	if pulse<=0.:return
 	if not active or game.rumble_strength<=0. or game.paused:
@@ -211,7 +269,7 @@ func move_axis()->Vector2:
 
 func prompt()->String:
 	if game.shock.active and game.shock.beat:
-		if game.shock.beat==10:return "L2/R2"
+		if game.shock.beat==10:return "L1/R1"
 		if game.shock.beat<game.shock.PAD.size():return game.shock.PAD[game.shock.beat]
 	return ""
 
@@ -242,17 +300,26 @@ func use_keyboard():
 func _single(button:int):
 	if game.paused or game.end:return
 	match button:
-		JOY_BUTTON_A:press("jump")
-		JOY_BUTTON_B:
-			sprint=active and not game.shock.active and held.has(button)
-			press("shift")
+		JOY_BUTTON_A:press("kick" if active and not game.shock.active else "jump")
+		JOY_BUTTON_B:press("M" if active and not game.shock.active else "shift")
 		JOY_BUTTON_X:press("square" if active else "G")
 		JOY_BUTTON_Y:press("J")
-		JOY_BUTTON_RIGHT_SHOULDER:press("kick")
+		L2_KEY:
+			if not game.shock.active:press("B")
+
+func _hold_guard():
+	guard_held=true
+	game.set_guard(true)
+
+func _release_guard():
+	if guard_held:
+		guard_held=false
+		game.set_guard(false)
 
 func _release(button:int):
 	held.erase(button)
-	if button==JOY_BUTTON_B:sprint=false
+	if button==JOY_BUTTON_LEFT_SHOULDER:game.reply_held=false
+	if button==JOY_BUTTON_RIGHT_SHOULDER:_release_guard()
 	if not PARTNER.has(button):return
 	if waiting.erase(button):_single(button)
 	if not held.has(PARTNER[button]):latched.erase(SPECIAL[button])
@@ -265,18 +332,19 @@ func _arm(button:int):
 		_single(button)
 		return
 	if latched.has(kind):return
-	if held.has(other) and (other==L2_KEY or waiting.has(other)):
+	# Only pending inputs can form a chord. Committed singles stay committed.
+	if waiting.has(other):
 		discard()
 		latched[kind]=true
-		game.special_input(kind)
+		if kind==1:
+			_release_guard()
+			game.special_input(1)
+		else:
+			game.combo_special(kind)
 		return
-	if button==L2_KEY:return
-	# While in range of a full gauge, give both orders a six-tick chord
-	# window. A single tap still fires on release without waiting.
-	if kind!=1 and game.special.find_victim():
-		waiting[button]=.098
-	else:
-		waiting[button]=.032 if button in [JOY_BUTTON_A,JOY_BUTTON_B] else .049
+	# Guard immediately, including during the shockwave overlap window.
+	if button==JOY_BUTTON_RIGHT_SHOULDER:_hold_guard()
+	waiting[button]=.049 if kind==1 else .08
 
 func _advance_buttons(dt:float):
 	for button in waiting.keys():
@@ -304,13 +372,15 @@ func _trigger_motion(event:InputEventJoypadMotion):
 		reset()
 		device=event.device
 		active=true
-	if chase:
-		game.shock.handle("left" if is_left else "right")
+	if game.flight.active:
+		game.flight.tap()
+	elif chase:
+		game.shock.handle("B" if is_left else "K")
 	elif is_left:
 		held[L2_KEY]=true
 		_arm(L2_KEY)
 	else:
-		press("R" if game.relay_t>0. else "V")
+		game.trigger_drop()
 
 func dispatch(event):
 	if event is InputEventKey:
@@ -337,7 +407,7 @@ func dispatch(event):
 			JOY_AXIS_RIGHT_X:
 				right.x=v
 				if absf(v)<.32:switched=false
-				elif not switched and absf(v)>=FLICK and game.locked and not game.paused and not game.shock.active:
+				elif not switched and absf(v)>=FLICK and game.locked and not game.paused and not game.shock.active and not game.flight.active:
 					switched=true
 					game.command("next" if v>0. else "previous")
 			JOY_AXIS_RIGHT_Y:right.y=v
@@ -354,13 +424,15 @@ func dispatch(event):
 	if game.paused:
 		match button:
 			JOY_BUTTON_LEFT_STICK:
-				game.beat_audio=not game.beat_audio
+				game.toggle_music()
 				game.hud.queue_redraw()
 			JOY_BUTTON_RIGHT_STICK:
 				game.enemies_attack=not game.enemies_attack
 				game.hud.queue_redraw()
 			JOY_BUTTON_DPAD_LEFT:adjust_rumble(-1)
 			JOY_BUTTON_DPAD_RIGHT:adjust_rumble(1)
+			JOY_BUTTON_DPAD_UP:adjust_rumble(1,true)
+			JOY_BUTTON_DPAD_DOWN:adjust_rumble(-1,true)
 			JOY_BUTTON_A,JOY_BUTTON_B:game.menu(false)
 			JOY_BUTTON_X:game.reset_round(game.trial)
 			JOY_BUTTON_Y:
@@ -373,14 +445,34 @@ func dispatch(event):
 			game.route=0
 			game.reset_round(false)
 		return true
+	if game.flight.active:
+		game.flight.tap()
+		return true
+	if game.shock.active or game.riposte_time>0.:
+		if game.shock.active and game.shock.beat==10 and button in [JOY_BUTTON_LEFT_SHOULDER,JOY_BUTTON_RIGHT_SHOULDER]:
+			game.shock.handle("left" if button==JOY_BUTTON_LEFT_SHOULDER else "right")
+			return true
+		match button:
+			JOY_BUTTON_RIGHT_SHOULDER:
+				if game.riposte_target!=null:game.evade_reply()
+				else:_hold_guard()
+				return true
+			JOY_BUTTON_LEFT_SHOULDER:
+				if game.riposte_target!=null:game.guard_reply()
+				else:game.evade_note()
+				return true
 	if PARTNER.has(button):
 		_arm(button)
 		return true
+	if game.shock.active and button!=JOY_BUTTON_DPAD_DOWN:return true
 	match button:
-		JOY_BUTTON_LEFT_SHOULDER:press("B")
-		JOY_BUTTON_LEFT_STICK:game.command("X")
+		JOY_BUTTON_LEFT_SHOULDER:game.evade_note()
+		JOY_BUTTON_TOUCHPAD,JOY_BUTTON_BACK:press("jump")
+		JOY_BUTTON_LEFT_STICK:
+			game.command("X")
 		JOY_BUTTON_RIGHT_STICK:game.command("lock")
-		JOY_BUTTON_DPAD_RIGHT:game.command("next")
+		JOY_BUTTON_DPAD_RIGHT:
+			if not game.shock.active:press("V")
 		JOY_BUTTON_DPAD_LEFT:game.command("previous")
 		JOY_BUTTON_DPAD_UP:
 			if not game.route and not game.trial and not game.shock.active:game.circuit.enter()
@@ -390,21 +482,17 @@ func dispatch(event):
 	return true
 
 func resolve(code:String)->String:
-	# A second heavy is an uppercut after the hammer. Keep J as a direct
-	# attack on the keyboard and read execution inputs before these links.
-	if active and code=="J" and game.move==4:return "B"
 	if code=="square":
 		if game.dash:return "G"
 		match game.move:
 			1,5,11,15:return "H"
 			2:return "C"
-			12:return "B"
 		return "G"
 	if code=="kick":
 		match game.move:
 			1,11,15:return "L"
-			2,4,5,12:return "N"
-			6,7,9,13:return "M"
+			2,4,5:return "N"
+			6,7,9:return "K"
 		return "K"
 	return code
 
@@ -414,7 +502,7 @@ func press(code:String):
 	if game.paused or game.end:return
 	if game.shock.active:
 		# Read raw face positions, irrespective of the normal strike graph.
-		game.shock.handle({"square":"G","kick":"K"}.get(code,code))
+		game.shock.handle("G" if code=="square" else code)
 		return
 	if game.special.kind:return
 	if game.queued and code not in ["shift","jump","R"]:
@@ -454,7 +542,7 @@ func try_action(raw:String,retry:bool)->bool:
 func advance(dt:float):
 	_haptic_step(dt)
 	_advance_buttons(dt)
-	if active and not game.shock.active and not game.locked and not game.end:
+	if active and not game.flight.active and not game.shock.active and not game.locked and not game.end:
 		var cam_input:=radial(right)
 		game.yaw-=cam_input.x*(1.55+1.56*absf(cam_input.x))*dt
 		game.pitch=clampf(game.pitch+cam_input.y*1.97*dt,-.14,.53)

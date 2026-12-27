@@ -21,6 +21,7 @@ func test(ok:bool,msg:String):
 
 func attempt(path:String,goal:int):
 	game.reset_round(false)
+	game.foes[0].hp=4.*game.normal_damage_scale # Wounded-target KO fixture
 	await step(6)
 	game.command("lock")
 	var bot=game.locked
@@ -88,13 +89,13 @@ func passive_round(challenge:bool):
 	foe.face_hero()
 	test(game.can_see(foe) and game.gap(foe)<1.73,mode+" has a close unobstructed target")
 	game.incoming(foe)
-	test(game.life==100. and not game.stun and game.sparks.is_empty(),mode+" ignores direct enemy contact")
+	test(game.life == game.MAX_LIFE and not game.stun and game.sparks.is_empty(),mode+" ignores direct enemy contact")
 	var quiet:=true
 	for i in 105:
 		await step()
 		for enemy in game.foes:
 			if enemy.attack>0. or enemy.current.begins_with("Attack"):quiet=false
-	test(quiet and game.life==100. and not game.stun and not game.end,mode+" enemies never wind up or deal damage at point blank")
+	test(quiet and game.life == game.MAX_LIFE and not game.stun and not game.end,mode+" enemies never wind up or deal damage at point blank")
 
 func check_tuning():
 	var exposed:=[]
@@ -139,6 +140,9 @@ func run():
 	game=load("res://Fight.tscn").instantiate()
 	root.add_child(game)
 	game.enemies_attack=false # Isolate input timing from enemy AI. Route and boss suites test live attacks.
+	game.skip_intro()
+	# Isolate manual attacks and command routes. Automatic entry is exercised by check_shockchain.
+	game.auto_music=false
 	await step(12)
 	test(game.foes.size()==7 and game.player.is_on_floor(),"duel spawn "+str(game.player.position))
 	await passive_round(false)
@@ -165,6 +169,7 @@ func run():
 	game.command("C")
 	test(game.move==0,"late follow-up rejected")
 	game.reset_round(false)
+	game.foes[0].hp=4.*game.normal_damage_scale # Wounded-target KO fixture
 	await step(8)
 	game.command("lock")
 	game.command("P")
@@ -175,6 +180,7 @@ func run():
 	await step(72)
 	test(game.tally==0 and game.contacts==4 and game.kills==1 and not game.shock.active,"plain triple punch records both last impacts %s"%[game.history])
 	game.reset_round(false)
+	game.foes[0].hp=4.*game.normal_damage_scale # Wounded-target KO fixture
 	await step(8)
 	game.command("lock")
 	var bot=game.locked
@@ -212,7 +218,7 @@ func run():
 	await step(4)
 	game.command("P")
 	await step(54)
-	test(game.life==100 and game.history.has("R"),"dodge counter %s hp %s"%[game.history,game.life])
+	test(game.life == game.MAX_LIFE and game.history.has("R"),"dodge counter %s hp %s"%[game.history,game.life])
 	test(not game.shock.active and not game.cue and not game.tally,"counter has no QTE bonus")
 	game.enemies_attack=false
 	game.reset_round(true)
@@ -233,11 +239,11 @@ func run():
 	game.command("R")
 	test(game.relay_queued,"R primed")
 	game.incoming(bot)
-	test(game.life==100. and game.relay_queued and not game.stun,"passive contact leaves queued relay intact")
+	test(game.life == game.MAX_LIFE and game.relay_queued and not game.stun,"passive contact leaves queued relay intact")
 	game.enemies_attack=true
 	game.incoming(bot)
 	await step(23)
-	test(game.life==86 and not game.history.has("Reap") and not game.relay_queued and not game.relay_t,"hit interrupts pending relay "+str([game.life,game.history,game.relay_queued,game.relay_t]))
+	test(game.life == game.MAX_LIFE - 14 and not game.history.has("Reap") and not game.relay_queued and not game.relay_t,"hit interrupts pending relay "+str([game.life,game.history,game.relay_queued,game.relay_t]))
 	game.enemies_attack=false
 	game.reset_round(false)
 	await step(8)
@@ -254,6 +260,7 @@ func run():
 	await step(70)
 	test(game.end==-1 and not game.shock.active and not game.cue and game.kills==6,"expired timer cannot become clear")
 	game.reset_round(false)
+	game.foes[0].hp=4.*game.normal_damage_scale # Wounded-target KO fixture
 	await step(6)
 	game.trial=true
 	game.kills=6
@@ -267,7 +274,7 @@ func run():
 	test(game.end==1 and game.kills==7,"seventh KO clears trial")
 	game.reset_round(false)
 	await step(10)
-	test(game.life==100 and game.foes.size()==7,"practice reset")
+	test(game.life == game.MAX_LIFE and game.foes.size()==7,"practice reset")
 	game.menu(true,true)
 	game.menu(false)
 

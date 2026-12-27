@@ -152,13 +152,13 @@ func interrupt_windup():
 	await step(13)
 	check(game.contacts == 1 and bot.stagger > 0 and bot.attack == 0 and bot.current == "Jab", "player jab interrupts the windup")
 	await step(32)
-	check(game.life == 100 and bot.attack == 0, "no damage at the cancelled strike time")
+	check(game.life == game.MAX_LIFE and bot.attack == 0, "no damage at the cancelled strike time")
 	await place(1,1.1)
 	if not await ready_move("DoublePalm"):return
 	if not await advance_to(.45):return
 	bot.take(1.0,1,"Jab",Vector3.FORWARD)
 	await step(28)
-	check(game.life == 79 and bot.attack == 0, "interrupting between palms cancels the second contact")
+	check(game.life == game.MAX_LIFE - 21 and bot.attack == 0, "interrupting between palms cancels the second contact")
 
 func counterplay():
 	await place(0,1.1)
@@ -166,27 +166,33 @@ func counterplay():
 	if not await advance_to(.38):return
 	game.command("shift")
 	await step(3)
-	check(game.life == 100 and game.perfect_dodge and game.cue.is_empty() and not game.shock.active and game.style.meter > 0, "perfect dodge opens a real-time counter with no QTE")
+	check(game.life == game.MAX_LIFE and game.perfect_dodge and game.cue.is_empty() and not game.shock.active and game.style.meter > 0, "perfect dodge opens a real-time counter with no QTE")
 	game.command("P")
 	await step(28)
-	check(game.history.has("R") and bot.hp < bot.max_hp and game.life == 100, "counter reaches the attacker")
+	check(game.history.has("R") and bot.hp < bot.max_hp and game.life == game.MAX_LIFE, "counter reaches the attacker")
 	await place(2,1.42)
 	if not await ready_move("Quake"):return
 	if not await advance_to(.55):return
 	game.command("jump")
 	await step(17)
-	check(game.player.position.y-bot.position.y > .35 and game.life == 100, "jump clears the landing wave")
+	check(game.player.position.y-bot.position.y > .35 and game.life == game.MAX_LIFE, "jump clears the landing wave")
 	await step(42)
-	check(game.life == 100 and not bot.attack, "landing does not retrigger a spent shockwave")
+	check(game.life == game.MAX_LIFE and not bot.attack, "landing does not retrigger a spent shockwave")
 	await place(0,3.5)
 	if not await ready_move("Belly"):return
 	if not await advance_to(.30):return
 	var line:Vector3 = -bot.basis.z
 	game.locked = null
 	game.forced_input = Vector2.RIGHT
-	await step(26)
+	# Walking at 1.88 m/s cannot clear 0.72 m in 0.24 seconds. Sidestep
+	# after the charge locks on and check the actual lane before contact.
+	game.command("shift")
+	await step(13)
+	var lateral:float=absf((game.player.position-bot.position).dot(bot.basis.x))
+	check(lateral>game.Pear.LANE_HALF_WIDTH, "sidestep clears charge lane before its first hit %.2f m"%lateral)
+	await step(13)
 	game.forced_input = Vector2.ZERO
-	check(line.dot(-bot.basis.z) > .99 and game.life == 100, "rush stays on its committed line and can miss")
+	check(line.dot(-bot.basis.z) > .99 and game.life == game.MAX_LIFE and not game.perfect_dodge, "rush stays on its committed line and can miss")
 
 	# Dash into the active frames. A missed one-shot latch here would grant
 	# multiple perfect-dodge rewards even though the player takes no damage.
@@ -197,16 +203,29 @@ func counterplay():
 	game.command("shift")
 	game.forced_input = Vector2.ZERO
 	await step(13)
-	check(game.perfect_dodge and game.life == 100 and game.energy == 23 and game.run_score == 250, "continuous rush contact can award only one perfect dodge")
+	check(game.perfect_dodge and game.life == game.MAX_LIFE and game.energy == 23 and game.run_score == 250, "continuous rush contact can award only one perfect dodge")
 
 func tactics():
 	await place(1,1.1)
-	bot.take(7.1,1,"Jab",Vector3.FORWARD)
+	bot.take(bot.max_hp*.5+.1,1,"Jab",Vector3.FORWARD)
 	await step(35)
 	check(bot.rig.rank == 2 and bot.hp < bot.max_hp*.5 and bot.pattern == 0, "redline resets the boss attack pattern")
 	if not await ready_move("DoublePalm"):return
 	await step(54)
-	check(game.life == 58, "enraged elite delivers two 21-point strikes")
+	check(game.life == game.MAX_LIFE - 42, "enraged elite delivers two 21-point strikes")
+
+func throw_king():
+	await place(0,1.25)
+	game.tech_unlocked=true
+	if not check(game.combo_special(2) and game.tech_target==bot and bot.bound,"shoulder throw grabs the frog rig"):return
+	await step(31)
+	check(bot.hp==48. and bot.rig.global_transform.is_finite() and not bot.rig.player.active,"boss lift stays finite and has no early damage")
+	for tick in 86:
+		if not game.tech_kind:break
+		await step()
+	check(not game.tech_kind and not bot.bound and bot.rig.player.active and game.hero.player.active,"boss throw releases both rigs")
+	check(is_equal_approx(bot.hp,48.-8.*game.normal_damage_scale) and not bot.down and game.contacts==1,"boss survives one scaled throw")
+	check(bot.position.is_finite() and absf(bot.position.x)<21. and absf(bot.position.z)<28.,"boss lands inside the arena")
 
 func run():
 	game = load("res://Fight.tscn").instantiate()
@@ -221,6 +240,7 @@ func run():
 	await interrupt_windup()
 	await counterplay()
 	await tactics()
+	await throw_king()
 	finished = true
 	await preload("res://qa/release_fight.gd").finish(game)
 	print("PEAR_TEST SUMMARY ",checks," cases, ",failed," failed")

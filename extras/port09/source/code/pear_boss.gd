@@ -20,7 +20,7 @@ func promote():
 	process_physics_priority=5
 	champion=true
 	execution=0.
-	max_hp=14.0
+	max_hp=48.0
 	display_hp=max_hp
 	hp=max_hp
 	rig.scale=Vector3.ONE*1.16
@@ -35,6 +35,13 @@ func take(damage:float,move:int,anim:String,dir:Vector3):
 		pattern=0
 		rig.redline(true)
 		game.sfx.cue("prime",.45,.74)
+
+func animate_reply(gap:float):
+	var clip:="Belly" if gap>Pear.NEAR else "Palm"
+	beat=0
+	attack_start=global_position
+	stride=clampf(gap-1.10,0.,Pear.TABLE[clip].stride)
+	animate(clip,.045,float(Pear.TABLE[clip].beats[0])/.47,true)
 
 func fight(dt:float,gap:float,delta:Vector3)->Vector3:
 	if attack>0:return advance_attack(dt,gap)
@@ -72,6 +79,7 @@ func begin_attack(clip:String):
 
 func warning_progress()->float:
 	if not attack or not Pear.TABLE.has(current):return 0.
+	if game.riposte_target==self:return attack/.47 if attack<.47 else 0.
 	var beats:Array=Pear.TABLE[current].beats
 	if beat>=beats.size():return 0.
 	var start:float=0. if beat==0 else beats[beat-1]

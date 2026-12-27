@@ -10,6 +10,8 @@ const R1 := JOY_BUTTON_RIGHT_SHOULDER
 const L2 := JOY_AXIS_TRIGGER_LEFT
 const R2 := JOY_AXIS_TRIGGER_RIGHT
 const OPTIONS := JOY_BUTTON_START
+const TOUCH := JOY_BUTTON_TOUCHPAD
+const LAUNCH := -2
 var game
 var checks := 0
 var failed := 0
@@ -59,6 +61,13 @@ func tap(button: JoyButton):
 	button_event(button, true)
 	button_event(button, false)
 
+func desktop_event(button:Key,state:bool):
+	var key:=InputEventKey.new()
+	key.keycode=button
+	key.physical_keycode=button
+	key.pressed=state
+	send(key)
+
 func axis(index: JoyAxis, value: float):
 	var motion := InputEventJoypadMotion.new()
 	motion.axis = index
@@ -68,6 +77,13 @@ func axis(index: JoyAxis, value: float):
 func setup():
 	game.reset_round(false)
 	await step(8)
+	# Existing short combo KO checks use a wounded practice target.
+	game.foes[0].hp=4.*game.normal_damage_scale
+	game.foes[0].display_hp=game.foes[0].hp
+
+func launch():
+	axis(L2,.92)
+	axis(L2,.0)
 
 func chord_event(code: int, down: bool):
 	if code == -2:
@@ -78,15 +94,14 @@ func chord_event(code: int, down: bool):
 func chord(first: int, second: int, kind: int):
 	await setup()
 	if kind > 1:
-		game.foes[0].execution = 1.0
+		game.foes[0].hp=game.foes[0].max_hp
+		game.tech_unlocked=true
 	chord_event(first, true)
-	await step(1)
+	await step(1 if kind==1 else 3)
 	check(not game.move and not game.jumps and not game.dash and not game.special.kind and not game.shock.active, "first key waits for partner %d/%d" % [first, second])
 	chord_event(second, true)
-	var entered: bool = game.special.kind == 1 and not game.shock.active if kind == 1 else game.shock.active and game.shock.kind == kind
-	check(entered and not game.jumps and not game.dash and not game.pad.sprint, "chord %d/%d -> %d" % [first, second, kind])
-	if kind > 1:
-		check(game.shock.target == game.foes[0], "finisher acquired the full-meter target at full health")
+	var entered: bool = game.special.kind==1 if kind==1 else game.tech_kind==kind
+	check(entered and not game.shock.active and not game.guarding and not game.jumps and not game.dash, "chord %d/%d -> %d" % [first, second, kind])
 	chord_event(first, true)
 	chord_event(second, true)
 	chord_event(second, false)
@@ -95,8 +110,14 @@ func chord(first: int, second: int, kind: int):
 	chord_event(second, false)
 	chord_event(first, false)
 	check(game.pad.latched.is_empty() and game.pad.waiting.is_empty() and not game.pad.pending, "releasing chord rearms cleanly")
+	if kind>1:
+		var victim=game.tech_target
+		for frame in 106:
+			if not game.tech_kind:break
+			await step()
+		check(is_instance_valid(victim) and not game.tech_kind and not victim.bound and victim.hp<victim.max_hp and game.hero.player.active and victim.rig.player.active,"technique lands and releases both rigs")
 
-func link(source: int, button: JoyButton, next: int, second_hit := false):
+func link(source: int, button: int, next: int, second_hit := false):
 	# React to the actual hit, never to a prompt. Multi-contact attacks can
 	# queue the next move during the second hit stop.
 	var marker: int = game.Moves.TABLE[source][2]
@@ -106,17 +127,24 @@ func link(source: int, button: JoyButton, next: int, second_hit := false):
 			break
 		await step()
 	check(game.move == source and game.confirmed and game.frame >= marker and game.cue.is_empty() and not game.shock.active and game.tempo == 1., "move %d confirmed at normal speed, frame %d" % [source, game.frame])
-	tap(button)
+	if button==LAUNCH:launch()
+	else:tap(button)
 	check(game.queued == next and game.tally == 0, "move %d queued without QTE credit after %s" % [next, game.history])
 
 func rhythm_inputs():
 	var real=game.shock
 	var probe:=BeatProbe.new()
 	game.shock=probe
-	check(game.pad.prompt()=="L2/R2","relay prompt is independent of the face-button array")
-	for key in [TRI,BOX,CROSS,CIRCLE,L1,TRI,CIRCLE,CROSS,BOX,R1]:
+	check(game.pad.prompt()=="L1/R1","relay prompt is independent of the face-button array")
+	tap(L1)
+	button_event(R1,true)
+	button_event(R1,true)
+	button_event(R1,false)
+	check(probe.keys==["left","right"] and not game.guarding and game.evade_time<=0.,"only fresh shoulder presses choose relay targets")
+	probe.keys.clear()
+	for key in [TRI,BOX,CROSS,CIRCLE,TRI,CIRCLE,CROSS,BOX]:
 		tap(key)
-	check(probe.keys==["J","G","jump","shift","B","J","shift","jump","G","K"],"both rolls and both shoulders use raw layout")
+	check(probe.keys==["J","G","jump","shift","J","shift","jump","G"],"all face notes use raw layout")
 	probe.keys.clear()
 	button_event(BOX,true)
 	button_event(BOX,true)
@@ -129,22 +157,22 @@ func rhythm_inputs():
 	for trigger in [L2,R2]:
 		for pressure in [.15,.31,.37,.66,.99,.29,.83,.20,.49,.12,.49,.0]:
 			axis(trigger,pressure)
-	check(probe.keys==["left","left","right","right"],"one pursuit per trigger pull despite analog jitter")
+	check(probe.keys==["B","B","K","K"],"one finisher per trigger pull despite analog jitter")
+	probe.beat=5
 	probe.keys.clear()
 	axis(L2,.88)
-	tap(R1)
 	tap(OPTIONS)
 	axis(R2,.89)
 	tap(CROSS)
 	axis(L2,.91)
 	axis(R2,.93)
-	check(probe.keys==["left","K"] and not game.special.kind,"held L2 cannot produce shockwave or a fresh pursuit on resume")
+	check(probe.keys==["B"] and not game.special.kind,"held L2 cannot produce shockwave or a fresh launch on resume")
 	axis(L2,.0)
 	axis(R2,.0)
 	axis(R2,.77)
 	game.pad.use_keyboard()
 	axis(R2,.84)
-	check(not game.pad.active and probe.keys==["left","K","right"],"keyboard takeover blocks residual trigger movement")
+	check(not game.pad.active and probe.keys==["B","K"],"keyboard takeover blocks residual trigger movement")
 	axis(R2,.0)
 	tap(BOX)
 	probe.keys.clear()
@@ -155,22 +183,102 @@ func rhythm_inputs():
 	axis(L2,.76)
 	tap(CROSS)
 	axis(L2,.91)
-	check(probe.keys==["left"],"reconnect with a depressed trigger waits for neutral")
+	check(probe.keys==["B"],"reconnect with a depressed trigger waits for neutral")
 	axis(L2,.0)
 	axis(L2,.86)
 	axis(R2,.97)
-	check(probe.keys==["left","left","right"],"independent triggers rearm on release")
+	check(probe.keys==["B","B","K"],"independent triggers rearm on release")
 	game.shock=real
 	axis(L2,.89)
 	axis(R2,.91)
-	check(not game.move and not game.dash and not game.pad.sprint and not game.pad.held.has(-2) and not game.pad.pending and not game.special.kind,"held pursuit triggers do not leak into ordinary attacks")
+	check(not game.move and not game.dash and not game.pad.held.has(-2) and not game.pad.pending and not game.special.kind,"held pursuit triggers do not leak into ordinary attacks")
 	axis(L2,.0)
 	axis(R2,.0)
+
+func defensive_inputs():
+	await setup()
+	game.shock.begin(2,game.foes[0])
+	check(game.shock.active and not game.move,"music starts a defensive QTE")
+	button_event(R1,true)
+	check(game.guarding and not game.pad.waiting.has(R1),"QTE guard starts immediately")
+	axis(L2,.90)
+	await step(6)
+	check(game.guarding and not game.special.kind and not game.move and not game.pad.pending,"holding guard plus trigger cannot start AOE")
+	axis(L2,0.)
+	button_event(R1,false)
+	check(not game.guarding and not game.move,"QTE release ends guard without a kick")
+	tap(L1)
+	check(game.evade_time>0. and not game.move and not game.pad.pending,"QTE L1 evades without a launcher")
+	await setup()
+	# A missed note swaps shoulders for the duration of the counter. Drive
+	# the actual timeout so the retry context and attack clock both exist.
+	game.shock.begin(2,game.foes[0])
+	for frame in 220:
+		if game.shock.retry_beat:break
+		await step()
+	check(game.shock.retry_beat==1 and game.riposte_target==game.foes[0] and game.riposte_due-game.music_time>game.PARRY_WINDOW,"first note times out before the perfect-response window")
+	button_event(R1,true)
+	await step(5)
+	check(game.evade_time>0. and not game.flight.active and not game.guarding and not game.move and game.pad.waiting.is_empty(),"early riposte R1 dodges without a kick or perfect flight")
+	button_event(R1,false)
+	button_event(L1,true)
+	check(game.reply_guard>0. and game.pad.held.has(L1) and not game.evade_time and not game.move and not game.pad.pending,"early riposte L1 guards instead of dodging")
+	button_event(L1,false)
+	check(not game.pad.held.has(L1) and game.reply_guard>0.,"released L1 leaves only the short counter guard")
+	for action in ["pause","keyboard","disconnect"]:
+		await setup()
+		# Outside the counter R1 remains the ordinary held guard.
+		game.shock.begin(2,game.foes[0])
+		button_event(R1,true)
+		check(game.guarding and game.pad.guard_held,"guard active before "+action)
+		match action:
+			"pause":tap(OPTIONS)
+			"keyboard":game.pad.use_keyboard()
+			"disconnect":game.pad.connection(0,false)
+		check(not game.guarding and not game.pad.guard_held,"guard released on "+action)
+		button_event(R1,false)
+		if action=="disconnect":game.pad.connection(0,true)
+		if game.paused:tap(CROSS)
+		check(not game.move and not game.pad.pending,"no deferred kick after "+action)
+
+func keyboard_techniques():
+	for key in [KEY_SHIFT,KEY_SPACE]:
+		await setup()
+		desktop_event(key,true)
+		desktop_event(key,false)
+		check((game.dash>0 if key==KEY_SHIFT else game.jumps>0) and not game.move,"keyboard keeps dodge and jump")
+	for pair in [[KEY_J,KEY_SHIFT,2],[KEY_SHIFT,KEY_J,2],[KEY_G,KEY_SPACE,3],[KEY_SPACE,KEY_G,3]]:
+		await setup()
+		game.tech_unlocked=true
+		desktop_event(pair[0],true)
+		await step(3)
+		desktop_event(pair[1],true)
+		desktop_event(pair[0],false)
+		desktop_event(pair[1],false)
+		check(game.tech_kind==pair[2] and not game.dash and not game.jumps and not game.shock.active,"keyboard technique "+str(pair))
+
+func repeated_attack(button:JoyButton,moves:Array):
+	await setup()
+	var foe=game.foes[0]
+	foe.hp=foe.max_hp
+	foe.display_hp=foe.hp
+	for i in moves.size():
+		tap(button)
+		for j in 90:
+			if game.history.size()>i and game.confirmed:break
+			await step()
+		var expected:int=moves[i]
+		var ok:bool=game.history.size()==i+1 and game.move==expected and game.confirmed and game.foes[0]==foe and not game.shock.active
+		check(ok,"button %s repeated %d times -> %d, history %s"%[button,i+1,expected,game.history])
+		if not ok:break
 
 func run():
 	game = load("res://Fight.tscn").instantiate()
 	root.add_child(game)
 	game.enemies_attack=false # Isolate input timing from enemy AI. Route and boss suites test live attacks.
+	game.skip_intro()
+	# Isolate manual attacks and command routes. Automatic entry is exercised by check_shockchain.
+	game.auto_music=false
 	await step(12)
 	tap(JOY_BUTTON_RIGHT_STICK)
 	var origin = game.locked
@@ -189,10 +297,8 @@ func run():
 	await step(2)
 	axis(JOY_AXIS_RIGHT_X, 0.0)
 	check(game.locked == origin, "recenter then flick left")
-	tap(JOY_BUTTON_DPAD_RIGHT)
-	check(game.locked == other, "D-pad right")
 	tap(JOY_BUTTON_DPAD_LEFT)
-	check(game.locked == origin, "D-pad left")
+	check(game.locked != origin and not game.move, "D-pad left cycles targets")
 	tap(JOY_BUTTON_RIGHT_STICK)
 	check(game.locked == null, "R3 releases")
 	var yaw_before: float = game.yaw
@@ -212,6 +318,11 @@ func run():
 	axis(JOY_AXIS_LEFT_Y, 0.0)
 	await setup()
 	rhythm_inputs()
+	await defensive_inputs()
+	await repeated_attack(BOX,[1,2,3,1])
+	await repeated_attack(TRI,[4,4,4,4])
+	await repeated_attack(CROSS,[11,12,11,12,11])
+	await repeated_attack(CIRCLE,[14,14,14,14])
 
 	await setup()
 	tap(BOX)
@@ -222,7 +333,7 @@ func run():
 	await setup()
 	tap(BOX)
 	await step(10)
-	tap(R1)
+	tap(CROSS)
 	await step(37)
 	check(game.contacts == 2 and game.history.has("K2FromJab"), "kick during punch impact links")
 	await setup()
@@ -239,43 +350,43 @@ func run():
 	check(game.kills==1 and game.tally==0 and game.history==["Hammer","Press","Hammer"],"face-only heavy-light-heavy confirm through full meter")
 	await setup()
 	tap(TRI)
-	await link(4, TRI, 6)
+	await link(4, LAUNCH, 6)
 	await link(6, BOX, 7)
 	await step(68)
-	check(game.kills==1 and not game.tally and game.history==["Hammer","Rise","Aerial"], "double heavy launches into aerial punches "+str(game.history))
+	check(game.kills==1 and not game.tally and game.history==["Hammer","Rise","Aerial"], "heavy launches with L2 into aerial punches "+str(game.history))
 	await setup()
-	tap(R1)
-	await link(11, R1, 12)
-	await link(12, BOX, 6)
-	await link(6, TRI, 8)
+	tap(CROSS)
+	await link(11, CROSS, 12)
+	await link(12, LAUNCH, 6)
+	await link(6, TRI, 4)
 	await step(64)
-	check(game.kills==1 and not game.tally and game.history==["K1","K2","Rise","Dive"], "high kick into uppercut and dive "+str(game.history))
+	check(game.kills==1 and not game.tally and game.history==["K1","K2","Rise","Reap"], "high kick into uppercut and heavy air punch "+str(game.history))
 	await setup()
-	tap(R1)
-	await link(11, R1, 12)
-	await link(12, R1, 13)
-	await link(13, R1, 14)
+	tap(CROSS)
+	await link(11, CROSS, 12)
+	await link(12, BOX, 1)
+	await link(1, CIRCLE, 14)
 	await step(74)
-	check(game.kills > 0 and game.history == ["K1","K2","K3","Finish"], "R1 chain " + str(game.history))
+	check(game.kills > 0 and game.history == ["K1","K2","Press","Finish"], "two light kicks into jab and heavy kick " + str(game.history))
 	await setup()
 	tap(TRI)
-	await link(4, R1, 13)
-	await link(13, R1, 14)
+	await link(4, CROSS, 13)
+	await link(13, CROSS, 11)
 	await step(62)
-	check(game.kills > 0 and game.history == ["Hammer","K3","Finish"], "triangle into double kick " + str(game.history))
+	check(game.kills > 0 and game.history == ["Hammer","K3","K1"], "triangle into two light kick inputs " + str(game.history))
 	await setup()
-	tap(L1)
-	await link(6, L1, 9)
+	launch()
+	await link(6, LAUNCH, 9)
 	await link(9, BOX, 7)
-	await link(7, R1, 8, true)
+	await link(7, CROSS, 12, true)
 	await step(78)
-	check(game.kills > 0 and game.contacts == 5 and game.history.has("Dive"), "air chain " + str(game.history))
+	check(game.kills > 0 and game.contacts == 5 and game.history.has("K2"), "air chain " + str(game.history))
 	await setup()
-	tap(L1)
+	launch()
 	await link(6, BOX, 7)
-	await link(7, TRI, 8, true)
+	await link(7, TRI, 4, true)
 	await step(68)
-	check(game.contacts == 4 and game.kills == 1 and not game.tally and game.history == ["Rise", "Aerial", "Dive"], "square juggle and triangle dive stay in regular combat")
+	check(game.contacts == 4 and game.kills == 1 and not game.tally and game.history == ["Rise", "Aerial", "Reap"], "square juggle and triangle air punch stay in regular combat")
 	await setup()
 	tap(BOX)
 	await link(1, BOX, 2)
@@ -284,27 +395,40 @@ func run():
 		await step()
 	var charged = game.target
 	check(charged and charged.execution == 1.0 and game.special.find_victim() == charged, "two normal punches make the target eligible")
-	tap(CROSS)
-	check(game.cancelled and not game.shock.active and charged.execution == 1.0 and not game.tally, "a released square followed by cross jump-cancels even at full meter")
-	for item in [[BOX, 1], [TRI, 4], [L1, 6]]:
-		await setup()
-		axis(L2, 0.96)
-		tap(item[0])
-		check(game.move == item[1], "L2 alone does not remap %d, got %d" % [item[1], game.move])
-		axis(L2, 0.0)
-	for item in [[-2, R1, 1], [TRI, CIRCLE, 2], [BOX, CROSS, 3]]:
+	tap(TOUCH)
+	check(game.cancelled and not game.shock.active and charged.execution == 1.0 and not game.tally, "a released square followed by touchpad jump-cancels even at full meter")
+	await setup()
+	axis(L2,.96)
+	check(not game.move,"L2 waits for its chord partner")
+	axis(L2,0.)
+	check(game.move==6,"tap L2 launches on release")
+	await step(18)
+	check(game.foes[0].air>0.,"L2 connects and lifts a live target")
+	axis(R2,.9)
+	axis(R2,0.)
+	check(game.queued==8 or game.move==8,"airborne R2 delivers a dive")
+	await setup()
+	axis(L2,.96)
+	await step(4)
+	check(game.move==6 and not game.special.kind,"held L2 launches after short wait")
+	tap(R1)
+	axis(L2,.0)
+	check(not game.special.kind,"late R1 cannot steal a committed L2")
+	for item in [[LAUNCH, R1, 1], [TRI, CIRCLE, 2], [BOX, CROSS, 3]]:
 		await chord(item[0], item[1], item[2])
 		await chord(item[1], item[0], item[2])
+	await keyboard_techniques()
 	for item in [[TRI,CIRCLE], [CIRCLE,TRI], [BOX,CROSS], [CROSS,BOX]]:
 		await setup()
 		game.foes[0].hp = .1
 		game.foes[0].stagger = .6
-		game.foes[0].execution = .99
+		game.tech_unlocked=false
+		game.foes[0].execution = 1.
 		button_event(item[0], true)
 		tap(item[1])
 		button_event(item[0], false)
 		await step(5)
-		check(not game.shock.active and not game.special.kind and not game.dash and not game.jumps and not game.move and game.special.hint_time > 0, "ineligible chord suppressed at 99% despite stagger and low HP " + str(item))
+		check(not game.shock.active and not game.special.kind and not game.dash and not game.jumps and not game.move and not game.tech_kind and game.special.hint_time > 0, "locked technique gives hint without leaking a single " + str(item))
 	await setup()
 	game.foes[0].hp = game.foes[0].max_hp * 3.0
 	game.direct("M")
@@ -315,24 +439,29 @@ func run():
 	axis(L2, 0.14)
 	button_event(R1, true)
 	await step(4)
-	check(game.move == 11 and not game.special.kind, "held R1 resolves and ignores resting L2")
-	axis(L2, 0.94)
-	check(not game.special.kind, "late L2 cannot steal committed R1")
-	axis(L2, 0.0)
+	check(game.guarding and not game.move and not game.special.kind, "held R1 guards and ignores resting L2")
 	button_event(R1, false)
-	for button in [CROSS, CIRCLE]:
+	check(not game.guarding and not game.move,"ordinary guard releases without a kick")
+	for pair in [[BOX,1],[TRI,4],[CROSS,11],[CIRCLE,14]]:
 		await setup()
-		button_event(button, true)
+		button_event(pair[0],true)
 		await step(3)
-		check(game.jumps == 1 if button == CROSS else game.dash > 0, "held jump/dodge within two ticks")
-		button_event(button, false)
-		check(not game.pad.sprint, "circle release clears sprint")
+		check(not game.move,"held face waits during combination window")
+		await step(3)
+		check(game.move==pair[1] and not game.dash and not game.jumps, "face attack %d maps to %d"%pair)
+		button_event(pair[0],false)
+		check(not game.pad.held.has(pair[0]),"face button releases cleanly")
 	await setup()
 	axis(R2, 0.07)
 	check(game.move == 0, "R2 rests below threshold")
 	axis(R2, 0.9)
-	check(game.move == 15 and game.locked != null, "R2 rush from neutral")
+	check(game.move==4 and not game.special.kind, "R2 drops from neutral")
 	axis(R2, 0.0)
+	await step(40)
+	check(game.contacts>0 and not game.foes[0].down, "R2 connects without requiring a KO")
+	await setup()
+	tap(JOY_BUTTON_DPAD_RIGHT)
+	check(game.move == 15 and game.locked != null, "D-pad right rushes from neutral")
 	await step(23)
 	check(game.contacts > 0, "knee connects")
 	await setup()
@@ -344,13 +473,30 @@ func run():
 	await step(24)
 	check(game.history.has("Reap") and game.tally == 0, "relay fires without QTE credit")
 	await setup()
-	tap(CROSS)
-	await step(5)
-	check(game.player.position.y > 0.15 and game.jumps == 1, "cross jumps")
+	for button in [TOUCH,JOY_BUTTON_BACK]:
+		await setup()
+		tap(button)
+		await step(5)
+		check(game.player.position.y>.15 and game.jumps==1,"touchpad and Back each jump")
+		tap(CROSS if button==TOUCH else CIRCLE)
+		check(game.move==(12 if button==TOUCH else 8),"light and heavy kicks stay distinct in the air")
 	await setup()
-	tap(CIRCLE)
-	check(game.dash > 0, "circle dodges")
+	tap(L1)
+	check(game.dash>0,"L1 dodges")
 	await setup()
+	axis(JOY_AXIS_LEFT_X,1.)
+	await step(18)
+	var walking:float=game.flat(game.player.velocity).length()
+	check(game.anim=="Walk" and walking>=1.75 and walking<=2.25, "full stick walks at about 2 m/s (%s, %.2f)"%[game.anim,walking])
+	button_event(JOY_BUTTON_LEFT_STICK,true)
+	await step(18)
+	check(game.anim=="Walk" and not game.burst_time and is_equal_approx(game.flat(game.player.velocity).length(),walking),"holding L3 on an empty meter cannot sprint")
+	button_event(JOY_BUTTON_LEFT_STICK,false)
+	await step(6)
+	check(game.anim=="Walk" and is_equal_approx(game.flat(game.player.velocity).length(),walking),"releasing L3 preserves walk speed")
+	axis(JOY_AXIS_LEFT_X,0.)
+	await step(12)
+	check(game.flat(game.player.velocity).length()<.01,"neutral stick stops walking")
 	game.energy = 100
 	tap(JOY_BUTTON_LEFT_STICK)
 	check(game.burst_time > 0 and game.energy == 0, "L3 activates burst")
@@ -362,11 +508,11 @@ func run():
 	check(game.paused and game.enemies_attack,"paused R3 enables enemy attacks")
 	tap(JOY_BUTTON_RIGHT_STICK)
 	check(game.paused and not game.enemies_attack,"paused R3 restores passive mode")
-	var previous_beat_audio:bool=game.beat_audio
+	var previous_music:bool=game.music_on
 	tap(JOY_BUTTON_LEFT_STICK)
-	check(game.paused and game.beat_audio!=previous_beat_audio and game.burst_time==0.,"pause L3 toggles only the beat cue")
+	check(game.paused and game.music_on!=previous_music and game.burst_time==0.,"pause L3 toggles only music")
 	tap(JOY_BUTTON_LEFT_STICK)
-	check(game.beat_audio==previous_beat_audio,"pause L3 restores the previous beat cue state")
+	check(game.music_on==previous_music,"pause L3 restores the previous music state")
 	tap(CROSS)
 	check(not game.paused and not game.jumps, "cross resumes without jump")
 	tap(OPTIONS)
@@ -375,7 +521,7 @@ func run():
 	game.life = 51
 	tap(OPTIONS)
 	tap(BOX)
-	check(not game.paused and game.route == 1 and game.life == 100 and not game.move, "square restarts current mode")
+	check(not game.paused and game.route == 1 and game.life == game.MAX_LIFE and not game.move, "square restarts current mode")
 	tap(OPTIONS)
 	tap(TRI)
 	check(not game.paused and game.route == 0 and not game.trial and not game.move, "triangle returns to practice")
@@ -404,13 +550,13 @@ func run():
 	var previous_eye:Transform3D=game.reactions.eye.transform
 	await step(4)
 	check(not game.reactions.eye.transform.is_equal_approx(previous_eye),"reaction camera follows the hit")
-	tap(R1)
+	tap(CROSS)
 	await step(31)
 	check(game.reactions.visible and game.panels.visible,"opponent and player panels overlap on follow-up")
 	await step(64)
 	check(not game.reactions.visible and actor.rig.body.layers==1 and game.reactions.view.render_target_update_mode==SubViewport.UPDATE_DISABLED,"restore enemy layer and stop render")
 	await setup()
-	tap(L1)
+	launch()
 	await step(17)
 	check(game.reactions.visible,"launch cut-in")
 	game.reset_round(false)

@@ -58,7 +58,7 @@ func knock_out() -> bool:
 		e.stagger = 2.0
 	var target = live()[0]
 	var old_kills: int = game.kills
-	target.hp = 0.5
+	target.hp = 0.5 * game.normal_damage_scale
 	game.player.position = target.position + Vector3.BACK * 0.99
 	game.player.velocity = Vector3.ZERO
 	game.locked = target
@@ -137,13 +137,13 @@ func exercise():
 	if not check(game.end == -1 and game.life <= 0, "lethal hit fails Port 09"):
 		return
 	await tap(KEY_ENTER)
-	check(game.route == 1 and not game.end and game.life > 0 and game.run_score == bank, "Enter retries only the failed stage")
+	check(game.route == 1 and not game.end and game.life == game.MAX_LIFE and game.life_lag == game.MAX_LIFE and game.run_score == bank, "Enter retries only the failed stage")
 	for i in 2:
 		if not await clear_wave(3):
 			return
 	if not await wait_wave(1):
 		return
-	check(game.elite == live()[0] and game.elite.max_hp > 4.0 and game.kills == 6, "last reinforcement is the elite")
+	check(game.elite == live()[0] and game.elite.max_hp == 48.0 and game.elite.hp == 48.0 and game.elite.display_hp == 48.0 and game.kills == 6, "last reinforcement is the elite")
 	var boss=game.elite
 	for i in 120:
 		if game.intro_left<=0.:break
@@ -157,11 +157,11 @@ func exercise():
 	boss.wait=.02
 	game.attack_gate=.01
 	await step(43)
-	check(game.life==79 and game.gap(boss)<1.9,"elite closes distance and hits for 21")
-	boss.take(7.1,1,"Jab",Vector3.FORWARD)
+	check(game.life == game.MAX_LIFE - 21 and game.gap(boss)<1.9,"elite closes distance and hits for 21")
+	boss.take(boss.max_hp*.5+.1,1,"Jab",Vector3.FORWARD)
 	check(boss.rig.rank==2 and boss.hp<boss.max_hp*.5,"half-health phase changes elite material")
 	await step(147)
-	check(game.life==37,"enraged elite lands a two-hit sequence")
+	check(game.life == game.MAX_LIFE - 63,"enraged elite lands a two-hit sequence")
 	for i in 25:
 		if not game.stun:break
 		await step()
@@ -185,6 +185,9 @@ func exercise():
 func run():
 	game = load("res://Fight.tscn").instantiate()
 	root.add_child(game)
+	game.skip_intro()
+	# Isolate manual attacks and command routes. Automatic entry is exercised by check_shockchain.
+	game.auto_music=false
 	await step(12)
 	await exercise()
 	print("ROUTE_TEST SUMMARY ", checks, " cases, ", failed, " failed")

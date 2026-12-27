@@ -6,6 +6,8 @@ uniform float punch : hint_range(0.,1.) = 0.;
 uniform float pursuit : hint_range(0.,1.) = 0.;
 uniform float heat : hint_range(0.,1.) = 0.;
 uniform float final_ink = 0.;
+uniform float surge=0.;
+uniform float accent = 0.;
 uniform vec2 epicenter=vec2(.5,.5);
 float grey(vec3 v){return dot(v,vec3(.255,.675,.070));}
 float hash1(float v){return fract(sin(v*31.957)*7216.571);}
@@ -44,6 +46,22 @@ void fragment(){
 	float rim=smoothstep(.32,.72,length(uv-.5));
 	color=mix(color,color*vec3(.74,.80,.86)+dark*.38,rim*.74);
 	color+=heat*rim*vec3(.047,.029,-.013);
+	// For the last eight counts only, use a warm second ink. Keep the
+	// centre clear for the live kick and its target.
+	if(surge>.001){
+		vec2 v=(uv-.5)*vec2(1.32,1.);
+		float radius=length(v);
+		float sector=(atan(v.y,v.x)+3.141593)*21.963;
+		float seed=hash1(floor(sector));
+		float line=abs(fract(sector)-.5);
+		float taper=smoothstep(.33+seed*.22,.80,radius);
+		float quill=1.-smoothstep(.008,.012+.128*taper,line);
+		vec3 gold=mix(vec3(1.,.225,.054),vec3(1.,.895,.473),step(.45,seed));
+		vec3 toned=mix(color,vec3(.095,.032,.10)+vec3(1.29,1.04,.66)*y,.32*rim+.17);
+		color=mix(color,toned,surge);
+		color=mix(color,vec3(.055,.017,.096),rim*surge*.52);
+		color=mix(color,gold,taper*quill*surge*.95);
+	}
 	if(pursuit>.001){
 		vec2 dir=uv-.5;
 		float fringe=smoothstep(.18,.56,length(dir*vec2(1.1,1.)));
@@ -64,6 +82,17 @@ void fragment(){
 		color=mix(color,vec3(1.,.915,.745),punch*stripe*t*.9*step(.37,h));
 		color=mix(color,vec3(grey(color)),punch*.21);
 		color+=punch*.045*smoothstep(.32,.66,y);
+	}
+	// A short golden ink rim recedes toward the page edge on perfect timing.
+	if(accent>.001){
+		vec2 ray=(uv-.5)*vec2(1.12,1.);
+		float dist=length(ray);
+		float spoke=atan(ray.y,ray.x)*13.725;
+		float seed=hash1(floor(spoke));
+		float thin=1.-smoothstep(.02,.092,abs(fract(spoke)-.5));
+		float tail=smoothstep(.31+.13*seed+.14*(1.-accent),.68,dist);
+		color+=vec3(.20,.088,.003)*rim*accent*accent;
+		color=mix(color,vec3(1.,.77,.29),tail*thin*accent*.84);
 	}
 	// A single two-ink impression travels along the finisher's axis.
 	float strength=abs(final_ink);

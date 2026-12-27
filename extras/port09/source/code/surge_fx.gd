@@ -1,6 +1,6 @@
 extends Node3D
 const Pear=preload("res://code/pear_moves.gd")
-## World-space accents. One transparent batch for the whole encounter.
+## World-space accents. One transparent batch plus two reusable pose echoes.
 const MINT := Color("66dfca")
 const IVORY := Color("fff1cc")
 const VERMILION := Color("ff532f")
@@ -62,7 +62,11 @@ func wave(t:float):
 		_tri(p-d*.99,p+Vector3.UP*(1.4-t)+d*.3,p+Vector3.UP*.13,Color(AMBER,alpha*.78))
 
 func clear() -> void:
+	_flight.clear()
+	_ring_age=RING_TIME
 	_clock = 0.0
+	for echo in _echoes:echo.hide()
+	_next_print=0.
 	wave_age=1.
 	_burst_age = 1.0
 	_impacts.clear()
@@ -108,6 +112,7 @@ func _process(dt:float) -> void:
 	if not is_instance_valid(game) or game.paused:
 		return
 	_clock += dt
+	if is_instance_valid(game.hero):_draw_echoes()
 	if _mesh.get_surface_count() > 0:
 		_mesh.clear_surfaces()
 	_batch = false
@@ -115,6 +120,10 @@ func _process(dt:float) -> void:
 	if is_instance_valid(boss) and not boss.down and not game.end:
 		_draw_seal(boss)
 		if not game.shock.active and boss.attack>0.:_draw_telegraph(boss)
+	if not _flight.is_empty():_draw_flight()
+	if _ring_age<RING_TIME:
+		_draw_detonation(_ring_age/RING_TIME)
+		_ring_age+=dt
 	if wave_age<.45:
 		wave(wave_age/.45)
 		wave_age+=dt
@@ -276,9 +285,9 @@ func _draw_contact(hit:Dictionary,t:float) -> void:
 	var force := 1.0 if hit.hard else 0.69
 	var distance_ratio := 1.0-(1.0-t)*(1.0-t)
 	var origin:Vector3 = hit.p + forward*0.13*distance_ratio
-	var paint := MINT if hit.hot else AMBER
+	var paint := GOLD if hit.hot else AMBER
 	var fade := 1.0-t*t
-	var radius := force*(0.12+0.39*distance_ratio)
+	var radius := force*(0.12+0.39*distance_ratio)*(1.46 if hit.hot else 1.)
 	var slant := (lateral - forward*0.55).normalized()
 	if hit.hard:
 		# Broken so that the point of contact stays visible in a close-up.
@@ -361,3 +370,169 @@ func _draw_tracks(dt:float) -> void:
 				break
 			previous_edge = tail
 			a = b
+
+# The foot samples share the live world-space batch. No follow camera,
+# billboards, particle nodes or post-process overlays are needed.
+const FLIGHT_TIME := .145
+const RING_TIME := .315
+const GOLD := Color("ffd04c")
+var _flight: Array[Vector4] = []
+var _finisher := false
+var _ring_age := RING_TIME
+var _ring_radius := 0.
+var _ring_origin := Vector3.ZERO
+var _ring_normal := Vector3.UP
+
+func _notification(what:int) -> void:
+	if what == NOTIFICATION_PAUSED:
+		clear()
+
+func flight(from:Vector3, to:Vector3, finale:bool) -> void:
+	if game.paused or not from.is_finite() or not to.is_finite():return
+	var travel := from.distance_to(to)
+	if travel < .01:return
+	if travel > 3.30:
+		_flight.clear()
+		return
+	if not _flight.is_empty():
+		var end:Vector4 = _flight.back()
+		var prior := Vector3(end.x,end.y,end.z)
+		if _finisher != finale or _clock-end.w > .085 or prior.distance_to(from) > .65:
+			_flight.clear()
+	_finisher = finale
+	if _flight.is_empty():
+		_flight.append(Vector4(from.x,from.y,from.z,_clock-1./30.))
+	if _flight.size() >= 7:_flight.pop_front()
+	_flight.append(Vector4(to.x,to.y,to.z,_clock))
+
+func detonate(center:Vector3, radius:float) -> void:
+	if game.paused or radius <= 0. or not center.is_finite():return
+	_ring_age = 0.
+	_ring_radius = radius
+	_ring_normal = Vector3.UP
+	var ray := PhysicsRayQueryParameters3D.create(center+Vector3.UP*.30,center-Vector3.UP*.38,1)
+	var ground := get_world_3d().direct_space_state.intersect_ray(ray)
+	if not ground.is_empty() and ground.normal.y > .65:
+		center = ground.position
+		_ring_normal = ground.normal
+	_ring_origin = center+_ring_normal*.056
+	# Replace the standard round blast when both are requested on this frame.
+	if wave_age < .03:wave_age = 1.
+	if _burst_age < .03:_burst_age = 1.
+
+func _draw_flight() -> void:
+	while not _flight.is_empty() and _clock-_flight.front().w >= FLIGHT_TIME:
+		_flight.pop_front()
+	if _flight.size() < 2:return
+	var head:Vector4 = _flight.back()
+	var axis:Vector3 = game.cam.global_basis.z
+	var tint := VERMILION if _finisher else MINT
+	var core := GOLD if _finisher else IVORY
+	var reach := 4.15 if _finisher else 2.75
+	var fade := 1.-smoothstep(.015,FLIGHT_TIME,_clock-head.w)
+	var a := Vector3(head.x,head.y,head.z)
+	var prev := Vector3.ZERO
+	var strength := 1.
+	var remaining := reach
+	for i in range(_flight.size()-2,-1,-1):
+		var sample := _flight[i]
+		var b := Vector3(sample.x,sample.y,sample.z)
+		var length := a.distance_to(b)
+		if length < .009:continue
+		if length > remaining:b = a.lerp(b,remaining/length)
+		remaining -= minf(length,remaining)
+		var weight := minf(remaining/reach,1.-(_clock-sample.w)/FLIGHT_TIME)
+		var side := (b-a).cross(axis).normalized()
+		if side.dot(prev)<0.:side = -side
+		var width := (.143 if _finisher else .081)*fade
+		var edge := side*width*strength if prev.is_zero_approx() else prev
+		var tip := side*width*weight
+		var alpha := strength*fade
+		# Ink keyline, coloured underside and one bright, tapered core.
+		_tri(a-edge*1.28,a-edge*.72,b-tip*1.28,Color(INK,.82*alpha))
+		_tri(a-edge*.72,b-tip*.72,b-tip*1.28,Color(INK,.82*alpha))
+		_tri(a-edge*.72,a+edge*.05,b-tip*.72,Color(tint,.96*alpha))
+		_tri(a+edge*.05,b+tip*.05,b-tip*.72,Color(tint,.96*alpha))
+		_tri(a+edge*.05,a+edge*.77,b+tip*.05,Color(core,alpha))
+		_tri(a+edge*.77,b+tip*.77,b+tip*.05,Color(core,alpha))
+		if i < _flight.size()-2:
+			_tri(a+edge*1.58,a+edge*1.94,b+tip*1.53,Color(core,.82*alpha))
+		if remaining <= 0.:break
+		prev = tip
+		strength = weight
+		a = b
+
+func _draw_detonation(t:float) -> void:
+	var normal := _ring_normal
+	var u := Vector3.RIGHT.slide(normal).normalized()
+	var v := u.cross(normal)
+	var r := lerpf(.43,_ring_radius,1.-pow(1.-t,2.65))
+	var fade := 1.-smoothstep(.26,1.,t)
+	# A fast broken ground ring with a clear centre keeps both torsos readable.
+	for i in 7:
+		var angle := TAU*i/7.+.12*t
+		var arc := .65+.12*sin(i*9.57)
+		var width := (.19+.067*cos(i*3.8))*fade
+		_band(_ring_origin,u,v,r,width,angle,arc,Color(GOLD,.96*fade))
+		_band(_ring_origin,u,v,r-width,.56*width,angle,.80*arc,Color(INK,.85*fade))
+		_band(_ring_origin,u,v,r*.81,.65*width,angle-.24,.74*arc,Color(VERMILION,.94*fade))
+		var dir := u*cos(angle)+v*sin(angle)
+		var p := _ring_origin+dir*(r-width)
+		var tip := p+dir*.28*fade+normal*(.18+.12*sin(i*1.95))*fade
+		_tri(p-dir*.39*fade,p-normal*.02,tip,Color(VERMILION,.88*fade))
+		_tri(p,p+normal*.065*fade,tip,Color(IVORY,.95*fade))
+
+# Pose snapshots share the fighter mesh but have separate skeletons. Record
+# spatially distinct positions, never more than two, and never cast shadows.
+const PRINT:=preload("res://code/flight_echo.gdshader")
+var _echoes:Array[Skeleton3D]=[]
+var _next_print:=0.
+var _last_print:=Vector3.ZERO
+var _cursor:=0
+
+func _make_echoes(source:Skeleton3D):
+	for i in 2:
+		var echo:=Skeleton3D.new()
+		echo.hide()
+		add_child(echo)
+		for bone in source.get_bone_count():
+			echo.add_bone(source.get_bone_name(bone))
+			echo.set_bone_parent(bone,source.get_bone_parent(bone))
+			echo.set_bone_rest(bone,source.get_bone_rest(bone))
+		var stamp:=MeshInstance3D.new()
+		stamp.mesh=game.hero.body.mesh
+		stamp.skin=game.hero.body.skin
+		stamp.skeleton=NodePath("..")
+		stamp.transform=game.hero.body.transform
+		stamp.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		stamp.extra_cull_margin=2.
+		var paint:=ShaderMaterial.new()
+		paint.shader=PRINT
+		stamp.material_override=paint
+		echo.add_child(stamp)
+		_echoes.append(echo)
+
+func _draw_echoes():
+	var air=game.flight
+	if air.active and _clock>=_next_print and game.player.velocity.length_squared()>57. and not game.eyes.mode:
+		var source:Skeleton3D=game.hero.skeleton
+		if _echoes.is_empty():_make_echoes(source)
+		if source.global_position.distance_squared_to(_last_print)>.30:
+			var mirror:=_echoes[_cursor]
+			_cursor=1-_cursor
+			mirror.global_transform=source.global_transform
+			for bone in source.get_bone_count():
+				mirror.set_bone_pose(bone,source.get_bone_pose(bone))
+			_last_print=source.global_position
+			_next_print=_clock+(.052 if air.finale else .072)
+			mirror.set_meta("stamp",_clock)
+			mirror.get_child(0).material_override.set_shader_parameter("finale",air.finale)
+			mirror.show()
+	for echo in _echoes:
+		if not echo.visible:continue
+		var age:float=_clock-float(echo.get_meta("stamp"))
+		if age>=.155 or not air.active or game.eyes.mode:
+			echo.hide()
+			continue
+		var strength:=smoothstep(.0,.035,age)*(1.-smoothstep(.05,.155,age))
+		echo.get_child(0).material_override.set_shader_parameter("strength",strength)

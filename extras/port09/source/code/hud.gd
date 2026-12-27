@@ -81,7 +81,8 @@ func pad_icon(key:String,p:Vector2,r:float,ink:Color=BONE):
 
 func pad_action(button:String,title:String,x:float,cy:float,accent:Color):
 	panel(Vector2(x,cy-13),36,26,accent,3)
-	pad_icon(button,Vector2(x+19,cy),12.,INK)
+	if button=="触板":words(button,x+19,cy+5,15,INK,true,1)
+	else:pad_icon(button,Vector2(x+19,cy),12.,INK)
 	words(title,x+46,cy+6,17,BONE)
 
 func chord_icons(a:String,b:String,p:Vector2):
@@ -96,17 +97,17 @@ func pad_sheet(bottom:float):
 	panel(Vector2(29,y),391,144,Color("0c1822ed"),8)
 	panel(Vector2(37,y),391,3,accent)
 	words("PORT 09    /    "+("空中" if air else "练习"),52,y+26,16,accent,true)
-	words("空中追击" if air else "金条满后，靠近敌人处决",405,y+26,15,HEAT if not air else accent,false,2)
-	var buttons:=["□","△","R1","L1","R2","L3","×","○","R3"]
-	var labels:=["轻拳","重拳","连踢","挑空","冲膝","爆气","跳跃","闪避","锁定"]
+	words("空中追击" if air else rhythm_tip(),405,y+26,15,HEAT if not air else accent,false,2)
+	var buttons:=["□","△","×","○","L2","R2","L1","R1","触板"]
+	var labels:=["轻拳","重拳","轻腿","重腿","挑空","击倒","闪避","格挡","跳跃"]
 	if air:
-		buttons=["□","△","L1","×","○","R3"]
-		labels=["连打","下劈","追敌","跳跃","闪避","锁定"]
+		buttons=["□","△","×","○","L2","R2"]
+		labels=["连打","重拳","侧踢","下劈","追敌","击倒"]
 	for i in buttons.size():
 		var row:=floori(i/3.)
 		var tone:=accent if row==0 else (HEAT if row==1 else BONE)
 		pad_action(buttons[i],labels[i],49.+122.*(i%3)-row*2.,y+51.+34.*row,tone)
-	if air:words("命中时可跳跃取消，再接空中连打",50,y+126,16,COOL)
+	if air:words("命中后按触摸板跳跃取消",50,y+126,16,COOL)
 
 func pad_help(x:float,y:float):
 	words("01    /    移动与锁定",x-414,y-184,19,COOL)
@@ -114,9 +115,9 @@ func pad_help(x:float,y:float):
 		["左摇杆","移动"],
 		["右摇杆","转动镜头，锁定时横拨切敌"],
 		["R3","锁定或解除"],
-		["方向键左右","切换目标"],
-		["○","闪避，按住疾跑"],
-		["×","跳跃，命中时取消动作"],
+		["方向左 / 右","切换目标 / 冲膝"],
+		["L1 / R1","轻按闪避 / 按住格挡"],
+		["触摸板 / Back","跳跃，命中时取消动作"],
 		["L3","满能量爆气 6 秒"]]
 	for i in controls.size():
 		var cy:float=y-146.+i*30.
@@ -129,17 +130,17 @@ func pad_help(x:float,y:float):
 	for i in modes.size():
 		words(modes[i][0],x-414,y+106+i*31,17,COOL,true)
 		words(modes[i][1],x-281,y+106+i*31,17,BONE)
-	words("←   /   →",x-414,y+207,17,HEAT,true)
-	words("手柄震动   %d%%"%roundi(100*game.rumble_strength),x-281,y+207,18,HEAT,true)
+	words("← →  总震动  %d%%"%roundi(100*game.rumble_strength),x-414,y+207,17,HEAT,true)
+	words("↑ ↓  音乐震动  %d%%"%roundi(100*game.music_rumble),x-224,y+207,17,COOL,true)
 	words("02    /    拳腿与武技",x+32,y-184,19,HEAT)
 	for i in 3:
 		var ax:float=x+32.+i*126.
-		pad_action(["□","△","R1"][i],["轻拳","重拳","连踢"][i],ax,y-148,COOL)
-		pad_action(["L1","R2","R3"][i],["挑空","冲膝","锁定"][i],ax,y-113,COOL)
+		pad_action(["□","△","×"][i],["轻拳","重拳","轻腿"][i],ax,y-148,COOL)
+		pad_action(["○","L2","R2"][i],["重腿","挑空","击倒"][i],ax,y-113,COOL)
 	words("L2 + R1",x+32,y-68,18,HEAT,true)
 	words("震潮，击退周围的敌人",x+133,y-68,17,BONE)
-	var paths:=[["□","□","□"],["×","□","△"]]
-	var captions:=["三连拳","跃起连打，接下劈"]
+	var paths:=[["□","□","□"],["L2","□","○"]]
+	var captions:=["三连拳","挑空连打，接下劈"]
 	for i in paths.size():
 		var cy:float=y-34.+i*32.
 		for j in paths[i].size():
@@ -147,33 +148,38 @@ func pad_help(x:float,y:float):
 			pad_icon(paths[i][j],p,13.,HEAT)
 			if j>0:draw_circle(p-Vector2(17,0),1.4,BONE)
 		words(captions[i],x+188,cy+6,17,BONE)
-	execution_help(x,y)
+	tech_help(x,y)
 	panel(Vector2(x-416,y+237),832,1,Color("384850"))
 	pad_action("□","重开本局",x-301,y+274,HEAT)
 	pad_action("△","返回练习",x-84,y+274,COOL)
 	pad_action("×","继续战斗",x+133,y+274,BONE)
 
-func execution_help(x:float,y:float):
-	words("04    /    节拍处决",x+32,y+40,19,HEAT)
-	words("金条满后，靠近敌人同时按",x+199,y+39,16,BONE)
+func rhythm_tip()->String:
+	return "命中三次进入音乐模式" if game.auto_music else "自由连招"
+
+func tech_help(x:float,y:float):
+	words("04    /    组合技",x+32,y+40,19,HEAT)
+	words("本局已解锁" if game.tech_unlocked else "本局首次连段击杀后解锁",x+192,y+39,16,GOLD if game.tech_unlocked else BONE)
 	if on_pad():
-		chord_icons("□","×",Vector2(x+43,y+70))
-		chord_icons("△","○",Vector2(x+244,y+70))
+		chord_icons("△","○",Vector2(x+43,y+70))
+		chord_icons("□","×",Vector2(x+244,y+70))
 	else:
-		words("G + SPACE",x+32,y+77,17,BONE,true)
-		words("J + SHIFT",x+233,y+77,17,BONE,true)
-	words("断坠式",x+140,y+77,17,HEAT,true)
-	words("升龙式",x+335,y+77,17,COOL,true)
-	var choice:="L1 击飞   /   R1 击倒" if on_pad() else "B 击飞   /   K 击倒"
-	var relay:="L2 向左   /   R2 向右" if on_pad() else "Q 向左   /   E 向右"
-	words("接四招后任选",x+32,y+107,17,BONE)
-	words(choice,x+199,y+107,17,GOLD,true)
-	words("再接四招后转火",x+32,y+138,17,BONE)
-	words(relay,x+199,y+138,17,GOLD,true)
-	words("光标入金区时按键，前两段每两拍一键。",x+32,y+165,16,BONE)
-	words("转火后随机四键，第三次转火起每拍一键。",x+32,y+191,16,BONE)
-	words("140 BPM",x+32,y+219,16,COOL,true)
-	words("方向下   退出" if on_pad() else "ESC   退出",x+409,y+219,16,COOL,true,2)
+		words("J + SHIFT",x+32,y+77,17,BONE,true)
+		words("G + SPACE",x+233,y+77,17,BONE,true)
+	words("过肩摔",x+140,y+77,17,HEAT,true)
+	words("扫腿",x+335,y+77,17,COOL,true)
+	var controller:=on_pad()
+	words("05    /    音乐模式",x+32,y+106,19,HEAT)
+	if game.auto_music:
+		words("命中 3 次后，按节拍连按 4 次",x+188,y+105,15,BONE)
+		if controller:pad_icon("△",Vector2(x+402,y+100),13.)
+		else:words("J",x+402,y+106,18,GOLD,true,1)
+	else:words("自动开启已关闭",x+188,y+105,16,BONE)
+	words("L2 击飞   R2 击倒    /    击晕后 L1、R1 转火" if controller else "B 击飞   K 击倒    /    击晕后 Q、E 转火",x+32,y+134,17,BONE)
+	words("反击时踩拍    L1 格挡击晕   /   R1 闪避飞踹" if controller else "反击时踩拍    F 格挡击晕   /   Z 闪避飞踹",x+32,y+162,17,GOLD,true)
+	words("飞踹时连按任意键，前三组八拍保持连击。",x+32,y+191,16,BONE)
+	words("最后八拍爆气，飞踹造成范围伤害。",x+32,y+219,16,COOL,true)
+	words("方向下  退出" if controller else "ESC  退出",x+410,y+219,15,COOL,true,2)
 
 func diamond(p:Vector2,r:float,c:Color,th:float):
 	draw_polyline(PackedVector2Array([p+Vector2.UP*r,p+Vector2.RIGHT*r,p+Vector2.DOWN*r,p+Vector2.LEFT*r,p+Vector2.UP*r]),c,th,true)
@@ -208,7 +214,7 @@ func telegraph(e,p:Vector2,percent:float):
 	words("!",center.x,center.y+6.,17,tone,true,1)
 	words(label,at.x+41.,at.y+23.,17,BONE,true)
 
-func annotation(victim):
+func annotation():
 	if game.shock.active or game.end:return
 	var used:Array[Rect2]=[]
 	for e in game.foes:
@@ -230,7 +236,7 @@ func annotation(victim):
 			# The boss health and execution gauges are fixed below the wave counter.
 			continue
 		var p:Vector2=game.cam.unproject_position(e.aim(2.37))
-		var w:=106. if active or e==victim else 74.
+		var w:=106. if active else 74.
 		if p.y>size.y or p.x<0 or p.x>size.x:continue
 		if p.y<0 and game.cam.unproject_position(e.aim(0)).y<0:continue
 		p.x=clampf(p.x,w*.5+16.,size.x-w*.5-16.)
@@ -258,9 +264,6 @@ func annotation(victim):
 			var sigil:=left+Vector2(w+9,6)
 			diamond(sigil,6.,INK,5.)
 			diamond(sigil,6.,GOLD,2.)
-			if e==victim:
-				draw_circle(sigil,3.,GOLD)
-				panel(left-Vector2(7,2),3,17,GOLD,3.)
 
 func ink():
 	for fx in game.sparks:
@@ -311,11 +314,8 @@ func _draw():
 	if game.intro_left>0. and not game.paused:
 		boss_intro(w,h)
 		return
-	var victim=null
 	if not game.eyes.mode:
-		if not game.shock.active and not game.special.kind and not game.end and game.floor_time>0 and game.player.velocity.y<=1. and not game.dash and game.stun<=0:
-			victim=game.special.find_victim()
-		annotation(victim)
+		annotation()
 		ink()
 	if game.win_beat>0:
 		panel(Vector2(0,0),w,42,INK)
@@ -324,11 +324,33 @@ func _draw():
 		words("K.O.     /     07 — 07",38,29,19,HEAT,true)
 	elif game.end:
 		if not game.paused:draw_results(x,h*.5)
+	elif game.flight.active:
+		if not game.eyes.mode:
+			draw_flight(x,h)
+			if game.trial:draw_objective(x)
 	elif game.shock.active:
 		# Clear the practice sheet and lock markers while the camera is in close.
 		if game.shock.beat==10:chase_marks()
-		if game.shock.beat or game.shock.successes:draw_shock(x,h-175.)
-		if game.shock.feedback>0.:sync_stamp(x+216.,h-194.)
+		if game.shock.retry_beat:
+			draw_vitals()
+			var remain:float=game.riposte_due-game.music_time
+			var live:bool=absf(remain)<=game.PARRY_WINDOW
+			var tint:Color=GOLD if live else (CUT if game.stun>0. else COOL)
+			var next:bool=remain< -game.PARRY_WINDOW
+			var caption:="继续接拍" if next else ("现在按" if live else "反击预警")
+			panel(Vector2(x-313,h-183),626,72,INK,12.)
+			panel(Vector2(x-311,h-183),155,52,tint,10.)
+			words(caption,x-232,h-148,23,INK,true,1)
+			words("L1   格挡击晕" if on_pad() else "F   格挡击晕",x-67,h-149,22,COOL,true,1)
+			words("R1   闪避飞踹" if on_pad() else "Z   闪避飞踹",x+114,h-149,22,GOLD,true,1)
+			words("第 %02d 拍"%game.shock.retry_beat,x+246,h-149,16,BONE,true,1)
+			panel(Vector2(x-299,h-123),598,5,EMPTY)
+			var window:float=game.PARRY_WINDOW*350.
+			panel(Vector2(x-window,h-125),window*2.,9,GOLD,3.)
+			var marker:=x-clampf(remain*350.,-293.,293.)
+			draw_circle(Vector2(marker,h-121),7.,BONE)
+		elif game.shock.beat or game.shock.successes:draw_shock(x,h-175.)
+		if game.shock.feedback>0.:sync_stamp(x+220.,h-223.)
 		if game.trial:draw_objective(x)
 	elif not game.eyes.mode:
 		draw_vitals()
@@ -339,8 +361,57 @@ func _draw():
 		if game.verdict_t>0:
 			panel(Vector2(x-107,h-165),214,36,DARK,6)
 			words(game.verdict,x,h-139,21,COOL if game.verdict=="GOOD" else HEAT,true,1)
-	draw_combo(w,victim)
+	draw_combo(w)
+	if not game.end and not game.eyes.mode and not game.flight.active:
+		if game.shock.beat!=10 and not game.special.kind:defense_prompt(w)
+		if game.unlock_time>0. and game.tech_unlocked:tech_unlock()
 	if game.paused:draw_pause(x,h*.5)
+
+func draw_flight(x:float,h:float):
+	var f=game.flight
+	var tone:=GOLD if f.finale else COOL
+	var base:=Vector2(x-294.,h-149.)
+	var now:int=clampi(floori(f.beat_in_section),0,7)
+	var slide:=fposmod(f.beat_in_section,1.)
+	var pulse:=1.-smoothstep(0.,.44,slide)
+	panel(base-Vector2(5.,4.),592,94,tone,14.)
+	panel(base,583,93,INK,14.)
+	panel(base+Vector2(8,6),135,79,CUT if f.finale else tone,11.)
+	words("爆气" if f.finale else "飞踹",base.x+79,base.y+43,30,INK,true,1)
+	words("0%d   /   04"%f.section,base.x+76,base.y+71,18,INK,true,1)
+	words("范围重击" if f.finale else "任意键连打",base.x+168,base.y+34,24,BONE,true)
+	words("×%02d"%f.combo,base.x+550,base.y+35,27,tone,true,2)
+	for i in 8:
+		var at:=base+Vector2(165.+i*48.,56.)
+		var height:=9.+(pulse*8. if i==now else 0.)
+		panel(at-Vector2(0,height*.5),42,height,tone if i<=now else Color("34444d"),3.)
+	var left:=clampf(f.grace_left/(game.BEAT_SEC*(8. if f.finale else 2.)+(.0 if f.finale else .14)),0.,1.)
+	panel(base+Vector2(161,75),380,4,EMPTY)
+	panel(base+Vector2(161,75),380*left,4,HEAT if left>.30 else CUT)
+	if f.section==1 and f.beat_in_section<2.:
+		words("完美闪避",x,h-171.,24,GOLD,true,1)
+
+func defense_prompt(w:float):
+	var x:=w-357.
+	var reply:bool=game.shock.retry_beat>0
+	for i in 2:
+		var p:=Vector2(x+163.*i,32)
+		var dodge:bool=i==1 if reply else i==0
+		var lit:bool=(game.evade_time>0. or game.dash>0) if dodge else (game.guarding or game.reply_guard>0.)
+		var tint:=COOL if i==0 else GOLD
+		panel(p,155,39,tint if lit else DARK,7.)
+		panel(p+Vector2(7,5),55,29,INK if lit else tint,5.)
+		var key:=("L1" if i==0 else "R1") if on_pad() else ("Z" if dodge else "F")
+		words(key,p.x+37,p.y+26,19,tint if lit else INK,true,1)
+		var label:=("踩拍闪避" if dodge else "踩拍格挡") if reply else ("轻按闪避" if dodge else "按住格挡")
+		words(label,p.x+109,p.y+26,17,INK if lit else BONE,true,1)
+		if lit:panel(p+Vector2(0,41),154,3,tint,1.)
+	if game.defense_t>0. and game.defense_text:
+		var tint:=GOLD if game.defense_text.contains("格挡") else COOL
+		var y:=83.
+		panel(Vector2(w-194,y),153,35,INK,8.)
+		panel(Vector2(w-201,y),5,35,tint,8.)
+		words(game.defense_text,w-114,y+25,20,tint,true,1)
 
 func draw_vitals():
 	var burst:bool=game.burst_time>0.0
@@ -351,11 +422,18 @@ func draw_vitals():
 	panel(Vector2(26,30),5,82,tone,11)
 	draw_circle(Vector2(66,52),12,tone)
 	draw_circle(Vector2(71,49),10,INK)
-	words("毅川   /   ARC",89,59,20,BONE,true)
-	words("%03d"%int(game.life),351,59,22,COOL if game.life>25 else CUT,true,2)
+	words("毅川  /  ARC",89,59,20,BONE,true)
+	if game.auto_music:
+		words("节拍",203,58,15,GOLD,true)
+		for i in 3:
+			panel(Vector2(242.+i*17.,44.),13.,15.,GOLD if i<game.rhythm_hits else EMPTY,4.)
+	var health:=clampf(game.life/game.MAX_LIFE,0.,1.)
+	var delayed:=clampf(game.life_lag/game.MAX_LIFE,0.,1.)
+	var hp_color:=COOL if health>.25 else CUT
+	words("%03d"%ceili(game.life),351,59,22,hp_color,true,2)
 	panel(Vector2(52,69),298,9,Color("384952"),2)
-	panel(Vector2(52,69),298*game.life_lag*.01,9,CUT,2)
-	panel(Vector2(52,69),298*game.life*.01,9,COOL if game.life>25 else CUT,2)
+	panel(Vector2(52,69),298*delayed,9,CUT,2)
+	panel(Vector2(52,69),298*health,9,hp_color,2)
 	for i in range(1,4):
 		panel(Vector2(52+74.5*i,69),2,9,INK,2)
 	var burst_key:="L3" if on_pad() else "X"
@@ -369,7 +447,7 @@ func draw_vitals():
 		panel(Vector2(31,110),336,2,Color(HEAT,.65+.35*sin(game.clock*7.)))
 	if game.rush_available():
 		panel(Vector2(29,119),155,29,DARK,4)
-		words("[ R2 ]  冲膝" if on_pad() else "[ V ]   KNEE RUSH",43,140,16,COOL,true)
+		words("[ 方向右 ]  冲膝" if on_pad() else "[ V ]   KNEE RUSH",43,140,16,COOL,true)
 	elif game.rush_cd>0:
 		panel(Vector2(32,118),145,4,INK)
 		panel(Vector2(32,118),145*clampf(1.0-game.rush_cd/maxf(.01,game.rush_cooldown),0.,1.),4,COOL)
@@ -415,7 +493,7 @@ func emblem(rank:int,center:Vector2,zoom:float,burst:float=0.):
 		draw_string(bold,pos,game.style.LABELS[rank],HORIZONTAL_ALIGNMENT_LEFT,-1,100,hue)
 	draw_set_transform(Vector2.ZERO)
 
-func draw_combo(w:float,victim):
+func draw_combo(w:float):
 	var meter=game.style
 	var rank:int=meter.tier
 	var hue:Color=HUES[maxi(1,rank)]
@@ -458,12 +536,11 @@ func draw_combo(w:float,victim):
 		var loss:bool=meter.reason in ["重复","受击","换招！"]
 		panel(Vector2(gx+3,line+60),115,28,DARK,6)
 		words(meter.reason,gx+62,line+81,17,CUT if loss else hue,true,1)
-	if game.paused or game.shock.active or game.end or game.eyes.mode:return
+	if game.paused or game.shock.active or game.flight.active or game.end or game.eyes.mode:return
 	if game.jump_t>0 and not game.cancelled and not game.special.kind:
 		panel(Vector2(w-235,129),194,27,DARK,4)
 		if on_pad():
-			pad_icon("×",Vector2(w-198,142),12.)
-			words("跳跃取消",w-166,149,16,COOL,true)
+			words("触摸板 / Back    跳跃取消",w-138,149,15,COOL,true,1)
 		else:words("SPACE    /    CANCEL",w-220,149,15,COOL,true)
 	if game.relay_t>0. and not game.relay_queued:
 		panel(Vector2(w-235,162),194,27,DARK,4)
@@ -482,24 +559,23 @@ func draw_combo(w:float,victim):
 	elif hit.hint_time>0:
 		panel(Vector2(w*.5-146,size.y-93),288,32,INK,5.)
 		words(hit.hint,w*.5,size.y-70,17,HEAT,true,1)
-	elif victim:
-		execution_ready(w*.5,size.y-88.)
 
-func execution_ready(x:float,y:float):
-	panel(Vector2(x-262,y-27),516,51,INK,8.)
-	panel(Vector2(x-262,y-27),105,51,GOLD,8.)
-	words("处决起手",x-206,y+5,19,INK,true,1)
-	panel(Vector2(x+46,y-14),2,24,EMPTY,4.)
+func tech_unlock():
+	# Keep the central beat / target selection strip and the right rank clear.
+	var x:=32.-350.*(1.-smoothstep(.0,.22,game.unlock_time))
+	var y:=30. if game.shock.active else 164.
+	panel(Vector2(x,y),328,79,INK,10.)
+	panel(Vector2(x+5,y+5),72,69,GOLD,9.)
+	words("解锁",x+45,y+47,21,INK,true,1)
+	words("过肩摔",x+145,y+31,21,BONE,true,1)
+	words("/",x+207,y+31,19,GOLD,true,1)
+	words("扫腿",x+269,y+31,21,BONE,true,1)
 	if on_pad():
-		chord_icons("□","×",Vector2(x-118,y-2))
-		chord_icons("△","○",Vector2(x+90,y-2))
+		chord_icons("△","○",Vector2(x+124,y+56))
+		chord_icons("□","×",Vector2(x+248,y+56))
 	else:
-		words("G + SPACE",x-97,y+5,17,BONE,true,1)
-		words("J + SHIFT",x+111,y+5,17,BONE,true,1)
-	words("断坠式",x-10,y+5,19,HEAT,true,1)
-	words("升龙式",x+198,y+5,19,COOL,true,1)
-	panel(Vector2(x-158,y+28),310,28,DARK,5.)
-	words("跟随节拍，处决后可连续转火",x,y+48,16,BONE,true,1)
+		words("J + SHIFT",x+145,y+62,16,HEAT,true,1)
+		words("G + SPACE",x+269,y+62,16,COOL,true,1)
 
 func elapsed(seconds:float)->String:
 	return "%02d:%02d"%[floori(seconds/60.),floori(seconds)%60]
@@ -555,7 +631,7 @@ func draw_sheet(bottom:float):
 	var air:bool=game.floor_time<=0 and not game.player.is_on_floor()
 	panel(Vector2(29,y),391,144,Color("0c1822e1"),8)
 	panel(Vector2(37,y),391,3,COOL)
-	words("金条满后，靠近敌人处决",52,y+27,16,HEAT,true)
+	words(rhythm_tip(),52,y+27,16,HEAT,true)
 	words("F3   收起招式",405,y+27,15,BONE,false,2)
 	for i in TECHNIQUES.size():
 		var row:=floori(i/3.)
@@ -594,16 +670,16 @@ func chase_marks():
 	var q=game.shock
 	for side in [-1,1]:
 		var bot=q.left_target if side<0 else q.right_target
-		if not is_instance_valid(bot):continue
+		if not is_instance_valid(bot) or bot.down:continue
 		var tint:=COOL if side<0 else HEAT
-		var key:=("L2" if side<0 else "R2") if on_pad() else ("Q" if side<0 else "E")
+		var key:=("L1" if side<0 else "R1") if on_pad() else ("Q" if side<0 else "E")
 		var point:Vector3=bot.aim(2.26 if not bot.champion else 2.59)
 		var at:Vector2=game.cam.unproject_position(point)
 		var edge:bool=game.cam.is_position_behind(point) or at.x<75. or at.x>size.x-75.
 		if edge:
 			at=Vector2(81. if side<0 else size.x-81.,size.y*.34)
 		else:
-			at.y=clampf(at.y-30.,65.,size.y*.62)
+			at.y=clampf(at.y-30.,143. if game.unlock_time>0. and at.x<425. else 65.,size.y*.62)
 		var direction:Vector2=Vector2.RIGHT*side if edge else Vector2.DOWN
 		var length:=60. if edge else 19.
 		var tip:Vector2=at+direction*(length+6.*(1.-q.rhythm_phase()))
@@ -613,18 +689,44 @@ func chase_marks():
 		words("%.1fm"%game.gap(bot),at.x+20,at.y+6,18,BONE,true,1)
 		draw_colored_polygon(PackedVector2Array([tip-direction.orthogonal()*9.,tip+direction.orthogonal()*9.,tip+direction*10.]),tint)
 
+func can_finish_current()->bool:
+	var target=game.shock.target
+	return is_instance_valid(target) and not target.down
+
+func relay_footer(base:Vector2):
+	# Target choice is untimed. Replace the beat cursor with actions on the
+	# stunned enemy, even if nobody on either side can be selected.
+	var at:=base+Vector2(0.,87.)
+	panel(at,612.,51.,DARK,6.)
+	if can_finish_current():
+		for slot in 2:
+			var x:=at.x+14.+slot*177.
+			var tone:=COOL if slot==0 else HEAT
+			var key:=("L2" if slot==0 else "R2") if on_pad() else ("B" if slot==0 else "K")
+			panel(Vector2(x,at.y+9),52.,33.,tone,5.)
+			words(key,x+28,at.y+33,22,INK,true,1)
+			words("击飞终结" if slot==0 else "击倒终结",x+68,at.y+33,19,BONE,true)
+		panel(at+Vector2(355,11),2,28,EMPTY,3.)
+		words("当前敌人",at.x+417,at.y+33,17,GOLD,true,1)
+	else:
+		words("转火自动挑空，跟随提示接四键空连",at.x+235,at.y+33,19,BONE,true,1)
+	panel(at+Vector2(475,11),2,28,EMPTY,3.)
+	words("方向下   结束" if on_pad() else "ESC   结束",at.x+544,at.y+33,16,BONE,true,1)
+
 func branch_prompt(at:Vector2,kick:float,tone:Color,relay:bool):
 	var q=game.shock
 	words("ROUND   %02d"%q.round_no if relay else "05    /    09",at.x+311,at.y+29,17,tone,true,1)
-	words("选择转火" if relay else "选择追击",at.x+311,at.y+62,25,BONE,true,1)
+	var heading:="击晕 · 选敌" if can_finish_current() else "选择转火"
+	words(heading if relay else "选择追击",at.x+311,at.y+62,25,BONE,true,1)
 	for side in [-1,1]:
 		var tint:=COOL if side<0 else HEAT
-		var key:=("L1" if side<0 else "R1") if on_pad() else ("B" if side<0 else "K")
+		var key:=("L2" if side<0 else "R2") if on_pad() else ("B" if side<0 else "K")
 		var available:=true
 		var action:="击飞" if side<0 else "击倒"
 		if relay:
-			key=("L2" if side<0 else "R2") if on_pad() else ("Q" if side<0 else "E")
-			available=is_instance_valid(q.left_target if side<0 else q.right_target)
+			key=("L1" if side<0 else "R1") if on_pad() else ("Q" if side<0 else "E")
+			var next=q.left_target if side<0 else q.right_target
+			available=is_instance_valid(next) and not next.down
 			action="向左" if side<0 else "向右"
 			if not available:
 				tint=EMPTY
@@ -633,7 +735,7 @@ func branch_prompt(at:Vector2,kick:float,tone:Color,relay:bool):
 		panel(start,182,62,tint,11.)
 		panel(start+Vector2(11,8),60,46,INK,8.)
 		words(key,start.x+45,start.y+41,28,tint if available else Color("738492"),true,1)
-		words(action,start.x+121,start.y+40,27 if available else 20,INK if available else Color("9dadb8"),true,1)
+		words(action,start.x+121,start.y+40,21 if relay else 27,INK if available else Color("9dadb8"),true,1)
 		if not available:continue
 		for n in 2:
 			var axis:Vector2=Vector2.RIGHT*side if relay else Vector2.DOWN*side
@@ -671,67 +773,113 @@ func beat_sequence(base:Vector2,keys:Array,continuation:bool,accent:Color,kick:f
 			diamond(pt,5.,tint,2.)
 
 # The rail is measured in musical beats. It never inherits the fighter's time scale.
-const BEAT_SECONDS:=60./140.
+const TITLE_RED:=Color("f33c42")
+
+func brush(a:Vector2,b:Vector2,width:float,color:Color):
+	var edge:=(b-a).normalized().orthogonal()*width*.5
+	draw_colored_polygon(PackedVector2Array([a-edge,b,a+edge]),color)
+
+func perfect_echo(p:Vector2,life:float,streak:int):
+	var power:=clampf(streak*.14,0.,1.)
+	var sweep:=1.-life*life
+	var radius:=56.+sweep*(72.+9.*power)
+	var gold:=Color(GOLD,.94*smoothstep(.0,.55,life))
+	draw_set_transform(p,-.08,Vector2(1.,.40))
+	for i in 2:
+		var r:=radius-19.*i
+		var phase:=sweep*.84+i*1.14
+		for side in [0.,PI]:
+			draw_arc(Vector2.ZERO,r,phase+side,phase+side+2.24,32,Color(INK,gold.a*.86),9.-i*3.,true)
+			draw_arc(Vector2.ZERO,r,phase+side,phase+side+2.24,32,gold,5.-i*2.,true)
+	# Short ink flecks follow the rim. The footprint stays beside the action.
+	for i in 12:
+		var v:=Vector2.from_angle(i*TAU/12.+.16)
+		var start:=v*(radius+7.+3.*sin(i*7.))
+		var span:float=12.+life*(21.+power*13.) if i%3==0 else 10.+life*8.
+		brush(start,start+v*span,5.+2.*power,gold)
 
 func sync_stamp(x:float,y:float):
 	var q=game.shock
 	var life:float=clampf(q.feedback,0.,1.)
-	var pop:=smoothstep(.68,1.,life)
-	var zoom:=1.+.16*pop
+	var pop:=smoothstep(.62,1.,life)
+	var zoom:=1.+(.24 if q.last_sync else .11)*pop
 	var tint:=GOLD if q.last_sync else COOL
 	tint.a=smoothstep(.0,.28,life)
-	draw_set_transform(Vector2(x+13.*pop,y-12.*(1.-life)),-.068,Vector2.ONE*zoom)
+	var pos:=Vector2(x+9.*pop,y-12.*(1.-life))
+	if q.last_sync:perfect_echo(pos,life,q.streak)
+	draw_set_transform(pos,-.068-.037*pop,Vector2.ONE*zoom)
 	var tag:="PERFECT" if q.last_sync else "GOOD"
 	if q.last_sync and q.streak>1:tag+="  ×%d"%q.streak
 	var width:=bold.get_string_size(tag,HORIZONTAL_ALIGNMENT_LEFT,-1,25).x*.5+14.
+	if q.last_sync:
+		brush(Vector2(width,13),Vector2(-width-36.,26.),18.,Color(TITLE_RED,tint.a))
+		brush(Vector2(-width,-12),Vector2(width+29.,-24.),13.,Color(INK,tint.a))
 	panel(Vector2(-width-4.,-17.),2.*width+8.,39,Color(INK,tint.a),9.)
 	panel(Vector2(-width,-17.),2.*width,34,tint,9.)
+	if q.last_sync:panel(Vector2(-width+8.,-16.),width*1.6,3.,Color(BONE,tint.a),3.)
 	words(tag,4,9,25,Color(INK,tint.a),true,1)
 	for i in 3:
 		var start:=Vector2(width+12.-3.*i,-11.+9.*i)
 		draw_line(start,start+Vector2(20.+8.*pop-4.*i,-3.),Color(INK,tint.a),3.,true)
 	draw_set_transform(Vector2.ZERO)
 
-func rhythm_rail(base:Vector2,pulse:float,active:bool,relay:bool):
+func rhythm_rail(base:Vector2,pulse:float,active:bool):
 	var q=game.shock
 	var at:=base+Vector2(306.,99.)
 	var gap:=maxi(1,q.beat_gap())
-	var speed:=278./(gap*BEAT_SECONDS)
+	var speed:float=278./(gap*game.BEAT_SEC)
 	var left:float=q.beat_left() if active else 0.
 	var window:float=q.beat_window()
-	var clean:bool=active and absf(left)<=window
+	var clean:=active and absf(left)<=window
+	var deadline:float=maxf(0.,left+q.grace())
+	var late:=active and left< -window
+	var open:float=minf(278.,q.early_limit()*speed)
+	var limit:float=minf(278.,q.grace()*speed)
 	var zone:=clampf(window*speed,5.,140.)
 	var tint:=GOLD if clean else Color("ce9142")
 	panel(at-Vector2(306,15),612,30,INK,5.)
 	panel(at-Vector2(279,3),558,6,EMPTY)
+	if active:
+		panel(at-Vector2(open,3.),open+limit,6.,COOL)
+		panel(at+Vector2(limit,-10.),3.,20.,CUT,1.)
+		for i in 3:panel(at+Vector2(limit+6.+i*7.,-4.),3.,8.,CUT,3.)
 	panel(at-Vector2(zone,5),zone*2.,10,tint,2.)
 	for i in range(-4,5):
 		if i==0:continue
 		var tick:=at+Vector2(i*69.5,0.)
 		var ht:=5. if i%2 else 8.
-		draw_line(tick-Vector2(0,ht),tick+Vector2(0,ht),Color("758691"),2.)
+		if not active or tick.x<at.x-open or tick.x>at.x+limit+25.:
+			draw_line(tick-Vector2(0,ht),tick+Vector2(0,ht),Color("758691"),2.)
 	diamond(at,8.+3.*pulse,GOLD,2.)
 	if active:
 		var cursor:=at+Vector2(clampf(-left*speed,-278.,278.),0.)
+		if late:
+			panel(cursor-Vector2(0.,4.),deadline*speed,8.,CUT)
 		draw_line(cursor-Vector2(0,11),cursor+Vector2(0,11),INK,8.)
 		draw_line(cursor-Vector2(0,11),cursor+Vector2(0,11),BONE,4.)
 		if clean:draw_circle(cursor,5.5,BONE,true,-1,true)
+	elif q.feedback>0. and q.last_sync:
+		for side in [-1,1]:
+			var echo:=at+Vector2(side*270.*(1.-q.feedback*q.feedback),0.)
+			panel(echo-Vector2(3.,9.),5.,18.,Color(GOLD,q.feedback),4.)
 	var hint:="光标入金区时按键"
-	if relay:hint="选择一侧继续"
-	elif q.beat==5:hint="任选追击"
+	if q.beat==5:hint="任选追击"
 	elif q.round_no>1:hint="限时追击"
-	if active and clean and not relay:hint="现在按"
+	if clean:hint="现在按"
 	if not active:hint="准备下一击"
-	if q.wrong>0.:hint="按键不符"
+	if q.wrong>0.:hint="早了 · 再按" if q.early else "按键不符 · 再按"
+	if late:hint="快按   %.2f s"%deadline
 	var row:=base+Vector2(42.,119.)
 	panel(row,528.,31.,DARK,6.)
+	if late:panel(row+Vector2(211,0),189,31,CUT,4.)
 	for i in 3:
 		var meter:float=[.57,1.,.77][i]
 		var h:float=(7.+pulse*14.)*meter
 		panel(row+Vector2(16.+i*6.,16.-h*.5),3.,h,GOLD,1.)
-	words("140 BPM",row.x+42,row.y+22,16,BONE,true)
+	words("%d BPM"%game.BPM,row.x+42,row.y+22,16,BONE,true)
 	words("一拍一键" if gap==1 else "两拍一键",row.x+127,row.y+22,16,COOL,true)
-	words(hint,row.x+303,row.y+22,16,CUT if q.wrong>0. else (GOLD if clean else BONE),true,1)
+	var hint_tone:=HEAT if q.wrong>0. else (GOLD if clean else BONE)
+	words(hint,row.x+303,row.y+22,17 if late else 16,INK if late else hint_tone,true,1)
 	words("方向下   结束" if on_pad() else "ESC   结束",row.x+511,row.y+22,16,BONE,true,2)
 	for dx in [209.,400.]:panel(row+Vector2(dx,8.),2.,15.,EMPTY,2.)
 
@@ -741,15 +889,15 @@ func draw_shock(x:float,y:float):
 	var active:=beat>0
 	var idx:int=beat if active else q.successes
 	var keys:Array=q.PAD if on_pad() else q.KEYS
-	var relay:=idx==10
+	var relay:=beat==10
 	var first_round:bool=q.round_no==1
 	var fork:=beat==5 or relay
 	var continuation:bool=first_round and idx>=5 and q.branch!=0
-	var sky:bool=q.branch==2 if continuation else q.kind==2
+	var sky:bool=q.branch==2 if continuation or not first_round else q.kind==2
 	var pulse:=1.-smoothstep(.0,.35,q.rhythm_phase())
 	var tone:=GOLD if fork else (COOL if sky else HEAT)
-	if not first_round and not relay:tone=COOL if q.round_no%2==0 else HEAT
-	var accent:=CUT if q.wrong>0. else tone
+	var accent:=HEAT if q.wrong>0. else tone
+	if active and not relay and q.beat_left()< -q.beat_window():accent=CUT
 	var base:=Vector2(x-312,y)
 	base.x+=sin(q.wrong*100.)*q.wrong*46.
 	for i in 4:
@@ -762,7 +910,7 @@ func draw_shock(x:float,y:float):
 	elif idx>0 and idx<keys.size():
 		var path:="升龙式" if sky else "断坠式"
 		if continuation:path="空中追击" if sky else "倒地追击"
-		if not first_round:path="转火 %02d"%(q.round_no-1)
+		if not first_round:path="空连 %02d"%(q.round_no-1)
 		var title:="%s   /   %02d · %02d"%[path,idx,9 if first_round else 4]
 		var label:String=q.WORDS[idx]
 		panel(base+Vector2(11,7),100,70,accent,12)
@@ -771,7 +919,8 @@ func draw_shock(x:float,y:float):
 		words(title,base.x+135,y+30,16,accent,true)
 		words(label,base.x+133,y+65,25 if label.length()>5 else 27,BONE,true)
 		beat_sequence(base,keys,continuation,accent,pulse)
-	rhythm_rail(base,pulse,active,relay)
+	if relay:relay_footer(base)
+	else:rhythm_rail(base,pulse,active)
 
 func draw_results(x:float,y:float):
 	var won:bool=game.end==1
@@ -817,7 +966,7 @@ func draw_results(x:float,y:float):
 	if on_pad():pad_action("△","自由练习",x+123,y+123,COOL)
 	else:words("F2   自由练习",x+238,y+129,17,COOL,false,2)
 	panel(Vector2(x-152,y+174),305,34,INK,6)
-	words("方向键上   返回标题" if on_pad() else "BACKSPACE   返回标题",x,y+197,17,COOL,true,1)
+	words("触摸板 / Back   返回标题" if on_pad() else "BACKSPACE   返回标题",x,y+197,17,COOL,true,1)
 
 func draw_pause(x:float,y:float):
 	panel(Vector2.ZERO,size.x,size.y,Color("08121bb0"))
@@ -826,9 +975,10 @@ func draw_pause(x:float,y:float):
 	panel(Vector2(x-415,y-280),6,28,COOL,8)
 	panel(Vector2(x-403,y-280),6,28,COOL,8)
 	words("毅川揍我",x-374,y-253,36,BONE,true)
-	words(("L3" if on_pad() else "F6")+"  节拍音 "+("开" if game.beat_audio else "关"),x-84,y-258,16,BONE,true,1)
-	words(("R3" if on_pad() else "I")+"  敌人攻击 "+("开" if game.enemies_attack else "关"),x+69,y-258,16,HEAT if game.enemies_attack else BONE,true,1)
-	words("方向键上   返回标题" if on_pad() else "BACKSPACE   返回标题",x+415,y-258,19,COOL,false,2)
+	panel(Vector2(x-195,y-282),202,34,EMPTY,5.)
+	words("%s   音乐 %s   /   %d BPM"%["L3" if on_pad() else "F6","开" if game.music_on else "关",game.BPM],x-92,y-259,16,COOL if game.music_on else BONE,true,1)
+	words(("R3" if on_pad() else "I")+"  敌人主动攻击 "+("开" if game.enemies_attack else "关"),x+109,y-258,16,HEAT if game.enemies_attack else BONE,true,1)
+	words("触摸板 / Back   返回标题" if on_pad() else "BACKSPACE   返回标题",x+415,y-258,19,COOL,false,2)
 	panel(Vector2(x-416,y-226),832,1,Color("384952"))
 	panel(Vector2(x-1,y-202),1,430,Color("384952"))
 	if on_pad():
@@ -838,7 +988,7 @@ func draw_pause(x:float,y:float):
 	words("02    /    攻击",x+32,y-184,19,HEAT)
 	var controls:=[
 		["W A S D","移动"],
-		["SHIFT","闪避，按住疾跑"],
+		["Z   /   F","轻按闪避  /  按住格挡"],
 		["SPACE","跳跃，命中时取消动作"],
 		["Q   /   鼠标中键","锁定或解除"],
 		["TAB   /   滚轮","切换目标"],
@@ -867,6 +1017,6 @@ func draw_pause(x:float,y:float):
 		words(TECHNIQUES[i],key_x+44,key_y+20,18,BONE)
 	words("V 自动索敌。空中 G 连打、B 追敌，J/K/M 下劈。",x+32,y-19,16,COOL)
 	words("G · H · C  三连拳      J · N · M  重砸连踢",x+32,y+7,17,BONE)
-	execution_help(x,y)
+	tech_help(x,y)
 	panel(Vector2(x-416,y+237),832,1,Color("384850"))
 	words("ESC    /    返回战斗",x,y+282,19,HEAT,false,1)

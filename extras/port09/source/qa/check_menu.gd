@@ -91,13 +91,24 @@ func exercise(index:int)->bool:
 	check(game.testing and game.pad.active,mode+" controller HUD and test mode")
 	check(not has_meta("selected_mode") and not has_meta("menu_pad"),mode+" launch data consumed")
 	check(game.route==int(index==0) and game.trial==(index==2) and game.end==0,mode+" route and timer flags")
-	check(game.foes.size()==(3 if index==0 else 7) and game.life==100,mode+" spawn state")
+	check(game.foes.size()==(3 if index==0 else 7) and game.life == game.MAX_LIFE,mode+" spawn state")
+	check(game.MAX_LIFE==150. and game.life_lag==game.MAX_LIFE,mode+" full health and trailing HUD bar at spawn")
+	check(game.foes.all(func(foe):return foe.max_hp==18. and foe.hp==18. and foe.display_hp==18.),mode+" all ordinary enemies start at 18 with full bars")
 	if index==2:check(game.time_left<45.0 and game.time_left>44.0,"challenge clock advances")
 	tap(JOY_BUTTON_START)
 	if not check(paused and game.paused and game.help,mode+" Options pauses"):return false
-	tap(JOY_BUTTON_DPAD_UP)
+	var exit_key:String=["touchpad","Back","Backspace"][index]
+	if index==2:
+		for down in [true,false]:
+			var key:=InputEventKey.new()
+			key.pressed=down
+			key.keycode=KEY_BACKSPACE
+			key.physical_keycode=KEY_BACKSPACE
+			dispatch(key)
+	else:
+		tap(JOY_BUTTON_TOUCHPAD if index==0 else JOY_BUTTON_BACK)
 	if not await wait_for_scene(TITLE):return false
-	return check(not paused and current_scene.current==0 and not current_scene.leaving,mode+" D-pad Up returns to title")
+	return check(not paused and current_scene.current==0 and not current_scene.leaving,mode+" "+exit_key+" returns to title")
 
 func run():
 	if check(ProjectSettings.get_setting("application/run/main_scene")==TITLE,"project launches title") and check(change_scene_to_file(TITLE)==OK,"start title"):

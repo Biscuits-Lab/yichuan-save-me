@@ -31,9 +31,181 @@ func silent() -> bool:
 	var pad = game.pad
 	return pad.pulse == 0.0 and pad.tail_time == 0.0 and pad.motors == Vector2.ZERO
 
+func intro_haptics():
+	var pad = game.pad
+	game.music.play()
+	pad.connection(0, true)
+	game.music_time = game.DOWNBEAT + 0.001
+	pad.advance(1.0 / 60.0)
+	check(game.music.playing and game.intro_active and silent(), "no unattended vibration on the start screen")
+	pad.connection(0, false)
+	check(not game.paused and not pad.active and silent(), "intro disconnect cannot trap the start screen in pause")
+	game.music.stop()
+
+# Exercise the entire Ogg envelope at render-independent 60 Hz, without a
+# real-time sleep. Only the audio clock and the controller need advancing.
+func whole_track():
+	var pad = game.pad
+	var levels: Array = pad.music_levels
+	check(levels.size() == 777 and is_equal_approx(game.music.stream.bpm, 60.0 / game.BEAT_SEC), "Ogg tempo and 777 half-beat samples match")
+	if levels.size() != 777: return
+	var expected: Array[int] = []
+	for slot in levels.size():
+		var sample: Array = levels[slot]
+		if maxi(sample[0], sample[1]) >= (16 if slot % 2 == 0 else 144):
+			expected.append(slot)
+	var observed: Array[int] = []
+	var max_lag := 0.0
+	var valid := true
+	var span: float = game.music.stream.get_length()
+	check(ceili((span - game.DOWNBEAT) * 2.0 / game.BEAT_SEC) == levels.size(), "playback duration stays aligned with the beat map")
+	game.loop_base += span
+	game.music_time = game.loop_base
+	for i in floori(span * 60.0):
+		var idle := silent()
+		game.advance_music(1.0 / 60.0)
+		pad.advance(1.0 / 60.0)
+		if idle and not silent():
+			var age: float = game.music_time - game.loop_base - game.DOWNBEAT
+			var slot: int = roundi(2.0 * age / game.BEAT_SEC)
+			observed.append(slot)
+			max_lag = maxf(max_lag, absf(age - slot * 0.5 * game.BEAT_SEC))
+			valid = valid and pad.priority == pad.MUSIC_PRIORITY and pad.pulse <= 0.10
+			valid = valid and pad.motors.x > 0.0 and pad.motors.y > 0.0 and pad.motors.x <= 1.0 and pad.motors.y <= 1.0
+	check(observed == expected and observed.size() == 493, "all 373 beats and 120 selected upbeats fire exactly once")
+	check(max_lag <= 1.0 / 60.0 + 0.00001 and valid, "bounded pulses with at most one tick of lag (%.2f ms)" % (1000.0 * max_lag))
+	check(silent(), "track ends in silence without a double accent")
+	game.loop_base += span
+	game.music_time = game.loop_base + game.DOWNBEAT + 0.001
+	pad.advance(1.0 / 60.0)
+	check(pad.music_slot == 0 and not silent(), "loop reanchors to the first beat")
+	pad.advance(0.12)
+	check(silent(), "unchanged playback cursor cannot repeat an accent")
+
+func place_beat(slot: int, late := 0.001, elapsed := -1.0):
+	game.music_time = game.loop_base + game.DOWNBEAT + slot * game.BEAT_SEC * 0.5 + late
+	game.pad.advance(game.BEAT_SEC * 0.5 if elapsed < 0.0 else elapsed)
+
+func music_haptics():
+	var pad = game.pad
+	game.reset_round(false)
+	game.rumble_strength = 1.0
+	game.music_rumble = 1.0
+	game.music.play()
+	whole_track()
+	place_beat(4)
+	var kick: Vector2 = pad.motors
+	var duration: float = pad.pulse
+	check(kick.y > 0.60 and kick.y > kick.x and duration > 0.08, "kick drives a strong low-frequency pulse")
+	pad.advance(0.04)
+	check(pad.motors.y > 0 and pad.motors.y < kick.y and pad.motors.x < kick.x, "music attack decays to a lighter tail")
+	place_beat(5)
+	check(not silent() and pad.motors.y < kick.y and pad.pulse < duration, "syncopation is lighter and shorter")
+	place_beat(7)
+	check(silent(), "quiet upbeat is left empty")
+	place_beat(8)
+	check(pad.motors.x > 2.0 * pad.motors.y, "percussion transient favors the fast motor")
+	pad.sync_beat(true, 3)
+	check(pad.priority == 0 and pad.motors.x > 0.75, "PERFECT immediately overrides the soundtrack")
+	pad.contact(4, false, false)
+	var heavy: Vector2 = pad.motors
+	place_beat(10, 0.001, 0.01)
+	check(pad.priority > 0 and pad.motors == heavy, "music cannot interrupt the heavy strike")
+	game.toggle_music()
+	check(pad.motors == heavy, "muting music preserves the current hit")
+	game.toggle_music()
+	pad.advance(0.15)
+	check(silent(), "skipped music is not replayed after a heavy hit")
+	place_beat(12)
+	pad.contact(1, false, false)
+	check(pad.priority > 0 and pad.motors.x > 0.8, "ordinary jab can also interrupt music")
+	place_beat(14, 0.10)
+	check(silent(), "a late frame never replays missed vibrations")
+	place_beat(18)
+	check(not silent(), "fresh beat resumes after a frame gap")
+	game.toggle_music()
+	check(silent(), "muting immediately clears the music tail")
+	place_beat(20)
+	game.toggle_music()
+	pad.advance(0.01)
+	check(silent(), "unmute does not replay a beat consumed while muted")
+	place_beat(22)
+	game.menu(true, true)
+	check(game.paused and silent(), "pause cancels music immediately")
+	tap(JOY_BUTTON_DPAD_DOWN)
+	check(is_equal_approx(game.music_rumble, 0.8) and game.rumble_strength == 1.0, "D-pad down changes music separately")
+	for i in 5: tap(JOY_BUTTON_DPAD_DOWN)
+	game.menu(false)
+	place_beat(24)
+	check(game.music_rumble == 0.0 and silent(), "music-only setting can disable the beat")
+	pad.contact(4, false, false)
+	check(pad.motors == heavy, "music-only setting does not weaken punches")
+	game.menu(true, true)
+	for i in 6: tap(JOY_BUTTON_DPAD_UP)
+	tap(JOY_BUTTON_DPAD_LEFT)
+	check(game.music_rumble == 1.0 and is_equal_approx(game.rumble_strength, 0.8), "music ceiling and master volume are independent")
+	game.menu(false)
+	pad.advance(0.01)
+	check(silent(), "resume has no queued pulse")
+	game.music_rumble = 0.5
+	game.loop_base += game.music.stream.get_length()
+	place_beat(4)
+	check(pad.motors.is_equal_approx(kick * 0.4), "soundtrack obeys both music and master gain")
+	game.rumble_strength = 0.0
+	place_beat(8)
+	check(silent(), "master off suppresses soundtrack vibrations")
+	game.rumble_strength = 1.0
+	game.music_rumble = 1.0
+	place_beat(10)
+	pad.use_keyboard()
+	check(silent() and not pad.active,"keyboard takeover ends music rumble")
+	tap(JOY_BUTTON_LEFT_STICK)
+	place_beat(12)
+	check(not silent() and pad.priority == pad.MUSIC_PRIORITY, "music vibration resumes after reconnecting the controller")
+	tap(JOY_BUTTON_LEFT_STICK)
+	place_beat(14)
+	pad.connection(0, false)
+	check(game.paused and silent(), "disconnect stops both music motors")
+	pad.connection(0, true)
+	game.menu(false)
+	place_beat(16)
+	check(not silent(), "music follows the reconnected controller")
+	game.end = 1
+	place_beat(18)
+	check(silent(), "no unattended vibration at results")
+	game.end = 0
+	place_beat(20)
+	game.music.stop()
+	pad.advance(0.01)
+	check(silent(), "stopped stream cannot drive the controller")
+
+func music_tempo():
+	# Use real game ticks to check the order of audio and motor updates.
+	game.music.play()
+	game.loop_base += game.music.stream.get_length()
+	game.music_time = game.loop_base + game.DOWNBEAT + 2.0 * game.BEAT_SEC - 0.04
+	game.stop = 0.16
+	for i in 3: await physics_frame
+	check(game.stop > 0.0 and game.pad.music_slot == 4 and not silent(), "hit stop does not slow the beat")
+	game.stop = 0.0
+	game.window("G", "test", 2.0)
+	var start: float = game.music_time
+	var ticks := roundi(game.BEAT_SEC * 60.0)
+	for i in ticks: await physics_frame
+	check(game.tempo < 1.0 and game.pad.music_slot == 6 and not silent(), "music continues through real slow-motion ticks")
+	check(is_equal_approx(game.music_time - start, ticks / 60.0) and game.cue_age < game.BEAT_SEC * 0.8, "judgement and rumble use wall time, animation uses scaled time")
+	game.cue = ""
+	game.music.stop()
+	game.pad.stop_rumble()
+
 func run():
 	game = load("res://Fight.tscn").instantiate()
 	root.add_child(game)
+	game.intro_active=true
+	intro_haptics()
+	game.skip_intro()
+	# Isolate manual attacks and command routes. Automatic entry is exercised by check_shockchain.
+	game.auto_music=false
 	for i in 8:
 		await physics_frame
 	var pad = game.pad
@@ -46,11 +218,11 @@ func run():
 	pad.advance(.06)
 	pad.sync_beat(true,1)
 	var perfect:Vector2=pad.motors
-	check(perfect.x>good.x and perfect.y>good.y and pad.pulse<.043,"perfect beat has a distinct accent")
+	check(perfect.x>.74 and perfect.x>2.*good.x and perfect.y>good.y and pad.pulse<.06,"perfect beat has a distinct accent")
 	pad.advance(.06)
 	pad.sync_beat(true,80)
 	var streak:Vector2=pad.motors
-	check(streak.x>perfect.x and streak.x<.8 and streak.y<.35,"long perfect streak accent is bounded")
+	check(streak.x>perfect.x and streak.x<=.96 and streak.y<=.51,"long perfect streak accent is bounded")
 	pad.contact(1,false,false)
 	check(pad.priority>0 and pad.motors!=streak,"even a light contact can interrupt a beat click")
 	pad.advance(.072)
@@ -59,9 +231,9 @@ func run():
 	var duration:float=pad.pulse
 	pad.advance(.1)
 	pad.pursuit_pulse(1)
-	check(left.y>left.x*2. and pad.motors.x>pad.motors.y*2. and pad.pulse<duration,"trigger cues have distinct bass, treble and length")
+	check(left.y>left.x*2. and pad.motors.x>pad.motors.y*2. and pad.pulse<duration,"left and right pursuit cues have distinct bass, treble and length")
 	pad.advance(.1)
-	check(silent(),"no lingering pulse between 140 BPM taps")
+	check(silent(),"no lingering pulse between beat taps")
 	pad.contact(1, false, false)
 	var jab: Vector2 = pad.motors
 	check(jab.x > jab.y and pad.pulse < 0.05, "short high-frequency jab")
@@ -131,7 +303,8 @@ func run():
 	pad.contact(4, false, false)
 	pad.use_keyboard()
 	pad.contact(4, false, false)
-	check(silent(), "keyboard takeover")
+	check(silent(), "keyboard takeover cancels contact")
+	pad.stop_rumble()
 	tap(JOY_BUTTON_LEFT_STICK)
 	pad.contact(4, false, false)
 	game.testing = false
@@ -146,9 +319,16 @@ func run():
 		if game.contacts:
 			break
 	check(game.contacts > 0 and pad.motors.x > pad.motors.y, "real jab contact drives pulse")
+	music_haptics()
+	await music_tempo()
 	pad.contact(4, false, false)
 	pad.shutdown()
 	check(silent(), "shutdown")
+	# Fixed-FPS simulation can outrun the dummy audio driver. Allow the
+	# driver to release its Ogg voices before checking for resource leaks.
+	for i in 12:
+		OS.delay_msec(10)
+		await process_frame
 	print("HAPTIC_TEST SUMMARY ", checks, " cases, ", failed, " failed")
 	await preload("res://qa/release_fight.gd").finish(game)
 	quit(1 if failed else 0)

@@ -50,6 +50,9 @@ func run():
 	game=load("res://Fight.tscn").instantiate()
 	root.add_child(game)
 	game.enemies_attack=false # Isolate input timing from enemy AI. Route and boss suites test live attacks.
+	game.skip_intro()
+	# Isolate manual attacks and command routes. Automatic entry is exercised by check_shockchain.
+	game.auto_music=false
 	await step(12)
 	tap(KEY_TAB)
 	var first=game.locked
@@ -73,11 +76,14 @@ func run():
 	tap(KEY_I)
 	check(game.paused and not game.enemies_attack,"I restores passive mode")
 	game.menu(false)
-	var previous_beat_audio:bool=game.beat_audio
+	check(game.music_on and game.music.stream is AudioStreamOggVorbis and game.music.stream.get_length()>30.,"music loaded on entry")
+	check(game.music.stream.loop and is_equal_approx(game.music.stream.bpm,126.),"battle track loops on a 126 BPM grid")
+	var default_db:float=game.music.volume_db
+	var previous_music:bool=game.music_on
 	tap(KEY_F6)
-	check(game.beat_audio!=previous_beat_audio and not game.move,"F6 toggles execution beat cues without attacking")
+	check(game.music_on!=previous_music and game.music.volume_db<=-70. and not game.move,"F6 toggles music playback without attacking")
 	tap(KEY_F6)
-	check(game.beat_audio==previous_beat_audio,"F6 restores execution beat cues")
+	check(game.music_on==previous_music and is_equal_approx(game.music.volume_db,default_db),"F6 restores music playback")
 	var expected:=[1,2,4,11,12,15,6,13,14]
 	for i in expected.size():
 		await setup()
@@ -102,6 +108,7 @@ func run():
 	tap(KEY_Q)
 	check(game.locked==null and game.redirect==null,"unlock clears queued aim")
 	await setup()
+	game.foes[0].hp=4.*game.normal_damage_scale # Wounded-target KO fixture
 	tap(KEY_TAB)
 	tap(KEY_J)
 	await link(4,KEY_N,13)
@@ -111,11 +118,13 @@ func run():
 	await step(65)
 	check(game.kills>0 and game.history.has("Finish"),"J N M finisher "+str(game.history))
 	await setup()
+	game.foes[0].hp=4.*game.normal_damage_scale # Wounded-target KO fixture
 	tap(KEY_M)
 	await link(14,KEY_J,4,26)
 	await step(61)
 	check(game.history.has("Hammer") and game.kills>0,"M J ground slam "+str(game.history))
 	await setup()
+	game.foes[0].hp=4.*game.normal_damage_scale # Wounded-target KO fixture
 	tap(KEY_B)
 	await link(6,KEY_B,9)
 	await link(9,KEY_G,7)
@@ -123,6 +132,7 @@ func run():
 	await step(79)
 	check(game.history.has("Dive") and game.contacts==5 and game.kills>0,"B B G M "+str([game.contacts,game.history]))
 	await setup()
+	game.foes[0].hp=4.*game.normal_damage_scale # Wounded-target KO fixture
 	tap(KEY_G)
 	await link(1,KEY_H,2)
 	await link(2,KEY_C,3)

@@ -90,7 +90,7 @@ func verify_timing():
 		await step()
 		frames += 1
 	game.forced_input = Vector2.ZERO
-	check(still and game.life == 100 and boss.hp == boss.max_hp, "movement, attacks and damage stay off during the entrance")
+	check(still and game.life == game.MAX_LIFE and boss.hp == boss.max_hp, "movement, attacks and damage stay off during the entrance")
 	check(frames >= 80 and frames <= 120 and absf(frames / 60.0 - duration) < .035 and game.intro_left == 0, "intro ends once after %d unpaused ticks" % frames)
 	check(not game.move and not game.dash and not game.queued, "ignored inputs do not fire on release")
 	# Give the AI a point-blank target without forcing a move or clearing its attack gate.
@@ -101,7 +101,7 @@ func verify_timing():
 		if boss.attack > 0:break
 	check(boss.attack > 0 and boss.current == "Palm" and ap.current_animation == "Palm", "normal opener plays after the entrance")
 	await step(28)
-	check(game.life == 79, "the first palm can actually hit")
+	check(game.life == game.MAX_LIFE - 21, "the first palm can actually hit")
 
 func verify_cleanup():
 	if not begin_wave():return

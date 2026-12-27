@@ -52,8 +52,8 @@ func setup(context,canvas:Control):
 		pages.append(page)
 
 func open(kind:int)->bool:
-	var q=game.shock
-	if not q.active or not is_instance_valid(q.target):return false
+	var q=game.flight
+	if not q.finale or not is_instance_valid(q.target):return false
 	actor=q.target
 	old_mask=actor.rig.body.layers
 	actor.rig.body.layers=old_mask|TARGET_LAYER
@@ -78,9 +78,9 @@ func close():
 		views[i].render_target_update_mode=SubViewport.UPDATE_DISABLED
 
 func update()->bool:
-	var q=game.shock
-	if not q.active or q.target!=actor or not is_instance_valid(actor) or q.clock>=LENGTH or q.beat!=0:return false
-	compose(clampf(q.clock/LENGTH,0.,1.))
+	var flight=game.flight
+	if not flight.active or not flight.finale or not is_instance_valid(actor) or flight.beat_in_section>=.86:return false
+	compose(clampf(flight.beat_in_section/.86,0.,1.))
 	return true
 
 func shot(i:int,aim:Vector3,offset:Vector3,angle:float,roll:float):

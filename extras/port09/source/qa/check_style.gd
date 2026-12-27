@@ -98,6 +98,7 @@ func combat():
 	check(game.history.has("Press") and game.contacts == 0 and style.meter == 0, "air swing earns no credit")
 
 	game.reset_round(false)
+	game.foes[0].hp=4.*game.normal_damage_scale # Wounded-target KO fixture
 	await step(8)
 	game.command("lock")
 	game.direct("J")
@@ -124,7 +125,7 @@ func combat():
 	game.enemies_attack = true
 	game.incoming(foe)
 	game.enemies_attack = false
-	check(game.perfect_dodge and game.life == 100 and style.meter > 0 and not game.cue and not game.tally, "live perfect dodge rewards style without prompting")
+	check(game.perfect_dodge and game.life == game.MAX_LIFE and style.meter > 0 and not game.cue and not game.tally, "live perfect dodge rewards style without prompting")
 	game.reset_round(false)
 	await step(8)
 	game.command("lock")
@@ -135,11 +136,11 @@ func combat():
 	varied()
 	var original: float = style.meter
 	game.incoming(foe)
-	check(game.life == 100 and style.meter == original and style.tier == 7, "passive contact preserves SSS and health")
+	check(game.life == game.MAX_LIFE and style.meter == original and style.tier == 7, "passive contact preserves SSS and health")
 	game.enemies_attack = true
 	game.incoming(foe)
 	game.enemies_attack = false
-	check(game.life < 100 and style.tier < 7 and style.peak == 7, "actual enemy contact demotes style")
+	check(game.life < game.MAX_LIFE and style.tier < 7 and style.peak == 7, "actual enemy contact demotes style")
 
 func clocks():
 	game.reset_round(false)
@@ -217,8 +218,8 @@ func tempo_suite():
 		if game.shock.beat==1 and game.cue and game.tempo<1.:break
 	check(game.cue and game.tempo<1. and game.tally==0,"slow motion starts on the first execution input")
 	var start_time:float=game.time_left
-	await step(43)
-	check(game.tempo<1. and absf(start_time-game.time_left-43./60.)<.022,"time attack is still wall-clock during slow motion")
+	await step(32)
+	check(game.tempo<1. and absf(start_time-game.time_left-32./60.)<.022,"time attack is still wall-clock during slow motion")
 	game.menu(true,true)
 	var frozen:float=game.cue_age
 	await step(9)
@@ -245,6 +246,9 @@ func run():
 	game = load("res://Fight.tscn").instantiate()
 	root.add_child(game)
 	game.enemies_attack=false # Isolate input timing from enemy AI. Route and boss suites test live attacks.
+	game.skip_intro()
+	# Isolate manual attacks and command routes. Automatic entry is exercised by check_shockchain.
+	game.auto_music=false
 	await step(12)
 	style = game.style
 	rules()

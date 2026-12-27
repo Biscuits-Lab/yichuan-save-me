@@ -25,17 +25,19 @@ func play(kind:int):
 	if kind<1 or kind>3:return
 	clear()
 	if kind==1:salvo.open()
-	elif not execution.open(kind):return
+	elif not execution.open(kind):
+		kind=1
+		salvo.open()
 	mode=kind
 	show()
 	set_process(true)
 
 func _process(_delta:float):
-	if mode==1:
-		var s=salvo.game.special
-		if s.kind!=1 or s.clock>=s.CONTACT[1]:
-			clear()
-			return
-		salvo.frame(float(s.clock)/s.CONTACT[1])
-	elif not execution.update():
+	var flight=salvo.game.flight
+	if not flight.active or not flight.finale or flight.beat_in_section>=1.76:
 		clear()
+		return
+	if mode>1:
+		if execution.update():return
+		play(1)
+	salvo.frame(clampf((flight.beat_in_section-.86)/.90,0.,1.))

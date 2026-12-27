@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode unshaded, cull_disabled, fog_disabled;
+#include "res://stages/sightlines.gdshaderinc"
 
 uniform bool east = false;
 uniform bool wet = false;
@@ -83,6 +84,7 @@ vec3 fen(int k) {
     }
 }
 void fragment() {
+	if (clear_view && occludes_fight(ws, CAMERA_POSITION_WORLD, FRAGCOORD.xy)) { discard; }
     int k = int(tags.x+.5);
     float seed = tags.y;
     vec3 n = normalize(normal_ws);
