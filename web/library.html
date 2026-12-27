@@ -51,7 +51,7 @@
 		.mode-list { display: grid; gap: 8px; }
 		.mode { min-height: 54px; padding: 6px 10px; color: var(--muted); font-size: 17px; }
 		.mode img { width: 46px; height: 42px; }
-		.mode:last-child { font-size: 15px; }
+		.mode[href="#blast"] { font-size: 15px; }
 		.mode:hover { background: var(--surface); color: var(--ink); }
 		.mode[aria-current] { background: #294052; box-shadow: inset 3px 0 var(--blue); color: var(--ink); }
 		main { min-width: 0; padding: 23px 29px 28px 26px; }
@@ -95,7 +95,7 @@
 			.layout { grid-template-columns: 210px minmax(0, 1fr); }
 			.sidebar { padding-inline: 12px; }
 			.mode { font-size: 15px; }
-			.mode:last-child { font-size: 13px; }
+			.mode[href="#blast"] { font-size: 13px; }
 			main { padding-inline: 18px; }
 		}
 		@media (max-width: 620px) {
@@ -129,7 +129,7 @@
 	<div class="layout">
 		<nav class="sidebar" aria-label="游戏模式">
 			<a class="all-modes" href="#all" aria-current="page">
-				<span class="tiles" aria-hidden="true"><i></i><i></i><i></i><i></i></span>全部游戏 <span class="count">4</span>
+				<span class="tiles" aria-hidden="true"><i></i><i></i><i></i><i></i></span>全部游戏 <span class="count">5</span>
 			</a>
 			<h2>游戏模式</h2>
 			<div class="mode-list">
@@ -137,6 +137,7 @@
 				<a class="mode" href="#dungeon"><img src="./covers/dungeon-portrait.webp" alt="">公主抢救计划</a>
 				<a class="mode" href="#sandbox"><img src="./covers/sandbox-portrait.webp" alt="">像素旷野</a>
 				<a class="mode" href="#blast"><img src="./covers/blast-portrait.webp" alt="">P2P多人demo-蹦蹦炸弹</a>
+				<a class="mode" href="#fighter"><img src="./covers/fighter-portrait.webp" alt="">毅川揍我</a>
 			</div>
 		</nav>
 		<main>
@@ -155,9 +156,13 @@
 						<img src="./covers/sandbox.webp" width="744" height="288" alt="">
 						<span class="caption"><span>像素旷野</span><i class="arrow" aria-hidden="true"></i></span>
 					</a>
-					<a class="card" href="#blast" data-route="./blast/" style="--accent:#ffb772">
+					<a class="card" href="#blast" data-route="./blast/" data-standalone style="--accent:#ffb772">
 						<img src="./covers/blast.webp" width="744" height="288" alt="">
 						<span class="caption"><span>P2P多人demo-蹦蹦炸弹</span><i class="arrow" aria-hidden="true"></i></span>
+					</a>
+					<a class="card" href="#fighter" data-route="./fighter/" data-standalone style="--accent:#ff7355">
+						<img src="./covers/fighter.webp" width="744" height="288" alt="">
+						<span class="caption"><span>毅川揍我</span><i class="arrow" aria-hidden="true"></i></span>
 					</a>
 				</div>
 			</section>
@@ -206,6 +211,7 @@
 			"#dungeon": ["动作地牢", "单人游戏", "带上武器闯过七层随机地牢，从张江高科一路打到策划城堡，救回 ChatGPT 公主。"],
 			"#sandbox": ["沙盒生存", "单人游戏", "在随机生成的横版世界采集、建造并探索矿道，挑战藏在旷野中的首领。"],
 			"#blast": ["P2P 多人对战 Demo", "4 人自由对战", "四名玩家从工坊四角出发，炸开木箱、争夺零件，升级弹量、射程和移速。"],
+			"#fighter": ["3D 动作格斗", "单人游戏 · 键鼠或手柄", "操控柴犬拳手闯过九号港区。用拳腿连招挑空敌人，追击后按提示接上终结技，第三波单挑奶蛙王。WASD 移动，Shift 闪避，鼠标左右键出拳、踢腿。"],
 		};
 		const cards = Array.from(document.querySelectorAll(".card"));
 		const overview = document.querySelector("#overview");
@@ -315,7 +321,7 @@
 		addEventListener("hashchange", () => showPage(true));
 		launchLinks.addEventListener("click", event => {
 			const link = event.target.closest("a");
-			if (!link || lastCard?.hash === "#blast" || event.button !== 0 ||
+			if (!link || lastCard?.hasAttribute("data-standalone") || event.button !== 0 ||
 				event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
 			event.preventDefault();
 			startDownload(link.href);
@@ -341,7 +347,7 @@
 					break;
 				case "open-mode": {
 					const card = cards.find(link => link.hash === `#${message.mode}`);
-					if (card?.hash === "#blast") {
+					if (card?.hasAttribute("data-standalone")) {
 						location.assign(card.dataset.route);
 						break;
 					}

@@ -14,6 +14,7 @@ from serve_lan_web import LOBBY_URL
 
 
 DUNGEON_ART = "assets/generated/dungeon"
+FIGHTER = ROOT / "extras/port09"
 SINGLE_PLAYER_SCRIPTS = ("scripts/audio.gd", "scripts/gamepad.gd", "scripts/sprite_atlas.gd")
 MODES = {
     "dungeon": (
@@ -81,7 +82,7 @@ def build_mode(engine: Path, output: Path, mode: str, revision: str) -> None:
             run_godot(
                 engine, ROOT / ".tools/pages-library-web-covers.log",
                 "--path", str(project), "--script", str(ROOT / "tools/export_web_library_covers.gd"),
-                "--", str(output.parent / "covers"),
+                "--", str(output.parent / "covers"), str(FIGHTER / "cover.png"),
             )
     page = output / "index.html"
     html = page.read_text(encoding="utf-8")
@@ -95,6 +96,19 @@ def build_mode(engine: Path, output: Path, mode: str, revision: str) -> None:
     page.write_text(html, encoding="utf-8")
     pack = output / f"{basename}.pck"
     print(f"{mode}: {pack.stat().st_size / 1_000_000:.1f} MB PCK", flush=True)
+
+
+def stage_fighter(output: Path) -> None:
+    """Use the separate Godot 4.7.2 export without importing it into the 4.5.2 games."""
+    source = FIGHTER / "web"
+    for name in (
+        "index.html", "index.js", "index.wasm", "index.pck",
+        "index.audio.worklet.js", "index.audio.position.worklet.js",
+    ):
+        asset = source / name
+        if not asset.is_file() or not asset.stat().st_size:
+            raise RuntimeError(f"Missing fighter Web export: {asset}")
+    shutil.copytree(source, output / "fighter", dirs_exist_ok=True)
 
 
 def main() -> None:
@@ -111,6 +125,7 @@ def main() -> None:
     output = ROOT / "build/pages"
     for mode in (*MODES, "tideward"):
         build_mode(engine, output / mode, mode, revision)
+    stage_fighter(output)
     project_config = (ROOT / "project.godot").read_text(encoding="utf-8")
     version = re.search(r'^config/version="([a-zA-Z0-9.-]+)"$', project_config, re.MULTILINE)
     if version is None:

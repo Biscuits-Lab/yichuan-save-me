@@ -1,0 +1,72 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://code/game.gd" id="1"]
+[ext_resource type="Script" path="res://code/hud.gd" id="2"]
+[ext_resource type="Script" path="res://code/sound.gd" id="3"]
+
+[ext_resource type="PackedScene" path="res://stages/duel.tscn" id="4_level"]
+[ext_resource type="PackedScene" path="res://hero/hero.tscn" id="5_hero"]
+[ext_resource type="PackedScene" path="res://monster/monster.tscn" id="6_enemy"]
+
+[ext_resource type="PackedScene" path="res://monster/goldpear.tscn" id="8_boss"]
+
+[ext_resource type="Shader" path="res://code/print.gdshader" id="7_print"]
+
+[sub_resource type="ShaderMaterial" id="Print"]
+shader = ExtResource("7_print")
+
+[sub_resource type="CapsuleShape3D" id="Body"]
+height = 1.8
+radius = 0.355
+
+[node name="Fight" type="Node3D"]
+script = ExtResource("1")
+enemy_scene = ExtResource("6_enemy")
+boss_scene = ExtResource("8_boss")
+
+[node name="PortNine" parent="." instance=ExtResource("4_level")]
+
+[node name="ST" type="CharacterBody3D" parent="."]
+position = Vector3(-3.15, 0, -3.36)
+collision_layer = 2
+collision_mask = 1
+floor_snap_length = 0.32
+floor_constant_speed = true
+floor_max_angle = 0.92
+
+[node name="Capsule" type="CollisionShape3D" parent="ST"]
+position = Vector3(0,0.90,0)
+shape = SubResource("Body")
+
+[node name="Hero" parent="ST" instance=ExtResource("5_hero")]
+
+[node name="Camera" type="Camera3D" parent="."]
+position = Vector3(-2, 2.2, 0.5)
+rotation = Vector3(-0.222, 0.192, 0)
+current = true
+fov = 53.0
+near = 0.06
+far = 420.0
+
+[node name="SFX" type="Node" parent="."]
+script = ExtResource("3")
+
+[node name="Post" type="CanvasLayer" parent="."]
+layer = 1
+
+[node name="Print" type="ColorRect" parent="Post"]
+material = SubResource("Print")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Overlay" type="CanvasLayer" parent="."]
+layer = 2
+
+[node name="HUD" type="Control" parent="Overlay"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("2")

@@ -4,7 +4,8 @@ func _initialize() -> void:
 	call_deferred("write_covers")
 
 func write_covers() -> void:
-	var output := OS.get_cmdline_user_args()[0]
+	var args := OS.get_cmdline_user_args()
+	var output := args[0]
 	var error := DirAccess.make_dir_recursive_absolute(output)
 	if error != OK:
 		push_error("Cannot create the Web cover directory: " + output)
@@ -22,6 +23,21 @@ func write_covers() -> void:
 			quit(1)
 			return
 		if not write_crop(image, Rect2(portrait.position * size, portrait.size * size), mode.focus, Vector2i(92, 84), output.path_join(name + "-portrait.webp")):
+			quit(1)
+			return
+	if args.size() > 1:
+		# The standalone fighter's poster is outside the main game's imported resources.
+		var poster := Image.load_from_file(args[1])
+		if poster == null or poster.is_empty():
+			push_error("Cannot load the fighter poster: " + args[1])
+			quit(1)
+			return
+		var bounds := Rect2(Vector2.ZERO, Vector2(poster.get_size()))
+		if not write_crop(poster, bounds, Vector2(0.5, 0.33), Vector2i(744, 288), output.path_join("fighter.webp")):
+			quit(1)
+			return
+		var face := Rect2(bounds.size * Vector2(0.32, 0.17), bounds.size * Vector2(0.60, 0.40))
+		if not write_crop(poster, face, Vector2(0.5, 0.46), Vector2i(92, 84), output.path_join("fighter-portrait.webp")):
 			quit(1)
 			return
 	quit()

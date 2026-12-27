@@ -1,0 +1,239 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://stages/backstreet.gd" id="street"]
+[ext_resource type="Script" path="res://stages/stage.gd" id="data"]
+[ext_resource type="Shader" path="res://stages/ink.gdshader" id="ink"]
+[ext_resource type="Shader" path="res://stages/deck.gdshader" id="floor"]
+[ext_resource type="Shader" path="res://stages/weather.gdshader" id="weather"]
+[ext_resource type="ArrayMesh" path="res://stages/meshes/Ridge_Left_320.res" id="Ridge_Left_320"]
+[ext_resource type="ConcavePolygonShape3D" path="res://stages/meshes/Ridge_Left_320_shape.res" id="shapeRidge_Left_320"]
+[ext_resource type="ArrayMesh" path="res://stages/meshes/Ridge_Right_160.res" id="Ridge_Right_160"]
+[ext_resource type="ConcavePolygonShape3D" path="res://stages/meshes/Ridge_Right_160_shape.res" id="shapeRidge_Right_160"]
+[ext_resource type="ArrayMesh" path="res://stages/meshes/ContactMarker.res" id="ContactMarker"]
+[ext_resource type="ArrayMesh" path="res://stages/meshes/Sluice.res" id="Sluice"]
+[ext_resource type="ArrayMesh" path="res://stages/meshes/Canal.res" id="Canal"]
+[ext_resource type="ArrayMesh" path="res://stages/meshes/Quay_Crates.res" id="Quay_Crates"]
+[ext_resource type="ArrayMesh" path="res://stages/meshes/Quay_Sheds.res" id="Quay_Sheds"]
+[ext_resource type="ArrayMesh" path="res://stages/meshes/Quay_Shore.res" id="Quay_Shore"]
+[ext_resource type="ArrayMesh" path="res://stages/meshes/Quay_Hangar.res" id="Quay_Hangar"]
+[ext_resource type="ArrayMesh" path="res://stages/meshes/ServiceKit.res" id="ServiceKit"]
+[ext_resource type="ArrayMesh" path="res://stages/meshes/Signage_North.res" id="Signage_North"]
+[ext_resource type="ArrayMesh" path="res://stages/meshes/Signage_South.res" id="Signage_South"]
+[ext_resource type="ArrayMesh" path="res://stages/meshes/Signage_West.res" id="Signage_West"]
+[ext_resource type="ArrayMesh" path="res://stages/meshes/Dial.res" id="Dial"]
+
+[sub_resource type="ShaderMaterial" id="weather"]
+shader = ExtResource("weather")
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("weather")
+radiance_size = 1
+
+[sub_resource type="Environment" id="atmosphere"]
+background_mode = 2
+sky = SubResource("sky")
+ambient_light_source = 2
+ambient_light_color = Color(0.81,0.86,0.89,1)
+ambient_light_energy = 0.7
+reflected_light_source = 1
+
+[sub_resource type="ShaderMaterial" id="deck"]
+shader = ExtResource("floor")
+
+[sub_resource type="ShaderMaterial" id="east"]
+shader = ExtResource("ink")
+shader_parameter/wet = false
+shader_parameter/east = true
+
+[sub_resource type="ShaderMaterial" id="marker"]
+shader = ExtResource("ink")
+shader_parameter/wet = false
+shader_parameter/marker = true
+
+[sub_resource type="ShaderMaterial" id="ordinary"]
+shader = ExtResource("ink")
+shader_parameter/wet = false
+
+[sub_resource type="BoxMesh" id="base"]
+size = Vector3(42, 0.65, 56)
+
+[sub_resource type="BoxShape3D" id="land"]
+size = Vector3(42, 0.65, 56)
+
+[sub_resource type="BoxShape3D" id="railing"]
+size = Vector3(1, 19, 57)
+
+[sub_resource type="BoxShape3D" id="edge"]
+size = Vector3(43, 19, 1)
+
+[node name="PortNine" type="Node3D"]
+script = ExtResource("data")
+player_spawn = Vector3(-3.15, 0, -3.36)
+enemy_spawns = Array[Vector3]([Vector3(-3.15, 0, -5.75), Vector3(-7, 0, -8), Vector3(3.15, 0, -5.75), Vector3(-10.75, 0, -10.6), Vector3(9.4, 0, -10.6), Vector3(-6.22, 0, -13), Vector3(6.15, 0, -12)])
+
+[node name="Atmosphere" type="WorldEnvironment" parent="."]
+environment = SubResource("atmosphere")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.92, 0.97, 0)
+light_color = Color(1,0.956,0.854,1)
+light_energy = 1.45
+shadow_enabled = true
+directional_shadow_max_distance = 42.0
+shadow_normal_bias = 1.2
+shadow_bias = 0.035
+
+[node name="Basin" type="StaticBody3D" parent="."]
+
+[node name="Walkable" type="CollisionShape3D" parent="Basin"]
+shape = SubResource("land")
+position = Vector3(0, -0.325, 0)
+
+[node name="Floor" type="MeshInstance3D" parent="Basin"]
+position = Vector3(0, -0.325, 0)
+mesh = SubResource("base")
+material_override = SubResource("deck")
+cast_shadow = 0
+
+[node name="North" type="CollisionShape3D" parent="Basin"]
+position = Vector3(-21.5, 9, 0)
+shape = SubResource("railing")
+
+[node name="East" type="CollisionShape3D" parent="Basin"]
+position = Vector3(0, 9, -28.5)
+shape = SubResource("edge")
+
+[node name="South" type="CollisionShape3D" parent="Basin"]
+position = Vector3(21.5, 9, 0)
+shape = SubResource("railing")
+
+[node name="West" type="CollisionShape3D" parent="Basin"]
+position = Vector3(0, 9, 28.5)
+shape = SubResource("edge")
+
+[node name="Backdrop" type="Node3D" parent="."]
+
+[node name="TrainingMarks" type="Node3D" parent="."]
+
+[node name="Ridge_Left_320" type="MeshInstance3D" parent="Basin"]
+mesh = ExtResource("Ridge_Left_320")
+material_override = SubResource("deck")
+cast_shadow = 0
+
+[node name="Ridge_Left_320_slope" type="CollisionShape3D" parent="Basin"]
+shape = ExtResource("shapeRidge_Left_320")
+
+[node name="Ridge_Right_160" type="MeshInstance3D" parent="Basin"]
+mesh = ExtResource("Ridge_Right_160")
+material_override = SubResource("deck")
+cast_shadow = 0
+
+[node name="Ridge_Right_160_slope" type="CollisionShape3D" parent="Basin"]
+shape = ExtResource("shapeRidge_Right_160")
+
+[node name="E01" type="MeshInstance3D" parent="TrainingMarks"]
+mesh = ExtResource("ContactMarker")
+material_override = SubResource("marker")
+cast_shadow = 0
+position = Vector3(-3.15, 0, -5.75)
+rotation = Vector3(0, -2.98343, 0)
+
+[node name="E02" type="MeshInstance3D" parent="TrainingMarks"]
+mesh = ExtResource("ContactMarker")
+material_override = SubResource("marker")
+cast_shadow = 0
+position = Vector3(-7, 0, -8)
+rotation = Vector3(0, -2.83354, 0)
+
+[node name="E03" type="MeshInstance3D" parent="TrainingMarks"]
+mesh = ExtResource("ContactMarker")
+material_override = SubResource("marker")
+cast_shadow = 0
+position = Vector3(3.15, 0, -5.75)
+rotation = Vector3(0, 2.98343, 0)
+
+[node name="E04" type="MeshInstance3D" parent="TrainingMarks"]
+mesh = ExtResource("ContactMarker")
+material_override = SubResource("marker")
+cast_shadow = 0
+position = Vector3(-10.75, 0, -10.6)
+rotation = Vector3(0, -2.72961, 0)
+
+[node name="E05" type="MeshInstance3D" parent="TrainingMarks"]
+mesh = ExtResource("ContactMarker")
+material_override = SubResource("marker")
+cast_shadow = 0
+position = Vector3(9.4, 0, -10.6)
+rotation = Vector3(0, 2.7766, 0)
+
+[node name="E06" type="MeshInstance3D" parent="TrainingMarks"]
+mesh = ExtResource("ContactMarker")
+material_override = SubResource("marker")
+cast_shadow = 0
+position = Vector3(-6.22, 0, -13)
+rotation = Vector3(0, -2.91517, 0)
+
+[node name="E07" type="MeshInstance3D" parent="TrainingMarks"]
+mesh = ExtResource("ContactMarker")
+material_override = SubResource("marker")
+cast_shadow = 0
+position = Vector3(6.15, 0, -12)
+rotation = Vector3(0, 2.90932, 0)
+
+[node name="Sluice" type="MeshInstance3D" parent="Backdrop"]
+mesh = ExtResource("Sluice")
+material_override = SubResource("east")
+cast_shadow = 0
+
+[node name="Canal" type="MeshInstance3D" parent="Backdrop"]
+mesh = ExtResource("Canal")
+material_override = SubResource("east")
+cast_shadow = 0
+
+[node name="Quay_Crates" type="MeshInstance3D" parent="Backdrop"]
+mesh = ExtResource("Quay_Crates")
+material_override = SubResource("ordinary")
+cast_shadow = 0
+
+[node name="Quay_Sheds" type="MeshInstance3D" parent="Backdrop"]
+mesh = ExtResource("Quay_Sheds")
+material_override = SubResource("ordinary")
+cast_shadow = 0
+
+[node name="Quay_Shore" type="MeshInstance3D" parent="Backdrop"]
+mesh = ExtResource("Quay_Shore")
+material_override = SubResource("ordinary")
+cast_shadow = 0
+
+[node name="Quay_Hangar" type="MeshInstance3D" parent="Backdrop"]
+mesh = ExtResource("Quay_Hangar")
+material_override = SubResource("ordinary")
+cast_shadow = 0
+
+[node name="ServiceKit" type="MeshInstance3D" parent="Backdrop"]
+mesh = ExtResource("ServiceKit")
+material_override = SubResource("ordinary")
+cast_shadow = 0
+
+[node name="Signage_North" type="MeshInstance3D" parent="Backdrop"]
+mesh = ExtResource("Signage_North")
+material_override = SubResource("ordinary")
+cast_shadow = 0
+
+[node name="Signage_South" type="MeshInstance3D" parent="Backdrop"]
+mesh = ExtResource("Signage_South")
+material_override = SubResource("ordinary")
+cast_shadow = 0
+
+[node name="Signage_West" type="MeshInstance3D" parent="Backdrop"]
+mesh = ExtResource("Signage_West")
+material_override = SubResource("ordinary")
+cast_shadow = 0
+
+[node name="Dial" type="MeshInstance3D" parent="Backdrop"]
+mesh = ExtResource("Dial")
+material_override = SubResource("ordinary")
+cast_shadow = 0
+
+[node name="CanalRow" type="Node3D" parent="."]
+script = ExtResource("street")

@@ -20,6 +20,12 @@ v0.8.0 扩展了伙伴收集 RPG。罗德派下外测委托后，毅川从归档
 
 源码使用 Godot 4.5.2，打开 `project.godot` 后按 F5。缺少运行时可运行 `python tools/bootstrap.py`。
 
+## 毅川揍我
+
+在网页版游戏库选择「毅川揍我」，点击「进入游戏」。操控柴犬拳手在九号港区打过三波敌人，最后迎战奶蛙王。WASD 移动，Shift 闪避，空格跳跃，鼠标左右键出拳、踢腿。支持手柄，按 F1 查看操作说明。
+
+这个模式使用独立的 Godot 4.7.2 工程 `extras/port09/source/project.godot`。更新后将单线程 Web 版导出到 `extras/port09/web/index.html`，连同生成的脚本、WASM 和 PCK 一起保留。运行 `python tools/build_pages.py` 时会把这份浏览器版复制到 `build/pages/fighter/`，其余模式继续使用 Godot 4.5.2 构建。
+
 ## P2P多人demo-蹦蹦炸弹
 
 在游戏库选「P2P多人demo-蹦蹦炸弹」或按 L，再点「进入联机大厅」。房主选「蹦蹦炸弹」并点击「开房」。同一局域网里的朋友在「附近的房间」点房主那一行就能加入，四人到齐并准备后由房主开始。房主也可以点「分享房间」，把自带连接信息的邀请发给朋友。

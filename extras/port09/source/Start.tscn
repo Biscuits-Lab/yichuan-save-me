@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://title/start.gd" id="script"]
+[ext_resource type="Shader" path="res://title/ringside.gdshader" id="art"]
+[ext_resource type="Texture2D" path="res://title/fighter.png" id="dog"]
+[ext_resource type="Texture2D" path="res://title/poster.png" id="cover"]
+[ext_resource type="AudioStream" path="res://audio/SW_Fist_Confirm.wav" id="tap"]
+[ext_resource type="AudioStream" path="res://audio/SW_Press_hook.wav" id="hit"]
+
+[sub_resource type="ShaderMaterial" id="mat"]
+shader = ExtResource("art")
+shader_parameter/fighter = ExtResource("dog")
+shader_parameter/poster = ExtResource("cover")
+
+[node name="Start" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("script")
+
+[node name="Ringside" type="ColorRect" parent="."]
+material = SubResource("mat")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Select" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("tap")
+volume_db = -12.0
+volume_db = -17.0
+
+[node name="Confirm" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("hit")
+volume_db = -7.0
+volume_db = -4.0

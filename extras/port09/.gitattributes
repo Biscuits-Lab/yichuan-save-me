@@ -1,0 +1,6 @@
+*.glb binary
+*.res binary
+*.wav binary
+*.wasm binary
+*.pck binary
+web/*.js -text
