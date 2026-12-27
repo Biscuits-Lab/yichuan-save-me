@@ -159,11 +159,13 @@ func compose(t:float,dt:float):
 	screen.set_shader_parameter("progress",t)
 	var enter:=smoothstep(0.,.081,t)*(1.-smoothstep(.78,1.,t))
 	var w:=minf(size.x*.348,size.y*.63)*(1. if last else (.91 if lift or kick else .94))
+	if pair_hit and lift and last:w*=.73
 	var h:=w*(.675 if lift or slam else (.495 if not kick and not last else .582))
 	var skew:=w*(.19 if not slam else .10)
 	var slope:=h*(.16 if lift else (-.135 if kick else .085))
 	extent=Vector2(w,h)
 	origin=Vector2(-w*(1.-enter)-5.,size.y*(.225 if not pair_hit else .278)+h*(.105-.085*punch_t))
+	if pair_hit and lift and last:origin.y=size.y*(.12+.085*t)
 	tilt=-.028 if kick else .048
 	if right_edge:
 		origin.x=size.x-w*enter+5.

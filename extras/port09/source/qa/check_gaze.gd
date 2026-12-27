@@ -166,6 +166,7 @@ func verify_boss():
 
 func run():
 	game = load("res://Fight.tscn").instantiate()
+	game.enemies_attack=true
 	root.add_child(game)
 	await step(10)
 	await verify_boss()

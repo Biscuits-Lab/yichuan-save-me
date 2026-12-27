@@ -21,7 +21,19 @@ var last:Dictionary={}
 var front:Dictionary={}
 var fades:Dictionary={}
 
+const RANK_STREAMS := [
+	preload("res://audio/SW_Rank_Lift.wav"),
+	preload("res://audio/SW_Rank_Flare.wav"),
+	preload("res://audio/SW_Rank_Crown.wav")
+]
+const RANK_CLIP := [0,0,1,1,1,2]
+const RANK_PITCH := [.91,1.11,.88,1.02,1.19,1.]
+const RANK_DB := [-16.,-14.5,-13.,-11.5,-10.5,-9.]
+var rank_voice:=AudioStreamPlayer.new()
+
 func _ready():
+	rank_voice.name="StyleAccent"
+	add_child(rank_voice)
 	for key in BANK:
 		bank[key]=load("res://audio/SW_"+BANK[key]+".wav")
 	for key in CONTACTS:
@@ -32,6 +44,7 @@ func _ready():
 		voices.append(voice)
 
 func clear_mix():
+	rank_voice.stop()
 	for fade in fades.values():fade.kill()
 	fades.clear()
 	for voice in voices:voice.stop()
@@ -84,3 +97,11 @@ func cue(id:String,volume:=.75,pitch:=1.):
 	voice.volume_db=linear_to_db(clampf(volume*LEVEL[group],.001,.83))
 	voice.pitch_scale=pitch
 	voice.play()
+
+func rank_up(tier:int) -> void:
+	if tier<2 or tier>7:return
+	var idx:=tier-2
+	rank_voice.stream=RANK_STREAMS[RANK_CLIP[idx]]
+	rank_voice.pitch_scale=RANK_PITCH[idx]
+	rank_voice.volume_db=RANK_DB[idx]-6.
+	rank_voice.play()

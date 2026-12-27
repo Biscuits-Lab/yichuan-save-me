@@ -10,6 +10,7 @@ const LOOPS := ["Guard", "Run", "Walk"]
 var move_name: String = ""
 var _frozen: bool = false
 var _rate: float = 1.0
+var pace:float=1.0
 var _paints: Array[ShaderMaterial] = []
 var _flash: float = 0.0
 
@@ -38,7 +39,7 @@ func play_move(move: String, blend: float = 0.05, speed: float = 1.0) -> void:
         push_warning("Unknown 毅川揍我 move " + move)
         return
     _rate = speed
-    player.speed_scale = 0.0 if _frozen else _rate
+    player.speed_scale = 0.0 if _frozen else _rate*pace
     if move_name == move and move in LOOPS and player.is_playing():
         return
     if move_name == move and player.is_playing():
@@ -51,7 +52,11 @@ func play_move(move: String, blend: float = 0.05, speed: float = 1.0) -> void:
 
 func set_frozen(value: bool) -> void:
     _frozen = value
-    player.speed_scale = 0.0 if value else _rate
+    player.speed_scale = 0.0 if value else _rate*pace
+
+func set_pace(rate:float) -> void:
+    pace=rate
+    player.speed_scale=0. if _frozen else _rate*pace
 
 func seek_frame(frame: float) -> void:
     if player.current_animation != &"":

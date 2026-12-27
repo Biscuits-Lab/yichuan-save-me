@@ -39,9 +39,15 @@ func start():
 	check(sfx.front[sfx.Lane.HIT]!=first and sfx.fades.has(first),"different combo beat preserved")
 	for i in 7:await physics_frame
 	check(not sfx.voices[first].playing,"no old hit still playing")
+	sfx.rank_up(1)
+	check(not sfx.rank_voice.playing,"baseline style has no rank accent")
+	for rank in range(2,8):
+		sfx.rank_up(rank)
+		check(sfx.rank_voice.playing and sfx.rank_voice.stream!=null and sfx.rank_voice.volume_db<=-15.,"rank %d stays below the impact mix"%rank)
 	sfx.clear_mix()
 	check(sfx.front.is_empty() and sfx.last.is_empty() and sfx.fades.is_empty(),"reset clears mix state")
 	check(not sfx.voices.any(func(voice):return voice.playing),"reset stops playback")
+	check(not sfx.rank_voice.playing,"reset stops the rank accent")
 	await preload("res://qa/release_fight.gd").finish(sfx)
 	print("MIX SUMMARY ",checks," cases, ",failed," failed")
 	quit(failed)

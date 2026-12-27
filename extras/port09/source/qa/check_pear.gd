@@ -166,7 +166,7 @@ func counterplay():
 	if not await advance_to(.38):return
 	game.command("shift")
 	await step(3)
-	check(game.life == 100 and game.perfect_dodge and game.cue == "COUNTER", "perfect dodge opens a counter")
+	check(game.life == 100 and game.perfect_dodge and game.cue.is_empty() and not game.shock.active and game.style.meter > 0, "perfect dodge opens a real-time counter with no QTE")
 	game.command("P")
 	await step(28)
 	check(game.history.has("R") and bot.hp < bot.max_hp and game.life == 100, "counter reaches the attacker")
@@ -210,6 +210,7 @@ func tactics():
 
 func run():
 	game = load("res://Fight.tscn").instantiate()
+	game.enemies_attack=true
 	root.add_child(game)
 	await step(10)
 	verify_lineup()

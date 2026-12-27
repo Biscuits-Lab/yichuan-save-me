@@ -8,6 +8,10 @@ var max_hp:=4.0
 var champion:=false
 var hp:=4.0
 var display_hp:=4.0
+# Pressure is earned per opponent. Execution and relay strikes do not refill it.
+var execution:=0.
+const PRESSURE:={1:.50,2:.55,3:.38,4:.78,5:.80,6:.60,7:.32,8:.70,9:.44,10:.66,11:.46,12:.55,13:.61,14:.48,15:.52}
+var fly_out:=Vector3.ZERO
 var down:=false
 var down_timer:=0.0
 var stagger:=0.0
@@ -70,7 +74,12 @@ func take(damage:float,move:int,anim:String,dir:Vector3):
 	release_brace()
 	face_hero()
 	hp=maxf(0.0,hp-damage)
-	if hp<.0001:hp=0.0
+	if hp<.0001:
+		hp=0.0
+		execution=0.
+	elif damage>0. and game.shock.target!=self:
+		var amount:float=.55 if game.special.kind==1 else PRESSURE.get(move,.4)
+		execution=minf(1.,execution+amount/(2.85 if champion else 1.))
 	bar=3.0
 	wait=1.10
 	attack=0
@@ -106,6 +115,14 @@ func take(damage:float,move:int,anim:String,dir:Vector3):
 	if not bound:
 		animate(anim,.028,1.0,true)
 
+func launch_ko(dir:Vector3):
+	air=maxf(.012,air)
+	slam=false
+	vy=7.72
+	advect=Vector3.ZERO
+	fly_out=dir*6.9
+	animate("AirLift",.028,1.,true)
+
 func release_brace():
 	if brace_time>0:rig.set_frozen(false)
 	brace_time=0
@@ -118,6 +135,11 @@ func brace(length:float):
 
 func reset():
 	down=false
+	execution=0.
+	release_brace()
+	fly_out=Vector3.ZERO
+	slam=false
+	vy=0.
 	down_timer=0.0
 	hp=max_hp
 	display_hp=max_hp
@@ -145,15 +167,25 @@ func step(dt:float):
 		if not brace_time:rig.set_frozen(false)
 		return
 	if air>0:
+		if not fly_out.is_zero_approx():
+			velocity=fly_out*game.tempo
+			move_and_slide()
+			fly_out=fly_out.move_toward(Vector3.ZERO,dt*6.2)
+			if vy<.2 and current=="AirLift":animate("AirReverse",.09)
 		var grav:=43.0 if slam else 17.2
 		air+=dt*(vy-.5*grav*dt)
 		vy-=grav*dt
 		if air>=2.24:
 			air=2.24
 			vy=minf(vy,0)
+		if game.shock.active and game.shock.target==self and game.shock.branch==game.shock.LAUNCH and not down and vy<0. and air<.95:
+			# Hold the target above the floor during an aerial timing prompt.
+			air=.95
+			vy=0.
 		if air<=0:
 			air=0
 			landed+=1
+			fly_out=Vector3.ZERO
 			stagger=.62 if slam else .45
 			animate("AirKO" if down else ("Slam" if slam else "Land"),.024)
 			game.land_hit(self,slam)
@@ -177,6 +209,7 @@ func step(dt:float):
 		attack=0
 		if stagger<=0: animate("Idle",.15)
 	elif stagger<=0:
+		if not game.enemies_attack:attack=0.
 		drift+=fight(dt,gap,delta)
 	var spacing:=.96 if champion else .73
 	if not down and (not champion or not attack) and gap<spacing and gap>.01:
@@ -191,7 +224,9 @@ func step(dt:float):
 	velocity.x=drift.x
 	velocity.z=drift.z
 	velocity.y=-1.0 if is_on_floor() else maxf(velocity.y-22*dt,-28)
+	velocity*=game.tempo
 	move_and_slide()
+	velocity/=game.tempo
 	if position.y < -4:
 		position=spawn
 		velocity=Vector3.ZERO
@@ -210,7 +245,7 @@ func fight(dt:float,gap:float,delta:Vector3)->Vector3:
 			animate("Idle")
 		return Vector3.ZERO
 	face_hero()
-	if gap<1.73 and wait<=0 and game.attack_gate<=0 and game.pair==null and game.can_see(self):
+	if game.enemies_attack and gap<1.73 and wait<=0 and game.attack_gate<=0 and not game.shock.active and game.can_see(self):
 		game.attack_gate=.72
 		attack=.001
 		var clip:="AttackInside" if gap<.94 else ("AttackClose" if gap<1.15 else ("AttackMid" if gap<1.38 else "AttackStep"))

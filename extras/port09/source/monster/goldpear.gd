@@ -3,7 +3,7 @@ extends Node3D
 const SKIN:=preload("res://monster/pear_skin.gdshader")
 const EDGE:=preload("res://monster/edge.gdshader")
 const ECHO:=preload("res://monster/occlusion.gdshader")
-const RECOIL:=[&"Jab",&"Hook",&"Crush",&"Sweep",&"Drive",&"Wheel",&"Whip",&"AirLift",&"AirReverse",&"AirCombo",&"AirSpike",&"Slam",&"KO",&"KickKO",&"AirKO"]
+const RECOIL:=[&"Jab",&"Hook",&"Crush",&"Sweep",&"Drive",&"Wheel",&"Return",&"Whip",&"AirLift",&"AirReverse",&"AirCombo",&"AirSpike",&"Slam",&"KO",&"KickKO",&"AirKO"]
 @onready var skeleton:Skeleton3D=$Rig/PearRig/Skeleton3D
 @onready var body:MeshInstance3D=$Rig/PearRig/Skeleton3D/Body
 @onready var player:AnimationPlayer=$Rig/AnimationPlayer

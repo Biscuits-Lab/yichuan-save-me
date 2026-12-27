@@ -58,11 +58,11 @@ func spawn_wave():
 		g.attack_gate=1.0
 		if g.elite:g.start_boss_intro()
 
-func step(dt:float):
+func step(dt:float,wall:float):
 	if g.end:return
-	if not g.pair:g.burst_time=maxf(0,g.burst_time-dt)
+	if not g.shock.active:g.burst_time=maxf(0,g.burst_time-dt)
 	if not g.route:return
-	g.run_time+=dt
+	g.run_time+=wall
 	if wave_delay>0:
 		wave_delay=maxf(wave_delay-dt,0)
 		if wave_delay==0:spawn_wave()
@@ -70,7 +70,7 @@ func step(dt:float):
 func earn(amount:float,score:int):
 	if g.end:return
 	if g.burst_time<=0:g.energy=minf(100,g.energy+amount)
-	if g.route:g.run_score+=score
+	if g.route:g.run_score+=roundi(score*g.style.multiplier())
 
 func hit():
 	g.run_best=maxi(g.run_best,g.chain)
@@ -84,6 +84,7 @@ func activate():
 	g.rush_cd=0
 	g.impulse=maxf(g.impulse,.84)
 	g.sfx.cue("charge",.74,.85)
+	g.sfx.cue("up",.41,1.24)
 	g.fx.burst()
 	g.panels.cut("燃","OVERDRIVE")
 
@@ -93,9 +94,8 @@ func on_ko(enemy):
 		wave_delay=.67
 
 func finish():
-	g.run_score+=roundi(g.life)*5+maxi(0,1800-int(g.clock*18))
-	var normalized:int=g.run_score
-	g.grade="S" if normalized>=11600 else ("A" if normalized>=9400 else ("B" if normalized>=7300 else "C"))
+	g.run_score+=roundi(g.life)*5+maxi(0,1800-int(g.run_time*18))
+	g.grade=g.style.result(g.run_score)
 	if g.run_score<=g.high_score:return
 	g.new_record=true
 	g.high_score=g.run_score

@@ -75,6 +75,27 @@ func clear_wave(size: int) -> bool:
 			return false
 	return true
 
+func check_passive(foe, label: String):
+	check(not game.enemies_attack and game.route == 1 and not game.trial, label + " uses passive route rules")
+	# Start beyond melee reach so a disabled AI cannot pass as a passive one.
+	game.player.position = foe.position + Vector3.BACK * 3.4
+	game.player.velocity = Vector3.ZERO
+	foe.wait = 0.
+	game.attack_gate = 0.
+	var before: float = game.gap(foe)
+	var life: float = game.life
+	var quiet := true
+	for i in 120:
+		await step()
+		for enemy in live():
+			if enemy.attack > 0. or enemy.current.begins_with("Attack"):
+				quiet = false
+	check(game.gap(foe) < before - .5 and game.gap(foe) < 1.73 and game.can_see(foe), label + " approaches into striking range")
+	check(quiet and game.life == life and game.stun == 0., label + " never initiates a swing")
+	foe.face_hero()
+	game.incoming(foe)
+	check(game.life == life and not game.stun and not game.end, label + " direct contact is harmless")
+
 func exercise():
 	check(game.route == 0, "starts in practice")
 	await tap(KEY_ENTER)
@@ -103,11 +124,16 @@ func exercise():
 	var bank:=0
 	if not await wait_wave(3):return
 	var attacker = live()[0]
+	check(not game.enemies_attack, "route follows the Lunatic passive default")
+	game.enemies_attack=false
+	await check_passive(attacker, "ordinary route enemy")
 	game.life = 1
 	game.player.position = attacker.position + Vector3.BACK * 1.1
 	await step(4)
 	attacker.face_hero()
+	game.enemies_attack = true
 	game.incoming(attacker)
+	game.enemies_attack = false
 	if not check(game.end == -1 and game.life <= 0, "lethal hit fails Port 09"):
 		return
 	await tap(KEY_ENTER)
@@ -122,6 +148,10 @@ func exercise():
 	for i in 120:
 		if game.intro_left<=0.:break
 		await step()
+	check(game.intro_left<=0. and boss.rig.scene_file_path=="res://monster/goldpear.tscn","milk frog king is ready after the entrance")
+	game.enemies_attack=false
+	await check_passive(boss, "full-health elite")
+	game.enemies_attack=true
 	game.player.position=boss.position+Vector3.BACK*3.5
 	game.player.velocity=Vector3.ZERO
 	boss.wait=.02
@@ -136,9 +166,13 @@ func exercise():
 		if not game.stun:break
 		await step()
 	check(game.stun<=0,"can retaliate after hit stun")
+	game.enemies_attack=false
+	await step(75)
+	check(boss.hp<=boss.max_hp*.5 and boss.rig.rank==2, "passive elite stays in its enraged phase")
+	await check_passive(boss, "half-health elite")
 	if not await knock_out():
 		return
-	check(game.grade in ["C","B","A","S"] and game.high_score==game.run_score and game.new_record,"full-run grade and record")
+	check(game.grade in ["D","C","B","A","S","SS","SSS"] and game.grade==game.style.result(game.run_score) and game.high_score==game.run_score and game.new_record,"full-run grade and record")
 	check(game.route == 1 and game.end == 1 and game.kills == 7 and game.run_score > bank, "elite KO clears the route")
 	var final_score: int = game.run_score
 	await step(18)
@@ -153,6 +187,6 @@ func run():
 	root.add_child(game)
 	await step(12)
 	await exercise()
-	await preload("res://qa/release_fight.gd").finish(game)
 	print("ROUTE_TEST SUMMARY ", checks, " cases, ", failed, " failed")
+	await preload("res://qa/release_fight.gd").finish(game)
 	quit(1 if failed else 0)

@@ -1,0 +1,47 @@
+shader_type canvas_item;
+render_mode unshaded;
+uniform int panel=0;
+uniform float phase=0.;
+float randline(float k){return fract(sin(k*15.421+1.71)*7812.51);}
+void fragment(){
+	float k=float(panel);
+	vec2 coord=vec2(UV.x,(k+.5)/3.+.48*(UV.y-.5));
+	vec2 px=coord*vec2(1600.,900.);
+	float noise=randline(floor(px.x*.404))*.004+randline(floor(px.x*.098))*.003+sin(px.x*.022)*.002;
+	float top=.34-.045*coord.x+noise;
+	float low=.706-.103*coord.x+noise;
+	float clip=panel==0?top-coord.y:panel==1?min(coord.y-top-.019,low-coord.y):coord.y-low-.022;
+	float bleed=.021+noise*.9;
+	float sweep=panel==1?1.-coord.x:coord.x;
+	float drawin=smoothstep(0.,.126,phase-k*.029);
+	float drawout=smoothstep(.854,1.,phase+k*.024);
+	float mask=(drawin-drawout)*1.23-sweep+noise-(1.-drawin)*.06-.095*UV.y;
+	float visible=smoothstep(-.011,-.001,mask)*smoothstep(-bleed,-bleed+.001,clip);
+	vec3 ink=vec3(.039,.033,.069);
+	vec3 ivory=vec3(1.,.946,.809);
+	vec3 paper=panel==0?vec3(.94,.141,.215):(panel==1?vec3(.931,.847,.717):vec3(.528,.636,.697));
+	vec2 grid=mat2(vec2(.866,-.5),vec2(.5,.866))*px/7.6;
+	float dotr=length(fract(grid)-.5);
+	float spots=1.-smoothstep(.186,.278,dotr);
+	vec2 center=UV-vec2(.53,.5);
+	float tint=smoothstep(.12,.57,length(center*vec2(1.2,.72)));
+	vec3 background=mix(paper,ink,spots*tint*.55);
+	float slope=center.y/(.005+abs(center.x))*.29;
+	float stria=randline(floor(slope*228.));
+	float cut=smoothstep(.08+.25*stria,.44,abs(center.x)+phase*.047);
+	background=mix(background,ink,cut*smoothstep(.62,.72,stria));
+	vec4 subject=texture(TEXTURE,UV);
+	vec3 sample_rgb=subject.rgb;
+	float gray=dot(sample_rgb,vec3(.28,.58,.14));
+	float scarlet=smoothstep(.09,.34,sample_rgb.r-sample_rgb.g);
+	vec3 shadow=mix(ink,vec3(.199,.182,.228),smoothstep(.094,.177,gray));
+	vec3 color=mix(shadow,ivory,smoothstep(.24,.58,gray));
+	color=mix(color,vec3(.973,.142,.172)*(.54+1.28*gray),scarlet);
+	color=mix(color,ink,spots*.37*(1.-smoothstep(.23,.64,gray)));
+	float rim=length(vec2(dFdx(gray),dFdy(gray)));
+	color=mix(color,ink,.66*smoothstep(.12,.32,rim));
+	vec3 fill=mix(background,color,subject.a);
+	fill=mix(fill,ink,smoothstep(.32,.39,abs(center.x))*cut*step(.914,stria)*.66);
+	fill=mix(ink,fill,smoothstep(.0001,.0018,min(clip,mask)));
+	COLOR=vec4(fill,visible);
+}

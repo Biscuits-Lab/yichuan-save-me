@@ -19,6 +19,7 @@ func _physics_process(dt:float):
 func promote():
 	process_physics_priority=5
 	champion=true
+	execution=0.
 	max_hp=14.0
 	display_hp=max_hp
 	hp=max_hp
@@ -39,7 +40,7 @@ func fight(dt:float,gap:float,delta:Vector3)->Vector3:
 	if attack>0:return advance_attack(dt,gap)
 	face_hero()
 	var clip:=choose_move(gap)
-	if clip!="" and wait<=0 and game.attack_gate<=0 and not game.pair and game.can_see(self):
+	if game.enemies_attack and clip!="" and wait<=0 and game.attack_gate<=0 and not game.shock.active and game.can_see(self):
 		begin_attack(clip)
 	elif game.pursuit(self,gap) and gap>1.40:
 		animate("Run",.14)

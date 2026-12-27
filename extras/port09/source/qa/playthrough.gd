@@ -3,13 +3,12 @@ extends SceneTree
 # End-to-end playthrough. Only apply movement and commands, no health/position overrides.
 var g
 var f:=0
-var word:=""
-var pos:=0
-var take:=0
-var prev:=0
 var burst:=0
-var plans:=["PPC","KPKC","VPKC","FFPK","PKP","KKKC","PKP"]
-var elite_wait:=0
+var executions:=0
+var relays:=0
+var mistakes:=0
+var source_wave:=0
+var empty_sides:=0
 
 func _initialize():
 	if not OS.get_cmdline_user_args().has("--verify") or DisplayServer.get_name()!="headless":
@@ -22,76 +21,93 @@ func step(n:=1):
 		await physics_frame
 		f+=1
 
+func start_chain():
+	var chord:=[JOY_BUTTON_X,JOY_BUTTON_A] if g.wave%2 else [JOY_BUTTON_Y,JOY_BUTTON_B]
+	for index in 4:
+		var button:=InputEventJoypadButton.new()
+		button.button_index=chord[mini(index,3-index)]
+		button.pressed=index<2
+		g.pad.dispatch(button)
+	if g.shock.active:
+		executions+=1
+		source_wave=g.wave
+
+func trigger(left:bool):
+	for value in [.92,0.]:
+		var motion:=InputEventJoypadMotion.new()
+		motion.axis=JOY_AXIS_TRIGGER_LEFT if left else JOY_AXIS_TRIGGER_RIGHT
+		motion.axis_value=value
+		g.pad.dispatch(motion)
+
+func transfer():
+	var q=g.shock
+	var left:bool=q.left_target!=null and (q.right_target==null or relays%2==0)
+	var destination=q.left_target if left else q.right_target
+	if not destination:return
+	# On the final target of each group exactly one direction is available.
+	if not q.left_target or not q.right_target:
+		var before:int=g.tally
+		var round_no:int=q.round_no
+		trigger(not left)
+		if q.beat!=10 or q.round_no!=round_no or g.tally!=before:mistakes+=1
+		empty_sides+=1
+	trigger(left)
+	if q.target==destination:relays+=1
+	else:mistakes+=1
+
 func decide():
-	g.forced_input=Vector2.ZERO
-	if g.end or g.stun>0 or g.intro_left>0:return
-	if g.pair:
-		if g.cue and g.cue_age>=.39*g.cue_span:g.command(g.cue_key)
+	if g.end or g.stun>0 or g.intro_left>0.:return
+	var q=g.shock
+	if q.active:
+		if q.beat==10:
+			if g.wave!=source_wave:
+				mistakes+=1
+				return
+			transfer()
+		elif q.beat>0 and q.beat_left()<=.04:
+			var shoulder:="K" if source_wave==1 else "B"
+			g.command(shoulder if q.beat==5 else q.KEYS[q.beat])
+			if not q.last_sync:mistakes+=1
 		return
-	if g.energy>=100 and not g.burst_time and g.locked and g.gap(g.locked)<5 and (g.route==1 or g.elite or g.kills<=2):
+	if g.energy>=100 and not g.burst_time and g.locked and g.gap(g.locked)<5:
 		g.command("X")
 		burst+=1
 		print("ACTIVATE ",f," ",g.energy)
-	if g.dash:
-		if g.perfect_dodge:g.command("P")
-		return
-	if g.cue=="RELAY" and g.cue_age>=.32*g.cue_span and not g.elite and g.kills<5:
-		g.command("R")
-		return
 	if g.move:
-		if g.move==9 and g.frame>=13 and pos<word.length() and word[pos]=="P":
+		if not g.confirmed or not g.target or g.target.down or g.stop>0:return
+		if g.floor_time>0 and g.special.eligible(g.target):
+			start_chain()
+		elif not g.queued and g.move in [1,2,15]:
 			g.command("P")
-			pos+=1
-			return
-		if g.move==7 and g.frame>=10 and pos<word.length():
-			g.command("K")
-			pos+=1
-			return
-		if pos<word.length() and g.cue!="" and g.cue_age>=.40*g.cue_span and prev!=g.move:
-			prev=g.move
-			g.command(word[pos])
-			pos+=1
 		return
 	var e=g.locked
 	if not e or e.down:
 		g.command("lock")
 		return
-	var d=g.gap(e)
-	if e==g.elite and elite_wait<60:
-		elite_wait+=1
-		if e.attack>.36:
-			g.command("shift")
-			elite_wait=60
-		return
-	if f<64:return
-	var opening=plans[take%plans.size()]
-	if d>2.65 and not g.rush_available():
-		g.forced_input=Vector2.UP
-		return
-	if d>2.65 or opening.begins_with("V"):
-		if g.rush_available():opening="VPKC"
-		else:opening="PKP"
-	word=opening
-	take+=1
-	pos=1
-	prev=0
-	g.command(word[0])
+	if f<64 or not g.floor_time:return
+	if g.gap(e)>2.65:
+		if g.rush_available():g.command("V")
+	else:g.command("P")
 
 func play():
 	g=load("res://Fight.tscn").instantiate()
+	g.enemies_attack=true
 	root.add_child(g)
 	await step(12)
 	g.circuit.enter()
 	await step(20)
-	for i in 4200:
+	for i in 7200:
 		decide()
 		await step()
 		if f%210==0:print("PILOT ",[f,g.route,g.kills,g.life,g.player.position,g.move,g.chain,g.run_score])
-		if g.end and not g.pair:
+		if g.end and not g.shock.active:
 			await step(12)
 			await step(88)
-			print("RESULT f=",f," route=",g.route," kills=",g.kills," grade=",g.grade," life=",g.life," history=",g.history)
-			if g.end<0:quit(1);return
+			print("RESULT f=",f," route=",g.route," kills=",g.kills," grade=",g.grade," life=",g.life," executions=",executions," relays=",relays," qte=",g.tally," history=",g.history)
+			if g.end<0 or g.kills!=7 or g.grade!="SSS" or executions!=3 or relays!=4 or empty_sides<2 or g.tally!=43 or mistakes:
+				print("FAIL: route grade, chain counts or timing ",[g.grade,executions,relays,g.tally,empty_sides,mistakes])
+				quit(1)
+				return
 			await step(68)
 			print("PLAYTHROUGH CLEAR ",f," frames ",burst," burst uses, ",g.run_score," points")
 			await preload("res://qa/release_fight.gd").finish(g)

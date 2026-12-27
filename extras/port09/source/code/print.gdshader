@@ -3,7 +3,9 @@ render_mode unshaded, blend_disabled;
 uniform sampler2D scene : hint_screen_texture, repeat_disable, filter_linear;
 uniform float grade : hint_range(0.,1.) = 0.91;
 uniform float punch : hint_range(0.,1.) = 0.;
+uniform float pursuit : hint_range(0.,1.) = 0.;
 uniform float heat : hint_range(0.,1.) = 0.;
+uniform float final_ink = 0.;
 uniform vec2 epicenter=vec2(.5,.5);
 float grey(vec3 v){return dot(v,vec3(.255,.675,.070));}
 float hash1(float v){return fract(sin(v*31.957)*7216.571);}
@@ -42,6 +44,17 @@ void fragment(){
 	float rim=smoothstep(.32,.72,length(uv-.5));
 	color=mix(color,color*vec3(.74,.80,.86)+dark*.38,rim*.74);
 	color+=heat*rim*vec3(.047,.029,-.013);
+	if(pursuit>.001){
+		vec2 dir=uv-.5;
+		float fringe=smoothstep(.18,.56,length(dir*vec2(1.1,1.)));
+		vec3 blue=vec3(.72,.947,1.14)*grey(color);
+		float keep_red=smoothstep(.045,.29,src.r-src.g);
+		color=mix(color,blue,pursuit*(.24+.40*fringe)*(1.-keep_red));
+		color*=1.-pursuit*fringe*.29;
+		vec2 tap=dir*fringe*.010;
+		vec3 pull=(textureLod(scene,uv-tap,0.).rgb+textureLod(scene,uv-2.*tap,0.).rgb)*.5;
+		color=mix(color,pull,pursuit*.17*fringe);
+	}
 	if(punch>.001){
 		vec2 delta=(uv-epicenter)*vec2(px.y/px.x,1.);
 		float sector=(atan(delta.y,delta.x)+3.141593)*23.87324;
@@ -51,6 +64,25 @@ void fragment(){
 		color=mix(color,vec3(1.,.915,.745),punch*stripe*t*.9*step(.37,h));
 		color=mix(color,vec3(grey(color)),punch*.21);
 		color+=punch*.045*smoothstep(.32,.66,y);
+	}
+	// A single two-ink impression travels along the finisher's axis.
+	float strength=abs(final_ink);
+	if(strength>.001){
+		vec2 v=(uv-epicenter)*vec2(px.y/px.x,1.);
+		float dist=length(v);
+		float ray=(atan(v.y,v.x)+3.14159)*17.;
+		float seed=hash1(floor(ray));
+		float stroke=1.-smoothstep(.005,.073,abs(fract(ray)-.5));
+		float ring=(1.-strength)*.94;
+		float streak=stroke*smoothstep(.07+.15*seed,.41,dist+.18*strength);
+		float brush=smoothstep(.0,.052,.062-abs(dist-ring)+seed*.034);
+		vec3 key=final_ink>0.?vec3(.055,.80,.81):vec3(1.,.19,.16);
+		float line=smoothstep(.17,.23,y-.13*edge-.055*d);
+		vec3 plate=mix(dark*.38,mix(key,light,smoothstep(.22,.72,y)),line);
+		plate=mix(plate,dark*.53,d*shade*.77);
+		plate=mix(plate,light,max(streak,brush*.73));
+		color=mix(color,plate,smoothstep(.18,.94,strength)*.92);
+		color=mix(color,light,streak*strength);
 	}
 	COLOR=vec4(mix(src,clamp(color,vec3(0.),vec3(1.)),grade),1.);
 }

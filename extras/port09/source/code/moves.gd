@@ -26,7 +26,5 @@ const BRIDGES = {
 	"1:12":"K2FromJab","15:12":"K2FromKnee","2:13":"K3FromHook",
 	"11:2":"HookFromLow","15:2":"HookFromKnee","12:4":"HammerFromHigh"
 }
-const WINDOWS = {1:["K","HIGH KICK",.326],2:["C","RUSH",.342],6:["F","CHASE",.364],
-	11:["K","HIGH KICK",.305],12:["K","DRIVE",.368],13:["C","CYCLONE",.445],15:["P","CROSS",.356]}
 static func clip(prev:int,move:int)->String:
 	return BRIDGES.get("%d:%d"%[prev,move],TABLE[move][0])

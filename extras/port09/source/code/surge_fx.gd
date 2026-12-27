@@ -16,6 +16,9 @@ var _mat := StandardMaterial3D.new()
 var _batch := false
 var _clock := 0.0
 var _burst_origin := Vector3.ZERO
+var wave_age:=1.
+var wave_center:=Vector3.ZERO
+var wave_radius:=0.
 var _burst_age := 1.0
 var _impacts: Array[Dictionary] = []
 var _tracks := [[], [], [], []]
@@ -39,8 +42,28 @@ func setup(context) -> void:
 	canvas.global_transform = Transform3D.IDENTITY
 	clear()
 
+func shock(center:Vector3,radius:float):
+	wave_age=0.
+	wave_radius=radius
+	wave_center=center+Vector3.UP*.078
+
+func wave(t:float):
+	var r:=lerpf(.48,wave_radius,1.-pow(1.-t,3.))
+	var alpha:=1.-smoothstep(.35,1.,t)
+	for i in 11:
+		var a:=i*TAU/11.+t*.29
+		var arc:=.42+.13*cos(i*17.2)
+		var pos:=wave_center+Vector3.UP*.045*sin(3.*t+i)
+		_band(pos,Vector3.RIGHT,Vector3.BACK,r,.42*(1.-t),a,arc,Color(INK,.93*alpha))
+		_band(pos+Vector3.UP*.02,Vector3.RIGHT,Vector3.BACK,r-.04,.26*(1.-t),a,arc,Color(IVORY,alpha))
+		_band(pos,Vector3.RIGHT,Vector3.BACK,r*.78,.19*(1.-t),a+.08,arc*.65,Color(VERMILION,alpha))
+		var d:=Vector3(cos(a),0,sin(a))
+		var p:=pos+d*r
+		_tri(p-d*.99,p+Vector3.UP*(1.4-t)+d*.3,p+Vector3.UP*.13,Color(AMBER,alpha*.78))
+
 func clear() -> void:
 	_clock = 0.0
+	wave_age=1.
 	_burst_age = 1.0
 	_impacts.clear()
 	_dust.clear()
@@ -91,7 +114,10 @@ func _process(dt:float) -> void:
 	var boss = game.elite
 	if is_instance_valid(boss) and not boss.down and not game.end:
 		_draw_seal(boss)
-		if not game.pair and boss.attack>0.:_draw_telegraph(boss)
+		if not game.shock.active and boss.attack>0.:_draw_telegraph(boss)
+	if wave_age<.45:
+		wave(wave_age/.45)
+		wave_age+=dt
 	if _burst_age < 0.42:
 		_draw_pulse(_burst_age / 0.42)
 		_burst_age += dt
@@ -111,7 +137,7 @@ func _process(dt:float) -> void:
 			_impacts.remove_at(i)
 		else:
 			_draw_contact(hit,t)
-	if (game.burst_time > 0.0 or game.move or game.dash) and not game.end and is_instance_valid(game.hero):
+	if (game.burst_time > 0.0 or game.move or game.dash or (game.shock.active and game.shock.successes)) and not game.end and is_instance_valid(game.hero):
 		_draw_tracks(dt)
 	else:
 		_speed.fill(0.0)
@@ -188,7 +214,7 @@ func _draw_scuff(puff:Dictionary,t:float) -> void:
 		_tri(chip-width,chip+width*0.52,chip-axis*0.11*(1.0-q),Color(tint,0.45*fade))
 
 # The landing ring and the two charge rails use exactly the same radii
-# and heading as game.incoming(). Both disappear on an interrupt.
+# and heading as game.boss_contact(). Both disappear on an interrupt.
 func _draw_telegraph(bot) -> void:
 	if bot.current=="Quake":
 		var impact:float=Pear.TABLE.Quake.beats[0]

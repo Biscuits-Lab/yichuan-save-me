@@ -29,6 +29,7 @@ func attempt(path:String,goal:int):
 	var anchor=Vector3.ZERO
 	var drift=0.
 	var hits=0
+	var normal:=true
 	if path.begins_with("V"):
 		game.forced_input=Vector2.DOWN
 		await step(25)
@@ -36,17 +37,20 @@ func attempt(path:String,goal:int):
 		await step(8)
 	for i in 269:
 		if sent<path.length():
-			if i==7 or (sent>0 and game.cue!="" and game.cue_age>=game.cue_span*.43 and game.move!=prev):
+			var ready:bool=game.relay_t>0 if path[sent]=="R" else game.confirmed and game.move!=prev
+			if i==7 or (sent>0 and ready):
 				prev=game.move
 				game.command(path[sent])
 				sent+=1
 		await step()
+		if game.cue or game.shock.active or game.tempo!=1. or game.tally:normal=false
 		if hits<game.contacts:
 			hits=game.contacts
 			if hits==1:anchor=game.player.position
 			if hits<=3:drift=maxf(drift,anchor.distance_to(game.player.position))
-		if game.move==0 and i>9:break
+		if game.move==0 and i>9 and not game.relay_queued:break
 	test(hits==goal and bot.down and not game.move and sent==path.length(),"%s hits %s keys %s history %s drift %.3f"%[path,hits,sent,game.history,drift])
+	test(normal,path+" stays outside QTE on every tick")
 	await step(13)
 
 func tap(button:int,mouse:=false):
@@ -63,6 +67,34 @@ func tap(button:int,mouse:=false):
 		Input.parse_input_event(ev)
 		Input.flush_buffered_events()
 		await step()
+
+func passive_round(challenge:bool):
+	game.reset_round(challenge)
+	game.enemies_attack=false
+	await step(8)
+	var mode:="challenge" if challenge else "practice"
+	test(not game.enemies_attack and game.trial==challenge and not game.route,mode+" uses passive enemies")
+	game.command("lock")
+	var foe=game.locked
+	if challenge:
+		foe.position=game.player.position+Vector3.FORWARD*3.4
+		var before:float=game.gap(foe)
+		await step(33)
+		test(game.gap(foe)<before-.5,"challenge enemies still approach the player")
+	game.player.position=foe.position+Vector3.BACK*1.1
+	game.player.velocity=Vector3.ZERO
+	foe.wait=0.
+	game.attack_gate=0.
+	foe.face_hero()
+	test(game.can_see(foe) and game.gap(foe)<1.73,mode+" has a close unobstructed target")
+	game.incoming(foe)
+	test(game.life==100. and not game.stun and game.sparks.is_empty(),mode+" ignores direct enemy contact")
+	var quiet:=true
+	for i in 105:
+		await step()
+		for enemy in game.foes:
+			if enemy.attack>0. or enemy.current.begins_with("Attack"):quiet=false
+	test(quiet and game.life==100. and not game.stun and not game.end,mode+" enemies never wind up or deal damage at point blank")
 
 func check_tuning():
 	var exposed:=[]
@@ -106,8 +138,11 @@ func check_tuning():
 func run():
 	game=load("res://Fight.tscn").instantiate()
 	root.add_child(game)
+	game.enemies_attack=false # Isolate input timing from enemy AI. Route and boss suites test live attacks.
 	await step(12)
 	test(game.foes.size()==7 and game.player.is_on_floor(),"duel spawn "+str(game.player.position))
+	await passive_round(false)
+	await passive_round(true)
 	for word in ["KPKCR","PKP","VPKC","PPKC","PKKC","KKP","KKKC","VKKC"]:
 		await attempt(word,6 if word=="KPKCR" else (3 if word in ["PKP","KKP"] else 5))
 	game.reset_round(false)
@@ -137,12 +172,8 @@ func run():
 	game.command("P")
 	await step(20)
 	game.command("C")
-	await step(26)
-	game.command("P")
-	await step(26)
-	game.command("K")
-	await step(65)
-	test(game.pair_score==2 and game.contacts==4 and game.kills==1,"paired QTE %s hits %s %s"%[game.pair_score,game.contacts,game.history])
+	await step(72)
+	test(game.tally==0 and game.contacts==4 and game.kills==1 and not game.shock.active,"plain triple punch records both last impacts %s"%[game.history])
 	game.reset_round(false)
 	await step(8)
 	game.command("lock")
@@ -174,6 +205,7 @@ func run():
 	game.command("lock")
 	bot=game.locked
 	game.player.position=bot.position+Vector3.BACK*1.1
+	game.enemies_attack=true
 	bot.wait=.015
 	await step(27)
 	game.command("shift")
@@ -181,6 +213,8 @@ func run():
 	game.command("P")
 	await step(54)
 	test(game.life==100 and game.history.has("R"),"dodge counter %s hp %s"%[game.history,game.life])
+	test(not game.shock.active and not game.cue and not game.tally,"counter has no QTE bonus")
+	game.enemies_attack=false
 	game.reset_round(true)
 	await step(26)
 	test(game.time_left<45.0 and game.time_left>44.2,"training timer")
@@ -199,8 +233,12 @@ func run():
 	game.command("R")
 	test(game.relay_queued,"R primed")
 	game.incoming(bot)
+	test(game.life==100. and game.relay_queued and not game.stun,"passive contact leaves queued relay intact")
+	game.enemies_attack=true
+	game.incoming(bot)
 	await step(23)
 	test(game.life==86 and not game.history.has("Reap") and not game.relay_queued and not game.relay_t,"hit interrupts pending relay "+str([game.life,game.history,game.relay_queued,game.relay_t]))
+	game.enemies_attack=false
 	game.reset_round(false)
 	await step(8)
 	game.command("lock")
@@ -208,14 +246,13 @@ func run():
 	await step(15)
 	game.command("P")
 	await step(20)
-	game.command("C")
-	await step(26)
-	test(game.pair!=null,"execution start")
+	test(game.locked.execution==1. and not game.shock.active,"two blows fill the target meter without auto-start")
+	test(game.special_input(3) and game.shock.active,"explicit execution start")
 	game.trial=true
 	game.kills=6
 	game.time_left=.2
 	await step(70)
-	test(game.end==-1 and not game.pair and game.kills==6,"expired timer cannot become clear")
+	test(game.end==-1 and not game.shock.active and not game.cue and game.kills==6,"expired timer cannot become clear")
 	game.reset_round(false)
 	await step(6)
 	game.trial=true
@@ -248,6 +285,6 @@ func run():
 	await tap(KEY_F2)
 	await step(5)
 	test(not game.paused and not game.route and not game.trial and game.player.is_on_floor(),"F2 from pause")
-	await preload("res://qa/release_fight.gd").finish(game)
 	print("TEST_RESULT SUMMARY ",checks," cases, ",failed," failed")
+	await preload("res://qa/release_fight.gd").finish(game)
 	quit(failed)
