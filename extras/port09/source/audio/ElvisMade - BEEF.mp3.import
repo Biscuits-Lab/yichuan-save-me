@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://10dfr2ieq6gi"
+path="res://.godot/imported/ElvisMade - BEEF.mp3-1d2911c60233d578bf975df749c389e4.mp3str"
+
+[deps]
+
+source_file="res://audio/ElvisMade - BEEF.mp3"
+dest_files=["res://.godot/imported/ElvisMade - BEEF.mp3-1d2911c60233d578bf975df749c389e4.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

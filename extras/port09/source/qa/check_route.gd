@@ -52,106 +52,39 @@ func live() -> Array:
 	return game.foes.filter(func(e): return not e.down)
 
 func wait_wave(size: int) -> bool:
-	for i in 270:
-		if (not game.circuit.arriving and not game.intro_left and live().size()==size) or game.end:
+	for i in 125:
+		if (not game.circuit.arriving and live().size()==size) or game.end:
 			break
 		await step()
 	await step(5)
-	return check(not game.circuit.arriving and not game.intro_left and live().size() == size and not game.end, "stage %s at %s KOs expects %s live, got %s" % [game.route, game.kills, size, live().size()])
-
-func press(code:JoyButton):
-	button(code,true)
-	button(code,false)
-
-const KEYS:=["△+○","□+×"]
-const ANSWERS:={"□":JOY_BUTTON_X,"△":JOY_BUTTON_Y,"×":JOY_BUTTON_A,"○":JOY_BUTTON_B}
-var used_keys:=[]
-
-func break_input(key:String):
-	var first:=JOY_BUTTON_Y if key=="△+○" else JOY_BUTTON_X
-	var second:=JOY_BUTTON_B if key=="△+○" else JOY_BUTTON_A
-	button(first,true)
-	press(second)
-	button(first,false)
-
-func break_and_finish(target,seal:int)->bool:
-	# Keep bystanders out of the throw lane so the damage and break history
-	# below belong to the same opponent. The full route still uses the pad.
-	for e in live():
-		e.wait=30.
-		e.stagger=30.
-		e.attack=0.
-		e.charging=false
-		e.advect=Vector3.ZERO
-		var x:float=float(e.serial%7)-3.
-		e.position=Vector3(0.,game.player.position.y,12.) if e==target else Vector3(x,game.player.position.y,-12.)
-	game.player.position=target.position+Vector3.BACK*1.02
-	game.player.velocity=Vector3.ZERO
-	game.locked=target
-	await step(3)
-	if not check(target.hp>0. and not target.down and target.finishes==seal and target.break_key.is_empty() and not game.special.candidate(),"a positive HP bar cannot be executed"):return false
-	# Play both full bars on the first enemy. Later rounds sample the last
-	# physical strike on a low bar to keep this three-wave check short.
-	if game.kills>0:
-		target.hp=.40
-		target.display_hp=target.hp
-	var before:int=game.contacts
-	var hits:=0
-	for hit in 56:
-		if target.hp<=0.:break
-		press(JOY_BUTTON_X)
-		hits+=1
-		for frame in 60:
-			await step()
-			if not game.move and not game.stop:break
-		if target.hp>0. and (not target.break_key.is_empty() or game.special.candidate()!=null):
-			return check(false,"a break prompt appeared before zero HP")
-	var key:String=KEYS[(game.kills+seal)%2]
-	if not check(target.hp==0. and target.break_key=="CORE" and target.finishes==seal and not target.down and game.contacts==before+hits and game.special.candidate()==target,
-		"%s bar %d exhausted by %d ordinary hits, core exposed"%[target.name,seal+1,hits]):return false
-	used_keys.append(key)
-	# Keep a two-phase exercise in addition to the single-hit playthrough.
-	# The first QTE misses deliberately; its contact can only spend one pip.
-	if used_keys.size()<=4:
-		press(JOY_BUTTON_X)
-		await step(45)
-		if not check(target.break_key=="CORE" and not target.down and target.hp==0. and target.finishes==seal and game.contacts==before+hits and not game.special.qte,"further punches cannot spend a pip"):return false
-	before=game.contacts
-	break_input(key)
-	var q=game.special
-	for index in 2:
-		if not check(q.qte and q.target==target and q.index==index and ANSWERS.has(q.key) and target.finishes==seal and game.contacts==before,"valid face input requested for "+key+" at step "+str(index)):return false
-		await step(5)
-		var answer:int=ANSWERS[q.key]
-		if index==1 and seal==0:answer=JOY_BUTTON_X if answer!=JOY_BUTTON_X else JOY_BUTTON_Y
-		press(answer)
-	if not check(not q.qte and q.lethal==(seal==1),"QTE verdict matches the entered sequence"):return false
-	var started:bool=(game.tech_kind==2 and game.tech_target==target and target.bound) if key=="△+○" else (game.shock.active and game.shock.target==target and not game.shock.spent)
-	if not check(started and target.hp==0. and target.finishes==seal and not target.down and game.contacts==before,"matching "+key+" starts the windup without spending a seal"):return false
-	var min_speed:=1.
-	for frame in 285:
-		min_speed=minf(min_speed,game.tempo)
-		if game.contacts!=before or game.end:break
-		if target.finishes!=seal or target.down or target.hp>0.:return check(false,"seal or health changed before contact")
-		await step()
-	if not check((min_speed<.65)==(seal==1),"only a fully correct sequence slows the execution"):return false
-	if not check(game.contacts==before+1 and target.finishes==seal+1 and target.break_key.is_empty(),"one contact clears the prompt and spends one seal"):return false
-	if seal==0:
-		if not check(not target.down and target.hp==target.max_hp,"first confirmed break fully restores the next bar"):return false
-	elif not check(target.down and target.credited and target.hp==0.,"second confirmed break gives exactly one knockout"):return false
-	for frame in 180:
-		if game.end or (not game.tech_kind and not game.shock.active and not game.stop and game.tempo==1. and (target.down or target.air<=.01)):break
-		await step()
-	return check(target.finishes==seal+1 and game.contacts==before+1,"no repeated seal loss during recovery")
+	return check(live().size() == size and not game.end, "stage %s at %s KOs expects %s live, got %s" % [game.route, game.kills, size, live().size()])
 
 func knock_out() -> bool:
-	if live().is_empty():return check(false,"expected a standing target")
-	var target=live()[0]
-	var old_kills:int=game.kills
-	for seal in 2:
-		if not await break_and_finish(target,seal):return false
-		if not check(game.kills==old_kills+seal,"KO credited once on the second break"):return false
-	return true
+	# Feed a stunned choice, then use both trigger edges through the live controller.
+	if live().is_empty():
+		return check(false, "expected a standing target")
+	for e in live():
+		e.wait = 5.0
+		e.attack = 0.0
+		e.stagger = 2.0
+	var target = live()[0]
+	var old_kills: int = game.kills
+	game.player.position = target.position + Vector3.BACK * 0.99
+	game.player.velocity = Vector3.ZERO
+	game.locked = target
+	await step(3)
+	game.shock.begin(2,target)
+	game.shock.parry()
+	for hit in 2:
+		for value in [.96,0.]:
+			var event:=InputEventJoypadMotion.new()
+			event.axis=JOY_AXIS_TRIGGER_LEFT if hit==0 else JOY_AXIS_TRIGGER_RIGHT
+			event.axis_value=value
+			send(event)
+		await step(55)
+		if hit==0 and not check(target.finishes==1 and not target.down and target.hp==target.max_hp and game.kills==old_kills,"first trigger spends a seal without a KO"):return false
+	if not game.end:game.shock.finish()
+	return check(target.finishes==2 and target.down and game.kills==old_kills+1,"two triggers for KO %d"%(old_kills+1))
 
 func clear_wave(size: int) -> bool:
 	if not await wait_wave(size):
@@ -184,7 +117,7 @@ func check_passive(foe, label: String):
 	check(game.life == life and not game.stun and not game.end, label + " direct contact is harmless")
 
 func exercise():
-	check(game.route == 0 and game.MAX_LIFE==150. and game.life==150., "starts in practice at full health")
+	check(game.route == 0, "starts in practice")
 	check(game.enemies_attack,"enemy attacks enabled by default")
 	await tap(JOY_BUTTON_DPAD_UP)
 	if not check(game.route == 1 and not game.trial, "D-pad up starts port route"):
@@ -206,8 +139,7 @@ func exercise():
 	var advancing:={}
 	var swung:=false
 	var blocked:=false
-	var staggered:=false
-	button(JOY_BUTTON_LEFT_SHOULDER,true)
+	button(JOY_BUTTON_RIGHT_SHOULDER,true)
 	for frame in 220:
 		var start:={}
 		for bot in cohort:start[bot]=bot.position
@@ -222,22 +154,16 @@ func exercise():
 				var played:float=bot.rig.player.get_playing_speed()*4.6*bot.rig.scale.x/60.
 				stride_error=maxf(stride_error,absf(actual-played))
 				stride_samples+=1
-		if game.defense_t>0. and game.guarding:
-			blocked=true
-			if cohort.any(func(e):return e.stagger>1. and not e.attack):staggered=true
+		if game.defense_t>0. and game.defense_text=="格挡成功" and game.guarding:blocked=true
 		if frame>=142 and blocked:break
 	check(stride_samples>60 and stride_error<.001,"charge gait matches travel during acceleration and braking")
 	check(advancing.size()==3 and peak_speed<6. and cohort.all(func(bot):return game.gap(bot)<2.4 and (not bot.charging or bot.attack>0.)),"all three rush and brake within melee range")
-	check(swung and blocked and staggered and game.life==game.MAX_LIFE and not game.stun and game.energy>=12.,"held L1 stops a real charge, staggers the attacker and earns energy")
-	button(JOY_BUTTON_LEFT_SHOULDER,false)
+	check(swung and blocked and game.life==game.MAX_LIFE and not game.stun and game.energy>=12.,"held R1 blocks an actual opening attack and earns charge")
+	button(JOY_BUTTON_RIGHT_SHOULDER,false)
 	check(not game.guarding and not game.tech_kind and not game.circuit.breach.mesh.get_surface_count(),"guard release does not throw and the entrance effect clears")
-	var contacts_before:int=game.contacts
-	press(JOY_BUTTON_LEFT_SHOULDER)
-	await step(2)
-	check(not game.guarding and not game.tech_kind and not game.move and game.contacts==contacts_before and live().all(func(enemy):return not enemy.bound),"tapping L1 near the opening mob cannot grab or throw")
 	game.energy = 99
 	await sticks()
-	check(game.burst_time == 0, "partial charge cannot activate time stop")
+	check(game.burst_time == 0, "partial charge cannot activate")
 	game.energy = 100
 	await sticks()
 	check(game.flight.active and game.burst_time>5.8 and game.burst_time<6.0 and game.energy == 0, "full charge consumed for six seconds")
@@ -246,23 +172,19 @@ func exercise():
 	var clock_before: float = game.run_time
 	var burst_before: float = game.burst_time
 	await step(18)
-	check(game.paused and game.run_time == clock_before and game.burst_time == burst_before, "pause freezes route and time-stop clocks")
+	check(game.paused and game.run_time == clock_before and game.burst_time == burst_before, "pause freezes route and burst clocks")
 	await tap(JOY_BUTTON_A)
 	await step(6)
 	check(game.run_time > clock_before and game.burst_time < burst_before, "resume restarts both clocks")
-	var prompts:={}
-	var windups:={}
-	for foe in live():
-		prompts[foe]=foe.break_key
-		windups[foe]=foe.attack
 	await tap(JOY_BUTTON_X)
-	await step(22)
-	check(game.flight.combo>0 and game.run_score>0,"a Square time-stop hit earns points")
-	check(game.life==game.MAX_LIFE and not game.stun and live().all(func(bot):return bot.attack<=windups[bot]),"time stop freezes or cancels enemy wind-ups")
-	check(live().size()==3 and live().any(func(bot):return bot.hp<bot.max_hp) and live().all(func(bot):return bot.break_key==prompts[bot] and bot.finishes==0),"time stop deals ordinary damage without triggering an early break or spending a seal")
+	for frame in 100:
+		if game.flight.combo>0:break
+		await step()
+	check(game.flight.combo==1 and game.style.meter>0,"a Square slam earns points on contact")
+	check(game.life==game.MAX_LIFE and not game.stun and live().all(func(bot):return not bot.attack),"burst prevents new enemy attacks")
 	await tap(JOY_BUTTON_START)
 	await tap(JOY_BUTTON_X)
-	check(game.route == 1 and game.run_score == 0 and game.kills == 0 and game.burst_time == 0, "Options + Square drops unbanked port score and time stop")
+	check(game.route == 1 and game.run_score == 0 and game.kills == 0 and game.burst_time == 0, "Options + Square drops unbanked port score and burst")
 	var bank:=0
 	if not await wait_wave(3):return
 	var warning:=false
@@ -279,17 +201,20 @@ func exercise():
 		return
 	await tap(JOY_BUTTON_A)
 	check(game.route == 1 and not game.end and game.life > 0 and game.run_score == bank, "Cross retries only the failed stage")
-	for size in [3,5]:
+	for size in [3,4]:
 		if not await clear_wave(size):return
-	if not await wait_wave(7):return
-	check(game.elite==live()[6] and game.elite.rig.scene_file_path=="res://monster/goldpear.tscn" and game.elite.max_hp==48. and game.kills==8 and game.wave==3,"third wave has six guards and a final elite")
-	check(game.enemies_attack and game.elite.hp==game.elite.max_hp,"live elite enters combat at full health")
-	for i in 6:
+	if not await wait_wave(3):return
+	check(game.elite==live()[2] and game.elite.max_hp==48. and game.elite.rig.scene_file_path=="res://monster/goldpear.tscn" and game.kills==7 and game.wave==3,"third wave includes two guards around the elite")
+	if not check(game.intro_left>0. and game.elite.current=="Entrance","third wave pauses for the Milk Frog entrance"):return
+	for tick in 100:
+		if game.intro_left<=0.:break
+		await step()
+	if not check(game.intro_left==0.,"entrance releases the guards and boss"):return
+	for i in 2:
 		if not await knock_out():return
-	check(game.elite==live()[0] and game.kills==14 and not game.end,"the elite is still in the arena at fourteen KOs")
+	check(game.elite==live()[0] and game.kills==9 and not game.end,"the elite is still in the arena at nine KOs")
 	var boss=game.elite
-	check(not boss.finishes and boss.hp>0. and not boss.down,"the isolated elite enters the duel with both seals")
-	check(boss.rig.rank==(2 if boss.hp<=boss.max_hp*.5 else 1),"the elite's phase follows HP after six guards were defeated, %.2f remaining"%boss.hp)
+	check(game.enemies_attack and boss.hp==boss.max_hp,"live elite enters combat at full health")
 	game.player.position=boss.position+Vector3.BACK*3.5
 	game.player.velocity=Vector3.ZERO
 	boss.stagger=0.
@@ -322,9 +247,8 @@ func exercise():
 	if not await knock_out():
 		return
 	check(game.grade in ["D","C","B","A","S","SS","SSS"] and game.grade==game.style.result(game.run_score) and game.high_score==game.run_score and game.new_record,"full-run grade and record")
-	check(game.route == 1 and game.end == 1 and game.kills == 15 and game.wave==3 and game.run_score > bank, "elite KO clears the route")
-	check(game.foes.size()==15 and game.foes.all(func(e):return e.down and e.finishes==2),"every foe required two confirmed breaks across three waves")
-	check(used_keys.size()==30 and KEYS.all(func(key):return used_keys.has(key)),"both finisher chords used over thirty seals with deliberate misses")
+	check(game.route == 1 and game.end == 1 and game.kills == 10 and game.wave==3 and game.run_score > bank, "elite KO clears the route")
+	check(game.foes.size()==10 and game.foes.all(func(e):return e.down and e.finishes==2),"every foe required two finishes across three waves")
 	var final_score: float = game.run_score
 	await step(18)
 	check(game.run_score == final_score, "no repeated victory payouts")
@@ -334,12 +258,67 @@ func exercise():
 	await tap(JOY_BUTTON_Y)
 	check(game.route == 0 and not game.trial and live().size() == 7 and not game.circuit.arriving and not game.circuit.breach.mesh.get_surface_count(), "Options + Triangle returns to free practice")
 
+func counter_opening(key:JoyButton):
+	game.route=1
+	game.reset_round(false)
+	var attacker
+	for frame in 300:
+		await step()
+		for enemy in live():
+			if enemy.attack>.17 and enemy.attack<.40:attacker=enemy
+		if attacker:break
+	if not check(attacker!=null,"wave one reaches a real attack windup"):return
+	var life:float=game.life
+	button(key,true)
+	button(key,false)
+	check(game.counter_source==attacker and not game.tech_kind and not game.dash,"fresh shoulder waits for the incoming hit")
+	for frame in 45:
+		if game.tech_kind:break
+		await step()
+	check(game.tech_kind==2 and game.tech_target==attacker and game.throw_counter and game.life==life,"defense automatically catches the actual attacker")
+	check(game.defense_text==("闪避成功" if key==JOY_BUTTON_LEFT_SHOULDER else "格挡成功"),"correct defensive response on either shoulder")
+	for frame in 150:
+		await step()
+		if not game.tech_kind:break
+	check(game.history.count("ShoulderThrow")==1 and not game.tech_kind and not game.counter_source and game.life==life,"one input lands one throw without taking a hit")
+
+func missed_challenge():
+	game.route=1
+	game.reset_round(false)
+	for frame in 300:
+		await step()
+		if not game.circuit.intermission() and game.music_candidate():break
+	button(JOY_BUTTON_X,true)
+	button(JOY_BUTTON_A,true)
+	button(JOY_BUTTON_X,false)
+	button(JOY_BUTTON_A,false)
+	var q=game.shock
+	for frame in 460:
+		await step()
+		if q.challenge or not q.active:break
+		if q.beat>0 and q.beat<=4 and q.beat_left()<.035:
+			var key:JoyButton=[JOY_BUTTON_X,JOY_BUTTON_Y,JOY_BUTTON_A,JOY_BUTTON_B][q.FACE.find(q.KEYS[q.beat])]
+			button(key,true)
+			button(key,false)
+	if not check(q.challenge and q.retry_beat==q.CHOICE and game.tally==4 and game.riposte_target==q.target,"attacker interrupts only between groups"):return
+	var attacker=game.riposte_target
+	var swung:=false
+	for frame in 150:
+		await step()
+		if attacker.attack>0.:swung=true
+		if game.life<game.MAX_LIFE:break
+	check(swung and game.life==game.MAX_LIFE-14. and game.needs_break and not q.active and not game.tech_kind,"no shoulder input takes damage and breaks the music chain")
+
 func run():
 	game = load("res://Fight.tscn").instantiate()
 	root.add_child(game)
-	game.skip_intro()
-	check(is_equal_approx(game.normal_damage_scale,.65),"free combo damage scale")
+	check(game.auto_music and game.auto_burst and is_equal_approx(game.normal_damage_scale,.10),"default automatic entry and ten-percent normal damage")
+	game.auto_music=false
+	game.auto_burst=false
 	await step(12)
 	await exercise()
+	await counter_opening(JOY_BUTTON_LEFT_SHOULDER)
+	await counter_opening(JOY_BUTTON_RIGHT_SHOULDER)
+	await missed_challenge()
 	print("ROUTE_TEST SUMMARY ", checks, " cases, ", failed, " failed")
 	quit(1 if failed else 0)

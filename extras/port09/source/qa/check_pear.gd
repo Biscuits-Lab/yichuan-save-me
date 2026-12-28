@@ -51,14 +51,14 @@ func verify_lineup():
 	check(game.wave == 1 and all_regular(3), "first wave has three original monsters")
 	# Exercise the actual spawn code independently of the combat progression test.
 	game.circuit.spawn_wave()
-	check(game.wave == 2 and all_regular(8), "second wave adds five more original monsters")
+	check(game.wave == 2 and all_regular(7), "second wave adds four more original monsters")
 	game.circuit.spawn_wave()
-	if not check(game.wave == 3 and game.foes.size() == 15 and game.elite == game.foes[14], "third wave adds six guards and one boss"):return
+	if not check(game.wave == 3 and game.foes.size() == 10 and game.elite == game.foes[9], "third wave adds two guards and one boss"):return
 	var originals := 0
 	for foe in game.foes:
 		if not foe.champion and foe.rig.scene_file_path == REGULAR:originals += 1
-	check(originals == 14 and game.elite.champion and game.elite.rig.scene_file_path == BOSS, "only the third-wave boss uses Goldpear")
-	check(game.foes.all(func(foe):return foe.hp==foe.max_hp and foe.display_hp==foe.max_hp and foe.max_hp==(48. if foe.champion else 18.)),"fourteen ordinary foes at 18 HP and the Milk Frog King at 48 HP")
+	check(originals == 9 and game.elite.champion and game.elite.rig.scene_file_path == BOSS, "only the third-wave boss uses Goldpear")
+	check(game.foes.all(func(foe):return foe.hp==foe.max_hp and foe.display_hp==foe.max_hp and foe.max_hp==(48. if foe.champion else 18.)),"nine ordinary foes at 18 HP and the Milk Frog King at 48 HP")
 	check(game.foes.all(func(foe):return foe.finishes==0 and foe.SEALS==2),"all enemies spawn with two seals")
 
 func place(pattern:int, distance:float):
@@ -171,7 +171,7 @@ func counterplay():
 	if not await advance_to(.38):return
 	game.command("shift")
 	await step(3)
-	check(game.life == game.MAX_LIFE and game.perfect_dodge and not game.special.qte and not game.shock.active and game.style.meter == 0. and game.energy==23., "perfect dodge earns energy without a QTE or a free point")
+	check(game.life == game.MAX_LIFE and game.perfect_dodge and not game.shock.active and not game.tech_kind and game.style.meter == 0. and game.energy==23., "perfect dodge earns energy without a QTE or a free point")
 	game.command("P")
 	await step(28)
 	check(game.history.has("R") and bot.hp < bot.max_hp and game.life == game.MAX_LIFE, "counter reaches the attacker")
@@ -221,20 +221,31 @@ func tactics():
 
 func throw_king():
 	await place(0,1.25)
-	var q=game.special
-	check(bot.hp==48. and not game.special_input(q.THROW),"a healthy boss resists the throw")
-	bot.take(bot.hp,1,"Jab",Vector3.FORWARD)
-	if not check(game.special_input(q.THROW) and q.qte and q.target==bot,"broken boss opens shoulder-throw QTE"):return
-	q.receive(JOY_BUTTON_X if q.key!="□" else JOY_BUTTON_Y)
-	if not check(game.tech_kind==2 and game.tech_target==bot and bot.bound,"a missed QTE starts a one-seal shoulder throw"):return
+	check(bot.hp==48. and bot.execution==0.,"boss starts at full health with unbroken posture")
+	for pressed in [true,false]:
+		game.pad.button_input(JOY_BUTTON_RIGHT_SHOULDER,pressed)
+	if not check(game.tech_kind==2 and game.tech_target==bot and bot.bound,"a quick R1 tap throws the boss at close range"):return
 	await step(31)
-	check(bot.hp==0. and not bot.finishes and bot.rig.global_transform.is_finite() and not bot.rig.player.active,"boss lift stays finite and spends no seal before impact")
+	check(bot.hp==48. and not bot.finishes and bot.rig.global_transform.is_finite() and not bot.rig.player.active,"boss lift stays finite and spends no seal before impact")
 	for tick in 120:
 		if not game.tech_kind:break
 		await step()
 	check(not game.tech_kind and not bot.bound and bot.rig.player.active and game.hero.player.active,"boss throw releases both rigs")
-	check(bot.hp==48. and bot.finishes==1 and not bot.down and game.contacts==1,"boss survives one failed-QTE throw and recovers a full bar")
+	check(is_equal_approx(bot.hp,48.-3.6*game.normal_damage_scale) and bot.finishes==0 and not bot.down and game.contacts==1,"ordinary throw damages the boss once without spending a seal")
 	check(bot.position.is_finite() and absf(bot.position.x)<21. and absf(bot.position.z)<28.,"boss lands inside the arena")
+
+func precision_counters():
+	# The normal .47 s contact would miss the second palm and the quake.
+	for spec in [["Palm",0,1.1,.40],["Belly",0,3.5,.54],["Quake",2,1.42,.80],["DoublePalm",1,1.1,.77]]:
+		await place(spec[1],spec[2])
+		if not await ready_move(spec[0]):return
+		if not await advance_to(spec[3]-.07):return
+		var before:float=game.life
+		check(is_equal_approx(game.counter_window(bot),spec[3]),spec[0]+" uses its own contact")
+		check(game.prepare_counter(true) and game.counter_clean,spec[0]+" accepts a perfect counter")
+		await step(12)
+		check(game.life==before and game.tech_kind==2 and game.tech_target==bot and bot.bound,spec[0]+" gives control to the throw without damage")
+		await step(85)
 
 func run():
 	game = load("res://Fight.tscn").instantiate()
@@ -250,6 +261,7 @@ func run():
 	await counterplay()
 	await tactics()
 	await throw_king()
+	await precision_counters()
 	finished = true
 	await preload("res://qa/release_fight.gd").finish(game)
 	print("PEAR_TEST SUMMARY ",checks," cases, ",failed," failed")

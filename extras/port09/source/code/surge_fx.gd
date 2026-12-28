@@ -121,7 +121,7 @@ func _process(dt:float) -> void:
 	var boss = game.elite
 	if is_instance_valid(boss) and not boss.down and not game.end:
 		_draw_seal(boss)
-		if not game.shock.active and boss.attack>0.:_draw_telegraph(boss)
+		if not game.shock.active and boss.attack>0. and Pear.TABLE.has(boss.current):_draw_telegraph(boss)
 	if _slam_time < 1.:
 		_draw_slam(_slam_time)
 		_slam_time += dt
@@ -152,7 +152,7 @@ func _process(dt:float) -> void:
 			_impacts.remove_at(i)
 		else:
 			_draw_contact(hit,t)
-	if (game.burst_time > 0.0 or game.move or game.dash or (game.shock.active and not game.shock.beat)) and not game.end and is_instance_valid(game.hero):
+	if (game.burst_time > 0.0 or game.move or game.dash or (game.shock.active and game.shock.successes)) and not game.end and is_instance_valid(game.hero):
 		_draw_tracks(dt)
 	else:
 		_speed.fill(0.0)

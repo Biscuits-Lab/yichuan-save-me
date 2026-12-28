@@ -19,11 +19,12 @@ func test(ok:bool,msg:String):
 	if not ok:failed+=1
 	print("TEST_RESULT ","OK   " if ok else "FAIL ",msg)
 
-func damaged(bot)->bool:
-	return not bot.down and bot.finishes==0 and bot.hp<bot.max_hp
+func depleted(bot)->bool:
+	return not bot.down and bot.finishes==0 and is_equal_approx(bot.hp,.05) and bot.execution==1.
 
 func attempt(path:String,goal:int):
 	game.reset_round(false)
+	game.foes[0].hp=4.*game.normal_damage_scale # Wounded first bar
 	await step(6)
 	tap(JOY_BUTTON_RIGHT_STICK)
 	var bot=game.locked
@@ -42,7 +43,7 @@ func attempt(path:String,goal:int):
 		if sent<path.length():
 			if path[sent]=="R" and game.contacts==goal-1 and game.relay_t<=0.:
 				# Feed a real relay window explicitly: normal hits now preserve the foe.
-				test(damaged(bot) and game.kills==0,"combo cannot open a KO relay on a living target")
+				test(depleted(bot) and game.kills==0,"combo cannot open a KO relay on a living target")
 				game.offer_relay()
 			var ready:bool=game.relay_t>0 if path[sent]=="R" else game.confirmed and game.move!=prev
 			if i==7 or (sent>0 and ready):
@@ -50,13 +51,13 @@ func attempt(path:String,goal:int):
 				game.command(path[sent])
 				sent+=1
 		await step()
-		if game.shock.active or game.tempo!=1.:normal=false
+		if game.cue or game.shock.active or game.tempo!=1. or game.tally:normal=false
 		if hits<game.contacts:
 			hits=game.contacts
 			if hits==1:anchor=game.player.position
 			if hits<=3:drift=maxf(drift,anchor.distance_to(game.player.position))
 		if game.move==0 and i>9 and not game.relay_queued:break
-	test(hits==goal and damaged(bot) and game.kills==0 and not game.move and sent==path.length(),"%s hits %s keys %s history %s drift %.3f"%[path,hits,sent,game.history,drift])
+	test(hits==goal and depleted(bot) and game.kills==0 and not game.move and sent==path.length(),"%s hits %s keys %s history %s drift %.3f"%[path,hits,sent,game.history,drift])
 	test(normal,path+" stays outside QTE on every tick")
 	await step(13)
 
@@ -150,8 +151,9 @@ func check_tuning():
 func run():
 	game=load("res://Fight.tscn").instantiate()
 	root.add_child(game)
-	game.skip_intro()
-	# Isolate manual attacks and command routes. Direct finishers are exercised by check_shockchain.
+	# Isolate manual attacks and command routes. Automatic entry is exercised by check_shockchain.
+	game.auto_music=false
+	game.auto_burst=false
 	await step(12)
 	test(game.foes.size()==7 and game.player.is_on_floor(),"duel spawn "+str(game.player.position))
 	test(game.enemies_attack,"aggression on by default")
@@ -180,6 +182,7 @@ func run():
 	game.command("C")
 	test(game.move==0,"late follow-up rejected")
 	game.reset_round(false)
+	game.foes[0].hp=4.*game.normal_damage_scale # Wounded first bar
 	await step(8)
 	tap(JOY_BUTTON_RIGHT_STICK)
 	game.command("P")
@@ -188,8 +191,9 @@ func run():
 	await step(20)
 	game.command("C")
 	await step(72)
-	test(game.contacts==4 and damaged(game.foes[0]) and game.kills==0 and not game.shock.active,"plain triple punch records both last impacts %s"%[game.history])
+	test(game.tally==0 and game.contacts==4 and depleted(game.foes[0]) and game.kills==0 and not game.shock.active,"plain triple punch records both last impacts %s"%[game.history])
 	game.reset_round(false)
+	game.foes[0].hp=4.*game.normal_damage_scale # Wounded first bar
 	await step(8)
 	tap(JOY_BUTTON_RIGHT_STICK)
 	var bot=game.locked
@@ -214,7 +218,7 @@ func run():
 		if game.move==8 and bot.slam and bot.air>0:
 			if not spiked:test(abs(game.player.position.y-bot.aim(0).y)<.55,"spike gap "+str(game.player.position.y-bot.aim(0).y))
 			spiked=true
-	test(game.contacts==6 and damaged(bot) and game.kills==0 and bot.landed==1 and game.history.has("Dive") and spiked,"air cancel & slam %s history %s landing %s"%[game.contacts,game.history,bot.landed])
+	test(game.contacts==6 and depleted(bot) and game.kills==0 and bot.landed==1 and game.history.has("Dive") and spiked,"air cancel & slam %s history %s landing %s"%[game.contacts,game.history,bot.landed])
 	game.reset_round(false)
 	await step(10)
 	tap(JOY_BUTTON_RIGHT_STICK)
@@ -223,12 +227,12 @@ func run():
 	game.enemies_attack=true
 	bot.wait=.015
 	await step(27)
-	tap(JOY_BUTTON_RIGHT_SHOULDER)
+	tap(JOY_BUTTON_LEFT_SHOULDER)
 	await step(4)
-	game.command("P")
-	await step(54)
-	test(game.life==game.MAX_LIFE and game.history.has("R"),"dodge counter %s hp %s"%[game.history,game.life])
-	test(not game.shock.active,"counter has no QTE bonus")
+	test(game.tech_kind==2 and game.throw_counter and game.tech_target==bot,"timed dodge catches the attacking enemy without a second command")
+	await step(125)
+	test(game.life==game.MAX_LIFE and game.history.count("ShoulderThrow")==1,"dodge counter %s hp %s"%[game.history,game.life])
+	test(not game.shock.active and not game.cue and not game.tally,"counter has no QTE bonus")
 	game.enemies_attack=false
 	game.reset_round(true)
 	await step(26)
@@ -261,18 +265,15 @@ func run():
 	await step(15)
 	game.command("P")
 	await step(20)
-	test(game.locked.hp>0. and game.locked.hp<game.locked.max_hp and not game.shock.active,"two blows deal damage without locking movement")
-	game.command("C")
-	await step(60)
-	test(game.locked.hp>0. and not game.special_input(4),"four hits alone cannot unlock a break")
-	game.locked.take(game.locked.hp,1,"Jab",Vector3.FORWARD)
-	test(game.special_input(5) and game.special.qte,"explicit QTE start")
+	test(game.locked.execution==1. and not game.shock.active,"two blows fill the target meter without auto-start")
+	test(game.combo_special(3) and game.shock.active,"explicit execution start")
 	game.trial=true
 	game.kills=6
 	game.time_left=.2
 	await step(70)
-	test(game.end==-1 and not game.shock.active and not game.special.qte and game.kills==6,"expired timer cannot become clear")
+	test(game.end==-1 and not game.shock.active and not game.cue and game.kills==6,"expired timer cannot become clear")
 	game.reset_round(false)
+	game.foes[0].hp=4.*game.normal_damage_scale # Wounded first bar
 	await step(6)
 	game.trial=true
 	game.kills=6
@@ -284,24 +285,19 @@ func run():
 	game.command("P")
 	await step(52)
 	bot=game.foes[0]
-	test(not game.end and game.kills==6 and damaged(bot),"ordinary combo cannot award the seventh KO")
-	bot.take(bot.hp,1,"Jab",Vector3.FORWARD)
-	var started:bool=game.special_input(5)
-	test(started and game.special.target==bot,"empty HP permits a finishing sequence")
+	test(not game.end and game.kills==6 and depleted(bot),"ordinary combo cannot award the seventh KO")
+	var started:bool=game.combo_special(3)
+	test(started and game.shock.target==bot,"full posture permits a finishing sequence")
 	if started:
-		for attempt_index in 2:
-			if attempt_index==1:
-				bot.take(bot.hp,1,"Jab",Vector3.FORWARD)
-				bot.position=game.player.position+Vector3.FORWARD*1.1
-				test(game.special_input(5),"second empty bar reopens the next finisher")
-			for frame in 220:
-				await step()
-				if game.end or (game.shock.beat==game.shock.RELAY and game.shock.spent):break
-			if not attempt_index:
-				test(not game.end and game.kills==6 and bot.finishes==1 and not bot.down and bot.hp==bot.max_hp and game.shock.beat==game.shock.RELAY,"first finisher refreshes the bar and keeps the target available")
-				game.shock.handle("B")
-				await step(75)
-				test(not game.shock.active and bot.finishes==1,"repeated trigger does not spend another seal")
+		# Use the real post-parry selection and both impacts to verify trial credit.
+		game.shock.parry()
+		game.command("K")
+		for i in 120:
+			await step()
+			if game.shock.beat==game.shock.RELAY:break
+		test(not game.end and game.kills==6 and bot.finishes==1 and not bot.down and bot.hp==bot.max_hp and game.shock.beat==game.shock.RELAY,"first finisher refreshes the bar and keeps the target available")
+		game.command("B")
+		await step(48)
 	test(game.end==1 and game.kills==7 and bot.down and bot.finishes==2,"second finisher awards the seventh KO and clears trial")
 	game.reset_round(false)
 	await step(10)

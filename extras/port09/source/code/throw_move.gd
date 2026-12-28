@@ -1,10 +1,10 @@
 extends RefCounted
 ## Paired shoulder throw. Both actors share the pivot and the ground plane.
 const LAND := 60
+const PearRig = preload("res://monster/goldpear.gd")
 const END := 76
 var active := false
 var frame := 0
-var sample := 0.0
 var launch_frame := 44
 var land_frame := LAND
 var destination := Vector3.ZERO
@@ -24,6 +24,7 @@ var start_at: Vector3
 var victim_at: Vector3
 var plant: Vector3
 var grab_gap: float
+var contact_time := .21
 var turn_yaw: float
 var initial_yaw: float
 var landing_axes: Basis
@@ -36,9 +37,9 @@ func start(game, victim, aim_point = null):
     if not is_instance_valid(victim) or victim.down or not is_instance_valid(victim.rig):return
     g = game
     bot = victim
+    contact_time = .35 if bot.rig is PearRig else .21
     active = true
     frame = 0
-    sample = 0.
     launch_frame = 44
     land_frame = LAND
     release_progress = 0.
@@ -64,7 +65,7 @@ func start(game, victim, aim_point = null):
         retarget(aim_point)
     else:
         destination = plant + landing_axes * Vector3(.46,0.,-2.27)
-    g.pose("GuardThrow" if hero.player.has_animation("GuardThrow") else "Guard",0.,1.,true)
+    g.pose("Guard",0.,1.,true)
     hero.player.seek(0.,true)
     hero.player.active = false
     var s: Skeleton3D = hero.skeleton
@@ -73,7 +74,7 @@ func start(game, victim, aim_point = null):
     for foot in ["foot_r","foot_l"]:
         foot_poses.append(s.get_bone_global_pose(s.find_bone(foot)))
     bot.release_brace()
-    bot.animate("ThrowCatch" if bot.rig.player.has_animation("ThrowCatch") else "AirLift",.0,1.,true)
+    bot.animate("AirLift",.0,1.,true)
     bot.rig.player.active = false
 
 # Destination is a world-space ground point. Update only during the catch;
@@ -97,7 +98,7 @@ func _duration(metres: float):
     _arc = .93+.12*range_m
 
 func _blend(a: float,b: float) -> float:
-    return smoothstep(a,b,sample)
+    return smoothstep(a,b,float(frame))
 
 func _leg(side: int, crouch: float):
     var h = g.hero
@@ -129,12 +130,6 @@ func _grip(side: int, load: float, drive: float):
     h._limb(arm,elbow,hand,bend,wrist,Vector3(.81,.58*side,.09*side).normalized())
 
 func _pose_hero():
-    var player:AnimationPlayer=g.hero.player
-    if player.has_animation("GuardThrow"):
-        player.active=true
-        player.seek(minf(sample/60.,80./60.),true)
-        player.active=false
-        return
     var s: Skeleton3D = g.hero.skeleton
     for i in s.get_bone_count():s.set_bone_pose(i,guard[i])
     var load := _blend(8.,29.)
@@ -160,9 +155,9 @@ func _catch_arm():
     var weight := _blend(5.,14.)*(1.-(_blend(40.,44.) if directed else _blend(45.,54.)))
     if weight<.001:return
     var s: Skeleton3D = bot.rig.skeleton
-    var shoulder := s.find_bone("armL" if bot.champion else "upperarm_l")
-    var elbow := s.find_bone("foreL" if bot.champion else "lowerarm_l")
-    var hand := s.find_bone("handL" if bot.champion else "hand_l")
+    var shoulder := s.find_bone("armL" if bot.rig is PearRig else "upperarm_l")
+    var elbow := s.find_bone("foreL" if bot.rig is PearRig else "lowerarm_l")
+    var hand := s.find_bone("handL" if bot.rig is PearRig else "hand_l")
     var a := s.get_bone_global_pose(shoulder)
     var b := s.get_bone_global_pose(elbow)
     var c := s.get_bone_global_pose(hand)
@@ -190,7 +185,7 @@ func _carry():
     var turn := _blend(10.,30.)
     var lift := _blend(29.,45.)
     var flight := _blend(37.,60.)
-    var fall := clampf((sample-44.)/16.,0.,1.)
+    var fall := clampf((frame-44.)/16.,0.,1.)
     var drop := _blend(49.,60.)
     var root := Vector3(.46*load,0.,lerpf(grab_gap,.44,load)-.43*lift-1.66*flight-.62*drop)
     if bot.champion:root.x+=.14*load*(1.-flight)
@@ -201,7 +196,7 @@ func _carry():
     rig.transform = original_rig
     rig.player.active = true
     if frame==49:bot.animate("AirKO",0.,1.,true)
-    rig.player.seek(.21*drop if frame>=49 else (sample/60. if rig.player.has_animation("ThrowCatch") else .38*_blend(19.,48.)),true)
+    rig.player.seek(contact_time*drop if frame>=49 else .38*_blend(19.,48.),true)
     rig.player.active = false
     # The spine rolls over the shoulder while the legs lag behind. Match the
     # actual AirKO head axis at contact, so releasing the pose produces no pop.
@@ -236,7 +231,7 @@ func _release():
     rig.transform = original_rig
     rig.player.active = true
     bot.animate("AirKO",0.,1.,true)
-    rig.player.seek(.21,true)
+    rig.player.seek(contact_time,true)
     rig.player.active = false
     _landing_hip = rig.point("pelvis")-bot.global_position
     _end_angle = _axis_angle()-TAU
@@ -250,7 +245,7 @@ func _flight():
     # motion so the change to AirKO cannot jump or briefly reverse the roll.
     rig.transform = original_rig
     rig.player.active = true
-    rig.player.seek(.21*smoothstep(.0,.95,t),true)
+    rig.player.seek(contact_time*smoothstep(.0,.95,t),true)
     rig.player.active = false
     var tuck := smoothstep(.0,.71,t)
     if tuck<1.:
@@ -268,17 +263,12 @@ func _flight():
     rig.basis = pitch*original_rig.basis
     rig.position = mass-pitch*hip
 
-func advance(_dt: float, rate:=1.):
+func advance(_dt: float):
     if not active:return
     if not is_instance_valid(bot) or not is_instance_valid(bot.rig) or bot.down:
         reset()
         return
-    # Sample the rig continuously. Each contact marker may fire only once.
-    var prev := frame
-    sample += rate
-    if prev < launch_frame and sample >= launch_frame:sample = float(launch_frame)
-    if prev < land_frame and sample >= land_frame:sample = float(land_frame)
-    frame = floori(sample)
+    frame += 1
     g.player.position = start_at.lerp(plant,_blend(0.,14.))
     if directed:
         # The defender stays across the loaded shoulder during the second
@@ -290,14 +280,14 @@ func advance(_dt: float, rate:=1.):
     else:
         g.player.rotation.y = initial_yaw+turn_yaw*_blend(10.,31.)
     _pose_hero()
-    release_progress = clampf((sample-launch_frame)/float(land_frame-launch_frame),0.,1.)
+    release_progress = clampf(float(frame-launch_frame)/float(land_frame-launch_frame),0.,1.)
     if directed and frame<=land_frame:
         if frame<=launch_frame:_carry()
-        if prev<launch_frame and frame==launch_frame:_release()
+        if frame==launch_frame:_release()
         if frame>=launch_frame:_flight()
     elif frame<=land_frame:
         _carry()
-    if prev<land_frame and frame==land_frame:
+    if frame==land_frame:
         bot.rig.transform = original_rig
         bot.rig.player.active = true
         if directed:
@@ -307,7 +297,7 @@ func advance(_dt: float, rate:=1.):
         g.tech_impact(bot,2)
         if is_instance_valid(bot):
             bot.rotation.y = initial_yaw+turn_yaw
-            if bot.rig.player.current_animation==&"AirKO":bot.rig.player.seek(.21,true)
+            if bot.rig.player.current_animation==&"AirKO":bot.rig.player.seek(contact_time,true)
     if frame>=land_frame+(END-LAND):reset()
 
 func reset():

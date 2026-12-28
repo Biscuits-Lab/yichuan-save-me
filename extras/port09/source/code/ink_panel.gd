@@ -15,11 +15,6 @@ var color:=RED
 var close:=false
 var physical:=false
 var serif:Font=SystemFont.new()
-var execution:=false
-var plate:=preload("res://code/comic_frame.gd").new()
-var screen:=ShaderMaterial.new()
-
-var head_id:=-1
 
 func setup(context):
 	game=context
@@ -41,26 +36,15 @@ func setup(context):
 	view.add_child(lens)
 	lens.current=true
 	game.hero.body.layers=3
-	screen.shader=preload("res://code/reaction.gdshader")
-	plate.material=screen
-	plate.texture=view.get_texture()
-	plate.show_behind_parent=true
-	add_child(plate)
-	var skull:Skeleton3D=game.hero.skeleton
-	head_id=skull.find_bone("head")
 	clear()
 
 func clear():
-	execution=false
-	plate.hide()
 	hide()
 	if view:view.render_target_update_mode=SubViewport.UPDATE_DISABLED
 	timer=0
 
 func cut(word:String,_line:String,kind:int=0):
 	if not game.show_panels:return
-	execution=false
-	plate.hide()
 	title=word
 	close=kind!=0
 	physical=kind==2
@@ -72,51 +56,7 @@ func cut(word:String,_line:String,kind:int=0):
 	align_camera(0.)
 	queue_redraw()
 
-# During an execution the left panel tracks the live mask as the torso
-# twists. The opposite camera picks up the opponent later in the movement.
-func portrait(toss:bool):
-	if not game.show_panels:return
-	execution=true
-	title=""
-	close=false
-	physical=false
-	timer=0.
-	span=1.04 if toss else .63
-	screen.set_shader_parameter("stock",Color("ff4956"))
-	screen.set_shader_parameter("direction",-1.)
-	screen.set_shader_parameter("stress",1.)
-	plate.show()
-	show()
-	view.render_target_update_mode=SubViewport.UPDATE_ALWAYS
-	align_camera(0.)
-	queue_redraw()
-
-func align_portrait(t:float):
-	var sk:Skeleton3D=game.hero.skeleton
-	# Aim at the mask itself. Pan across it from above the raised glove.
-	var skull:=sk.global_transform*sk.get_bone_global_pose(head_id)
-	var focus:=skull*Vector3(-.093,0.,-.087)
-	var axes:=skull.basis.orthonormalized()
-	var pan:=smoothstep(.0,.88,t)
-	lens.global_position=focus+axes*Vector3(-.34+.26*pan,.42-.65*pan,-.91+.19*pan)
-	lens.look_at(focus+axes.y*.034,-axes.x)
-	lens.rotate_object_local(Vector3.FORWARD,.155-.25*pan)
-	lens.fov=26.-4.*pan
-	var slide:=smoothstep(.0,.10,t)*(1.-smoothstep(.78,1.,t))
-	var w:=minf(size.x*.336,size.y*.60)
-	var h:=w*.426
-	var pts:=PackedVector2Array([Vector2(-.1*w,.14*h),Vector2(w,0.),Vector2(.83*w,h*.82),Vector2(-.1*w,h)])
-	var uv:=PackedVector2Array()
-	for v in pts:uv.append(Vector2((.11+v.x/w)*.88*view.size.x,(.04+v.y/h*.92)*view.size.y))
-	plate.polygon=pts
-	plate.uv=uv
-	plate.position=Vector2(-(1.-slide)*1.07*w,size.y*.195+13.*(1.-pan))
-	screen.set_shader_parameter("progress",t)
-
 func align_camera(p:float):
-	if execution:
-		align_portrait(p)
-		return
 	var head:Vector3=game.hero.point("head")
 	var forward:Vector3=-game.player.global_basis.z
 	var side:Vector3=game.player.global_basis.x
@@ -149,22 +89,6 @@ func chip(a:Vector2,b:Vector2,c:Vector2,paint:Color):
 
 func _draw():
 	if not visible or not game:return
-	if execution:
-		draw_set_transform(plate.position)
-		var corners:=plate.polygon
-		for i in 4:
-			var a:=corners[i]
-			var b:=corners[(i+1)%4]
-			draw_line(a,b,BLACK,14.,true)
-			draw_line(a,b,WHITE,4.,true)
-		var at:=corners[1]
-		chip(at+Vector2(-48,-4),at+Vector2(22,-12),at+Vector2(-29,59),BLACK)
-		chip(at+Vector2(-41,-5),at+Vector2(16,-9),at+Vector2(-20,21),RED)
-		for i in 3:
-			var end:=corners[2]+Vector2(-i*12.,14.+i*4.)
-			draw_line(end,end-Vector2(105.-i*15.,-9.),RED if not i else BLACK,4.-i,true)
-		draw_set_transform(Vector2.ZERO)
-		return
 	var t:=timer/span
 	var open:=smoothstep(0.,.13,t)*(1.-smoothstep(.78,1.,t))
 	var w:=size.x*.355

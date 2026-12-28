@@ -30,9 +30,14 @@ func _ready():
 	play_move("Idle",0.)
 	set_process(false)
 
-# Expose the same anchors for the throw camera and break marker as Monster A.
+# Expose the same anchors for joint locks and the throw camera as Monster A.
 const ANCHORS:={
 	&"pelvis":&"hips", &"spine_01":&"belly", &"neck_01":&"head",
+	&"thigh_l":&"thighL", &"thigh_r":&"thighR",
+	&"calf_l":&"shinL", &"calf_r":&"shinR",
+	&"foot_l":&"footL", &"foot_r":&"footR",
+	&"lowerarm_l":&"foreL", &"lowerarm_r":&"foreR",
+	&"hand_l":&"handL", &"hand_r":&"handR",
 	&"upperarm_l":&"armL", &"upperarm_r":&"armR",
 }
 
@@ -44,6 +49,7 @@ func point(bone:StringName)->Vector3:
 func play_move(move:String,blend:=.05,speed:=1.0):
 	# The frog has a squash landing rather than the humanoid bounce clip.
 	var clip:=&"AirKO" if move=="FloorBounce" else StringName(move)
+	if move in ["AttackInside","AttackClose","AttackMid","AttackStep"]:clip=&"Palm"
 	if not player.has_animation(clip):
 		push_error("Missing 奶蛙王 animation "+move)
 		return

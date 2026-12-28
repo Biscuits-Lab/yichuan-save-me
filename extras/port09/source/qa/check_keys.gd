@@ -1,6 +1,6 @@
 extends SceneTree
 
-# Desktop, controller, F2 assist and internal move graph coverage. No physical devices or record writes.
+# Controller plus F2 assist regression and internal move graph coverage. No physical devices or record writes.
 const FACE:={"G":JOY_BUTTON_X,"J":JOY_BUTTON_Y,"jump":JOY_BUTTON_A,"shift":JOY_BUTTON_B}
 var game
 var checks := 0
@@ -122,13 +122,14 @@ func test_desktop():
 		await setup()
 		desktop(pair[0])
 		check(game.move==pair[1],OS.get_keycode_string(pair[0])+" starts "+str(pair[1]))
-		if pair[0]==KEY_U:check(game.anim=="GroundBreak","U selects ground slam")
+		if pair[0]==KEY_U:check(game.drop_active,"U selects ground slam")
 		if pair[0]==KEY_V:check(game.locked!=null,"V acquires the rush target")
 	await setup()
 	key_event(KEY_F,true)
 	check(game.guarding and not game.move,"F guards")
+	await step(14)
 	key_event(KEY_F,false)
-	check(not game.guarding,"F releases guard")
+	check(not game.guarding and not game.tech_kind,"releasing held F lowers guard without throwing")
 	game.energy=100.
 	desktop(KEY_X)
 	check(game.flight.active and game.energy==0.,"X spends a full charge")
@@ -136,24 +137,190 @@ func test_desktop():
 	check(game.flight.taps==1 and not game.move,"K extends burst without a normal kick")
 	await setup()
 
-func assisted_record():
+func wait_beat(index:int)->bool:
+	for frame in 220:
+		if game.shock.beat==index and game.shock.active:return true
+		if game.end or game.shock.retry_beat:break
+		await step()
+	return check(false,"waiting for note %d, got %d after %d inputs"%[index,game.shock.beat,game.tally])
+
+func wait_landed(before:int)->bool:
+	for frame in 190:
+		if game.contacts>before:return true
+		if game.end or game.shock.retry_beat:break
+		await step()
+	return check(false,"no landing after %d contacts"%before)
+
+func music_pair():
+	var key:=InputEventJoypadButton.new()
+	key.button_index=JOY_BUTTON_X
+	key.pressed=true
+	send(key)
+	tap(JOY_BUTTON_A)
+	key=key.duplicate()
+	key.pressed=false
+	send(key)
+
+func assisted_notes():
 	await setup()
-	var high:float=game.high_score
-	var original:=FileAccess.get_file_as_bytes(game.circuit.FILE) if FileAccess.file_exists(game.circuit.FILE) else PackedByteArray()
+	check(not game.perfect_mode and not game.assisted,"F2 defaults off")
+	for echoed in [true,false]:
+		var ignored:=InputEventKey.new()
+		ignored.keycode=KEY_F2
+		ignored.echo=echoed
+		ignored.ctrl_pressed=not echoed
+		ignored.pressed=true
+		send(ignored)
+		ignored=ignored.duplicate()
+		ignored.pressed=false
+		send(ignored)
+		check(not game.perfect_mode and not game.assisted,"echo and modified F2 are inert")
 	desktop(KEY_F2)
-	check(game.perfect_mode and game.assisted,"F2 marks the session assisted")
+	check(game.perfect_mode and game.assisted and not game.queued and not game.move and not game.shock.active,"one F2 press flags this run without playing a move")
+	desktop(KEY_W)
+	await step(3)
+	check(not game.contacts and not game.move and not game.tally,"movement does not attack outside a prompt")
 	tap(JOY_BUTTON_X)
-	await step(40)
-	check(game.contacts==1 and game.run_score==2. and not game.shock.active,"F2 gives one perfect score per connected hit only")
+	await step(15)
+	tap(JOY_BUTTON_X)
+	await step(23)
+	tap(JOY_BUTTON_Y)
+	if not await wait_landed(2):return
+	check(not game.shock.active and game.energy==6.,"normal hits earn two energy and wait for the chord")
+	music_pair()
+	if not await wait_beat(1):return
+	var q=game.shock
+	check(game.contacts==3 and game.style.meter==6. and game.style.in_sync==3 and not game.tally,"three real assisted opener hits earn two points each")
+	var first_due:float=q.due
+	game.life=game.MAX_LIFE-4.
+	desktop(KEY_K)
+	check(q.queued_tap and q.assisted_tap and not game.tally and q.beat_left()>.8 and game.style.meter==6.,"assisted keyboard attack is stored without rushing the clock")
+	tap(JOY_BUTTON_START)
+	desktop(KEY_G)
+	await step(25)
+	check(game.paused and q.due==first_due and not game.tally and q.assisted_tap,"pause remains available and freezes the assisted note")
+	tap(JOY_BUTTON_START)
 	desktop(KEY_F2)
-	game.circuit.finish()
-	check(not game.perfect_mode and game.assisted and not game.new_record and game.high_score==high,"F2 off cannot restore record eligibility")
-	check(not FileAccess.file_exists(game.circuit.FILE) or original==FileAccess.get_file_as_bytes(game.circuit.FILE),"verification leaves player record intact")
+	check(not game.perfect_mode and game.assisted and q.assisted_tap and not game.tally,"F2 off leaves the committed tap and record restriction intact")
+	if not await wait_landed(3):return
+	check(game.tally==1 and q.last_sync and game.style.in_sync==4 and game.style.meter==8. and q.due==first_due,"early assisted keyboard tap earns one PERFECT only at impact")
+	check(game.life==game.MAX_LIFE-1.,"a perfect answer heals three life")
+	if not await wait_beat(2):return
+	desktop(KEY_W)
+	tap(JOY_BUTTON_TOUCHPAD)
+	check(not q.queued_tap and not q.assisted_tap and game.tally==1,"after F2 off keyboard and touchpad cannot prefill a normal note")
+	var note:JoyButton=FACE[q.KEYS[q.beat]]
+	tap(JOY_BUTTON_B if note!=JOY_BUTTON_B else JOY_BUTTON_X)
+	check(q.beat==2 and q.wrong>0. and not q.queued_tap and game.tally==1,"after F2 off the wrong face cannot answer the displayed note")
+	tap(note)
+	check(q.queued_tap and not q.assisted_tap and q.wrong==0.,"a corrected early face input fills one unassisted slot")
+	if not await wait_landed(4):return
+	check(game.tally==2 and not q.last_sync and game.style.meter==9. and game.style.in_sync==4,"early unassisted tap is GOOD and worth one")
+	if not await wait_beat(3):return
+	desktop(KEY_F2)
+	for i in range(3,10):
+		if not await wait_beat(i):return
+		var before:int=game.contacts
+		var score:float=game.style.meter
+		match i:
+			3:tap(JOY_BUTTON_DPAD_LEFT)
+			4:
+				trigger(.96)
+				trigger(0.)
+			5:desktop(KEY_G)
+			6:tap(JOY_BUTTON_RIGHT_SHOULDER)
+			7:tap(JOY_BUTTON_TOUCHPAD)
+			8:tap(JOY_BUTTON_A)
+			9:tap(JOY_BUTTON_LEFT_SHOULDER)
+		check(q.queued_tap and q.assisted_tap and q.beat_left()>q.beat_window() and game.tally==i-1 and game.style.meter==score,"early assisted button %d keeps original tempo"%i)
+		if not await wait_landed(before):return
+		check(q.last_sync and game.tally==i and game.contacts==before+1 and game.style.meter==score+2.,"assisted contact %d earns exactly two"%i)
+	check(game.life==game.MAX_LIFE and game.life==150.,"perfect notes cannot exceed the 150 life cap")
+	if not await wait_beat(q.RELAY):return
+	var foe=q.target
+	var before:int=game.contacts
+	trigger(.95)
+	trigger(0.)
+	if not await wait_landed(before):return
+	check(not foe.down and foe.finishes==1 and foe.hp==foe.max_hp and not game.kills and game.tally==9,"assisted L2 spends one finish and restores a full health bar")
+	if not await wait_beat(q.RELAY):return
+	for value in [.95,0.]:
+		var axis:=InputEventJoypadMotion.new()
+		axis.axis=JOY_AXIS_TRIGGER_RIGHT
+		axis.axis_value=value
+		send(axis)
+	if not await wait_landed(before+1):return
+	check(foe.down and foe.finishes==2 and game.kills==1 and game.tally==9,"assisted R2 completes second finish without bonus rhythm inputs")
+	await setup()
+	check(game.perfect_mode and game.assisted and not game.style.meter and not q.queued_tap and not q.assisted_tap,"restart with F2 active stays assisted and clears pending taps")
+	desktop(KEY_F2)
+	await setup()
+	check(not game.perfect_mode and not game.assisted and not game.style.meter,"next fresh run after F2 off is eligible again")
+
+func route_input():
+	if game.circuit.arriving or game.circuit.wave_delay>0. or game.stun>0. or game.intro_left>0.:return
+	var q=game.shock
+	if q.active:
+		if q.challenge and game.riposte_target and not game.counter_source:
+			tap(JOY_BUTTON_X if game.perfect_mode else JOY_BUTTON_RIGHT_SHOULDER)
+			return
+		if not q.beat or q.queued_tap:return
+		if game.perfect_mode:
+			# Keep the one-button path through assisted notes, forks and relays.
+			tap(JOY_BUTTON_X)
+		elif q.beat==q.RELAY and q.target.down:
+			tap(JOY_BUTTON_LEFT_SHOULDER if q.left_target else JOY_BUTTON_RIGHT_SHOULDER)
+		elif q.beat in [q.CHOICE,q.RELAY]:
+			trigger(.95)
+			trigger(0.)
+		else:tap(FACE[q.KEYS[q.beat]])
+		return
+	if game.music_candidate() and not game.dash:
+		music_pair()
+		return
+	if game.move:
+		if game.confirmed and game.target and not game.target.down and not game.queued and game.stop<=0.:
+			if game.move in [1,15]:tap(JOY_BUTTON_X)
+			elif game.move==2:tap(JOY_BUTTON_Y)
+		return
+	if not game.locked or game.locked.down:
+		tap(JOY_BUTTON_RIGHT_STICK)
+	elif game.floor_time>0.:
+		if game.gap(game.locked)<=2.65:tap(JOY_BUTTON_X)
+		elif game.rush_available():tap(JOY_BUTTON_DPAD_RIGHT)
+
+func assisted_record():
+	if game.perfect_mode:desktop(KEY_F2)
+	game.route=0
+	await setup()
+	if not check(game.circuit.verify,"record checks require no-write verification mode"):return
+	var path:String=game.circuit.FILE
+	var exists:=FileAccess.file_exists(path)
+	var original:=FileAccess.get_file_as_bytes(path) if exists else PackedByteArray()
+	var prior:float=game.high_score
+	tap(JOY_BUTTON_DPAD_UP)
+	desktop(KEY_F2)
+	if not check(game.route==1 and game.assisted and game.perfect_mode,"real assisted arcade begins from D-pad up"):return
+	# Fight all three waves at full health. Switch F2 off during the final
+	# encounter to ensure eligibility is based on the whole session.
+	for tick in 13000:
+		if game.end:break
+		if game.kills==9 and game.perfect_mode:desktop(KEY_F2)
+		route_input()
+		await step()
+	var twice:bool=game.foes.size()==10
+	for foe in game.foes:twice=twice and foe.down and foe.finishes==2
+	check(game.end==1 and game.wave==3 and game.kills==10 and twice,"assisted face taps finish ten targets twice, kills %d tally %d"%[game.kills,game.tally])
+	check(not game.perfect_mode and game.assisted and game.run_score>prior and game.grade==game.style.result(game.run_score) and not game.new_record and game.high_score==prior,"F2 off before clear cannot convert an assisted score into a record")
+	check(FileAccess.file_exists(path)==exists and (not exists or FileAccess.get_file_as_bytes(path)==original),"assisted clear leaves the record file untouched")
+	if game.perfect_mode:desktop(KEY_F2)
+	game.route=0
 	await setup()
 	tap(JOY_BUTTON_X)
 	await step(20)
+	# Same record path, legitimate contact. --verify skips only disk I/O.
 	game.circuit.finish()
-	check(not game.assisted and game.run_score==1. and game.new_record and game.high_score==1.,"unassisted hit updates the in-memory best under --verify")
+	check(not game.assisted and game.style.meter==1. and not game.run_score and not game.new_record and game.high_score==prior,"practice hits never become a port record")
 
 func strike(key:String):
 	# Internal move names are not keyboard bindings.
@@ -162,7 +329,7 @@ func strike(key:String):
 
 func ordinary_survival()->bool:
 	var foe=game.foes[0]
-	return game.contacts>0 and game.kills==0 and not foe.down and foe.hp>0. and foe.hp<foe.max_hp and foe.finishes==0
+	return game.contacts>0 and game.kills==0 and not foe.down and foe.hp>0. and foe.hp<4.*game.normal_damage_scale and foe.finishes==0
 
 func setup():
 	game.reset_round(false)
@@ -172,9 +339,9 @@ func link(source:int,key:String,next:int,marker:=0):
 	for i in 64:
 		if game.move==source and game.confirmed and game.frame>=marker:break
 		await step()
-	check(game.move==source and game.confirmed and game.frame>=marker and not game.shock.active and game.tempo==1., "move %d confirmed without interruption at frame %d"%[source,game.frame])
+	check(game.move==source and game.confirmed and game.frame>=marker and not game.cue and not game.shock.active and game.tempo==1., "move %d confirmed without interruption at frame %d"%[source,game.frame])
 	strike(key)
-	check(game.queued==next,"%s queued %d after %s without QTE credit"%[key,next,game.history])
+	check(game.queued==next and game.tally==0,"%s queued %d after %s without QTE credit"%[key,next,game.history])
 
 func run():
 	game=load("res://Fight.tscn").instantiate()
@@ -184,8 +351,11 @@ func run():
 	await step(6)
 	check(not game.intro_active and not game.move and not game.contacts,"Enter starts without leaking an attack")
 	check(game.route==1 and game.wave==1 and game.circuit.arriving,"Enter starts the three-wave encounter")
+	# Isolate manual attacks and command routes. Automatic entry is exercised by check_shockchain.
 	game.route=0
 	game.reset_round(false)
+	game.auto_music=false
+	game.auto_burst=false
 	await step(12)
 	await test_desktop()
 	tap(JOY_BUTTON_DPAD_LEFT)
@@ -214,7 +384,7 @@ func run():
 		var smooth:=true
 		for tick in 70:
 			await step()
-			if game.tempo!=1. or game.shock.active:smooth=false
+			if game.cue or game.tempo!=1. or game.shock.active or game.tally:smooth=false
 		check(game.contacts>0,key+" connects from spawn "+str(game.history))
 		check(smooth and not game.move,key+" returns control at full tempo with no QTE")
 	await setup()
@@ -229,6 +399,7 @@ func run():
 	tap(JOY_BUTTON_RIGHT_STICK)
 	check(game.locked==null and game.redirect==null,"unlock clears queued aim")
 	await setup()
+	game.foes[0].hp=4.*game.normal_damage_scale # Wounded-target KO fixture
 	tap(JOY_BUTTON_DPAD_LEFT)
 	tap(JOY_BUTTON_Y)
 	await link(4,"N",13)
@@ -238,41 +409,45 @@ func run():
 	await step(65)
 	check(ordinary_survival() and game.history.has("Finish"),"J N M finisher "+str(game.history))
 	await setup()
+	game.foes[0].hp=4.*game.normal_damage_scale # Wounded-target KO fixture
 	tap(JOY_BUTTON_B)
 	await link(14,"J",4,26)
 	await step(61)
-	check(game.history.has("HammerFromWheel") and ordinary_survival(),"M J ground slam "+str(game.history))
+	check(game.history.has("Hammer") and ordinary_survival(),"M J ground slam "+str(game.history))
 	await setup()
+	game.foes[0].hp=4.*game.normal_damage_scale # Wounded-target KO fixture
 	trigger(.94)
 	trigger(0.)
-	await link(6,"G",7)
+	await link(6,"B",9)
+	await link(9,"G",7)
 	await link(7,"M",8,16)
 	await step(79)
-	check(game.history.has("Dive") and game.contacts==4 and ordinary_survival(),"B G M "+str([game.contacts,game.history]))
+	check(game.history.has("Dive") and game.contacts==5 and ordinary_survival(),"B B G M "+str([game.contacts,game.history]))
 	await setup()
+	game.foes[0].hp=4.*game.normal_damage_scale # Wounded-target KO fixture
 	tap(JOY_BUTTON_X)
 	await link(1,"H",2)
 	await link(2,"C",3)
-	check(game.target and game.target.hp<game.target.max_hp and game.target.hp>0. and not game.shock.active,"taking damage mid-string never starts an execution")
+	check(game.target and game.target.execution==1. and not game.shock.active,"filling a meter mid-string never starts an execution")
 	await step(70)
-	check(game.contacts==4 and ordinary_survival() and not game.shock.active,"G H C completes four impacts without spending a finish")
+	check(game.contacts==4 and ordinary_survival() and game.tally==0 and not game.shock.active,"G H C completes four impacts without spending a finish")
 	await setup()
-	game.foes[0].take(100.,1,"Jab",Vector3.FORWARD)
+	game.foes[0].execution=1.
 	for obsolete in [KEY_I, KEY_O]:
 		desktop(obsolete)
 		await step(6)
-		check(not game.shock.active,"legacy single key cannot execute "+OS.get_keycode_string(obsolete))
+		check(not game.shock.active and not game.cue and not game.tally,"legacy single key cannot execute "+OS.get_keycode_string(obsolete))
 	trigger(.94)
 	tap(JOY_BUTTON_RIGHT_SHOULDER)
 	trigger(0.)
 	await step(84)
-	check(game.foes[0].finishes==0 and game.foes[0].break_key=="CORE" and not game.special.qte, "L2 and R1 cannot spend a seal")
+	check(not game.shock.active and not game.cue and game.tally==0 and game.foes[1].hp==game.foes[1].max_hp,"old trigger chord cannot hit distant enemies")
 	await setup()
 	tap(JOY_BUTTON_Y)
 	await step(75)
-	check(game.tempo==1.,"heavy strike stays at normal speed")
+	check(game.cue=="" and game.tempo==1.,"heavy strike stays at normal speed")
 	await step(12)
-	check(not game.panels.visible and not game.move,"no phantom prompt after recovery")
+	check(game.cue=="" and game.tally==0 and not game.panels.visible and not game.move,"no phantom prompt after recovery")
 	game.energy=100
 	var press:=InputEventJoypadButton.new()
 	press.button_index=JOY_BUTTON_LEFT_STICK
@@ -286,6 +461,7 @@ func run():
 	check(game.panels.visible and game.burst_time>0 and game.panels.view.render_target_update_mode!=SubViewport.UPDATE_DISABLED,"burst cut-in")
 	await step(65)
 	check(not game.panels.visible and game.panels.view.render_target_update_mode==SubViewport.UPDATE_DISABLED,"camera sleeps after the panel exits")
+	await assisted_notes()
 	await assisted_record()
 	print("KEY_TEST SUMMARY ", checks, " cases, ", failed, " failed")
 	quit(1 if failed else 0)

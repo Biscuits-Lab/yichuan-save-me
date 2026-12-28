@@ -31,6 +31,8 @@ func enter_redline():
 	super.enter_redline()
 
 func fight(dt:float,gap:float,delta:Vector3,aggressive:bool)->Vector3:
+	# Only the timed reply shares the regular four-distance windup.
+	if game.riposte_target==self:return super.fight(dt,gap,delta,false)
 	if attack>0:return advance_attack(dt,gap)
 	face_hero()
 	var clip:=choose_move(gap)
@@ -46,7 +48,7 @@ func choose_move(gap:float)->String:
 	return Pear.PATTERN[pattern%Pear.PATTERN.size()]
 
 func begin_attack(clip:String):
-	if down or bound or air>0. or stagger>0 or not break_key.is_empty() or not Pear.TABLE.has(clip):return
+	if down or bound or air>0. or stagger>0 or dazed>0. or not Pear.TABLE.has(clip):return
 	var spec:Dictionary=Pear.TABLE[clip]
 	charging=false
 	charge_speed=0.
@@ -64,6 +66,7 @@ func begin_attack(clip:String):
 	elif clip=="Quake":game.sfx.cue("step",.44,.65)
 
 func warning_progress()->float:
+	if game.riposte_target==self:return super.warning_progress()
 	if not attack or not Pear.TABLE.has(current):return 0.
 	var beats:Array=Pear.TABLE[current].beats
 	if beat>=beats.size():return 0.

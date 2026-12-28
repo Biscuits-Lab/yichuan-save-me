@@ -42,9 +42,11 @@ func clear():
 	for piece in debris:piece.view.queue_free()
 	debris.clear()
 
+const PearRig=preload("res://monster/goldpear.gd")
+
 func queue_ko(bot,away:Vector3):
 	# The fragments are cut and skinned for Monster A. The frog keeps its KO pose.
-	if bot.champion:return
+	if bot.rig is PearRig:return
 	var rising:bool=bot.vy>0. and not bot.slam
 	pending.append({"bot":bot,"delay":.29 if rising else .19,"away":away,"rising":rising})
 

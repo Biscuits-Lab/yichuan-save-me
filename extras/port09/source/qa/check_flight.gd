@@ -1,5 +1,5 @@
 extends SceneTree
-## End-to-end joypad and physics checks for two-stage breaks, shoulder throws and time stop.
+## Joypad and physics checks for the directional shoulder throw and ankle-grab burst.
 var g
 var f
 var checks:=0
@@ -46,20 +46,37 @@ func trigger(axis:int):
 		event.axis_value=value
 		send(event)
 
-func deplete(victim):
-	victim.take(victim.hp,1,"Jab",Vector3.FORWARD)
+func opener():
+	tap(JOY_BUTTON_X)
+	await step(15)
+	tap(JOY_BUTTON_X)
+	await step(23)
+	tap(JOY_BUTTON_Y)
+	for i in 60:
+		if g.contacts>=3:break
+		await step()
+	check(not g.shock.active and g.contacts==3,"normal hits do not start music")
+	button(JOY_BUTTON_X,true)
+	tap(JOY_BUTTON_A)
+	button(JOY_BUTTON_X,false)
+	for tick in 180:
+		if g.shock.active and g.shock.beat==1:break
+		await step()
+	return check(g.shock.active and g.shock.beat==1 and not f.active,"Square + Cross starts rhythm after the three ordinary hits")
 
-func build_break()->bool:
-	var bot=g.foes[0]
-	bot.hp=3.75*g.normal_damage_scale
-	for i in 4:
-		tap(JOY_BUTTON_X)
-		for tick in 65:
+func stale_button():
+	for shoulder in [JOY_BUTTON_RIGHT_SHOULDER,JOY_BUTTON_LEFT_SHOULDER]:
+		g.route=0
+		g.reset_round(false)
+		await step(8)
+		if not await opener():return
+		var before:float=g.life
+		button(shoulder,true)
+		for tick in 248:
 			await step()
-			if not g.move and g.contacts>i:break
-		if not check(g.contacts==i+1 and not g.shock.active and bot.finishes==0 and not bot.down and (bot.hp==0.)==(i==3),"jab %d drains health without spending pips"%(i+1)):return false
-	if not check(bot.break_key=="CORE","a real hit to zero assigns a break"):return false
-	return true
+			if g.life<before or f.active or g.shock.beat==10:break
+		button(shoulder,false)
+		check(g.life==before-14. and not f.active and not g.shock.active and g.needs_break,"a shoulder held before the missed note cannot block or catch the reply")
 
 func stick(x:float):
 	var event:=InputEventJoypadMotion.new()
@@ -73,120 +90,63 @@ func wait_for_throw()->bool:
 		await step()
 	return check(not g.tech_kind and not g.tech_target and g.hero.player.active and not g.guarding and not g.move,"paired motion cleanly restores locomotion")
 
-func block_attack(victim)->bool:
-	var hp:float=g.life
-	victim.wait=0.
-	g.attack_gate=0.
-	g.enemies_attack=true
-	button(JOY_BUTTON_LEFT_SHOULDER,true)
-	for frame in 78:
-		if g.defense_t>0. or g.life<hp or g.tech_kind:break
-		await step()
-	button(JOY_BUTTON_LEFT_SHOULDER,false)
-	g.enemies_attack=false
-	return check(g.defense_t>0. and g.life==hp and not g.tech_kind and not victim.bound and not g.contacts,"L1 blocks a live attack without starting a throw")
-
-func launch_chord():
-	button(JOY_BUTTON_X,true)
-	tap(JOY_BUTTON_A)
-	button(JOY_BUTTON_X,false)
-
-func throw_chord(reverse:=false):
-	var a:=JOY_BUTTON_B if reverse else JOY_BUTTON_Y
-	var b:=JOY_BUTTON_Y if reverse else JOY_BUTTON_B
-	button(a,true)
-	tap(b)
-	button(a,false)
-
-func miss_prompt():
-	check(g.special.qte and not g.tech_kind and not g.shock.active,"chord opens two-step execution")
-	tap(JOY_BUTTON_Y if g.special.key=="□" else JOY_BUTTON_X)
-	check(not g.special.lethal and not g.special.qte,"wrong face button settles a single pip")
-
-func catch_attack(victim,axis:=0.,delay:=6)->bool:
-	deplete(victim)
-	await step(delay)
-	if not check(g.special.candidate()==victim and not g.tech_kind and not victim.bound and not g.contacts,"empty health bar remains eligible until the matching move connects"):return false
-	stick(axis)
-	throw_chord(axis<0.)
-	miss_prompt()
-	stick(0.)
-	check(g.anim=="GuardThrow" and victim.current=="ThrowCatch" and g.hero.player.current_animation==&"GuardThrow" and victim.rig.player.current_animation==&"ThrowCatch","chosen shoulder throw plays both imported motion clips")
-	return check(g.tech_kind==2 and g.tech_target==victim and victim.bound and not g.shock.active and not g.throw_landed,"Triangle + Circle pairs the selected opponent and hero")
-
-func block_without_break():
-	g.reset_round(false)
-	await step(8)
-	var victim=g.foes[0]
-	victim.position=g.player.position+Vector3.FORWARD*1.4
-	if not await block_attack(victim):return
-	throw_chord()
-	await step(3)
-	check(victim.break_key.is_empty() and not g.tech_kind and not victim.bound and not g.shock.active,"a successful guard alone cannot unlock a shoulder throw")
-
 func single_opponent():
+	g.route=0
 	g.reset_round(false)
 	await step(8)
 	var victim=g.foes[0]
-	victim.position=g.player.position+Vector3.FORWARD*1.42
-	# Keep the other practice dummies outside the receiving lane.
-	for i in range(1,g.foes.size()):
-		g.foes[i].position=g.player.position+Vector3(i-3,0.,-23.)
-	var before:int=g.contacts
-	if not await catch_attack(victim,1.,40):return
+	for bot in g.foes:
+		if bot!=victim:bot.down=true
+	var hp:float=victim.hp
+	tap(JOY_BUTTON_RIGHT_SHOULDER)
+	if not check(g.tech_kind==2 and g.tech_target==victim and not g.throw_target and victim.bound and not g.throw_counter,"last standing opponent can be thrown without a second target"):return
 	var motion=g.shoulder_throw
-	check(not g.throw_target and not motion.directed,"without receivers in range, the same throw lands locally")
 	var start:Vector3=g.player.position
-	var wrist:Vector3=g.hero.point("hand_r")
-	var head:Vector3=victim.rig.point("head")
-	await step(18)
-	var t:float=motion.frame/60.
-	check(is_equal_approx(g.hero.player.current_animation_position,t) and is_equal_approx(victim.rig.player.current_animation_position,t),"GuardThrow and ThrowCatch advance in lockstep at 60 Hz")
-	check(wrist.distance_to(g.hero.point("hand_r"))>.08 and head.distance_to(victim.rig.point("head"))>.08,"both skeletons move during the paired catch")
-	check(victim.bound and not g.hero.player.active and not victim.rig.player.active and victim.hp==0. and not victim.finishes and g.contacts==before,"catch owns both rigs until the landing marker")
 	for tick in 135:
-		if motion.frame in [18,24,30,36,40]:
-			var weight:=.8*smoothstep(16.,30.,motion.frame)
-			var grip:Vector3=g.hero.point("hand_r").lerp(g.hero.point("hand_l"),weight)
-			check(grip.distance_to(victim.rig.point("hand_l"))<.02,"victim wrist remains within two centimetres of the moving handhold at frame %d"%motion.frame)
 		if g.throw_landed or not g.tech_kind:break
 		await step()
-	check(g.throw_landed and victim.hp==victim.max_hp and g.contacts==before+1 and not victim.down and victim.finishes==1 and victim.break_key.is_empty(),"matching throw consumes one pip and restores a full life bar")
+	check(g.throw_landed and g.throw_victims==1 and is_equal_approx(hp-victim.hp,.36) and g.contacts==1 and not victim.down and not victim.finishes,"one-on-one shoulder throw applies a single local impact without a finish")
 	check(g.flat(victim.position-start).length()<3.5 and motion.frame==motion.land_frame,"solo throw stays close and lands on its authored marker")
 	if not await wait_for_throw():return
-	check(not g.shock.active and not victim.bound and victim.rig.player.active and not g.kills and not g.burst_time,"solo recovery releases both rigs and returns to direct control")
+	check(not victim.bound and victim.rig.player.active and g.kills==0 and not g.burst_time,"solo recovery leaves both rigs responsive and gives no free burst")
 
-func prepare_group(axis:float)->bool:
+func prepare_group():
+	g.route=0
 	g.reset_round(false)
 	await step(8)
 	var base:Vector3=g.player.position
-	g.foes[0].position=base+Vector3.FORWARD*3.4
-	g.foes[1].position=base+Vector3.FORWARD*1.52
-	g.foes[2].position=base+Vector3.RIGHT*(5.65 if axis>=0. else -6.)
+	g.foes[0].position=base+Vector3.FORWARD*1.52
+	g.foes[1].position=base+Vector3.LEFT*3.4
+	g.foes[2].position=base+Vector3.RIGHT*5.65
 	for i in range(3,g.foes.size()):
 		g.foes[i].position=base+Vector3(1.7*(i-5),0.,-10.)
+	# Keep an existing seal on the victim and on a bystander. Neither can
+	# be removed or spent by a throw, even if they have almost no HP.
+	g.foes[0].finishes=1
+	g.foes[3].finishes=1
 	g.foes[3].hp=.08
 	g.foes[3].display_hp=.08
-	return await catch_attack(g.foes[1],axis)
 
 func directional_throw():
-	if not await prepare_group(1.):return
-	var victim=g.foes[1]
-	var near=g.foes[0]
+	await prepare_group()
+	var victim=g.foes[0]
+	var near=g.foes[1]
 	var selected=g.foes[2]
 	var inside=g.foes[3]
 	var outside=g.foes[4]
-	var before:int=g.contacts
+	tap(JOY_BUTTON_RIGHT_STICK)
+	stick(1.)
+	tap(JOY_BUTTON_RIGHT_SHOULDER)
 	if not check(g.tech_kind==2 and g.tech_target==victim and g.throw_target==selected and g.gap(near)<g.gap(selected),"left stick rightward tilt selects a farther receiver on the right"):return
 	var motion=g.shoulder_throw
-	var marker:float=g.run_score
+	var marker:float=g.style.meter
 	var health:float=g.life
 	var hp:=[]
 	for bot in g.foes:hp.append(bot.hp)
 	for frame in 56:
 		if motion.frame>=motion.launch_frame:break
 		await step()
-	if not check(motion.frame==motion.launch_frame and motion.directed and victim.bound and not g.throw_landed and g.contacts==before and not victim.finishes,"release cannot apply early damage or life pip loss"):return
+	if not check(motion.frame==motion.launch_frame and motion.directed and victim.bound and not g.throw_landed and not g.contacts and not g.throw_cd,"before release neither damage nor cooldown can start"):return
 	var dest:Vector3=motion.destination
 	var land_frame:int=motion.land_frame
 	check(g.flat(dest-selected.position).length()<.8 and land_frame>motion.launch_frame,"released trajectory targets the intended enemy")
@@ -200,42 +160,53 @@ func directional_throw():
 	var pose_frame:int=motion.frame
 	tap(JOY_BUTTON_START)
 	await step(32)
-	check(g.paused and motion.frame==pose_frame and victim.position==saved and g.contacts==before and not victim.finishes,"pause freezes the airborne opponent and contact time")
+	check(g.paused and motion.frame==pose_frame and victim.position==saved and not g.contacts and not g.throw_cd,"pause freezes the airborne opponent and contact time")
 	tap(JOY_BUTTON_A)
 	var premature:=false
 	var peak:=0.
 	for frame in 96:
 		if motion.frame>=land_frame or not g.tech_kind:break
-		if g.contacts!=before or g.run_score!=marker or g.throw_landed or victim.finishes:premature=true
+		if g.contacts or g.style.meter!=marker or g.throw_landed or g.throw_cd:premature=true
 		peak=maxf(peak,victim.position.y-dest.y)
 		await step()
 	check(not premature and motion.frame==land_frame and g.throw_landed and peak>.78,"one airborne arc with all damage deferred to the landing")
 	check(dest.is_equal_approx(motion.destination) and g.flat(dest-victim.position).length()<.16,"stick reversal after release does not steer the projectile")
-	check(victim.hp==victim.max_hp and selected.hp<hp[2] and inside.hp==0. and not inside.down,"throw hits the receiver and drains a bystander at 2.70 m without killing them")
-	check(victim.break_key.is_empty() and selected.break_key.is_empty() and not inside.break_key.is_empty() and near.break_key.is_empty(),"throw consumes the assigned break while splash assigns another")
-	check(near.hp==hp[0] and outside.hp==hp[4] and g.foes.back().hp==hp.back(),"2.80 m bystander, nearer unselected enemy and distant foe stay untouched")
-	check(g.throw_victims==3 and g.run_score>marker and g.life==health and not g.kills and victim.finishes==1 and not inside.finishes and not selected.finishes,"three impacts and exactly one pip spent on the primary opponent")
+	check(victim.hp<hp[0] and selected.hp<hp[2] and inside.hp<hp[3] and inside.hp>0. and not inside.down,"victim, receiver and 2.70 m bystander take damage, including low HP")
+	check(near.hp==hp[1] and outside.hp==hp[4] and g.foes.back().hp==hp.back(),"2.80 m bystander, nearer unselected enemy and distant foe stay untouched")
+	check(g.throw_victims==3 and g.style.meter>marker and g.life==health and not g.kills and victim.finishes==1 and inside.finishes==1 and not selected.finishes,"impact counts exactly three and never spends a finish")
+	check(g.throw_cd>1.54 and g.throw_cd<=1.61,"1.6 s cooldown starts on landing")
 	var count:int=g.contacts
-	var score:float=g.run_score
+	var score:float=g.style.meter
 	if not await wait_for_throw():return
-	check(g.contacts==count and g.run_score==score and not victim.bound and victim.rig.player.active,"release and recovery cannot repeat splash damage")
-	throw_chord()
-	check(not g.tech_kind and not g.shock.active and not victim.bound,"one assigned break cannot be spent twice")
-
-func reset_midair():
-	if not await prepare_group(0.):return
+	check(g.contacts==count and g.style.meter==score and not victim.bound and victim.rig.player.active,"release and recovery cannot repeat splash damage")
+	near.position=g.player.position+Vector3.FORWARD*1.2
+	g.locked=near
+	tap(JOY_BUTTON_RIGHT_SHOULDER)
+	check(not g.tech_kind and g.throw_cd>0. and not g.guarding,"cooldown rejects an otherwise valid grab")
+	var saw_recovery:=false
+	for i in 118:
+		if not g.throw_cd:break
+		if victim.current=="GetUp" and victim.stagger>0.:saw_recovery=true
+		await step()
+	check(saw_recovery and not victim.down and victim.current!="AirKO","surviving a throw plays the floor recovery before control returns")
+	tap(JOY_BUTTON_RIGHT_SHOULDER)
+	check(g.tech_kind==2 and g.tech_target==near and not g.throw_counter,"fresh R1 works again after cooldown")
 	await step(49)
-	if not check(g.tech_kind==2 and g.shoulder_throw.directed and g.tech_target.bound and not g.throw_landed,"reset fixture reaches the airborne stage"):return
 	g.reset_round(false)
-	check(not g.tech_kind and not g.throw_target and not g.throw_landed and g.hero.player.active and not g.shock.active,"reset during flight releases held actors and clears throw state")
+	check(not g.tech_kind and not g.throw_target and not g.throw_cd and not g.throw_landed and g.hero.player.active,"reset during flight releases held actors and clears throw state")
 	await step(92)
-	check(not g.contacts and not g.run_score and g.foes.all(func(bot):return not bot.bound and not bot.finishes and bot.rig.player.active),"no delayed landing or pip loss leaks across a reset")
+	check(not g.contacts and not g.style.meter and g.foes.all(func(bot):return not bot.bound and not bot.finishes and bot.rig.player.active),"no delayed landing or finish leaks across a reset")
 
 func moving_receiver():
-	if not await prepare_group(-1.):return
-	var victim=g.foes[1]
-	var receiver=g.foes[2]
+	await prepare_group()
+	var victim=g.foes[0]
+	var receiver=g.foes[1]
+	receiver.position=g.player.position+Vector3.LEFT*6.
+	g.foes[2].position=g.player.position+Vector3.RIGHT*3.3
 	var hp:float=receiver.hp
+	stick(-1.)
+	tap(JOY_BUTTON_RIGHT_SHOULDER)
+	stick(0.)
 	if not check(g.tech_kind==2 and g.tech_target==victim and g.throw_target==receiver,"leftward tilt selects the farther receiver on the left"):return
 	var motion=g.shoulder_throw
 	var first:Vector3=motion.destination
@@ -254,74 +225,46 @@ func moving_receiver():
 	check(receiver.hp==hp and g.throw_victims==1 and not g.kills,"a receiver that moves outside the splash before landing escapes unharmed")
 	await wait_for_throw()
 
-func uppercut():
+func counter_throw(perfect:bool)->float:
+	g.route=0
 	g.reset_round(false)
 	await step(8)
-	if not await build_break():return
-	var victim=g.foes[0]
-	launch_chord()
-	miss_prompt()
-	if not check(g.shock.active and g.shock.branch==5,"Square + Cross confirms its own assigned launcher"):return
-	var marker:int=g.shock.marker
-	await step(marker-1)
-	check(g.shock.clock==marker-1 and not victim.finishes and victim.break_key=="CORE" and victim.hp==0.,"launcher windup preserves the matching key and both pips")
-	await step()
-	check(g.shock.clock==marker and victim.finishes==1 and victim.vy>0. and victim.break_key.is_empty() and not victim.down and victim.hp==victim.max_hp,"matching launcher restores the second life bar on its authored hit frame")
-	await step(22)
-	check(victim.air>.45 and not g.tech_kind,"launcher lifts the surviving opponent")
-	for i in 56:
-		if g.shock.beat==g.shock.RELAY:break
+	if not await opener():return -1.
+	var victim=g.shock.target
+	var health:float=g.life
+	var prior:float=g.style.meter
+	var before:int=g.contacts
+	var lead:=.02 if perfect else .24
+	for tick in 245:
+		if g.riposte_target and g.riposte_due-g.music_time<=lead:break
 		await step()
-	check(g.shock.active and g.shock.beat==g.shock.RELAY and g.hero.player.active,"launcher offers the optional D-pad handoff")
-	await step(ceili(g.shock.RELAY_TIME*60.)+1)
-	check(not g.shock.active and not g.tech_kind and not g.guarding,"handoff timeout returns to free combat")
+	if not check(g.shock.retry_beat==1 and g.riposte_target==victim and (absf(g.riposte_due-g.music_time)<=g.PARRY_WINDOW)==perfect,"real missed beat exposes the intended counter timing, perfect=%s"%perfect):return -1.
+	# Cluster only the intended receiver near the attacker.
+	var other=g.foes[1]
+	other.position=g.player.position+Vector3.LEFT*3.
+	for i in range(2,g.foes.size()):g.foes[i].position=g.player.position+Vector3(2.*(i-4),0.,-10.)
+	var far_hp:float=g.foes.back().hp
+	var hp:float=other.hp
+	var victim_hp:float=victim.hp
+	tap(JOY_BUTTON_RIGHT_SHOULDER)
+	if not check(g.tech_kind==2 and g.throw_counter and g.tech_target==victim and g.throw_target==other and not g.shock.active and not g.riposte_target and not g.riposte_time and not f.active,"R1 grabs the attacker and picks the nearest other foe with a neutral stick"):return -1.
+	check(g.life==health and g.style.meter==maxf(0.,prior-4.) and g.style.missed==1 and g.contacts==before and not g.needs_break,"miss costs four momentum, counter input charges nothing until landing")
+	for frame in 155:
+		if g.throw_landed or not g.tech_kind:break
+		await step()
+	check(g.throw_landed and g.throw_victims==2 and victim.hp<victim_hp and other.hp<hp and g.foes.back().hp==far_hp and not victim.finishes and not other.finishes,"paired counter damages only the attacker and receiver")
+	check(g.throw_cd>1.54 and g.throw_cd<=1.61 and g.throw_perfect==perfect,"counter throws share the landing cooldown and preserve the original input timing")
+	var points:float=g.style.meter-maxf(0.,prior-4.)
+	check(g.life==health and not g.shock.active and not g.tally and not g.kills and g.contacts>before,"counter landing keeps the original health and exits the rhythm phrase")
+	await wait_for_throw()
+	check(g.life==health and not g.riposte_target and not g.throw_counter and not g.burst_time and not g.flight.active and not g.shock.active,"counter recovery clears the old retaliation")
+	return points
 
-func trigger_breaks():
-	for axis in [JOY_AXIS_TRIGGER_LEFT,JOY_AXIS_TRIGGER_RIGHT]:
-		g.reset_round(false)
-		await step(8)
-		if not await build_break():return
-		var victim=g.foes[0]
-		var before:int=g.contacts
-		trigger(axis)
-		check(not g.tech_kind and not g.shock.active and not g.special.qte and g.move in [4,6],"a trigger starts a skill, never execution")
-		await step(80)
-		check(victim.hp==0. and not victim.down and not victim.finishes and victim.break_key=="CORE" and before==g.contacts,"trigger cannot consume a red core")
-
-func ground_break_knockout():
-	g.reset_round(false)
-	await step(8)
-	var victim=g.foes[0]
-	g.locked=victim
-	victim.position=g.player.position+Vector3.FORWARD*.86
-	victim.finishes=1
-	victim.hp=.25
-	trigger(JOY_AXIS_TRIGGER_RIGHT)
-	await step(23)
-	var at:Vector3=g.player.position-g.player.basis.z*.70
-	var inside=g.foes[1]
-	var outside=g.foes[2]
-	var waiting=g.foes[3]
-	inside.position=at+Vector3.RIGHT*2.53
-	inside.hp=.25
-	outside.position=at+Vector3.RIGHT*2.6
-	waiting.position=at+Vector3.LEFT
-	deplete(waiting)
-	check(victim.hp==.25 and not victim.down and victim.finishes==1 and not g.kills,"R2 waits until frame 24")
-	await step()
-	check(victim.hp==0. and not victim.down and victim.finishes==1 and not victim.credited and not g.kills and g.contacts==1,"even the last pip requires a face chord")
-	check(inside.hp==0. and not inside.down and not inside.finishes and inside.break_key=="CORE" and outside.hp==outside.max_hp,"2.55 m shock empties only the nearer bar")
-	check(waiting.hp==0. and waiting.break_key=="CORE" and not waiting.finishes and not waiting.down,"splash preserves a waiting heart")
-
-const BUTTONS:=[JOY_BUTTON_X,JOY_BUTTON_Y,JOY_BUTTON_A,JOY_BUTTON_B,JOY_BUTTON_LEFT_SHOULDER,JOY_BUTTON_RIGHT_SHOULDER,JOY_BUTTON_LEFT_STICK,JOY_BUTTON_RIGHT_STICK,JOY_BUTTON_DPAD_DOWN,JOY_BUTTON_TOUCHPAD]
-func next_input(index:int):
-	var i:=index%(BUTTONS.size()+2)
-	if i<BUTTONS.size():
-		button(BUTTONS[i],true)
-		button(BUTTONS[i],true)
-		button(BUTTONS[i],false)
-	else:
-		trigger(JOY_AXIS_TRIGGER_LEFT if i==BUTTONS.size() else JOY_AXIS_TRIGGER_RIGHT)
+const FACES:=[JOY_BUTTON_X,JOY_BUTTON_Y,JOY_BUTTON_A,JOY_BUTTON_B]
+const OTHER_BUTTONS:=[
+	JOY_BUTTON_LEFT_SHOULDER,JOY_BUTTON_RIGHT_SHOULDER,JOY_BUTTON_LEFT_STICK,JOY_BUTTON_RIGHT_STICK,
+	JOY_BUTTON_DPAD_UP,JOY_BUTTON_DPAD_DOWN,JOY_BUTTON_DPAD_LEFT,JOY_BUTTON_DPAD_RIGHT,
+	JOY_BUTTON_TOUCHPAD,JOY_BUTTON_BACK]
 
 func chord(left_first:bool):
 	var a:=JOY_BUTTON_LEFT_STICK if left_first else JOY_BUTTON_RIGHT_STICK
@@ -332,7 +275,19 @@ func chord(left_first:bool):
 	button(a,false)
 	button(b,false)
 
-func burst():
+func fresh_burst():
+	g.route=0
+	g.reset_round(false)
+	await step(8)
+	g.energy=100.
+	await chord(true)
+	return f.target
+
+func burst_released(victim)->bool:
+	return (not f.active and not f.target and not f.finale and not g.eyes.mode and not g.burst_time
+		and g.hero.player.active and is_instance_valid(victim) and not victim.bound and victim.rig.player.active)
+
+func rapid_burst():
 	g.reset_round(false)
 	await step(8)
 	g.energy=99.
@@ -342,199 +297,217 @@ func burst():
 	tap(JOY_BUTTON_LEFT_STICK)
 	check(not f.active and not g.burst_time,"no L3-only burst")
 	await chord(false)
-	check(f.active and g.energy==0. and f.taps==0 and not f.combo,"R3 first activation, no phantom press")
-	var focus=f.target
-	var bystander=g.foes.back() if g.foes.back()!=focus else g.foes[1]
-	var pose:Transform3D=bystander.transform
-	var clip_time:float=bystander.rig.player.current_animation_position
-	focus.finishes=1
-	var health:float=focus.hp
-	var damaged:=false
-	await step(12)
-	check(not f.combo,"burst waits for user input")
-	var portraits:=false
-	var strips:=false
-	var stained:=false
-	var echo_count:=0
-	var seen:={}
-	var count:=0
-	var steps:=0
-	for frame in 403:
-		if not f.active:break
-		if frame%13==2:
-			next_input(count)
-			count+=1
-		if frame==48:
-			var t:float=f.elapsed
-			check(focus.bound and not g.hero.player.active and not focus.rig.player.active and not g.tech_kind,"time stop owns its paired shoulder throw")
-			check(bystander.transform.is_equal_approx(pose) and is_equal_approx(bystander.rig.player.current_animation_position,clip_time),"off-target foe retains position and animation while time is stopped")
-			var mid:Vector3=focus.rig.point("head")
-			tap(JOY_BUTTON_START)
-			await step(48)
-			check(g.paused and is_equal_approx(t,f.elapsed) and mid.is_equal_approx(focus.rig.point("head")),"Options suspends burst timer and paired motion")
-			tap(JOY_BUTTON_B)
-			check(not g.paused and count==f.taps,"resume input is consumed")
-		if g.eyes.mode:
-			if g.eyes.mode==2:portraits=true
-			if g.eyes.mode==1:strips=true
-			if not f.finale or f.elapsed<4.4 or f.elapsed>5.2:stained=true
-		if f.target:seen[f.target.serial]=true
-		if focus.hp<health and not focus.down and not damaged:
-			damaged=true
-			check(focus.finishes==1,"burst damage preserves an existing broken pip")
-		for echo in g.fx._echoes:
-			if echo.visible:echo_count+=1
-		await step()
-		steps+=1
-	check(steps+12==360 and not f.active and not g.burst_time,"time stop lasts six active seconds excluding pause")
-	check(count==f.taps and count>=24 and not g.guarding and not g.trial and not g.dash,"every digital and analog edge counted exactly once")
-	check(not stained and portraits and strips and not g.eyes.mode,"manga appears only in the last 1.6 seconds")
-	check(f.throw_count==1 and f.launch_count>=1 and f.chase_count>=1 and not g.throw_landed,"time stop chains the throw, launcher and aerial pursuit independently of normal combat")
-	check(damaged and focus.finishes==1 and not g.kills,"time stop can drain health without spending pips")
-	check(g.foes.all(func(bot):return not bot.bound and not bot.down and bot.rig.player.active and bot.finishes==(1 if bot==focus else 0) and (bot.hp==0.)==(not bot.break_key.is_empty())),"burst leaves no bound actors and only zero-health opponents have a break key")
-	check(f.combo>=10 and seen.size()>=4 and g.history.has("K3") and g.history.has("Reap") and g.history.has("Dive"),"burst alternates punches and kicks across living targets")
-	check(echo_count>0 and g.fx._echoes.size()==2,"pooled pose echoes")
-	await step(46)
-	check(g.fx._echoes.all(func(e):return not e.visible) and g.player.is_on_floor(),"trails clear and fighter lands")
-	g.reset_round(false)
-	await step(8)
-	if not await build_break():return
-	g.energy=100.
-	await chord(true)
-	check(f.active and not g.shock.active and f.target!=g.foes[0] and f.target.hp>0 and g.foes[0].break_key=="CORE" and not g.foes[0].finishes and g.energy==0.,"L3 first activation skips the empty target and preserves its assigned key")
-	button(JOY_BUTTON_Y,true)
-	await step(56)
-	check(f.taps==1 and f.combo==1 and f.target.bound,"one held button starts the linked opener without repeating")
-	button(JOY_BUTTON_Y,false)
-	g.reset_round(false)
-	check(not f.active and not g.eyes.mode and g.burst_time==0. and g.hero.player.active and g.foes.all(func(bot):return not bot.bound and bot.rig.player.active),"reset mid-throw clears burst and restores both actors")
-	await step(8)
-	g.energy=100.
-	await chord(false)
+	if not check(f.active and f.target and g.energy==0. and not f.taps and not f.combo,"R3 first activation picks a target without attacking"):return
 	var victim=f.target
-	victim.hp=.08
-	button(JOY_BUTTON_Y,true)
-	await step(196)
-	button(JOY_BUTTON_Y,false)
-	check(f.taps==1 and f.combo==1 and not f.throw_count and not f.launch_count and not f.chase_count and g.run_score==1.,"a burst opener stops linking when the initial strike empties the bar")
-	check(victim.hp==0. and not victim.down and not victim.finishes and not victim.break_key.is_empty() and not g.kills,"a burst opener stops at zero HP and assigns a key without spending a pip")
-	g.reset_round(false)
-
-func burst_target_rules():
-	g.reset_round(false)
-	await step(8)
-	g.enemies_attack=false
-	var last=g.foes[0]
-	for foe in g.foes:
-		if foe!=last:deplete(foe)
-	last.hp=.08
-	g.energy=100.
-	g.locked=g.foes[1]
-	await chord(true)
-	if not check(f.active and f.target==last,"burst skips the locked zero-health opponent in favor of the last eligible target"):return
-	tap(JOY_BUTTON_X)
-	for i in 45:
-		if last.hp==0.:break
-		await step()
-	if not check(last.hp==0. and g.run_score==1. and not last.break_key.is_empty(),"the last eligible contact scores once and leaves a break"):return
-	var key:String=last.break_key
-	for i in 72:
-		if not f.active:break
-		if i%6==0:tap(JOY_BUTTON_Y)
-		await step()
-	check(not f.active and not g.burst_time and f.elapsed<6. and not g.eyes.mode,"remaining inputs end time stop early once all health bars are empty")
-	check(g.contacts==1 and g.run_score==1. and not g.kills and last.break_key==key,"zero-health opponents cannot farm points, spend a pip or reroll a key")
-	g.energy=100.
-	await chord(false)
-	check(not f.active and not g.burst_time and g.energy==100.,"all empty bars prevent a new activation without consuming energy")
-	g.reset_round(false)
-	await step(8)
-	g.energy=100.
-	await chord(false)
-	var victim=f.target
-	tap(JOY_BUTTON_X)
-	await step(196)
-	check(f.taps==1 and f.combo==4 and f.throw_count==1 and f.launch_count==1 and f.chase_count==1 and victim.hp>0.,"one input against a healthy target still plays the full linked aerial opener")
-	g.reset_round(false)
-	g.enemies_attack=true
-
-func instant_burst():
-	# All attacks start on the next physics tick, whatever the elapsed time.
-	for delay in [1,7,38,89,188,273]:
-		g.reset_round(false)
-		await step(8)
-		g.energy=100.
-		await chord(delay%2==1)
-		await step(delay)
-		if not check(f.active and not f.combo and not g.contacts and not g.run_score and not g.eyes.mode,"no automatic hit or cut-in before input at tick %d"%delay):return
-		tap(JOY_BUTTON_X)
-		check(f.taps==1 and f.tap_flash==1. and not g.contacts and not g.run_score,"immediate feedback without phantom score")
-		await step()
-		check(f.phase>0. and not g.contacts and g.history.size()==1,"the first pressure edge starts motion on the next simulation tick")
-		for tick in 30:
-			if g.contacts:break
-			await step()
-		check(f.combo==1 and g.contacts==1 and g.run_score==float(g.chain) and f.active,"one point per opponent at contact regardless of input delay")
-		if delay==273:check(f.finale and g.chain>1,"the closing strike reaches nearby enemies")
-	g.reset_round(false)
-	await step(8)
-	g.energy=100.
-	await chord(true)
-	await step(263)
-	check(f.active and not f.finale,"normal damage lasts through tick 263")
-	await step(2)
-	check(f.finale and not g.eyes.mode,"last 1.6 seconds activate independently of player input")
-	await step(95)
-	check(not f.active and not f.combo and not g.contacts and not g.eyes.mode and not g.burst_time,"an idle time stop expires on schedule without attacks")
-	g.reset_round(false)
-
-func edge_burst():
-	await step(8)
-	g.energy=100.
-	var victim=g.foes[0]
-	g.locked=victim
-	victim.air=1.2
-	victim.vy=2.2
-	victim.rig.position.y=victim.air
-	victim.animate("AirLift",.02,1.,true)
-	await chord(true)
-	tap(JOY_BUTTON_B)
-	await step(192)
-	check(f.active and f.combo==4 and f.throw_count==1 and f.launch_count==1 and f.chase_count==1 and g.history.has("Dive"),"airborne entry grounds the opponent before a paired throw and second launch")
-	check(not victim.bound and victim.rig.player.active and victim.air==0. and is_zero_approx(victim.rig.position.y) and g.hero.player.active,"aerial pursuit settles back on the ground")
-	g.reset_round(false)
-	await step(8)
-	g.energy=100.
-	await chord(false)
-	await step(299)
-	tap(JOY_BUTTON_RIGHT_SHOULDER)
-	await step(62)
-	check(not f.active and f.combo==1 and not f.throw_count and not g.tech_kind,"late first press still lands a strike without beginning an incomplete throw")
-	# Bystanders struck by the finale still have their normal short hitstop.
+	for code in OTHER_BUTTONS:tap(code)
+	trigger(JOY_AXIS_TRIGGER_LEFT)
+	trigger(JOY_AXIS_TRIGGER_RIGHT)
 	await step(6)
-	check(g.hero.player.active and g.foes.all(func(bot):return not bot.bound and bot.rig.player.active and bot.rig.player.speed_scale>0.),"all unbound actors resume animation after the six-second timer")
+	if not check(f.active and f.target==victim and not f.taps and not f.combo and not g.contacts,"sticks, shoulders, triggers, touchpad and D-pad never queue slams"):return
+	check(not g.dash and not g.guarding and not g.trial and not g.route and not g.tech_kind and not g.move,"unrelated actions do not leak through the burst")
+	for i in 3:tap(FACES[i])
+	check(f.taps==3 and not f.combo and not f.finale and not g.eyes.mode,"Square, Triangle and Cross queue during approach without instant damage")
+	await step(8) # Pause before contact even at the fastest cadence.
+	var frozen:float=f.elapsed
+	var wrist:Vector3=g.hero.point("hand_r")
+	var ankle:Vector3=victim.rig.point("foot_r")
+	tap(JOY_BUTTON_START)
+	await step(48)
+	check(g.paused and is_equal_approx(frozen,f.elapsed) and f.taps==3 and not f.combo,"pause freezes pending attacks")
+	check(wrist.is_equal_approx(g.hero.point("hand_r")) and ankle.is_equal_approx(victim.rig.point("foot_r")),"pause freezes both skeletons")
+	tap(JOY_BUTTON_B)
+	check(not g.paused and f.taps==3,"resume edge is not the fourth attack")
+	tap(JOY_BUTTON_B)
+	check(f.taps==4 and not f.finale,"a fresh Circle press queues the fourth slam")
+	tap(JOY_BUTTON_X)
+	check(f.taps==4 and not f.finale,"the fifth face press is rejected")
+	var manga:=false
+	var premature:=false
+	var matched:=true
+	var same_target:=true
+	var previous:=0
+	for frame in 285:
+		if not f.active:break
+		if frame%9==0:tap(FACES[frame%4])
+		if (f.combo<4 and f.target!=victim) or (f.combo in [1,2,3] and not victim.bound):same_target=false
+		if f.taps!=4 or f.combo<previous or f.combo>previous+1 or f.combo>4:matched=false
+		if g.contacts!=f.combo or g.history.count("BurstSlam")!=f.combo:matched=false
+		if f.combo<4 and (victim.finishes or not f.sealed.is_empty()):premature=true
+		if f.finale and f.combo<3:premature=true
+		if g.eyes.mode:
+			manga=true
+			if not f.finale:premature=true
+		previous=f.combo
+		await step()
+	check(matched and f.combo==4 and f.taps==4 and g.contacts==4 and g.history.count("BurstSlam")==4,"four accepted presses resolve as four distinct impacts with matching history")
+	check(same_target,"one monster stays in the grip across all four slams")
+	check(not premature and manga and not g.eyes.mode,"only the fourth slam gets a manga cut and can spend a seal")
+	check(not f.sealed.is_empty() and victim.finishes==1 and g.foes.all(func(e):return e.finishes<=1),"the finale consumes at most one seal per enemy")
+	check(burst_released(victim) and f.elapsed<f.DURATION,"fourth landing releases the grip and restores both rigs before timeout")
+	await step(46)
+	check(g.contacts==4 and not g.move and g.player.is_on_floor(),"excess presses cannot spill into normal combat")
+
+func slam_timings(label:String,presses:Array)->Array[int]:
+	var landed:Array[int]=[]
+	var victim=await fresh_burst()
+	# Let the approach finish before starting the stopwatch. All times below
+	# are 60 Hz physics frames relative to the first press, including rests.
+	await step(45)
+	if not check(f.active and is_instance_valid(victim) and f.target==victim and not f.taps and not f.combo and not g.contacts,label+" waits for the first press after closing in"):return landed
+	var sent:=0
+	var matched:=true
+	var held:=true
+	for frame in 300:
+		if not f.active:break
+		if sent<presses.size() and frame==presses[sent]:
+			if sent>0 and frame-presses[sent-1]>=60:
+				if f.combo!=sent or f.target!=victim or not victim.bound:held=false
+			tap(FACES[sent])
+			sent+=1
+			if f.taps!=sent or f.combo!=landed.size():matched=false
+		await step()
+		if g.contacts!=landed.size():
+			if g.contacts!=landed.size()+1:matched=false
+			landed.append(frame+1)
+		if f.taps!=sent or f.combo>sent or f.combo!=g.contacts or g.history.count("BurstSlam")!=g.contacts:matched=false
+		if f.combo<4 and (f.target!=victim or not victim.bound):held=false
+	check(held and matched and sent==4 and landed.size()==4 and g.contacts==4 and burst_released(victim),label+" delivers four separate slams, holds through rests and never hits ahead of input")
+	if landed.size()==4:
+		print("FLIGHT_TIMING ",label," presses=",presses," impacts=",landed," last=%.3f s"%(landed[3]/60.))
+	return landed
+
+func variable_cadence():
+	var slow_inputs:=[0,60,120,180]
+	var fast_inputs:=[0,4,8,12]
+	var mixed_inputs:=[0,4,90,150]
+	var slow:=await slam_timings("slow",slow_inputs)
+	var fast:=await slam_timings("fast",fast_inputs)
+	var mixed:=await slam_timings("fast then slow",mixed_inputs)
+	if slow.size()!=4 or fast.size()!=4 or mixed.size()!=4:return
+	check(fast[3]<slow[3]*.70 and fast[3]<mixed[3] and mixed[3]<slow[3],"four rapid inputs land substantially sooner than spaced inputs")
+	# A fixed-speed queue can also finish earlier when it has less idle time.
+	# Compare the third swing itself, excluding the rest before a slow press.
+	var rapid_gap:int=fast[2]-fast[1]
+	var slow_swing:int=slow[2]-slow_inputs[2]
+	var resumed_swing:int=mixed[2]-mixed_inputs[2]
+	check(rapid_gap+5<=slow_swing,"queued slams accelerate even including recovery (%d vs %d frames)"%[rapid_gap,slow_swing])
+	check(mixed[1]-mixed[0]<resumed_swing and resumed_swing>=rapid_gap+5 and absi(resumed_swing-slow_swing)<=7,"a long pause returns the next swing to normal speed (%d frames)"%resumed_swing)
+
+func held_burst():
+	g.reset_round(false)
+	await step(8)
+	if not await opener():return
+	var before:int=g.contacts
+	g.energy=100.
+	await chord(true)
+	if not check(f.active and f.target and not g.shock.active and not g.riposte_target and g.energy==0.,"L3 first activation cancels music and consumes meter"):return
+	var victim=f.target
+	button(JOY_BUTTON_Y,true)
+	await step(110)
+	button(JOY_BUTTON_Y,true)
+	await step(36)
+	check(f.active and f.taps==1 and f.combo==1 and g.contacts==before+1 and g.history.count("BurstSlam")==1,"a held button and repeated down events produce a single slam")
+	var ankle:Vector3=victim.rig.point("foot_r")
+	var gap:=minf(ankle.distance_to(g.hero.point("hand_l")),ankle.distance_to(g.hero.point("hand_r")))
+	check(f.target==victim and victim.bound and gap<=.20,"the resting grip stays on the same right ankle (%.3f m)"%gap)
+	button(JOY_BUTTON_Y,false)
+	await step(220)
+	check(burst_released(victim) and f.combo==1 and f.taps==1 and f.sealed.is_empty() and g.contacts==before+1,"timeout after one press restores both rigs without awarding extra hits")
+
+func timed_burst():
+	var victim=await fresh_burst()
+	await step(354)
+	check(f.active and not f.taps and not f.combo and not g.contacts and not g.eyes.mode,"an unused burst still waits for input at 5.9 seconds")
+	await step(12)
+	check(burst_released(victim) and not f.taps and not f.combo and not g.contacts and not g.history.has("BurstSlam"),"six seconds without input expires cleanly")
+	victim=await fresh_burst()
+	await step(354)
+	# Leave one slot free to distinguish rejection at the deadline from the cap.
+	for i in 3:tap(JOY_BUTTON_X)
+	await step(12)
+	tap(JOY_BUTTON_X)
+	check(f.active and f.taps==3,"the deadline blocks new attacks while three earlier presses are draining")
+	for frame in 285:
+		if not f.active:break
+		await step()
+	check(burst_released(victim) and f.combo==3 and f.taps==3 and f.sealed.is_empty() and g.contacts==3 and g.history.count("BurstSlam")==3,"all three same-button taps land after timeout without a fourth slam")
+
+func champion_swing(frog:=false):
+	g.route=0
+	g.reset_round(false)
+	await step(8)
+	var boss=g.foes[0]
+	if frog:
+		var spawn:Vector3=boss.position
+		boss.position+=Vector3.RIGHT*8.
+		g.spawn_enemy(spawn,true)
+		boss=g.elite
+	else:
+		boss.promote()
+	g.locked=boss
+	g.energy=100.
+	await chord(true)
+	if not check(f.target==boss and boss.bound,"an elite can also be caught"):return
+	var highest:=0.
+	var worst_gap:=0.
+	var lowest:=INF
+	var sides:=[]
+	for n in 4:tap(JOY_BUTTON_B)
+	for tick in 310:
+		if not f.active:break
+		var head:Vector3=boss.rig.point("head")
+		var ankle:Vector3=boss.rig.point("foot_r")
+		highest=maxf(highest,head.y-g.player.position.y)
+		lowest=minf(lowest,head.y-g.player.position.y)
+		if (f.combo or f.phase>.30) and f.combo<4:
+			var mid:Vector3=g.hero.point("hand_r").lerp(g.hero.point("hand_l"),.5)
+			worst_gap=maxf(worst_gap,mid.distance_to(ankle))
+		if f.combo>sides.size():
+			if frog:
+				var belly_height:float=boss.rig.point("spine_01").y-g.player.position.y
+				check(belly_height>.65 and belly_height<.85 and head.y-g.player.position.y<.96,"frog settles against the deck on slam %d"%f.combo)
+			sides.append(signf(g.player.to_local(head).x))
+		await step()
+	check(sides==[1.,-1.,1.,-1.],"the elite lands alternately on both sides of the player")
+	check(highest>2.9 and lowest>.02,"elite travels overhead without sinking into the floor (%.3f to %.3f m)"%[lowest,highest])
+	check(worst_gap<.04,"ankle stays between both hands through the arc (%.3f m)"%worst_gap)
+	check(burst_released(boss) and is_equal_approx(boss.rig.scale.x,1.16) and boss.finishes==1,"release restores the original elite scale and consumes one seal")
+
+func reset_burst():
+	var victim=await fresh_burst()
+	if not check(is_instance_valid(victim),"a fresh burst can start after timeout"):return
+	for code in FACES:tap(code)
+	for frame in 110:
+		if f.combo:break
+		await step()
+	check(f.active and victim.bound and f.taps==4 and f.combo==1,"reset starts with a gripped monster and three pending attacks")
+	g.reset_round(false)
+	# reset_round queues the old foes for deletion at the end of this frame.
+	check(burst_released(victim) and not f.taps and not f.combo and f.sealed.is_empty(),"reset releases the original victim and clears queued slams immediately")
+	await step(94)
+	check(not g.contacts and not g.history.has("BurstSlam") and not g.eyes.mode and g.foes.all(func(e):return not e.bound and e.rig.player.active),"no delayed impacts or disabled rigs survive into the next round")
 
 func run():
 	g=load("res://Fight.tscn").instantiate()
 	root.add_child(g)
 	f=g.flight
-	check(f.MOVES[2][1]=="K2" and f.MOVES[2][6]=="ball_l" and f.MOVES[4][1]=="Aerial" and f.MOVES[4][6]=="hand_r","burst trails match the left high kick and first right aerial punch")
-	g.skip_intro()
+	check(f.MAX_TAPS==4 and f.DURATION==6.,"burst accepts at most four face presses in six seconds")
+	g.auto_music=false
+	g.auto_burst=false
 	await step(10)
-	g.route=0
-	g.enemies_attack=false
-	await block_without_break()
+	await stale_button()
 	await single_opponent()
 	await directional_throw()
 	await moving_receiver()
-	await uppercut()
-	await trigger_breaks()
-	await ground_break_knockout()
-	await reset_midair()
-	g.enemies_attack=true
-	await burst()
-	await burst_target_rules()
-	await instant_burst()
-	await edge_burst()
+	var early:=await counter_throw(false)
+	var perfect:=await counter_throw(true)
+	check(early==1. and perfect==2.,"perfect counter earns two points instead of one on the same pair (%.1f vs %.1f)"%[perfect,early])
+	await rapid_burst()
+	await variable_cadence()
+	await held_burst()
+	await timed_burst()
+	await champion_swing()
+	await champion_swing(true)
+	await reset_burst()
 	print("FLIGHT_TEST SUMMARY ",checks," cases, ",failed," failed")
 	quit(1 if failed else 0)

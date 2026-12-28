@@ -45,11 +45,9 @@ void fragment(){
 	color*=1.-d*shade*.185;
 	float rim=smoothstep(.32,.72,length(uv-.5));
 	color=mix(color,color*vec3(.74,.80,.86)+dark*.38,rim*.74);
-	// While the crowd is frozen, drain colour at the edges and keep the
-	// performers legible. The final four counts bring the gold ink back.
-	float freeze=heat*(1.-smoothstep(.58,.73,surge));
-	vec3 frost=vec3(.035,.058,.106)+vec3(.62,.97,1.17)*grey(color);
-	color=mix(color,frost,freeze*(.40+.52*rim));
+	color+=heat*rim*vec3(.047,.029,-.013);
+	// For the last eight counts only, use a warm second ink. Keep the
+	// centre clear for the live kick and its target.
 	if(surge>.001){
 		vec2 v=(uv-.5)*vec2(1.32,1.);
 		float radius=length(v);
@@ -62,8 +60,7 @@ void fragment(){
 		vec3 toned=mix(color,vec3(.095,.032,.10)+vec3(1.29,1.04,.66)*y,.32*rim+.17);
 		color=mix(color,toned,surge);
 		color=mix(color,vec3(.055,.017,.096),rim*surge*.52);
-		vec3 ink=mix(gold,vec3(.55,.96,1.),freeze);
-		color=mix(color,ink,taper*quill*surge*.95);
+		color=mix(color,gold,taper*quill*surge*.95);
 	}
 	if(pursuit>.001){
 		vec2 dir=uv-.5;

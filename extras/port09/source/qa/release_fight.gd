@@ -10,13 +10,13 @@ static func finish(fight:Node) -> void:
 		OS.delay_msec(15)
 
 # Use real third-wave surfacing and entry timing. Only isolate bystanders;
-# check_route exercises all fifteen opponents through ordinary combat.
+# check_route exercises all ten opponents through ordinary combat.
 static func await_entrance(game) -> bool:
 	var tree:SceneTree=game.get_tree()
 	for foe in game.foes:
 		if foe==game.elite:continue
 		foe.bound=true
-		if foe.serial<8:
+		if foe.serial<7:
 			foe.emerging=false
 			foe.down=true
 			foe.rig.visible=false

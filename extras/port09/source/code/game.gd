@@ -10,11 +10,11 @@ const MAX_LIFE:=150.0
 var show_table:=true
 const WALK:={"W":KEY_W,"A":KEY_A,"S":KEY_S,"D":KEY_D}
 const BUTTONS:={KEY_G:JOY_BUTTON_X,KEY_J:JOY_BUTTON_Y,KEY_K:JOY_BUTTON_A,KEY_M:JOY_BUTTON_B,
-	KEY_SHIFT:JOY_BUTTON_RIGHT_SHOULDER,KEY_Z:JOY_BUTTON_RIGHT_SHOULDER,KEY_F:JOY_BUTTON_LEFT_SHOULDER,
+	KEY_SHIFT:JOY_BUTTON_LEFT_SHOULDER,KEY_Z:JOY_BUTTON_LEFT_SHOULDER,KEY_F:JOY_BUTTON_RIGHT_SHOULDER,
 	KEY_SPACE:JOY_BUTTON_TOUCHPAD,KEY_V:JOY_BUTTON_DPAD_RIGHT,
 	KEY_LEFT:JOY_BUTTON_DPAD_LEFT,KEY_RIGHT:JOY_BUTTON_DPAD_RIGHT,
 	KEY_UP:JOY_BUTTON_DPAD_UP,KEY_DOWN:JOY_BUTTON_DPAD_DOWN}
-const SHORTCUTS:={KEY_H:"H",KEY_N:"N",KEY_L:"L",KEY_C:"C",KEY_R:"R",KEY_B:"B"}
+const SHORTCUTS:={KEY_H:"H",KEY_N:"N",KEY_L:"L",KEY_C:"C",KEY_R:"R"}
 const Moves=preload("res://code/moves.gd")
 const Circuit=preload("res://code/circuit.gd")
 const Surge=preload("res://code/surge_fx.gd")
@@ -23,20 +23,44 @@ const Style=preload("res://code/style.gd")
 var style=Style.new()
 @export_group("追击节奏")
 @export_range(2.2,4.,.05,"suffix:s") var combo_grace:=2.8
-# The sound track is independent of combat timing.
+@export_range(.40,1.,.01) var follow_rate:=.50
+@export var pursuit_focus:=true
+@export_range(.15,.5,.01) var pursuit_rate:=.26
+var pursuit_weight:=0.
+var pursuit_wall:=0.
+@export_group("")
+# Use wall time for the music and the judgement grid, including hit stop.
+const BPM:=140.
 const MUSIC_DB:=-11.0
+const BEAT_SEC:=60.0/BPM
+const DOWNBEAT:=.015
+var music_time:=0.
 var music_on:=true
 var music:=AudioStreamPlayer.new()
+var latency:=0.
+var loop_base:=0.
+var audio_pos:=0.
+var audible_clock:=false
 @export var enemies_attack:=true
-@export_range(.05,1.,.05) var normal_damage_scale:=.65
+@export var auto_music:=true
+@export var auto_burst:=true
+@export_range(.05,1.,.05) var normal_damage_scale:=.10
+const MUSIC_HITS:=3
+var rhythm_hits:=0
+var needs_break:=false
+var rhythm_time:=0.
+var music_target
+var riposte_target
+var riposte_time:=0.
+const PARRY_WINDOW:=.14
+var riposte_due:=0.
+var counter_source
+var counter_deadline:=0.
+var counter_evade:=false
+var counter_clean:=false
 var guarding:=false
-var dodge_buff:=0.
-const DODGE_TIME:=2.
-const DODGE_SCALE:=1.35
-var string_step:=0
-var mix_depth:=0
-const HEAVY_HANDS:=["Hammer","SteelHook","PileDriver"]
-const HEAVY_KICKS:=["Finish","TwistHeel","TwinWheel"]
+var evade_time:=0.
+var evade_cooldown:=0.
 var defense_text:=""
 var defense_t:=0.
 var tech_kind:=0
@@ -46,9 +70,15 @@ var drop_queued:=false
 var drop_active:=false
 var drop_next:=false
 const THROW_RADIUS:=2.75
+const THROW_RECHARGE:=1.6
+var throw_cd:=0.
 var throw_target
+var throw_counter:=false
+var throw_perfect:=false
 var throw_landed:=false
 var throw_victims:=0
+var throw_requested:=false
+var throw_axis:=Vector3.ZERO
 var throw_view_side:=Vector3.ZERO
 var shoulder_throw
 var intro_active:=false
@@ -57,8 +87,6 @@ var intro_rise:=0.
 var getting_up:=false
 var tempo:=1.
 var action_fraction:=0.
-var finishing_shot:=false
-var reverse_cut:=false
 var fx=Surge.new()
 const InkPanel=preload("res://code/ink_panel.gd")
 var panels=InkPanel.new()
@@ -75,12 +103,8 @@ func save_rumble():
 	var settings:=ConfigFile.new()
 	settings.load(CONTROLS)
 	settings.set_value("controls","rumble",rumble_strength)
-	settings.set_value("controls","contact_rumble",contact_rumble)
+	settings.set_value("controls","music_rumble",music_rumble)
 	if settings.save(CONTROLS)!=OK:push_warning("Could not save controller settings")
-
-func special_input(kind:int)->bool:
-	if intro_left>0. or intro_active or tech_kind or shock.active:return false
-	return special.begin(kind)
 
 var pad=DualPad.new()
 var flight=preload("res://code/beat_flight.gd").new()
@@ -90,7 +114,7 @@ var slam=preload("res://code/sky_slam.gd").new()
 
 @export_group("手柄")
 @export_range(0.,1.,.05) var rumble_strength:=1.0
-@export_range(0.,1.,.05) var contact_rumble:=.80
+@export_range(0.,1.,.05) var music_rumble:=.80
 @onready var post:ShaderMaterial=$Post/Print.material
 @export_group("漫画镜头")
 @export_range(0.0,1.0,0.01) var print_strength:=0.90
@@ -110,7 +134,7 @@ var burst_time:=0.0
 var win_beat:=0.0
 var last_drop
 var run_score:float:
-	get:return style.meter
+	get:return style.total()
 var perfect_mode:=false
 var assisted:=false
 var shatter=preload("res://code/shatter.gd").new()
@@ -156,6 +180,7 @@ var chain_t:=0.0
 var contacts:=0
 var clock:=0.0
 var attack_gate:=0.0
+var tally:=0
 var history:Array=[]
 var anim:=""
 var move:=0
@@ -184,6 +209,10 @@ var relay:=0
 var relay_t:=0.0
 var relay_queued:=false
 var relay_ready:=0.0
+var cue:=""
+var cue_key:=""
+var cue_age:=0.0
+var cue_span:=0.0
 var verdict:=""
 var verdict_t:=0.0
 var focus:=0.0
@@ -194,14 +223,6 @@ var impulse:=0.0
 var impact_side:=1.0
 const STROLL_SPEED:=1.26
 const RETREAT_SPEED:=.96
-# Thresholds are measured after the radial stick dead zone.
-const WALK_LIMIT:=.68
-const RUN_ENTER:=.72
-const RUN_EXIT:=.56
-const RUN_SPEED:=4.8
-const STRAFE_SPEED:=3.45
-const BACK_RUN_SPEED:=2.75
-const GUARD_SPEED:=.94
 var walk_sound:=0.0
 var sparks:Array=[]
 var paused:=false
@@ -215,17 +236,34 @@ var floor_time:=0.0
 func toggle_music():
 	music_on=not music_on
 	music.volume_db=MUSIC_DB if music_on else -80.
+	if not music_on:pad.stop_music_rumble()
 
 func setup_music():
 	music.name="BEEF"
+	music.playback_type=AudioServer.PLAYBACK_TYPE_STREAM
 	music.process_mode=Node.PROCESS_MODE_PAUSABLE
 	add_child(music)
-	music.playback_type=AudioServer.PLAYBACK_TYPE_STREAM
-	var song:AudioStreamOggVorbis=load("res://audio/BEEF_126.ogg")
+	var song:AudioStreamMP3=load("res://audio/ElvisMade - BEEF.mp3")
 	song.loop=true
+	song.bpm=BPM
 	music.stream=song
 	music.volume_db=MUSIC_DB
-	if not testing or OS.get_cmdline_user_args().has("--music"):music.play()
+	audible_clock=not testing
+	latency=clampf(AudioServer.get_output_latency(),0.,.5)
+	if audible_clock or OS.get_cmdline_user_args().has("--music"):
+		music.play()
+
+func advance_music(wall:float):
+	music_time+=wall
+	if not audible_clock or not music.playing:return
+	var now:=music.get_playback_position()
+	if now<audio_pos-1.:
+		# Keep absolute time monotonic across a music loop. Re-align future
+		# prompts to the first kick rather than carrying a partial beat.
+		loop_base+=music.stream.get_length()
+	audio_pos=now
+	var played:=loop_base+now+AudioServer.get_time_since_last_mix()-latency
+	music_time=maxf(music_time-wall,played)
 
 func _ready():
 	for name_key in WALK:
@@ -238,7 +276,7 @@ func _ready():
 		var settings:=ConfigFile.new()
 		if settings.load(CONTROLS)==OK:
 			rumble_strength=clampf(float(settings.get_value("controls","rumble",rumble_strength)),0.,1.)
-			contact_rumble=clampf(float(settings.get_value("controls","contact_rumble",settings.get_value("controls","music_rumble",contact_rumble))),0.,1.)
+			music_rumble=clampf(float(settings.get_value("controls","music_rumble",music_rumble)),0.,1.)
 	process_mode=Node.PROCESS_MODE_ALWAYS
 	$ST.process_mode=Node.PROCESS_MODE_PAUSABLE
 	$SFX.process_mode=Node.PROCESS_MODE_PAUSABLE
@@ -299,29 +337,39 @@ func bind_key(k:String,event:InputEvent):
 
 func reset_round(challenge:bool):
 	intro_left=0.
-	sfx.reset_combat()
-	end_finishing_shot()
-	special.reset()
-	dodge_buff=0.
-	string_step=0
 	slam.reset()
 	flight.reset()
 	if paused:menu(false)
 	if challenge:route=0
 	end_tech()
+	throw_cd=0.
+	throw_requested=false
 	throw_victims=0
 	throw_landed=false
 	guarding=false
+	evade_time=0.
+	evade_cooldown=0.
 	defense_t=0.
 	defense_text=""
 	drop_active=false
 	drop_queued=false
 	drop_next=false
 	win_beat=0
+	music_target=null
+	needs_break=false
+	rhythm_hits=0
+	rhythm_time=0.
+	riposte_time=0.
+	riposte_target=null
+	riposte_due=0.
+	counter_source=null
 	shock.reset()
+	pursuit_weight=0.
+	pursuit_wall=0.
 	post.set_shader_parameter("pursuit",0.)
 	post.set_shader_parameter("final_ink",0.)
 	post.set_shader_parameter("surge",0.)
+	special.reset()
 	fx.clear()
 	eyes.clear()
 	panels.clear()
@@ -345,6 +393,7 @@ func reset_round(challenge:bool):
 	life=MAX_LIFE
 	life_lag=MAX_LIFE
 	end=0
+	tally=0
 	kills=0
 	contacts=0
 	best=0
@@ -381,6 +430,7 @@ func reset_round(challenge:bool):
 	air_used=false
 	time_left=45
 	verdict_t=0
+	cue=""
 	stun=0
 	stop=0
 	sparks.clear()
@@ -418,9 +468,6 @@ func pose(key:String,blend:=.05,speed:=1.0,replay:=false):
 func menu(enabled:bool,show_help:=false):
 	if enabled:
 		guarding=false
-		queued=0
-		queued_ability=false
-		drop_queued=false
 		pad.reset()
 	else:pad.stop_rumble()
 	paused=enabled
@@ -455,7 +502,7 @@ func _notification(what):
 func _input(event):
 	if not is_node_ready() or testing or closing:return
 	if event is InputEventMouseMotion:
-		if not paused and not locked and not shock.active and not flight.active and not special.qte and intro_left<=0.:
+		if not paused and not locked and not shock.active and not flight.active and intro_left<=0.:
 			yaw-=event.relative.x*.0026
 			pitch=clampf(pitch+event.relative.y*.002,-.14,.53)
 		return
@@ -514,42 +561,43 @@ func _input(event):
 		# Keyboard and pad share the same release, chord, hit-stop and QTE paths.
 		pad.button_input(BUTTONS[code],event.pressed)
 		return
-	if not event.pressed or special.qte or tech_kind or slam.active:return
-	if flight.active:
-		if SHORTCUTS.has(code) or code==KEY_U:flight.tap()
+	if not event.pressed or tech_kind or slam.active:return
+	if code in [KEY_B,KEY_U]:
+		pad.trigger_input(code==KEY_B)
 		return
-	if shock.active:return
+	if code==KEY_X:
+		start_burst(false,true)
+		return
+	if shock.active or flight.active or counter_source!=null:return
 	match code:
 		KEY_TAB:command("next")
 		KEY_Q:command("lock")
-		KEY_X:start_burst(true)
-		KEY_U:trigger_drop()
 		_:
 			if SHORTCUTS.has(code):pad.press(SHORTCUTS[code])
 
-func register_hit(clean:=false,count:=1):
-	if end or count<=0:return
-	chain+=count
+# F2 changes judgement, not the beat clock. Leave unprompted moves alone.
+func assist_press():
+	if shock.retry_beat:throw_reply(false)
+	else:shock.handle("G")
+
+func register_hit(clean:=false,source:=Style.NORMAL,id:=-1,corrected:=false):
+	if end:return
+	chain+=1
 	chain_t=combo_grace
 	best=maxi(best,chain)
-	style.hit(clean or perfect_mode,count)
+	style.hit(clean or perfect_mode,source,id,corrected)
 	circuit.hit()
 
-func break_chain():
-	if chain<=0 or end:return
+func break_chain(hurt:=false,after_miss:=false):
+	if end or (chain<=0 and not hurt):return
+	style.broken(hurt,chain,after_miss)
 	chain=0
 	chain_t=0.
-	style.broken()
 
 # All attack types share the SSS damage and impact effect.
 func deal(bot,power:float,id:int,reaction:String,dir:Vector3,point:Vector3,finisher:=false):
 	if bot.down:return
-	if finisher:
-		var launched:bool=shock.active and shock.target==bot and not shock.spent and shock.clock==shock.marker
-		var toss:bool=tech_kind==2 and tech_target==bot and not throw_landed
-		if not (launched or toss) or not special.committed(bot,special.THROW if toss else shock.branch):return
-	elif not bot.break_key.is_empty():return
-	var damage:float=power*style.damage_scale()*(DODGE_SCALE if dodge_buff>0. else 1.)
+	var damage:float=power*style.damage_scale()
 	if style.tier==7:sss_fx.flash(point,dir,style.last_perfect)
 	bot.take(damage,id,reaction,dir,finisher)
 	sfx.impact(id,finisher)
@@ -567,9 +615,12 @@ func can_see(e)->bool:
 func forward()->Vector3:
 	return Vector3.FORWARD.rotated(Vector3.UP,yaw)
 
+func move_axis()->Vector2:
+	if pad.active:return pad.move_axis()
+	return forced_input if testing else Input.get_vector("st_A","st_D","st_W","st_S")
+
 func direction()->Vector3:
-	var axis:Vector2=forced_input if testing else Input.get_vector("st_A","st_D","st_W","st_S")
-	if pad.active:axis=pad.move_axis()
+	var axis:=move_axis()
 	return Vector3(axis.x,0,axis.y).rotated(Vector3.UP,yaw)
 
 func pick(radius:float=30.5,frontal:=false,air_only:=false):
@@ -607,14 +658,49 @@ func face(at:Vector3):
 	var diff=flat(at-player.position)
 	if diff.length_squared()>.0001: player.rotation.y=atan2(-diff.x,-diff.z)
 
+func window(key:String,tag:String,span:float):
+	cue=tag
+	cue_key=key
+	cue_span=span
+	cue_age=0.0
+	pursuit_wall=0.
+	verdict_t=0
+
+func answer(key:String)->bool:
+	if not cue or cue_key!=key or cue_age>=cue_span:return false
+	var clean:bool=not shock.queued_tap and absf(shock.beat_left())<=shock.beat_window() if shock.active else cue_progress()>=.3 and cue_progress()<=.82
+	clean=clean or perfect_mode or (shock.active and shock.assisted_tap)
+	cue=""
+	tally+=1
+	circuit.earn(9.0 if clean else 4.0)
+	if clean:life=minf(MAX_LIFE,life+3)
+	verdict="PERFECT" if clean else "GOOD"
+	verdict_t=.31
+	sfx.cue("perfect" if clean else "sync",.44 if clean else .29)
+	return true
+
 func set_guard(held:bool):
-	guarding=held and not paused and not end and not tech_kind and not intro_active and not shock.active
+	guarding=held and not paused and not end and not tech_kind and not intro_active and not (shock.active and shock.beat==10)
 	if guarding:
 		pad.buzz(.20,.27,.047)
-		if not move and not dash:
+		if (not shock.active and not move and not dash) or (shock.active and shock.beat):
 			pose("Guard",.05)
 
+func evade_note():
+	if paused or end or intro_active or tech_kind or evade_cooldown>0. or stun>0.:return
+	if not shock.active and riposte_time<=0.:
+		command("shift")
+		return
+	if shock.active and shock.beat==10:return
+	evade_time=.38
+	evade_cooldown=.61
+	pad.buzz(.45,.08,.048)
+	if not shock.active or shock.beat or shock.retry_beat:
+		pose("DL" if move_axis().x<0. else "DR",.038,1.3,true)
+		fx.scuff(player.position,player.basis.x,.78)
+
 func defended(evade:bool):
+	pad.throw_tap=0.
 	defense_t=.7
 	defense_text="闪避成功" if evade else "格挡成功"
 	var point:Vector3=player.position+Vector3.UP*1.34-player.basis.z*.4
@@ -628,7 +714,7 @@ func defended(evade:bool):
 		pose("Guard",.04,1.,true)
 
 func trigger_drop():
-	if paused or end or tech_kind or stun>0. or shock.active or special.qte or special.cooldowns[special.DROP]>0. or dash:return
+	if paused or end or tech_kind or stun>0. or shock.active:return
 	if relay_t>0.:
 		command("R")
 		return
@@ -640,6 +726,45 @@ func trigger_drop():
 	drop_next=true
 	strike(4 if floor_time>0. else 8)
 	drop_next=false
+
+const ENTRY_RANGE:=3.25
+func entry_ready(bot)->bool:
+	return is_instance_valid(bot) and not (bot.down or bot.emerging or bot.bound) and (not needs_break or bot.execution>=1.) and gap(bot)<=ENTRY_RANGE and absf(player.position.y-bot.position.y-bot.air)<1.6 and can_see(bot)
+
+func music_candidate():
+	# Respect a deliberate close lock. A broken bystander cannot lend it posture.
+	if entry_ready(locked):return locked
+	if needs_break and is_instance_valid(locked) and not locked.down and gap(locked)<=ENTRY_RANGE and can_see(locked):return null
+	if entry_ready(target):return target
+	var best
+	for bot in foes:
+		if entry_ready(bot) and (not best or gap(bot)<gap(best)):best=bot
+	return best
+
+func combo_special(kind:int)->bool:
+	if kind not in [2,3] or paused or end or intro_active or life<=0. or tech_kind or shock.active or flight.active or slam.active or stun>0. or dash:return false
+	var bot=music_candidate()
+	if not bot:
+		pad.buzz(.08,.18,.042)
+		return false
+	music_target=bot
+	set_guard(false)
+	enter_music(kind)
+	return shock.active
+
+func grabbable(foe)->bool:
+	return is_instance_valid(foe) and not foe.down and not foe.bound and not foe.emerging and foe.air<=.10 and gap(foe)<=2.45 and absf(player.position.y-foe.position.y)<=.8 and can_see(foe)
+
+func quick_throw()->bool:
+	if paused or end or intro_active or life<=0. or throw_cd>0. or tech_kind or shock.active or music_target!=null or flight.active or slam.active:return false
+	if stun>0. or stop>0. or dash or move or floor_time<=0. or player.velocity.y>1.:return false
+	var bot=locked
+	if not grabbable(bot):
+		bot=null
+		for foe in foes:
+			if grabbable(foe) and (bot==null or gap(foe)<gap(bot)):bot=foe
+	if not bot:return false
+	return begin_tech(2,bot,false,false,direction())
 
 func throw_receiver(victim,axis:Vector3):
 	var chosen
@@ -672,22 +797,21 @@ func toss_point(foe)->Vector3:
 	if floor_hit.is_empty() or absf(point.x)>20.3 or absf(point.z)>27.2 or absf(floor_hit.position.y-foe.position.y)>.65:return foe.position
 	return floor_hit.position
 
-func begin_throw(bot)->bool:
-	if not special.committed(bot,special.THROW) or bot!=special.candidate():return false
+func begin_tech(kind:int,bot,caught:bool,clean:bool,axis:Vector3)->bool:
 	cancel_attack()
+	clear_riposte()
 	pad.discard()
 	guarding=false
-	relay_queued=false
-	relay_t=0.
-	counter=false
-	action_fraction=0.
+	evade_time=0.
 	throw_landed=false
+	throw_counter=caught
+	throw_perfect=clean
 	throw_victims=0
 	throw_target=null
 	locked=bot
 	face(bot.position)
 	tech_target=bot
-	tech_kind=2
+	tech_kind=kind
 	tech_frame=0
 	player.velocity=Vector3.ZERO
 	bot.release_brace()
@@ -696,28 +820,36 @@ func begin_throw(bot)->bool:
 	bot.attack=0.
 	bot.bound=true
 	pad.buzz(.4,.3,.055)
-	if not shoulder_throw:shoulder_throw=load("res://code/throw_move.gd").new()
-	panels.cut("摔","SHOULDER THROW")
-	throw_target=throw_receiver(bot,direction())
-	bot.charging=false
-	bot.air=0.
-	bot.vy=0.
-	bot.rig.position.y=0.
-	bot.velocity=Vector3.ZERO
-	shoulder_throw.start(self,bot,toss_point(throw_target) if throw_target!=null else null)
-	var travel:=flat(shoulder_throw.destination-player.position).normalized()
-	throw_view_side=travel.cross(Vector3.UP)
-	# Choose the side closest to the incoming shot once, then stay on
-	# that side when a running target crosses the player's forward axis.
-	if throw_view_side.dot(cam.position-player.position)<0.:throw_view_side=-throw_view_side
+	if kind==2:
+		if not shoulder_throw:shoulder_throw=load("res://code/throw_move.gd").new()
+		panels.cut("摔","SHOULDER THROW")
+		# Keep the attacker within reach of the suspended follow-up.
+		throw_target=null if shock.challenge else throw_receiver(bot,axis)
+		bot.charging=false
+		bot.air=0.
+		bot.vy=0.
+		bot.rig.position.y=0.
+		bot.velocity=Vector3.ZERO
+		shoulder_throw.start(self,bot,toss_point(throw_target) if throw_target!=null else null)
+		var travel:=flat(shoulder_throw.destination-player.position).normalized()
+		throw_view_side=travel.cross(Vector3.UP)
+		# Choose the side closest to the incoming shot once, then stay on
+		# that side when a running target crosses the player's forward axis.
+		if throw_view_side.dot(cam.position-player.position)<0.:throw_view_side=-throw_view_side
+	else:
+		panels.cut("扫","LOW SWEEP")
+		pose("K1",.043,.72,true)
+		bot.face_hero()
+		bot.animate("Idle",.05)
 	return true
 
 func end_tech():
-	if tech_kind==2 and not throw_landed:special.cancel()
 	if shoulder_throw and shoulder_throw.active:shoulder_throw.reset()
 	if is_instance_valid(tech_target):tech_target.bound=false
 	tech_target=null
 	throw_target=null
+	throw_counter=false
+	throw_perfect=false
 	tech_kind=0
 	tech_frame=0
 
@@ -725,85 +857,95 @@ func tech_step(dt:float):
 	if not is_instance_valid(tech_target) or end:
 		end_tech()
 		return
+	tech_frame+=1
 	player.velocity=Vector3.ZERO
-	if is_instance_valid(throw_target) and not throw_target.down and shoulder_throw.frame<shoulder_throw.launch_frame:
-		shoulder_throw.retarget(toss_point(throw_target))
-	shoulder_throw.advance(dt,tempo)
-	tech_frame=shoulder_throw.frame
-	if shoulder_throw.active:return
+	if tech_kind==2:
+		if is_instance_valid(throw_target) and not throw_target.down and shoulder_throw.frame<shoulder_throw.launch_frame:
+			shoulder_throw.retarget(toss_point(throw_target))
+		shoulder_throw.advance(dt)
+		if shoulder_throw.active:return
+	else:
+		if tech_frame<13:
+			player.velocity=-player.basis.z*clampf((gap(tech_target)-1.05)*20.,0.,10.)
+		if tech_frame==14:
+			tech_impact(tech_target,3)
+			for foe in foes:
+				if foe!=tech_target and not foe.down and gap(foe)<2.22 and can_see(foe):
+					deal(foe,4.8*normal_damage_scale,11,"Sweep",flat(foe.position-player.position).normalized(),foe.aim(.33))
+					foe.knock_flat()
+					if foe.down:credit(foe)
+		if tech_frame<40:return
 	end_tech()
-	if not end:pose("Guard",.09)
+	pose("Guard",.12)
 
 func tech_impact(bot,kind:int):
-	if flight.active:
-		flight.throw_impact(bot)
-		return
-	if kind!=2 or throw_landed or not is_instance_valid(bot) or bot.down or tech_target!=bot:return
-	throw_victims=1
+	if not is_instance_valid(bot) or bot.down:return
+	var heavy:=kind==2
+	if heavy:
+		if throw_landed:return
+		throw_landed=true
+		throw_cd=THROW_RECHARGE
+		throw_victims=1
 	bot.bound=false
-	var point:Vector3=bot.aim(.21)
-	register_hit(special.lethal)
-	deal(bot,bot.max_hp,4,"Crush",-player.basis.z,point,true)
-	throw_landed=true
-	if not bot.down:bot.knock_flat()
+	var point:Vector3=bot.aim(.21 if heavy else .33)
+	register_hit(heavy and throw_perfect,Style.COUNTER if throw_counter else Style.NORMAL,-2 if heavy else -3)
+	var scale_hit:=1. if throw_counter else normal_damage_scale
+	var power:=((5. if throw_perfect else 3.6) if heavy else 5.2)*scale_hit
+	deal(bot,power,4 if heavy else 11,"Crush" if heavy else "Sweep",-player.basis.z,point)
+	bot.knock_flat()
 	contacts+=1
-	history.append("ShoulderThrow")
+	history.append("ShoulderThrow" if heavy else "LegSweep")
 	if history.size()>64:history.pop_front()
-	var center:Vector3=bot.position
-	bot.advect=Vector3.ZERO
-	fx.shock(center,THROW_RADIUS)
-	fx.scuff(center,-player.basis.z,1.05)
-	for other in foes:
-		if other==bot or other.down or other.bound or other.emerging or not other.break_key.is_empty():continue
-		var radial:=flat(other.position-center)
-		var distance:=radial.length()
-		if distance>THROW_RADIUS or absf(other.position.y+other.air-center.y)>1.5:continue
-		var ray:=PhysicsRayQueryParameters3D.create(center+Vector3.UP*.45,other.aim(.62),1)
-		if not get_world_3d().direct_space_state.intersect_ray(ray).is_empty():continue
-		var away:=radial.normalized() if distance>.02 else -player.basis.z
-		var falloff:=1.-smoothstep(.75,THROW_RADIUS,distance)
-		var contact:Vector3=other.aim(.75)
-		deal(other,lerpf(.75,2.6,falloff),4,"Crush",away,contact)
-		other.release_brace()
-		other.knock_flat()
-		other.advect=away*lerpf(1.9,4.1,falloff)
-		fx.contact(contact,false,-1.)
-		throw_victims+=1
-	reactions.react(bot,4,false,true,true)
+	if heavy:
+		var center:Vector3=bot.position
+		bot.advect=Vector3.ZERO
+		fx.shock(center,THROW_RADIUS)
+		fx.scuff(center,-player.basis.z,1.05)
+		for other in foes:
+			if other==bot or other.down or other.bound or other.emerging:continue
+			var radial:=flat(other.position-center)
+			var distance:=radial.length()
+			if distance>THROW_RADIUS or absf(other.position.y+other.air-center.y)>1.5:continue
+			var ray:=PhysicsRayQueryParameters3D.create(center+Vector3.UP*.45,other.aim(.62),1)
+			if not get_world_3d().direct_space_state.intersect_ray(ray).is_empty():continue
+			var away:=radial.normalized() if distance>.02 else -player.basis.z
+			var falloff:=1.-smoothstep(.75,THROW_RADIUS,distance)
+			var contact:Vector3=other.aim(.75)
+			deal(other,lerpf(.75,2.6,falloff)*scale_hit*(1.22 if throw_perfect else 1.),4,"Crush",away,contact)
+			other.release_brace()
+			other.knock_flat()
+			other.advect=away*lerpf(1.9,4.1,falloff)
+			fx.contact(contact,false,-1.)
+			throw_victims+=1
+		reactions.react(bot,4,false,true,true)
+	else:fx.shock(bot.position,1.38)
 	fx.contact(point,true,1.)
 	contact_world=point
 	add_ink(point,true,-1.)
-	impulse=1.21
+	impulse=1.21 if heavy else .91
 	impulse_recoil=impulse
 	flash=.83
-	stop=(.059 if finishing_shot else .126)*hit_stop_scale
+	stop=(.126 if heavy else .084)*hit_stop_scale
 	hero.set_frozen(true)
-	pad.buzz(.81,.98,.129)
+	pad.buzz(.81,.98 if heavy else .85,.129)
 	if bot.down:credit(bot)
 
 func rush_available()->bool:
 	return not end and not shock.active and life>0 and locked!=null and not locked.down and not move and not dash and not stun and floor_time>0 and rush_cd<=0 and gap(locked)<=8.75 and absf(locked.position.y-player.position.y)<1.03 and can_see(locked)
 
-# Physical button positions resolve to moves in the current combo.
+func hint_key()->String:
+	return cue_key
+
+# Dedicated keys always start the named attack. Mouse inputs retain the two
+# context-sensitive strings, so both schemes share the same hit confirms.
 const OPEN={"G":1,"H":2,"J":4,"K":11,"L":12,"B":6,"N":13,"M":14}
 const FOLLOW={
 	1:[2,11,12,6,4,14], 2:[13,4,6,12,14], 3:[1,4,11,14], 11:[2,12,6,13,4,14],
 	12:[1,4,11,13,6,14], 13:[1,11,14,4], 15:[2,12,4,13,14], 5:[2,13,6,11,14],
 	4:[1,4,6,13,11,14], 14:[1,4,14,11], 6:[9,7,8,4,12], 9:[7,8,4,12], 7:[8,4,12]
 }
-# Buffer a stance change without shortening the current strike or skipping
-# the second impact of a double hit. The link commits only after contact.
-func queue_face(column:int)->bool:
-	if not Moves.CHAINS.has(move) or air_form or dash or stun>0. or queued:return false
-	if frame>=move_data()[2] and not confirmed:return true
-	if target and (target.down or not target.break_key.is_empty()) and not redirect:return true
-	queued=Moves.CHAINS[move][column]
-	queued_ability=(move==4 and queued==11) or (move==13 and queued==14) or (move==14 and queued==4)
-	return true
-
 func direct(key:String):
 	if intro_left>0.:return
-	if special.qte:return
 	if shock.active and shock.handle(key):return
 	if tech_kind:return
 	if paused or end or life<=0 or stun>0:return
@@ -826,7 +968,7 @@ func direct(key:String):
 		else:return
 	if move:
 		if queued or not FOLLOW.has(move) or not FOLLOW[move].has(id):return
-		var beat:int=move_data()[2]
+		var beat:int=Moves.TABLE[move][2]
 		if frame<maxi(3,beat-7) or (frame>=beat and not confirmed):return
 		if target and target.down:return
 		# Finishers retain their authored impact when linked from a clean hit.
@@ -841,7 +983,6 @@ func direct(key:String):
 
 func command(key:String):
 	if intro_left>0.:return
-	if special.qte:return
 	if shock.active and shock.handle(key):return
 	if tech_kind:return
 	if end or life<=0 or paused:return
@@ -862,10 +1003,9 @@ func command(key:String):
 			strike(15,locked)
 		return
 	if key=="shift":
-		if dash_cd<=0 and not dash and (not move or frame>=move_data()[4]) and (floor_time>0 or not air_dodge):
+		if dash_cd<=0 and not dash and (not move or frame>=Moves.TABLE[move][4]) and (floor_time>0 or not air_dodge):
 			cancel_attack()
 			dash=1
-			dodge_buff=DODGE_TIME
 			dash_cd=.5
 			perfect_dodge=false
 			counter=false
@@ -910,8 +1050,8 @@ func command(key:String):
 				queued_ability=move==13
 			return
 		if not Moves.LINKS.has(move) or not Moves.LINKS[move].has(key):return
-		if frame<maxi(3,int(move_data()[2])-5):return
-		if frame>=move_data()[2] and not confirmed:return
+		if frame<maxi(3,int(Moves.TABLE[move][2])-5):return
+		if frame>=Moves.TABLE[move][2] and not confirmed:return
 		if key=="F" and not confirmed:return
 		if target!=null and target.down:return
 		if move==7 and frame<8:return
@@ -937,6 +1077,7 @@ func cancel_attack():
 	queued=0
 	frame=0
 	stop=0
+	cue=""
 	jump_t=0
 	target=null
 	redirect=null
@@ -944,39 +1085,24 @@ func cancel_attack():
 	player.velocity.x=0
 	player.velocity.z=0
 
-func ground_drop()->bool:
-	return move==4 and drop_active and not air_form
-
-func move_data()->Array:
-	return Moves.GROUND_DROP if ground_drop() else Moves.TABLE[move]
-
 func strike(id:int,chosen=null,enhanced:=false):
 	var prev:=move
 	var old=target
-	var from_ground:=not air_form and not drop_active
 	var falling:bool=drop_next or (drop_queued and id==queued)
-	var same_ground:bool=prev==id and id in [4,14] and not (air_form or drop_active or falling)
 	cancel_attack()
 	air_form=id in [4,12] and (prev in [6,7,9] or (not prev and floor_time<=0.))
 	drop_active=falling or id==10
-	string_step=(string_step+1)%3 if same_ground else 0
-	# Start cooldowns on committed moves. Cancelling a queued input costs nothing.
-	if drop_active:special.cooldowns[special.DROP]=special.DURATION[special.DROP]
-	elif id in [6,9]:special.cooldowns[special.LIFT]=special.DURATION[special.LIFT]
 	move=id
-	var crossover:=from_ground and not (drop_active or air_form) and Moves.CHAINS.has(prev) and Moves.CHAINS.has(id) and ((prev>=11)!=(id>=11))
-	mix_depth=mix_depth+1 if crossover else 0
-	ability=enhanced or (mix_depth>=2 and id in [4,13,14])
-	if ability or id==5:
+	ability=enhanced
+	if enhanced or id==5:
 		match id:
-			11:panels.cut("扫","SWEEP",2)
 			13:panels.cut("破","BREAK",2)
 			14:panels.cut("旋","CYCLONE",1)
 			8:panels.cut("坠","SPIKE",2)
 			4:panels.cut("碎","CRATER",2)
 			5:panels.cut("返","COUNTER",1)
 			9:panels.cut("追","PURSUIT",1)
-	var info=move_data()
+	var info=Moves.TABLE[move]
 	if chosen!=null:target=chosen
 	elif prev and old and not old.down:target=old
 	elif locked and not locked.down and can_see(locked):target=locked
@@ -996,21 +1122,12 @@ func strike(id:int,chosen=null,enhanced:=false):
 	var reach:=3.85 if move in [4,5] else 2.89
 	if move in [9,10,15]:reach=9
 	step_end=maxi(3,info[2]-1)
-	if ground_drop():stand=.86
+	if move==4:step_end=25
 	if target and gap(target)<=reach and not move in [7,8] and can_see(target):
 		var step=gap(target)-stand
 		if step>(.22 if prev>0 else .03):step_dist=step
 	var clip:String=Moves.clip(prev,id)
-	if ground_drop():clip=info[0]
-	elif air_form and id==4:clip="Reap"
-	elif not air_form:
-		if not from_ground or not hero.player.has_animation(clip):clip=info[0]
-		var authored:=clip
-		if id==3:authored="FistBurst"
-		elif id==4 and same_ground:authored=HEAVY_HANDS[string_step]
-		elif id==13 and prev==12:authored="BreakThrust"
-		elif id==14 and same_ground:authored=HEAVY_KICKS[string_step]
-		if hero.player.has_animation(authored):clip=authored
+	if air_form and id==4:clip="Reap"
 	var natural:=Moves.BRIDGES.has("%d:%d"%[prev,id]) or (prev==1 and id==2) or (prev==11 and id==12) or (prev==12 and id==13) or (prev==13 and id==14)
 	pose(clip,.04 if natural else (.09 if id in [2,4,12,13,14] else .055),21./26. if air_form and id==4 else 1.0,true)
 	history.append(clip)
@@ -1024,7 +1141,7 @@ func strike(id:int,chosen=null,enhanced:=false):
 
 func attack_step(dt:float):
 	frame+=1
-	var data=move_data()
+	var data=Moves.TABLE[move]
 	if frame==data[9]:
 		if move>=11 or move==8:sfx.cue("whirl",.25)
 		elif move in [4,5,10]:sfx.cue("throw",.39)
@@ -1047,7 +1164,7 @@ func attack_step(dt:float):
 	if move==9 and target and not target.down and frame<=step_end:
 		player.velocity.y=clampf((target.position.y+target.air-.18-player.position.y)/maxf(dt,(step_end-frame+1)*dt),-7,11.5)
 	if frame<=step_end and step_dist>0:
-		var begin:=(9 if ground_drop() else 13) if move==4 else (3 if move in [9,10,15] else 0)
+		var begin:=13 if move==4 else (3 if move in [9,10,15] else 0)
 		# Finish the weight transfer before the impact frame. At long range the knee
 		# closes distance throughout its approach, never on the first frame of contact.
 		var settle:=0 if move in [9,10,15] or step_dist>.97 else (3 if move in [4,12,13,14] else 1)
@@ -1068,31 +1185,23 @@ func attack_step(dt:float):
 		if frame==22:sfx.cue("whirl",.30,.86)
 		if frame==26:impact(1.75,"finish","Return",.124,1.36,true)
 	if queued and frame>=data[4]:
-		var follow=target
-		if redirect and not redirect.down and redirect.break_key.is_empty() and gap(redirect)<2.75 and can_see(redirect) and queued not in [7,8,9]:
-			follow=redirect
-		if confirmed and follow and not follow.down and follow.break_key.is_empty() and (queued!=9 or follow.air>0):
+		if confirmed and target and not target.down and (queued!=9 or target.air>0):
+			var follow=target
+			if redirect and not redirect.down and gap(redirect)<2.75 and can_see(redirect) and queued not in [7,8,9]:
+				follow=redirect
 			strike(queued,follow,queued_ability)
 			return
 		queued=0
-		pad.drop_link()
 	if frame>=data[1]:
 		cancel_attack()
 
 func impact(power:float,sound:String,reaction:String,pause:float,height:float,second:bool):
 	var fwd=-player.basis.z
-	var radius:float=move_data()[5]
+	var radius:float=Moves.TABLE[move][5]
 	var victims=[]
 	var range_cos=.12 if move==14 else (.64 if move in [1,4] else .42)
 	for e in foes:
-		if e.down or not e.break_key.is_empty() or e.emerging or e.bound:continue
-		if ground_drop():
-			var center:Vector3=player.position+fwd*.70
-			if e.position.distance_to(center)<=2.55 and e.air<1.35 and can_see(e):
-				if e==target:victims.push_front(e)
-				else:victims.append(e)
-			continue
-		if gap(e)>radius:continue
+		if e.down or gap(e)>radius:continue
 		if move in [9,10,15] and e!=target:continue
 		if absf(player.position.y-e.position.y-e.air)>(2.15 if air_form or move in [7,8,9,10] else 1.35):continue
 		if gap(e)>.2 and fwd.dot(flat(e.position-player.position).normalized())<range_cos:continue
@@ -1100,37 +1209,40 @@ func impact(power:float,sound:String,reaction:String,pause:float,height:float,se
 			if e==target:victims.push_front(e)
 			else:victims.append(e)
 	if victims.is_empty():
-		if not second:
-			queued=0
-			pad.drop_link()
+		if not second:queued=0
 		return
 	target=victims.front()
 	confirmed=true
 	contacts+=1
-	register_hit()
+	register_hit(false,Style.NORMAL,move)
 	stop=pause*hit_stop_scale+(.016 if ability else .0)
 	if hero.has_method("seek_frame"):hero.seek_frame(float(frame)*(21./26. if air_form and move==4 else 1.))
 	hero.set_frozen(true)
 	impulse=clampf(.45+pause*6,.62,1.23)
 	impact_side=-1 if move in [2,12] or second else 1
 	contact_world=target.aim(height)-fwd*.25
-	if ground_drop():
-		contact_world=player.position+fwd*.70+Vector3.UP*.09
-		fx.scuff(contact_world,fwd,1.25)
-		fx.shock(contact_world,2.55)
 	flash=1.0 if ability or pause>=.09 else (.63 if move in [6,8,15] else .22)
 	impulse_recoil=impulse
 	sfx.cue(sound,.92 if pause>=.09 else .81,1.12 if move==15 or (move==14 and not second) else 1.)
 	pad.contact(move,second,ability)
+	# Count landed attack contacts, never the number of enemies touched.
+	if auto_music and not shock.active and not end:
+		if needs_break:
+			# After taking a counter the opener is gated by one opponent's
+			# posture. Alternating between targets cannot pool their gauges.
+			if target.execution+target.pressure(move)>=1.:music_target=target
+		else:
+			rhythm_time=combo_grace
+			rhythm_hits=mini(MUSIC_HITS,rhythm_hits+1)
+			if rhythm_hits>=MUSIC_HITS:music_target=target
 	var knocked:=false
 	for e in victims:
 		var point:Vector3=e.aim(height)-fwd*.28
 		add_ink(point,pause>=.09,impact_side)
 		fx.contact(point,pause>=.09 or move==8 or ability,impact_side)
 		var damage:=power*normal_damage_scale*(1.35 if burst_time>0 else 1.0)*(1.18 if ability else 1.)
-		if ground_drop() and e!=target:damage*=.65
 		deal(e,damage,move,reaction,fwd,point)
-		if drop_active and not e.down:e.knock_flat(ground_drop())
+		if drop_active and e!=music_target:e.knock_flat()
 		if e.air<=0 and not e.bound:e.brace(stop)
 		if (move==4 or (move==14 and second)) and e.air<=0:fx.scuff(e.position,fwd,.92)
 		if e.down:
@@ -1148,9 +1260,118 @@ func impact(power:float,sound:String,reaction:String,pause:float,height:float,se
 	jump_t=jump_cancel_window if not target.down and move not in [8,10] else 0.0
 	if knocked:offer_relay()
 
-func start_burst(keyboard:=false)->bool:
-	if special.qte or finishing_shot:return false
-	if intro_left>0. or (not keyboard and (not pad.active or not pad.held.has(JOY_BUTTON_LEFT_STICK) or not pad.held.has(JOY_BUTTON_RIGHT_STICK))):return false
+func clear_meter():
+	rhythm_hits=0
+	rhythm_time=0.
+	music_target=null
+
+func enter_music(request:=0):
+	var bot=music_target
+	clear_meter()
+	if not is_instance_valid(bot) or bot.down or end or shock.active or gap(bot)>3.65 or not can_see(bot):return
+	var style_id:=request if request else (2 if move>=11 or move in [6,7,9] else 3)
+	pad.discard()
+	cancel_attack()
+	dash=0
+	counter=false
+	relay_queued=false
+	relay_t=0
+	verdict_t=0.
+	player.velocity=Vector3.ZERO
+	if bot.air>0.:bot.vy=minf(bot.vy,0.)
+	action_fraction=0.
+	shock.begin(style_id,bot)
+
+func clear_riposte():
+	throw_requested=false
+	if is_instance_valid(riposte_target):
+		riposte_target.attack=0.
+		riposte_target.lunge=false
+	riposte_target=null
+	riposte_time=0.
+	riposte_due=0.
+	counter_source=null
+
+# A fresh shoulder edge is tied to one specific swing. Holding an old guard
+# can still block, but cannot automatically throw each subsequent attacker.
+# Normal attacks and rhythm replies have one shared contact time. Each
+# Milk Frog move has its own timing, with a separate window per palm.
+func counter_window(bot)->float:
+	if bot is PearBoss and bot!=riposte_target and Pear.TABLE.has(bot.current):
+		var beats:Array=Pear.TABLE[bot.current].beats
+		return float(beats[bot.beat]) if bot.beat<beats.size() else 0.
+	return .47
+
+func prepare_counter(evade:bool)->bool:
+	if paused or end or life<=0. or tech_kind or stun>0. or flight.active or slam.active:return false
+	if counter_source!=null:return true
+	var source=riposte_target if shock.challenge else null
+	if not source:
+		if shock.active or not enemies_attack or floor_time<=0.:return false
+		for bot in foes:
+			if bot.down or bot.bound or bot.emerging or bot.attack<=0. or bot.attack>=counter_window(bot):continue
+			if gap(bot)>(4.6 if bot.lunge or (bot is PearBoss and bot.current=="Belly") else 2.55) or not can_see(bot):continue
+			if not source or bot.attack>source.attack:source=bot
+	if not source or source.attack>=counter_window(source):return false
+	counter_source=source
+	# The belly only connects once it reaches the player inside the active
+	# interval. Latch the chosen beat so a missed palm cannot carry to the next.
+	counter_deadline=counter_window(source)
+	if source is PearBoss and source.current=="Belly" and source!=riposte_target:
+		counter_deadline=Pear.TABLE.Belly.close
+	counter_evade=evade
+	var remaining:float=riposte_due-music_time if shock.challenge else (counter_window(source)-source.attack)/(source.attack_rate if source is PearBoss else 1.)
+	counter_clean=perfect_mode or absf(remaining)<=PARRY_WINDOW
+	throw_axis=direction()
+	pad.discard()
+	cancel_attack()
+	dash=0
+	player.velocity.x=0.
+	player.velocity.z=0.
+	face(source.position)
+	if evade:
+		pose("DL" if move_axis().x<0. else "DR",.038,1.1,true)
+		fx.scuff(player.position,player.basis.x,.78)
+		pad.buzz(.45,.08,.048)
+	else:
+		pose("Guard",.038,1.,true)
+		pad.buzz(.25,.35,.05)
+	return true
+
+func throw_reply(evade:bool):
+	if paused or end or not shock.retry_beat or not is_instance_valid(riposte_target):return
+	if riposte_target.attack>=.47 or stun>0. or throw_requested:return
+	if shock.challenge:
+		prepare_counter(evade)
+		return
+	counter_evade=evade
+	throw_requested=true
+	throw_perfect=perfect_mode or absf(riposte_due-music_time)<=PARRY_WINDOW
+	throw_axis=direction()
+	try_counter_throw()
+
+func try_counter_throw():
+	if not throw_requested:return
+	var source=riposte_target
+	if not shock.retry_beat or not is_instance_valid(source) or source.down or source.bound or source.attack>=.47:
+		throw_requested=false
+		return
+	if source.air>.02 or floor_time<=0. or gap(source)>2.65 or absf(source.position.y-player.position.y)>.75 or not can_see(source):return
+	var clean:=throw_perfect
+	var axis:=throw_axis
+	defended(counter_evade)
+	shock.finish()
+	shock.reset()
+	clear_riposte()
+	clear_meter()
+	pursuit_weight=0.
+	pursuit_wall=0.
+	reactions.clear()
+	begin_tech(2,source,true,clean,axis)
+
+func start_burst(automatic:=false,keyboard:=false)->bool:
+	if intro_left>0.:return false
+	if not automatic and not keyboard and not (pad.active and pad.held.has(JOY_BUTTON_LEFT_STICK) and pad.held.has(JOY_BUTTON_RIGHT_STICK)):return false
 	if paused or end or life<=0. or intro_active or closing or slam.active or flight.active or tech_kind or stun>0.:
 		return false
 	if energy<100. or burst_time>0.:
@@ -1158,18 +1379,48 @@ func start_burst(keyboard:=false)->bool:
 			verdict="能量不足"
 			verdict_t=.55
 		return false
-	var bot=flight.first_target(shock.target if shock.active else locked)
-	if not is_instance_valid(bot):return false
+	var bot=shock.target if shock.active else locked
+	if not flight.can_catch(bot):bot=pick(60.)
+	if not flight.can_catch(bot):return false
 	if shock.active:shock.finish()
+	clear_riposte()
 	cancel_attack()
 	set_guard(false)
 	reactions.clear()
 	panels.clear()
+	evade_time=0.
 	flight_axis=flat(cam.position-player.position).normalized()
 	if flight_axis.length()<.5:flight_axis=player.basis.z
 	circuit.activate()
 	flight.start(bot)
 	return flight.active
+
+func warn_counter(bot,proactive:bool):
+	clear_meter()
+	if not is_instance_valid(bot) or bot.down or end or life<=0:return
+	verdict="反击" if proactive else "断拍"
+	verdict_t=.66
+	pad.discard()
+	pad.buzz(.19,.64,.079)
+	guarding=false
+	riposte_target=bot
+	bot.dazed=0.
+	var first:float=loop_base+DOWNBEAT
+	var ready_time:float=music_time+(.98 if bot.air>.1 or not player.is_on_floor() else .57)
+	riposte_due=first+ceil((ready_time-first)/BEAT_SEC)*BEAT_SEC
+	riposte_time=riposte_due-music_time+1.1
+	counter_source=null
+	evade_time=0.
+	locked=bot
+	player.velocity.y=minf(0.,player.velocity.y)
+	bot.release_brace()
+	bot.stagger=0.
+	bot.attack=0.
+	bot.vy=minf(0.,bot.vy)
+	bot.slam=false
+	bot.combo=false
+	bot.wait=0.
+	bot.face_hero()
 
 func credit(e):
 	if end or e.credited or not e.down or e.finishes<e.SEALS:return
@@ -1186,6 +1437,7 @@ func credit(e):
 			last_drop=e
 			circuit.finish()
 		end=1
+		cue=""
 		burst_time=0
 		sfx.cue("charge",.62,1.2)
 
@@ -1199,6 +1451,7 @@ func add_ink(center:Vector3,heavy:bool,side:float):
 	sparks.append({"pos":center,"age":0.,"span":.19 if heavy else .139,"heavy":heavy,"side":side})
 
 func land_hit(bot,heavy:bool):
+	if heavy:shock.ground(bot)
 	impulse=maxf(impulse,.85 if heavy else .31)
 	if heavy:pad.buzz(.25,.84,.095)
 	sfx.cue("land",.78 if heavy else .45,.92 if bot.down else 1.04)
@@ -1211,15 +1464,14 @@ func pursuit(bot,g:float)->bool:
 	var closer:=0
 	for other in foes:
 		if other!=bot and not other.down and gap(other)<g-.02:closer+=1
-	return closer<(mini(5,2+wave) if route else 3)
+	return closer<3
 
 func interrupt():
-	end_finishing_shot()
-	special.cancel()
 	slam.reset()
 	flight.reset()
 	end_tech()
 	shock.finish()
+	special.reset()
 	eyes.clear()
 	pad.discard()
 	cancel_attack()
@@ -1232,8 +1484,8 @@ func interrupt():
 	dash=0
 
 func boss_contact(bot,clip:String,beat:int)->bool:
-	if intro_left>0. or special.qte or flight.active or slam.active or tech_kind or bot.dazed>0.:return false
-	if not enemies_attack or life<=0 or shock.active or end or bot.down or bot.bound or bot.hp<=0.:return false
+	if intro_left>0. or flight.active or slam.active or tech_kind or bot.dazed>0.:return false
+	if not enemies_attack or life<=0 or shock.active or end or bot.down or bot.bound:return false
 	var spec:Dictionary=Pear.TABLE[clip]
 	var offset:=flat(player.position-bot.position)
 	if offset.length()>Pear.reach(clip):return false
@@ -1244,9 +1496,12 @@ func boss_contact(bot,clip:String,beat:int)->bool:
 	if not can_see(bot):return false
 	var altitude:float=player.position.y-bot.position.y
 	if absf(altitude)>(.35 if radial else (1.0 if clip=="Belly" else 1.25)):return false
-	if guarding and not move and not dash and not stun:
-		bot.daze(1.4)
-		defended(false)
+	if counter_source==bot:
+		defended(counter_evade)
+		begin_tech(2,bot,true,counter_clean,throw_axis)
+		return true
+	if evade_time>0. or guarding:
+		defended(evade_time>0.)
 		return true
 	if dash>0 and dash<=18:
 		if dash<11:
@@ -1256,8 +1511,9 @@ func boss_contact(bot,clip:String,beat:int)->bool:
 			sfx.cue("parry",.64)
 		return true
 	if stun>0:return true
+	break_chain(true)
 	interrupt()
-	break_chain()
+	clear_meter()
 	var damage:float=spec.damage[beat]
 	life=maxf(life-damage,0)
 	stun=spec.stun[beat]
@@ -1278,6 +1534,8 @@ func boss_contact(bot,clip:String,beat:int)->bool:
 func start_boss_intro():
 	intro_left=INTRO_DURATION
 	interrupt()
+	clear_riposte()
+	clear_meter()
 	hero.set_pace(1.)
 	post.set_shader_parameter("pursuit",0.)
 	post.set_shader_parameter("final_ink",0.)
@@ -1337,13 +1595,18 @@ func tick_intro(dt:float):
 	cam.fov=36.3
 
 func incoming(bot):
-	if special.qte or flight.active or slam.active or tech_kind==2 or bot.dazed>0.:return
-	if not enemies_attack or not bot.break_key.is_empty() or life<=0 or shock.active or end or gap(bot)>2.3 or not can_see(bot):return
+	if flight.active or slam.active or tech_kind==2:return
+	if not enemies_attack and bot!=riposte_target:return
+	var beat_reply:bool=shock.active and shock.retry_beat>0 and riposte_target==bot
+	if life<=0 or (shock.active and not beat_reply) or end or gap(bot)>2.3 or not can_see(bot):return
 	var facing:Vector3=-bot.basis.z
 	if facing.dot(flat(player.position-bot.position).normalized())<.15:return
-	if guarding and not move and not dash and not stun:
-		bot.daze(1.4)
-		defended(false)
+	if counter_source==bot:
+		defended(counter_evade)
+		begin_tech(2,bot,true,counter_clean,throw_axis)
+		return
+	if evade_time>0. or guarding:
+		defended(evade_time>0.)
 		return
 	if dash>0 and dash<=18:
 		if dash<11:
@@ -1354,8 +1617,21 @@ func incoming(bot):
 		return
 	if player.position.y-bot.position.y>1.25 or stun>0:return
 	life=maxf(life-(21 if bot==elite else 14),0)
+	break_chain(true,beat_reply and not shock.challenge)
 	interrupt()
-	break_chain()
+	clear_meter()
+	if beat_reply:
+		needs_break=true
+		for foe in foes:
+			foe.execution=0.
+			foe.dazed=0.
+		shock.reset()
+		reactions.clear()
+		panels.clear()
+		pursuit_weight=0.
+		pursuit_wall=0.
+		guarding=false
+		verdict_t=0.
 	player.velocity=facing*3.3
 	stun=.34
 	impulse=.89
@@ -1366,61 +1642,59 @@ func incoming(bot):
 	pose("Hit" if life>0 else "Down",.05,1,true)
 	if life<=0:end=-1
 
-# Local time ramp. The HUD, QTE deadlines, camera and audio keep wall time.
-func begin_finishing_shot():
-	finishing_shot=true
-	reverse_cut=false
-	action_fraction=0.
-	panels.portrait(tech_kind==2)
+# Local slow motion only. Button sampling, vibration, the challenge clock and
+# the score clock stay on wall time. The AOE uses its authored impact marker.
+func pursuing()->bool:
+	if shock.active and shock.beat==10 and not end:return true
+	if not pursuit_focus or cue.is_empty() or end or stun>0. or queued or dash:return false
+	return shock.active and shock.beat>0
 
-func end_finishing_shot():
-	finishing_shot=false
-	reverse_cut=false
-	action_fraction=0.
-	tempo=1.
+func cue_progress()->float:
+	# The sweet spot is finite. A late press still continues, without a timing bonus.
+	return clampf(cue_age/(maxf(cue_span,.001)*(.69 if pursuing() else 1.)),0.,1.)
 
-func advance_shot():
-	if not finishing_shot:return
-	var tossing:=tech_kind==2 and not throw_landed
-	var kicking:bool=shock.active and not shock.spent and not shock.beat
-	if not tossing and not kicking:
-		end_finishing_shot()
-		return
-	var mark:float=shoulder_throw.sample if tossing else shock.clock+action_fraction
-	if tossing:
-		# The hips lift, the opponent rolls over the shoulder, then gravity wins.
-		var lift:=smoothstep(15.,27.,mark)*(1.-smoothstep(38.,47.,mark))
-		var landing:=1.-smoothstep(3.,9.,shoulder_throw.land_frame-mark)
-		tempo=minf(1.-.66*lift,1.-.34*landing)
-	else:
-		var extend:=smoothstep(1.,8.,mark)*(1.-smoothstep(16.,20.,mark))
-		tempo=1.-.72*extend
-	if not reverse_cut and mark>=(24. if tossing else 7.):
-		reverse_cut=true
-		reactions.portrait(tech_target if tossing else shock.target,tossing)
+func follow_tempo()->float:
+	if flight.active or slam.active:return 1.
+	if end or stun>0 or queued or stop>0 or dash or cue.is_empty():return 1.
+	if pursuing():
+		# Ease toward the anticipation pose. Keep a nonzero timescale for CharacterBody3D.
+		var ratio:=cue_age/maxf(.001,cue_span)
+		return maxf(.00001,pursuit_rate*(1.-smoothstep(.43,.72,ratio)))
+	return lerpf(follow_rate,1.,smoothstep(.79,.98,cue_age/maxf(cue_span,.001)))
 
 func _physics_process(dt):
 	if paused or not is_node_ready():return
 	var wall:float=dt
+	advance_music(wall)
 	sfx.advance(wall)
 	if intro_left>0.:
 		tick_intro(wall)
 		pad._haptic_step(wall)
 		return
-	dodge_buff=maxf(0.,dodge_buff-wall)
-	special.advance(wall)
+	if music_target!=null and stop<=0.:enter_music()
+	special.advance()
+	evade_time=maxf(0.,evade_time-wall)
+	evade_cooldown=maxf(0.,evade_cooldown-wall)
 	defense_t=maxf(0.,defense_t-wall)
+	if counter_source!=null:
+		if not is_instance_valid(counter_source) or counter_source.down or counter_source.bound or counter_source.attack>=counter_deadline or (counter_source.attack<=0. and counter_source!=riposte_target):
+			counter_source=null
+	throw_cd=maxf(0.,throw_cd-wall)
 	pad.advance(wall)
-	advance_shot()
-	dt=wall*tempo
-	if flight.active:
-		var old_finale:bool=flight.finale
-		flight.update(wall)
-		if not old_finale and flight.finale and show_panels and flight.combo>0:
-			reactions.clear()
-			panels.clear()
-			eyes.play(2)
-	clock+=wall
+	if throw_requested:try_counter_throw()
+	if flight.active:flight.update(wall)
+	tempo=follow_tempo()
+	var holding:=pursuing()
+	if holding:pursuit_wall+=wall
+	pursuit_weight=move_toward(pursuit_weight,1. if holding else 0.,wall*7.)
+	dt*=tempo
+	clock+=dt
+	rhythm_time=maxf(0.,rhythm_time-dt)
+	if rhythm_time<=0. and music_target==null:rhythm_hits=0
+	if riposte_target!=null:
+		riposte_time=maxf(0.,riposte_time-dt)
+		if not is_instance_valid(riposte_target) or riposte_target.down or riposte_time<=0. or end:
+			clear_riposte()
 	style.step(wall)
 	sss_fx.advance(wall)
 	shatter.advance(wall)
@@ -1428,7 +1702,7 @@ func _physics_process(dt):
 	circuit.step(dt,wall)
 	if intro_left>0.:return
 	attack_gate=maxf(attack_gate-dt,0)
-	if not special.qte and not shock.active and not flight.active and not slam.active and not tech_kind and not circuit.intermission():chain_t=maxf(chain_t-dt,0)
+	if not shock.active and not flight.active and not slam.active and not tech_kind and not circuit.intermission():chain_t=maxf(chain_t-dt,0)
 	rush_cd=maxf(rush_cd-dt,0)
 	dash_cd=maxf(dash_cd-dt,0)
 	jump_t=maxf(jump_t-dt,0)
@@ -1438,6 +1712,10 @@ func _physics_process(dt):
 	stun=maxf(stun-dt,0)
 	if not chain_t:break_chain()
 	life_lag=move_toward(life_lag,life,dt*45)
+	if cue:
+		cue_age+=dt
+		if holding:cue_age=minf(cue_age,cue_span*.72)
+		elif cue_age>=cue_span:cue=""
 	shock.update(dt)
 	if trial and not end:
 		time_left=maxf(time_left-wall,0)
@@ -1474,8 +1752,6 @@ func _physics_process(dt):
 	if was_stopped:
 		stop=maxf(stop-dt,0)
 		if not stop:hero.set_frozen(false)
-	elif special.qte:
-		special.approach(dt)
 	elif slam.active:
 		slam.advance(dt)
 	elif flight.active:
@@ -1483,23 +1759,22 @@ func _physics_process(dt):
 	elif tech_kind:
 		tech_step(dt)
 	elif shock.active:
-		if tick:shock.advance(wall)
+		if tick:shock.advance(dt)
 	elif life<=0 or stun>0:
 		player.velocity=player.velocity.move_toward(Vector3.ZERO,dt*12)
+	elif counter_source!=null or (evade_time>0. and riposte_time>0. and not move):
+		player.velocity.x=0.
+		player.velocity.z=0.
 	elif dash:
 		dash+=1
-		# Load the planted leg, travel while the two soles are clear, and
-		# brake on the lead foot at the authored twelfth frame.
-		var reach:=1.81 if anim=="DB" else (2.10 if anim=="DF" else 1.96)
-		var fraction:=smoothstep(1.,12.,dash-1.)-smoothstep(1.,12.,dash-2.)
-		var drive:=dash_dir*(reach*fraction/maxf(dt,.001))
+		var drive=dash_dir*11.2*clampf((13.-dash)/9.,0,1)
 		player.velocity.x=drive.x
 		player.velocity.z=drive.z
 		if counter and dash>=18:
 			dash=0
 			counter=false
 			strike(5,locked)
-		elif dash>=24:dash=0
+		elif dash>=30:dash=0
 	elif move:
 		if tick:attack_step(dt)
 	else:
@@ -1520,16 +1795,9 @@ func _physics_process(dt):
 		ground_step(flat(player.position-before_slide),wall)
 	else:
 		hero.set_pace(tempo)
-	if not flight.active and not slam.active and not tech_kind:
-		hero.set_music_motion("",2.,0.,0,false)
-	hero.cover(guarding and not (move or dash or stun or tech_kind or flight.active or slam.active or end or shock.active),wall)
+	if not flight.active and not slam.active and not tech_kind:shock.animate_hero()
+	hero.cover(guarding and not (move or dash or stun or tech_kind or flight.active or slam.active or end or (shock.active and not shock.retry_beat)),wall)
 	for bot in foes:
-		if flight.active and not flight.drives(bot):
-			bot.rig.player.speed_scale=0.
-			continue
-		if special.qte and bot!=special.target:
-			bot.rig.player.speed_scale=0.
-			continue
 		bot.step(dt)
 		bot.sync_playback(tempo)
 	if locked and not shock.active and not flight.active and not slam.active and not move and not tech_kind and not dash:face(locked.position)
@@ -1541,11 +1809,11 @@ func _physics_process(dt):
 	flash=maxf(0.,flash-dt*5.5)
 	impulse_recoil=maxf(0.,impulse_recoil-dt*4.6)
 	if $Post.visible:
-		post.set_shader_parameter("pursuit",0.)
+		post.set_shader_parameter("pursuit",pursuit_weight)
 		post.set_shader_parameter("final_ink",shock.final_ink)
-		post.set_shader_parameter("accent",absf(shock.final_ink))
+		post.set_shader_parameter("accent",shock.feedback if shock.active and shock.last_sync else 0.)
 		post.set_shader_parameter("punch",flash*flash)
-		post.set_shader_parameter("heat",minf(burst_time*2.,1.) if flight.active else 0.)
+		post.set_shader_parameter("heat",minf(burst_time*2.,1.))
 		var surge:=0.
 		if flight.active:
 			surge=minf(1.,burst_time*3.)*((.78 if flight.finale else .42)+.17*impulse)
@@ -1558,61 +1826,41 @@ func _physics_process(dt):
 
 func locomotion(dt:float):
 	var dir:=direction().limit_length() if not end else Vector3.ZERO
-	var pressure:=dir.length()
-	var heading:=dir.normalized()
 	var facing:=flat(locked.position-player.position).normalized() if locked else forward()
-	var alignment:=heading.dot(facing)
-	var retreat:=alignment<(-.24 if anim=="WalkBack" or (anim=="Run" and player.basis.z.dot(heading)>.42) else -.42)
-	var running:=not guarding and pressure>=(RUN_EXIT if anim=="Run" else RUN_ENTER)
-	var speed:float=RETREAT_SPEED if retreat else STROLL_SPEED
-	if running:
-		speed=BACK_RUN_SPEED if retreat else RUN_SPEED
-		if locked:speed=lerpf(STRAFE_SPEED,speed,alignment*alignment)
-		speed*=lerpf(.59,1.,smoothstep(RUN_EXIT,1.,pressure))
-	else:
-		if guarding:speed=minf(speed,GUARD_SPEED)
-		speed*=minf(1.,pressure/WALK_LIMIT)
-	var drive:=heading*speed
+	# Keep the hero facing forward on a pull-back. A small dead band around
+	# sideways stick travel prevents repeated 180° turns at the threshold.
+	var retreat:=dir.normalized().dot(facing)<(-.24 if anim=="WalkBack" else -.42)
+	var drive:=dir*(RETREAT_SPEED if retreat else STROLL_SPEED)
 	for other in foes:
 		if other.down or other.air>.35 or gap(other)>.86:continue
 		var approach:=flat(other.position-player.position).normalized()
-		drive-=approach*maxf(0.,drive.dot(approach))
-	# Accelerate out of a walk. Braking and entering guard have priority.
-	var previous:=flat(player.velocity)
-	var accel:=31. if running and previous.dot(heading)>=0. else 47.
-	var planar:=previous.move_toward(drive,dt*accel)
-	if guarding:planar=planar.limit_length(GUARD_SPEED)
-	player.velocity.x=planar.x
-	player.velocity.z=planar.z
-	if not locked and pressure>.01:
-		var look:Vector3=facing if guarding else (-heading if retreat else heading)
-		player.rotation.y=lerp_angle(player.rotation.y,atan2(-look.x,-look.z),minf(1.,dt*(23. if running else 18.)))
+		drive-=approach*maxf(0,drive.dot(approach))
+	player.velocity.x=move_toward(player.velocity.x,drive.x,dt*53)
+	player.velocity.z=move_toward(player.velocity.z,drive.z,dt*53)
+	if not locked and dir.length_squared()>.0001:
+		var look:Vector3=-dir if retreat else dir
+		player.rotation.y=lerp_angle(player.rotation.y,atan2(-look.x,-look.z),minf(1,dt*18))
 	if not floor_time:pose("Jump",.16)
 
 func ground_step(travel:Vector3,wall:float):
 	var distance:=travel.length()
-	var moving:=anim in ["Run","Walk","WalkBack"]
 	if distance<.0001:
-		walk_sound=0.
-		pose("Guard",.105)
+		if anim in ["Walk","WalkBack"]:walk_sound=0.
+		pose("Guard",.12)
 		hero.set_pace(tempo)
 		return
 	if locked:face(locked.position)
 	var line:Vector3=player.basis.inverse()*(travel/distance)
-	var speed:=distance/maxf(wall,.001)
-	var running:=not guarding and speed>(1.38 if anim=="Run" else 1.60)
-	var next:="Run" if running else ("WalkBack" if line.z>(.07 if anim=="WalkBack" else .16) else "Walk")
-	pose(next,.075 if moving else .095)
+	var next:="WalkBack" if line.z>(.07 if anim=="WalkBack" else .16) else "Walk"
+	pose(next,.085 if anim in ["Walk","WalkBack"] else .115)
 	var stride:float=hero.step_length(line)
 	var cycle:float=hero.player.get_animation(next).length
-	hero.set_pace(clampf(speed*cycle/(2.*stride),0.,1.65))
-	if not moving or walk_sound==0.:
-		walk_sound=0.
-		if player.is_on_floor():fx.scuff(player.position,travel/distance,.38)
+	hero.set_pace(clampf(distance*cycle/(2.*stride*wall),0.,1.25))
+	if walk_sound==0. and player.is_on_floor():fx.scuff(player.position,travel/distance,.38)
 	walk_sound+=distance
 	if walk_sound>=stride:
 		walk_sound=fmod(walk_sound,stride)
-		sfx.cue("step",.32 if running else .21)
+		sfx.cue("step",.21)
 
 func camera_step(dt:float,cut:=false):
 	if shock.active and shock.beat==10:
@@ -1660,22 +1908,12 @@ func camera_step(dt:float,cut:=false):
 		sight=shot_frame[1]
 		wide=shot_frame[2]
 	elif flight.active:
-		# Keep a stable world-space orbit while ST reverses direction between foes.
-		var turn:=flight_axis.rotated(Vector3.UP,flight.elapsed*.39)
-		var dest:Vector3=flight.target.aim(1.1) if is_instance_valid(flight.target) else pivot
-		var separation:Vector3=dest-pivot
-		var lead:Vector3=separation.limit_length(5.6)*.34
-		var swing:=sin(PI*flight.phase)
-		var push:=smoothstep(0.,.72,flight.phase)*(1.-smoothstep(.77,1.,flight.phase))
-		sight=pivot+lead
-		sight.y-=.29
-		# Damp the up-down kick arc and keep the launch point in view.
-		var lag:Vector3=(flight.origin-player.position).limit_length(3.1)
-		sight+=lag*.27
-		to=sight+turn*(5.1+.39*lead.length()-.51*push)+Vector3.UP*(2.28+.54*swing+.53*lead.length())
-		wide=57.+5.*swing+(4. if flight.finale else 0.)
-	elif special.qte or (shock.active and not tech_kind):
-		var framing=special.camera(to,sight,wide) if special.qte else shock.camera(to,sight,wide)
+		var hit_shot:Array=flight.camera(pivot)
+		to=hit_shot[0]
+		sight=hit_shot[1]
+		wide=hit_shot[2]
+	elif shock.active and not shock.retry_beat:
+		var framing=shock.camera(to,sight,wide)
 		to=framing[0]
 		sight=framing[1]
 		wide=framing[2]
@@ -1693,15 +1931,6 @@ func camera_step(dt:float,cut:=false):
 		var separation:=clampf(distance*.58,1.4,13.)*spread
 		var dolly:=focus_point+throw_view_side*(3.52+separation*.74)-axis*(1.16+separation*.44)
 		dolly+=Vector3.UP*(.77+.26*separation+.70*arrival)
-		if finishing_shot and not throw_landed:
-			var t:float=shoulder_throw.sample
-			var close:=smoothstep(6.,24.,t)*(1.-smoothstep(39.,50.,t))
-			var shoulder:Vector3=hero.point("spine_03")
-			var focus_close:Vector3=shoulder.lerp(victim_hip,.50)
-			var orbit:float=smoothstep(15.,45.,t)
-			var punch_in:Vector3=focus_close+throw_view_side*(2.94-.55*orbit)+axis*(orbit*1.1-.8)+Vector3.UP*(.20-.58*orbit)
-			focus_point=focus_point.lerp(focus_close,close)
-			dolly=dolly.lerp(punch_in,close)
 		var enter:=smoothstep(0.,12.,tech_frame)
 		to=to.lerp(dolly,enter)
 		sight=sight.lerp(focus_point,enter)
@@ -1711,6 +1940,18 @@ func camera_step(dt:float,cut:=false):
 		var focus_mix:=smoothstep(0.,7.,tech_frame)
 		to=to.lerp(focus_point+right*3.28-fwd*1.35+Vector3.UP*.61,focus_mix)
 		sight=sight.lerp(focus_point,focus_mix)
+	elif is_instance_valid(riposte_target) and riposte_time>0.:
+		# Carry the cut to the side of the punch, leaving room for a dodge.
+		var elapsed:float=riposte_target.attack
+		var blend:=smoothstep(0.,.16,elapsed)*(1.-smoothstep(.72,1.14,elapsed))
+		blend*=1.-smoothstep(2.1,3.4,gap(riposte_target))
+		var center:Vector3=pivot.lerp(riposte_target.aim(1.10),.52)
+		var axis:Vector3=flat(riposte_target.position-player.position).normalized()
+		var shoulder:Vector3=axis.cross(Vector3.UP)
+		var dolly:=smoothstep(.14,.47,elapsed)
+		to=to.lerp(center+shoulder*(3.36-.44*dolly)-axis*1.26+Vector3.UP*(.52-.37*dolly),blend)
+		sight=sight.lerp(center,blend)
+		wide=lerpf(wide,49.,blend)
 	elif win_beat>0 and last_drop:
 		var v:float=1.0-win_beat/.76
 		var axis:Vector3=-player.basis.z
@@ -1721,13 +1962,17 @@ func camera_step(dt:float,cut:=false):
 		to=to.lerp(center+orbit+Vector3.UP*(1.06+v*.30),mix_in)
 		sight=sight.lerp(center+Vector3.UP*(1.12-v*.36),mix_in)
 		wide=lerpf(wide,48.0,mix_in)
+	if pursuit_weight>0.:
+		# Camera motion follows real time so that a held beat still has parallax.
+		var drift:=pursuit_weight*sin(pursuit_wall*1.26)
+		to+=right*drift*.16+Vector3.UP*drift*.045
+		wide-=pursuit_weight*2.4
 	var recovery:=maxf(0.,impulse_recoil-impulse)*camera_impact_scale
 	to+=kick*(fwd*.155+right*(.067 if leg_impact else .037)*impact_side+Vector3.UP*(.018-.061*climb))-recovery*(fwd*.103+right*.035*impact_side-Vector3.UP*.023*climb)
 	var roll:float=shock.roll+kick*(.014 if leg_impact else .008)*impact_side
-	if finishing_shot and tech_kind:roll+=.055*sin(PI*smoothstep(12.,56.,float(tech_frame)))*camera_impact_scale
-	if flight.active and not circuit.intermission():roll=.046*camera_impact_scale*sin(flight.elapsed*PI*1.16)
+	if flight.active and not circuit.intermission():roll=.028*camera_impact_scale*impact_side*kick
 	if slam.active:roll=.042*camera_impact_scale*sin(slam.phase*PI)
 	var wall:=dt/maxf(tempo,.00001) if not cut else dt
 	var eye:Vector3=lens.frame(self,pivot,to,sight,wide-1.56*kick+.55*recovery,roll,wall,cut,flight.active or slam.active)
-	var focus_enemy=special.target if special.qte else flight.target if flight.active else (shock.target if shock.active else (tech_target if tech_kind else (target if move else locked)))
+	var focus_enemy=flight.target if flight.active else (shock.target if shock.active else (tech_target if tech_kind else (target if move else locked)))
 	lens.show_fighters(self,eye,pivot,focus_enemy)

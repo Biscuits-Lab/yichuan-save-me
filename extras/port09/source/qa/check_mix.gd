@@ -8,7 +8,6 @@ const LONG:=[
 	"□□□□□□□□","△△△△△△△△","××××××××","○○○○○○○○"
 ]
 var g
-var pads
 var cases:=0
 var failures:=0
 var hits:=0
@@ -25,6 +24,15 @@ func fail(reason:String,seq:String,mode:String):
 	failures+=1
 	print("MIX FAIL ",seq," ",mode," ",reason," history=",g.history," move=",g.move," frame=",g.frame," queued=",g.queued," pending=",g.pad.pending," gap=",g.gap(g.locked) if g.locked else -1.," contacts=",g.contacts)
 
+func tap(button:JoyButton):
+	for state in [true,false]:
+		var event:=InputEventJoypadButton.new()
+		event.device=0
+		event.button_index=button
+		event.pressed=state
+		event.pressure=1. if state else 0.
+		g.pad.dispatch(event)
+
 func exercise(seq:String,mode:String):
 	cases+=1
 	if seq.length()>3:longs+=1
@@ -33,7 +41,7 @@ func exercise(seq:String,mode:String):
 	for i in 7:await physics_frame
 	g.locked=g.foes[0]
 	var foe=g.locked
-	# Keep the same ordinary enemy for all eight strikes; no core prompt.
+	# Keep the same ordinary enemy for all eight strikes; manual entry mode.
 	foe.hp=80.
 	foe.max_hp=80.
 	foe.display_hp=80.
@@ -45,9 +53,9 @@ func exercise(seq:String,mode:String):
 	var prior:=0
 	var old_hp:float=foe.hp
 	var press_at:=0
-	pads.tap(BUTTONS[seq[0]])
+	tap(BUTTONS[seq[0]])
 	for frame in 100*seq.length():
-		if g.special.qte or g.shock.active or g.tech_kind or g.dash or g.end:
+		if g.shock.active or g.tech_kind or g.dash or g.end:
 			fail("unexpected non-attack state",seq,mode)
 			return
 		if acts!=g.history.size():
@@ -64,10 +72,10 @@ func exercise(seq:String,mode:String):
 			prior=g.contacts
 			old_hp=foe.hp
 			match mode:
-				"early":press_at=5 if g.move in [4,14] else 7
-				"impact":press_at=g.move_data()[2]
-				"late":press_at=g.move_data()[4]-1
-				"double":press_at=6
+				"early":press_at=maxi(3,g.Moves.TABLE[g.move][2]-7)
+				"impact":press_at=g.Moves.TABLE[g.move][2]
+				"late":press_at=g.Moves.TABLE[g.move][4]-1
+				"double":press_at=g.Moves.TABLE[g.move][4]-4
 		if not g.move:
 			if acts!=seq.length() or sent!=acts:
 				fail("returned to idle before all links",seq,mode)
@@ -85,9 +93,9 @@ func exercise(seq:String,mode:String):
 			return
 		if sent<seq.length():
 			var next:bool=sent==acts and g.frame>=press_at
-			if mode=="double" and sent==acts+1 and g.frame>=press_at+4:next=true
+			if mode=="double" and sent==acts+1 and g.frame>=press_at+2:next=true
 			if next:
-				pads.tap(BUTTONS[seq[sent]])
+				tap(BUTTONS[seq[sent]])
 				sent+=1
 		await physics_frame
 	fail("timeout",seq,mode)
@@ -101,7 +109,7 @@ func verify_sound():
 	# Exercise the actual mixer without enabling speakers under --verify.
 	var sfx=g.sfx
 	mix_check(sfx.bank.size()==38 and not sfx.bank.values().has(null),"31 legacy and 7 combat clips load")
-	mix_check(g.music.stream.resource_path=="res://audio/BEEF_126.ogg" and g.music.stream.loop,"looping background track")
+	mix_check(g.music.stream.resource_path=="res://audio/ElvisMade - BEEF.mp3" and g.music.stream.loop and is_equal_approx(g.music.stream.bpm,140.),"looping background track")
 	sfx.reset_combat()
 	sfx.impact(1,false)
 	var first:int=sfx.slot
@@ -132,9 +140,9 @@ func verify_sound():
 func run():
 	g=load("res://Fight.tscn").instantiate()
 	root.add_child(g)
-	g.skip_intro()
+	g.auto_music=false
+	g.auto_burst=false
 	verify_sound()
-	pads=preload("res://qa/playthrough.gd").Pilot.new(g,false)
 	var modes:=["early","impact","late","double"]
 	var args:=OS.get_cmdline_user_args()
 	for mode in modes:

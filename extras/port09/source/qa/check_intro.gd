@@ -93,7 +93,7 @@ func verify_timing():
 		frames += 1
 	game.forced_input = Vector2.ZERO
 	check(still and game.life == game.MAX_LIFE and boss.hp == boss.max_hp, "movement, attacks and damage stay off during the entrance")
-	check(frames >= 80 and frames <= 120 and absf(frames / 60.0 - duration) < .035 and game.intro_left == 0, "intro ends once after %d unpaused ticks" % frames)
+	check(is_equal_approx(duration,1.6) and frames == 96 and absf(frames / 60.0 - duration) < .035 and game.intro_left == 0, "intro ends once after %d unpaused ticks" % frames)
 	check(not game.move and not game.dash and not game.queued, "ignored inputs do not fire on release")
 	# Give the AI a point-blank target without forcing a move or clearing its attack gate.
 	game.player.position = boss.position + Vector3.BACK * 1.20

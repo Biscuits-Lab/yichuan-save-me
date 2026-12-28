@@ -1,6 +1,5 @@
 extends RefCounted
 # All timings are authored at 60 Hz. [clip, length, strike, power, cancel, reach, hit-stop, sound, reaction, wind, height]
-const GROUND_DROP = ["GroundBreak",52,24,2.40,36,1.79,.115,"crush","Crush",16,.24]
 const TABLE = {
 	1:["Press",28,9,1.0,17,1.57,.046,"jab","Jab",5,1.28],
 	2:["Shear",32,11,1.1,20,1.61,.056,"hook","Hook",7,1.30],
@@ -23,16 +22,7 @@ const LINKS = {
 	11:{"K":12,"P":2,"F":6}, 12:{"K":13,"P":4,"F":6},15:{"P":2,"K":12,"F":6},
 	6:{"F":9,"P":7,"K":8}, 9:{"P":7,"K":8},7:{"K":8}
 }
-# Physical face buttons always keep their type. Columns: light punch,
-# heavy punch, light kick, heavy kick. Pick the next stance at handoff.
-const CHAINS = {
-	1:[2,4,12,14], 2:[3,4,13,14], 3:[1,4,12,14], 4:[1,4,11,14],
-	5:[2,4,13,14], 10:[1,4,11,14], 11:[2,4,12,14], 12:[1,4,13,14],
-	13:[2,4,11,14], 14:[1,4,11,14], 15:[2,4,12,14]
-}
 const BRIDGES = {
-	"4:11":"SweepFromHammer","4:14":"WheelFromHammer","14:1":"JabFromWheel",
-	"14:4":"HammerFromWheel","13:2":"HookFromThrust","3:12":"K2FromBurst",
 	"1:12":"K2FromJab","15:12":"K2FromKnee","2:13":"K3FromHook",
 	"11:2":"HookFromLow","15:2":"HookFromKnee","12:4":"HammerFromHigh"
 }

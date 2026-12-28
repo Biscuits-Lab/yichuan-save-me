@@ -8,10 +8,6 @@ const LOOPS := ["Guard", "Run", "Walk", "WalkBack"]
 const FORWARD_STEP := .625
 const BACK_STEP := .48
 const SIDE_STEP := .34
-const GAITS := ["Walk", "WalkBack", "Run"]
-const RUN_STEP := 1.36
-const RUN_BACK_STEP := .84
-const RUN_SIDE_STEP := .89
 @onready var player: AnimationPlayer = $Model/AnimationPlayer
 @onready var skeleton: Skeleton3D = $Model/Skeleton3D
 @onready var body: MeshInstance3D = $Model/Skeleton3D/FistMesh
@@ -68,16 +64,15 @@ func play_move(move: String, blend: float = 0.05, speed: float = 1.0) -> void:
         return
     if move_name == move and player.is_playing():
         player.seek(0.0, true)
-    # Preserve the support phase when changing cadence, including transitions
-    # back to a walk after a run. The current clips need not have equal lengths.
-    var change_gait := move in GAITS and move_name in GAITS
-    var phase := player.current_animation_position/maxf(.001,player.current_animation_length) if change_gait else 0.
-    _support.clear()
+    # Both walking clips share the same foot extremes. Keep the swing phase
+    # on reversal so an abrupt stick change does not reset to a long split.
+    var reverse_step := move in ["Walk", "WalkBack"] and move_name in ["Walk", "WalkBack"]
+    var step_time := player.current_animation_position if reverse_step else 0.
     _stride_pose.active = false
     move_name = move
     player.play(move, maxf(0.0, blend))
-    if change_gait:
-        player.seek(phase*player.current_animation_length,true)
+    if reverse_step:
+        player.seek(step_time,true)
     if move == "Hit":
         _flash = 0.46
         set_process(true)
@@ -375,11 +370,8 @@ class StridePose:
     func _process_modification() -> void:
         var player: AnimationPlayer = rig.player
         if active and player.current_animation_length > 0.:
-            var phase := player.current_animation_position/player.current_animation_length
-            if rig.move_name=="Run":
-                rig._run_steps(phase,line,stride)
-            else:
-                rig._place_steps(phase,line,stride,rig.move_name=="WalkBack")
+            rig._place_steps(player.current_animation_position/player.current_animation_length,
+                line,stride,rig.move_name=="WalkBack")
 
 var _stride_pose := StridePose.new()
 var _soles: Array[Basis] = []
@@ -387,81 +379,12 @@ var _soles: Array[Basis] = []
 func step_length(line: Vector3) -> float:
     var stride := lerpf(BACK_STEP if move_name=="WalkBack" else FORWARD_STEP,SIDE_STEP,line.x*line.x)
     _stride_pose.line = line
-    if move_name=="Run":
-        stride=lerpf(RUN_BACK_STEP if line.z>0. else RUN_STEP,RUN_SIDE_STEP,line.x*line.x)
-        _stride_pose.stride=stride
-        _stride_pose.influence=1.
-        _stride_pose.active=true
-        return stride
     _stride_pose.stride = stride
     # Ignore sub-degree lock tracking error and ease away from authored
     # foot lifts near a straight path. Retreat uses the same foot solver.
     _stride_pose.influence = smoothstep(.01,.13 if move_name=="WalkBack" else .24,absf(line.x))
     _stride_pose.active = _stride_pose.influence > 0.
     return stride
-
-# The imported sprint has one nine-frame support per eighteen-frame step.
-# The upper body still plays the original clip. Shorter lateral and retreat
-# steps keep both knees bent and let the chest stay oriented to the lock.
-var _support:Dictionary={}
-
-func _run_steps(phase:float,line:Vector3,stride:float) -> void:
-    var lateral:=line.x*line.x
-    var backing:=maxf(0.,line.z)
-    var compact:=clampf(lateral+backing,0.,1.)
-    var torso:=skeleton.find_bone("spine_01")
-    var pose:=skeleton.get_bone_global_pose(torso)
-    var bank:=Basis.from_euler(Vector3(.11*lateral+.245*backing,-.13*line.x,-.145*line.x))
-    pose.basis=bank*pose.basis
-    skeleton.set_bone_global_pose(torso,pose)
-    var neck:=skeleton.find_bone("neck_01")
-    var mask:=skeleton.get_bone_global_pose(neck)
-    mask.basis=bank.inverse().slerp(Basis.IDENTITY,.26)*mask.basis
-    skeleton.set_bone_global_pose(neck,mask)
-    for side in [1,-1]:
-        var suffix:="_r" if side>0 else "_l"
-        if compact>.01 and _slam_home.size()>0:
-            for part in ["upperarm","lowerarm","hand"]:
-                var arm:=skeleton.find_bone(part+suffix)
-                var value:=skeleton.get_bone_pose(arm)
-                skeleton.set_bone_pose(arm,value.interpolate_with(_slam_home[arm],compact*.53))
-        var thigh:=skeleton.find_bone("thigh"+suffix)
-        var calf:=skeleton.find_bone("calf"+suffix)
-        var foot:=skeleton.find_bone("foot"+suffix)
-        var hip:=skeleton.get_bone_global_pose(thigh).origin
-        var q:=fposmod(phase*2.+(0. if side>0 else 1.),2.)
-        var t:=clampf((q-.5)/1.5,0.,1.)
-        # Constant-speed stance. Heel recovery trails behind the hip,
-        # followed by the knee driving through and a short braking swing.
-        var offset:=.25-minf(q,.5)
-        offset+=.5*smoothstep(0.,1.,t)-lerpf(1.6,.4,compact)*t*(1.-t)*(1.-2.*t)
-        var lift:=sin(PI*t)
-        var ankle:=Vector3(side*(.13+.101*lateral),.089,side*.115*lateral)
-        ankle+=line*(stride*offset)
-        ankle.y+=lift*lift*lerpf(.37-.11*(t-.5),.19,compact)
-        var sole:=_soles[0 if side>0 else 1]
-        var roll:=-.76*lift*lift*(1.-.64*compact)*(1.-t)
-        var shoe:=Basis(Vector3.UP,-line.x*.28)*Basis(Vector3.RIGHT,roll)*sole
-        var world:=skeleton.global_transform
-        if q<=.5:
-            # Pin on first contact so lock-on yaw does not rotate the sole
-            # across the floor. Reset after teleport or a sharp reversal.
-            if _support.has(side):
-                var planted:Transform3D=world.affine_inverse()*_support[side]
-                if planted.origin.distance_to(ankle)<.18 and planted.origin.distance_to(hip)<.855:
-                    ankle=planted.origin
-                    shoe=planted.basis.orthonormalized()
-            _support[side]=world*Transform3D(shoe,ankle)
-        elif t<.24 and _support.has(side):
-            var departing:Transform3D=world.affine_inverse()*_support[side]
-            shoe=departing.basis.orthonormalized().slerp(shoe,smoothstep(0.,.24,t))
-        else:
-            _support.erase(side)
-        ankle=hip+(ankle-hip).limit_length(.855)
-        var pole:=Vector3(side*.27+.27*line.x,.02,-1.)
-        var knee:=_bend_joint(hip,ankle,pole,.433413,.422179)
-        _limb(thigh,calf,foot,knee,ankle,Vector3.LEFT)
-        skeleton.set_bone_global_pose(foot,Transform3D(shoe,ankle))
 
 func _place_steps(cycle: float, line: Vector3, stride: float, retreat: bool) -> void:
     for side in [1,-1]:

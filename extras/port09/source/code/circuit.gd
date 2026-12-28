@@ -1,14 +1,14 @@
 extends RefCounted
 ## Port 09 has three consecutive waves in a single arena.
-const FILE := "user://yichuan_port09_act.cfg"
-const WAVES := [3,5,7]
-const TOTAL := 15
+const FILE := "user://yichuan_port09_style_v5.cfg"
+const WAVES := [3,4,3]
+const TOTAL := 10
 # Horizontal offsets and depth from the player's position. Leave a gap in the
 # middle so the lead actor stays visible over the player's shoulders.
 const FORMATIONS := [
 	[Vector2(1.15,6.8),Vector2(-3.4,8.2),Vector2(4.15,8.7)],
-	[Vector2(-1.68,6.9),Vector2(1.63,7.15),Vector2(-4.65,9.1),Vector2(4.61,8.8),Vector2(-.42,10.6)],
-	[Vector2(-3.75,6.95),Vector2(3.74,7.2),Vector2(-1.29,6.45),Vector2(1.25,6.84),Vector2(-5.76,9.88),Vector2(5.62,9.44),Vector2(.74,9.1)]
+	[Vector2(-1.68,6.9),Vector2(1.63,7.15),Vector2(-4.65,9.1),Vector2(4.61,8.8)],
+	[Vector2(-3.75,6.95),Vector2(3.74,7.2),Vector2(.74,9.1)]
 ]
 var g
 var breach=preload("res://code/breach_fx.gd").new()
@@ -115,9 +115,10 @@ func spawn_wave():
 		bot.surface_after(.076*i)
 		breach.open(bot.spawn,.076*i,boss,bot.serial)
 		wave_delay=maxf(wave_delay,bot.rise_duration-bot.rise_clock)
+	g.cue=""
 	g.verdict="REDLINE" if g.elite else "WAVE  %02d"%g.wave
 	g.verdict_t=1.1
-	g.attack_gate=1.25-.1*(g.wave-1)
+	g.attack_gate=1.25
 
 func step(dt:float,wall:float):
 	if g.end:return
@@ -148,19 +149,19 @@ func earn(amount:float):
 
 func hit():
 	g.run_best=maxi(g.run_best,g.chain)
-	earn(12. if g.shock.active or g.flight.active else 5.)
+	earn(12. if g.shock.active or g.flight.active or g.throw_counter else 2.)
 
 func activate():
 	if g.energy<100 or g.burst_time>0:return
 	g.energy=0
-	g.burst_time=6.0
+	g.burst_time=g.flight.DURATION
 	g.dash_cd=0
 	g.rush_cd=0
 	g.impulse=maxf(g.impulse,.84)
 	g.sfx.cue("charge",.74,.85)
 	g.sfx.cue("up",.41,1.24)
 	g.fx.burst()
-	g.panels.cut("停","TIME STOP")
+	g.panels.cut("燃","OVERDRIVE")
 
 func on_ko(_enemy):
 	earn(8.)
@@ -168,6 +169,7 @@ func on_ko(_enemy):
 		wave_delay=.32
 
 func finish():
+	if not g.route or g.kills!=TOTAL or g.grade!="":return
 	g.grade=g.style.result(g.run_score)
 	if g.assisted or g.run_score<=g.high_score:return
 	g.new_record=true
@@ -175,4 +177,4 @@ func finish():
 	if verify:return
 	var cfg:=ConfigFile.new()
 	cfg.set_value("arcade","high_score",g.high_score)
-	if cfg.save(FILE)!=OK:push_warning("Could not save the Lunatic score.")
+	if cfg.save(FILE)!=OK:push_warning("Could not save the Yichuan score.")

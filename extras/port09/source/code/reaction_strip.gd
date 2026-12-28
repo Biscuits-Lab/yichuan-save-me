@@ -44,7 +44,6 @@ var right_edge:=false
 var next_right:=false
 var beat_active:=false
 var on_time:=false
-var execution:=false
 
 func setup(context):
 	game=context
@@ -73,7 +72,6 @@ func finish():
 		actor.rig.body.layers=prior_layers
 		game.shatter.release_panel()
 	actor=null
-	execution=false
 	beat_active=false
 	view.render_target_update_mode=SubViewport.UPDATE_DISABLED
 	hide()
@@ -100,9 +98,9 @@ func react(bot,move:int,second:bool,accent:=false,duet:=false,rhythm:=false):
 	var final_blow:bool=bot.down and (game.end==1 or bot.champion or duet)
 	if not duet and not final_blow:
 		# Hold the current drawing through a rapid flurry instead of flickering targets.
-		if (cooldown>0. or (visible and elapsed<.265)) and not (accent and move==11):return
+		if cooldown>0. or (visible and elapsed<.265):return
 		if move==14 and not second and not bot.down:return
-		if not (bot.down or move in [4,5,6,8,14] or (accent and move in [9,11,13]) or (move in [2,12,15] and bot.champion)):return
+		if not (bot.down or move in [4,5,6,8,14] or (accent and move in [9,13]) or (move in [2,12,15] and bot.champion)):return
 	finish()
 	actor=bot
 	prior_layers=bot.rig.body.layers
@@ -140,20 +138,6 @@ func react(bot,move:int,second:bool,accent:=false,duet:=false,rhythm:=false):
 	screen.set_shader_parameter("stress",1. if bot.champion or (rhythm and on_time) else 0.)
 	view.render_target_update_mode=SubViewport.UPDATE_ALWAYS
 	show()
-	compose(0.,0.)
-
-func portrait(bot,toss:bool):
-	if not game.show_panels or not game.show_reactions:return
-	react(bot,4 if toss else 13,false,true,true)
-	if not visible:return
-	execution=true
-	right_edge=true
-	side=1.
-	life=.87 if toss else .56
-	paint=Color("ebbb74")
-	screen.set_shader_parameter("stock",paint)
-	screen.set_shader_parameter("direction",side)
-	screen.set_shader_parameter("stress",1.)
 	compose(0.,0.)
 
 func anchor(index:int,h:float)->Vector3:
@@ -198,21 +182,11 @@ func compose(t:float,dt:float):
 		var angle:=.37 if lift or slam else (-.21 if kick else .09)
 		track=normal*.72+front*.40+across*side*orbit+Vector3.UP*(angle-.15*punch_t)
 		dist=.91-(.17 if on_time else .126)*snap+.048*t
-	if execution and head_id>=0 and not actor.champion:
-		# The head pivot is at the neck. Follow the face plate in bone space
-		# so the crop stays on the eyes even when the skull is upside down.
-		var bones:Skeleton3D=actor.rig.skeleton
-		var skull:=bones.global_transform*bones.get_bone_global_pose(head_id)
-		follow=skull*Vector3(.01,-.092,-.148)
-		var basis:=skull.basis.orthonormalized()
-		track=basis*Vector3(.60-.85*punch_t,-.98,.065)
-		dist=.86-.10*punch_t
 	track.y=clampf(track.y,-.78,.96)
 	if track.length_squared()<.45:track=axis
 	orientation=orientation.lerp(track.normalized(),1. if dt==0 else 1.-exp(-dt*17.))
 	eye.global_position=follow+orientation.normalized()*dist*1.28*scale_factor
 	eye.fov=(43. if lift or slam or not kick else 38.)+(6. if last else 2.)*t
-	if execution:eye.fov=33.-t*3.5
 	if beat_active:eye.fov=(32. if on_time else 34.)+3.*t
 	eye.look_at(follow+across*(-.023 if right_edge else .023)*scale_factor)
 	eye.rotate_object_local(Vector3.FORWARD,side*(.22-.29*punch_t+.04*sin(PI*t)))
@@ -241,14 +215,6 @@ func compose(t:float,dt:float):
 		tilt=.026 if kick or slam else -.021
 		extent=Vector2(w,h)
 		origin=Vector2(-w*(1.-enter)-5.,bounds.position.y+27.+(1.-punch_t)*3.)
-	if execution:
-		w=minf(size.x*.314,size.y*.565)
-		h=w*.43
-		extent=Vector2(w,h)
-		origin.y=size.y*.151+12.*punch_t
-		skew=w*.16
-		slope=h*.18
-		tilt=-.048
 	if right_edge:
 		origin.x=size.x-w*enter+5.
 		tilt=-tilt

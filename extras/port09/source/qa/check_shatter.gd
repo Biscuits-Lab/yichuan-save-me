@@ -72,9 +72,10 @@ func training_case(rising:bool):
 	g.reset_round(false)
 	await step(5)
 	var bot=g.foes[0]
-	var label:="launch" if rising else "ground"
+	if rising:bot.promote()
+	var label:="promoted launch" if rising else "ground"
 	hit(bot,false)
-	check(not bot.down and not bot.credited and bot.finishes==0 and bot.hp==0. and empty(),"ordinary overkill cannot detach a limb")
+	check(not bot.down and not bot.credited and bot.finishes==0 and is_equal_approx(bot.hp,.05) and empty(),"ordinary overkill cannot detach a limb")
 	hit(bot,true)
 	await step(22)
 	check(not bot.down and bot.hp==bot.max_hp and bot.finishes==1 and not bot.credited,"first seal restores health "+label)
@@ -131,7 +132,7 @@ func frog_case():
 	if not check(await preload("res://qa/release_fight.gd").await_entrance(g),"third-wave boss completes emergence"):return
 	while g.intro_left>0.:await step()
 	var bot=g.elite
-	if not check(bot==g.foes[14] and bot.rig.scene_file_path=="res://monster/goldpear.tscn" and bot.hp==48.,"real Milk Frog King rig"):return
+	if not check(bot==g.foes[9] and bot.rig.scene_file_path=="res://monster/goldpear.tscn" and bot.hp==48.,"real Milk Frog King rig"):return
 	hit(bot,false)
 	hit(bot,true)
 	check(bot.hp==48. and bot.finishes==1 and not bot.down and empty(),"first boss bar restores without human fragments")
@@ -147,7 +148,6 @@ func frog_case():
 func run():
 	g=load("res://Fight.tscn").instantiate()
 	root.add_child(g)
-	g.skip_intro()
 	effect=g.shatter
 	await training_case(false)
 	await training_case(true)

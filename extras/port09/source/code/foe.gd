@@ -8,12 +8,14 @@ var max_hp:=18.0
 var champion:=false
 var lunge:=false
 var combo:=false
-var hp:=max_hp
-var display_hp:=max_hp
-var break_key:=""
+var hp:=18.0
+var display_hp:=18.0
+# Independent posture. Sustain pressure with two clean punches, or six on an elite.
+var execution:=0.
 const SEALS:=2
 var finishes:=0
 var credited:=false
+const PRESSURE:={1:.50,2:.55,3:.38,4:.78,5:.80,6:.60,7:.32,8:.70,9:.44,10:.66,11:.46,12:.55,13:.61,14:.48,15:.52}
 var dazed:=0.
 var down:=false
 var down_timer:=0.0
@@ -100,7 +102,7 @@ func rise(dt:float):
 
 func promote():
 	champion=true
-	break_key=""
+	execution=0.
 	max_hp=48.0
 	display_hp=max_hp
 	hp=max_hp
@@ -143,27 +145,33 @@ func face_hero():
 	if offset.x*offset.x+offset.z*offset.z>.0001:
 		rotation.y=atan2(-offset.x,-offset.z)
 
+func pressure(move:int)->float:
+	var amount:float=PRESSURE.get(move,.4)
+	return amount/(2.85 if champion else 1.)
+
 func take(damage:float,move:int,anim:String,dir:Vector3,finisher:=false):
-	if down:return
-	if finisher:
-		if hp>0. or break_key.is_empty():return
-	elif not break_key.is_empty():return
+	if down: return
 	charging=false
 	dazed=0.
+	if game.riposte_target==self:game.clear_riposte()
 	release_brace()
 	face_hero()
+	var prior:=hp
+	# Two independent life bars per opponent. Ordinary attacks can break
+	# posture, but only a committed finisher consumes the current seal.
 	if finisher:
-		finishes=SEALS if game.special.consume(self) else finishes+1
-		break_key=""
+		finishes+=1
+		execution=0.
 		hp=0. if finishes>=SEALS else max_hp
-		display_hp=hp
-	else:
-		hp=maxf(0.,hp-maxf(0.,damage))
-		if hp<.0001:
-			hp=0.
-			break_key="CORE"
-	if champion and hp>0. and rig.rank!=2 and enraged():
+		if hp>0.:display_hp=hp
+	else:hp=maxf(minf(prior,.05),hp-damage)
+	if champion and hp>0 and (finisher or (hp<=max_hp*.5 and prior>max_hp*.5)):
 		enter_redline()
+	if hp<.0001:
+		hp=0.0
+		execution=0.
+	elif not finisher and damage>0. and game.shock.target!=self:
+		execution=minf(1.,execution+pressure(move))
 	bar=3.0
 	wait=.68
 	attack=0
@@ -172,7 +180,7 @@ func take(damage:float,move:int,anim:String,dir:Vector3,finisher:=false):
 	reaction=anim
 	stagger=.46 if champion else .57
 	advect=Vector3.ZERO
-	if finishes>=SEALS:
+	if hp<=0.0:
 		down=true
 		down_timer=0
 		if air>0:
@@ -219,24 +227,18 @@ func brace(length:float):
 	brace_time=minf(.082,length*.74)
 	rig.set_frozen(true)
 
-func knock_flat(ground_hit:=false):
+func knock_flat():
 	attack=0.
 	advect=Vector3.ZERO
 	if air>0.:
 		vy=-11.
 		slam=true
-	elif ground_hit and not down:
-		animate("FloorBounce",.025,1.25,true)
-		stagger=1.18
-		return
 	else:
 		animate("AirKO",.032,1.,true)
 	if not down:stagger=.88
 
-func daze(duration:=1.4):
-	charging=false
-	combo=false
-	dazed=duration
+func daze():
+	dazed=2.4
 	attack=0.
 	stagger=dazed
 	advect=Vector3.ZERO
@@ -245,22 +247,18 @@ func daze(duration:=1.4):
 	animate("Crush",.06,.35,true)
 
 func reset():
-	credited=false
-	emerging=false
-	lunge=false
-	combo=false
 	charging=false
 	charge_speed=0.
-	charge_left=0.
-	slam=false
-	vy=0.
+	lunge=false
+	combo=false
 	if champion:rig.redline(false)
+	credited=false
 	rig.body.visible=true
 	rig.visible=true
 	finishes=0
 	dazed=0.
 	down=false
-	break_key=""
+	execution=0.
 	release_brace()
 	fly_out=Vector3.ZERO
 	down_timer=0.0
@@ -289,7 +287,7 @@ func step(dt:float):
 	wait=maxf(wait-dt,0)
 	stagger=maxf(stagger-dt,0)
 	impact_time=maxf(impact_time-dt,0)
-	display_hp=move_toward(display_hp,hp,dt*maxf(3.4,max_hp*.62))
+	display_hp=move_toward(display_hp,hp,dt*3.4)
 	if bound: return
 	if dazed>0.:
 		if not (game.shock.active and game.shock.target==self and game.shock.beat==10):
@@ -312,11 +310,15 @@ func step(dt:float):
 		if air>=2.24:
 			air=2.24
 			vy=minf(vy,0)
+		if game.shock.active and self==game.shock.target and game.shock.branch==2 and not game.shock.retry_beat and not dazed and not down and vy<0. and air<.95:
+			# Preserve the juggle while late inputs hold the shot.
+			air=.95
+			vy=0.
 		if air<=0:
 			air=0
 			landed+=1
 			fly_out=Vector3.ZERO
-			stagger=.62 if slam else .45
+			stagger=.06 if game.riposte_target==self else (.62 if slam else .45)
 			animate("AirKO" if down else ("Slam" if slam else "Land"),.024)
 			game.land_hit(self,slam)
 			slam=false
@@ -324,7 +326,7 @@ func step(dt:float):
 		return
 	# AirKO ends flat on the ground. A living foe rolls up during the
 	# remaining stun instead of snapping straight from the floor to Idle.
-	if current in ["AirKO","FloorBounce"] and not down and not dazed and stagger>0. and stagger<=.54:
+	if current=="AirKO" and not down and not dazed and stagger>0. and stagger<=.54:
 		var lift:Animation=rig.player.get_animation("GetUp")
 		animate("GetUp",.082,lift.length*.81/maxf(.38,stagger))
 	var drift:=advect
@@ -343,18 +345,13 @@ func step(dt:float):
 			if down_timer>=3.08:
 				reset()
 				return
-	elif not break_key.is_empty():
-		attack=0.
-		charging=false
-		bar=3.
-		if stagger<=0. and not game.flight.active:
-			animate("Crush",.14,.35)
 	elif game.life<=0 or game.end!=0:
 		attack=0
 		if stagger<=0: animate("Idle",.15)
 	elif stagger<=0:
-		var aggressive:bool=game.enemies_attack and not (game.special.qte or game.shock.active or game.slam.active or game.flight.active or game.tech_kind)
-		if not aggressive:attack=0.
+		var answering:bool=game.riposte_target==self
+		var aggressive:bool=game.enemies_attack and not (game.shock.active or game.slam.active or game.flight.active or game.tech_kind)
+		if not aggressive and not answering:attack=0.
 		drift+=fight(dt,gap,delta,aggressive)
 	var spacing:=.96 if champion else .73
 	if not down and (not champion or not attack) and gap<spacing and gap>.01:
@@ -387,6 +384,14 @@ func warning_progress()->float:
 
 func fight(dt:float,gap:float,delta:Vector3,aggressive:bool)->Vector3:
 	var drift:=Vector3.ZERO
+	var answering:bool=game.riposte_target==self
+	if answering and not attack and game.music_time>=game.riposte_due-.32:
+		face_hero()
+		lunge=gap>1.48
+		combo=false
+		attack=.001
+		var reply:="AttackInside" if gap<.94 else ("AttackClose" if gap<1.15 else ("AttackMid" if gap<1.38 else "AttackStep"))
+		animate(reply,.045,1.,true)
 	if attack>0:
 		var old:=attack
 		attack+=dt
@@ -402,18 +407,19 @@ func fight(dt:float,gap:float,delta:Vector3,aggressive:bool)->Vector3:
 			face_hero()
 			animate("AttackInside",.05,1,true)
 		if attack>=1.18:
+			if answering:game.clear_riposte()
 			attack=0
-			wait=(.22 if hp<=max_hp*.5 else .41) if champion else (.27+.055*(serial%3) if game.route else .42+.09*(serial%3))
+			wait=(.22 if hp<=max_hp*.5 else .41) if champion else .42+.09*(serial%3)
 			animate("Idle")
 	else:
 		face_hero()
 		if aggressive and game.stun<=0. and gap<(4.5 if champion else 1.73) and wait<=0 and game.attack_gate<=0 and game.can_see(self):
-			game.attack_gate=.67-.07*maxi(0,game.wave-1) if game.route else .80
+			game.attack_gate=.80
 			charging=false
 			charge_speed=0.
 			game.pad.buzz(.15,.12,.038)
 			lunge=champion and gap>=1.9
-			combo=(champion and enraged()) or (game.route and game.wave>=2 and (serial+finishes)%3==0)
+			combo=champion and (finishes>0 or hp<=max_hp*.5)
 			attack=.001
 			var clip:="AttackInside" if gap<.94 else ("AttackClose" if gap<1.15 else ("AttackMid" if gap<1.38 else "AttackStep"))
 			animate(clip,.065,1.,true)
@@ -430,14 +436,13 @@ func approach(dt:float,gap:float,delta:Vector3)->Vector3:
 			charging=false
 			animate("Idle",.11)
 		else:
-			var top:float=(6.45 if champion else 5.7)+.38*maxi(0,game.wave-1)
+			var top:=6.45 if champion else 5.7
 			charge_speed=move_toward(charge_speed,top,dt*20.)
 			var stop_speed:=sqrt(2.*18.*maxf(0.,gap-1.43))
 			drift+=delta.normalized()*minf(charge_speed,stop_speed)
 			animate("Run",.10)
 	elif game.pursuit(self,gap) and gap>1.40:
-		var chase:float=(4.2 if champion else 3.52)+(.35*game.wave if game.route else 0.)
-		drift+=delta.normalized()*minf(chase,(gap-1.35)*4)
+		drift+=delta.normalized()*minf(4.2 if champion else 3.52,(gap-1.35)*4)
 		animate("Run",.14)
 	else:
 		animate("Idle",.18)

@@ -76,7 +76,7 @@ func frame(g,pivot:Vector3,to:Vector3,sight:Vector3,wide:float,roll:float,dt:flo
 		bank=roll
 		aperture=wide
 	else:
-		var chase:bool=g.shock.beat==10
+		var chase:bool=g.shock.chasing or g.shock.beat==10 or g.shock.retry_beat>0
 		var gain:=1.-exp(-dt*(14. if chase else 21.))
 		var angle:=atan2(arm.x,arm.z)
 		var desired:=atan2(offset.x,offset.z)
@@ -108,7 +108,7 @@ func show_fighters(g,lens:Vector3,hero:Vector3,other):
 		mat.set_shader_parameter("fighter",hero)
 		mat.set_shader_parameter("rival",foe)
 	for bot in g.foes:
-		if bot==other or (bot==g.reactions.actor):
+		if bot==other or bot==g.reactions.actor:
 			bot.rig.silhouette(false)
 			continue
 		var chest:Vector3=bot.rig.point(&"belly") if bot.down and bot.champion else bot.aim(.54 if bot.down else 1.06)

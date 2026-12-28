@@ -28,6 +28,7 @@ func reset():
 func start(source):
 	reset()
 	active=true
+	game.clear_meter()
 	game.cancel_attack()
 	game.relay_queued=false
 	game.relay_t=0.
@@ -69,7 +70,7 @@ func advance(dt:float):
 	game.attack_gate=maxf(.2,game.attack_gate)
 	if not impacted:
 		for bot in game.foes:
-			if bot.down or bot.bound or bot.hp<=0.:continue
+			if bot.down or bot.bound:continue
 			bot.stagger=maxf(bot.stagger,.12)
 			bot.attack=0.
 	var p:=minf(phase,1.)
@@ -120,14 +121,15 @@ func _impact():
 	game.impact_side=side
 	game.contact_world=center+Vector3.UP*.21
 	for bot in game.foes:
-		if bot.down or bot.bound or bot.hp<=0.:continue
+		if bot.down or bot.bound:continue
 		var direction:Vector3=game.flat(bot.position-center).normalized()
 		if direction.is_zero_approx():direction=-game.player.basis.z
 		# Deliberately arena-wide. No distance, facing, or visibility test.
-		game.register_hit()
+		if victims==0:
+			game.register_hit(false,game.Style.BURST)
+			game.contacts+=1
 		game.deal(bot,9. if not bot.champion else 12.,8,"Crush",direction,bot.aim(.96))
 		victims+=1
-		game.contacts+=1
 		game.fx.contact(bot.aim(.96),true,side)
 		if not bot.down:
 			bot.brace(.055)
