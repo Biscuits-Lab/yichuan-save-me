@@ -29,6 +29,7 @@ var activated:=false
 var resumed:=false
 var cross_wave:=false
 var burst_hits:=0
+var burst_taps:=0
 var responses:=0
 var landed:=0
 var counted_throw:=false
@@ -188,11 +189,14 @@ func decide():
 		if f%9==0 and g.flight.taps<4:tap(JOY_BUTTON_X)
 		if g.wave>1 and not g.circuit.arriving and g.flight.combo>burst_hits:cross_wave=true
 		burst_hits=g.flight.combo
+		# The king's entrance resets the live burst object in wave three.
+		# Count input edges while the first-wave grapple is still active.
+		burst_taps=g.flight.taps
 		return
 	if activated and not resumed:
 		resumed=true
 		contacts_at_spawn=g.contacts
-		print("BURST hits=",burst_hits," crossed=",cross_wave," wave=",g.wave)
+		print("BURST hits=",burst_hits," taps=",burst_taps," crossed=",cross_wave," wave=",g.wave)
 	if q.active:
 		if q.challenge:
 			if g.riposte_target and not g.counter_source and g.riposte_due-g.music_time<=.085:
@@ -277,7 +281,7 @@ func play():
 			print("FOURTH ",[final_kos,locked_out,free_hits]," guarded=",blocked)
 			var valid:bool=executions==4 and finishes==20 and relays==6 and empty_sides>=2 and g.tally==60 and final_kos==3
 			if burst_mode:
-				valid=activated and resumed and burst_hits==4 and g.flight.taps==4 and finishes==19 and final_kos==2
+				valid=activated and resumed and burst_hits==4 and burst_taps==4 and finishes==19 and final_kos==2
 				valid=valid and executions==5 and relays==5 and empty_sides>=1 and g.tally==65
 			valid=valid and responses==executions and landed==responses
 			valid=valid and blocked and g.wave==3 and locked_out==2 and free_hits==4*final_kos
