@@ -92,6 +92,19 @@ export async function createScene(canvas,spec,progress) {
     bound.add(m);
   });
   const up=new T.Vector3(), f=new T.Vector3(), target=new T.Vector3(), q=new T.Quaternion();
+  // Bound the WebGL queue without waiting on the GPU. Check one completion
+  // marker per group, leaving room to overlap simulation and rasterization.
+  const gl=renderer.getContext();
+  let fence=null,submitted=0;
+  function canRender(){
+    if(!fence||submitted<3)return true;
+    const result=gl.clientWaitSync(fence,0,0);
+    if(result===gl.TIMEOUT_EXPIRED)return false;
+    gl.deleteSync(fence);
+    fence=null;
+    if(result===gl.WAIT_FAILED)throw Error('无法读取图形设备的绘制进度。');
+    return true;
+  }
   let width,height;
   function resize(){
     width=innerWidth;height=innerHeight;
@@ -125,6 +138,11 @@ export async function createScene(canvas,spec,progress) {
     assets.updateSurfaces(s,camera,scene);
     effects(s);
     lens(s);
+    if(!fence){
+      fence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);
+      submitted=0;
+    }
+    submitted++;
   }
   const projected=new T.Vector3();
   function project(point){
@@ -141,5 +159,5 @@ export async function createScene(canvas,spec,progress) {
     await Promise.all([lens.prepare(),introPainted]);
     render(state);
   }
-  return {render,prepare,project,stats:renderer.info.render};
+  return {render,canRender,prepare,project,stats:renderer.info.render};
 }

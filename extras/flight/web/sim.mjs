@@ -1,4 +1,4 @@
-/** Fixed-step adapter for the CloudAerobatics WASM module.
+/** Browser adapter for the CloudAerobatics WASM module.
  * Positions in cm, +X nose, +Y right, +Z up. Quaternion order [x,y,z,w].
  * state.cloud holds layer parameters in metres. cloudDensity is the local
  * 0..1 sample used for buffet, wind noise and wingtip condensation.
@@ -171,4 +171,15 @@ export async function createSim(binary) {
     }
     function reset(){wasm.reset();return sync();}
     return {state:sync(),step,reset};
+}
+
+// Advance on every refresh. The native solver subdivides flight physics again
+// at 1/120 s. Keep the old catch-up budget and tolerate rounded 60 Hz timestamps.
+export function advanceFrame(sim,seconds,held,pressed,dx,dy) {
+    const span=Math.min(seconds,5/60);
+    const steps=Math.max(1,Math.ceil((span-.0005)*60));
+    for(let i=0;i<steps;i++){
+        sim.step(span/steps,held,pressed,dx/steps,dy/steps);
+        pressed.clear();
+    }
 }

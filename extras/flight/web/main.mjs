@@ -1,12 +1,12 @@
 import {createScene} from './scene.mjs';
-import {createSim} from './sim.mjs';
+import {createSim,advanceFrame} from './sim.mjs';
 import {createPanel} from './panel.mjs';
 import {createSound} from './sound.mjs';
 
 const $=id=>document.getElementById(id);
 const canvas=$('view'), intro=$('engine-intro'), status=$('progress');
-const held=new Set(), pressed=new Set(), dt=1/60;
-let running=false,muted=false,pointer=false,last=0,debt=0,mx=0,my=0,started=false;
+const held=new Set(), pressed=new Set();
+let running=false,muted=false,pointer=false,last=0,mx=0,my=0,started=false;
 let freeMouse=!canvas.requestPointerLock;
 let timer,scene,sim,panel,animation,audio=false,failed=false;
 function notify(message){
@@ -41,8 +41,7 @@ function resume(){
   running=true;
   document.title='毅川起飞 · 北海岸拦截';
   last=performance.now();
-  debt=0;
-  previousFrame=0;
+  resetStats();
   animation=requestAnimationFrame(frame);
 }
 function enableAudio(){
@@ -91,7 +90,7 @@ window.addEventListener('keydown',e=>{
     if(running)pause();else{resume();enableAudio()}
     return;
   }
-  if(e.code==='F3'){$('perf').hidden=!$('perf').hidden;return}
+  if(e.code==='F3'){$('perf').hidden=!$('perf').hidden;resetStats();return}
   if(e.code==='KeyM'){
     muted=!muted;
     if(muted){sound.pause();audio=false}else if(running)enableAudio();
@@ -117,27 +116,25 @@ window.addEventListener('mousemove',e=>{
 });
 const samples=new Float32Array(180);
 let total=0,cursor=0,stamp=0,previousFrame=0;
+function resetStats(){
+  samples.fill(0);
+  total=cursor=stamp=previousFrame=0;
+  $('perf').textContent='';
+}
 function frame(now){
   if(!running)return;
   try{
-    const elapsed=Math.max(0,now-last);
-    debt+=Math.min(elapsed/1000,5*dt);
+    // The first callback after resuming may predate the input event.
+    // Preserve elapsed time and pending input while the GPU is backed up.
+    if(now<=last||!scene.canRender()){animation=requestAnimationFrame(frame);return}
+    advanceFrame(sim,(now-last)/1000,held,pressed,mx,my);
     last=now;
-    // Browser timestamps are quantised. Keep the remainder, including small
-    // deficits, so one 60 Hz refresh won't skip a tick due to rounding.
-    const ticks=Math.floor((debt+.0005)/dt);
-    for(let i=0;i<ticks;i++){
-      sim.step(dt,held,pressed,mx/ticks,my/ticks);
-      pressed.clear();
-    }
-    if(ticks){
-      mx=my=0;debt-=ticks*dt;
-      const state=sim.state;
-      scene.render(state);
-      sound.update(state,held);
-      panel(state,sound.voice);
-    }
-    if(ticks&&!$('perf').hidden&&previousFrame){
+    mx=my=0;
+    const state=sim.state;
+    scene.render(state);
+    sound.update(state,held);
+    panel(state,sound.voice);
+    if(!$('perf').hidden&&previousFrame){
       total-=samples[cursor];
       samples[cursor]=now-previousFrame;total+=samples[cursor];
       cursor=(cursor+1)%samples.length;
@@ -150,7 +147,7 @@ function frame(now){
           '　WebGL 2　'+scene.stats.calls+' draws\n'+(scene.stats.triangles/1e6).toFixed(2)+' M triangles';
       }
     }
-    if(ticks)previousFrame=now;
+    previousFrame=now;
     animation=requestAnimationFrame(frame);
   }catch(error){fail(error)}
 }

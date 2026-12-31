@@ -1,6 +1,7 @@
 """Build the Pages library, single-player games and entry to the LAN lobby."""
 
 import argparse
+import hashlib
 import os
 from pathlib import Path
 import re
@@ -112,6 +113,19 @@ def stage_fighter(output: Path) -> None:
     shutil.copytree(source, output / "fighter", dirs_exist_ok=True)
 
 
+def version_assets(text: str, root: Path) -> str:
+    """Invalidate cached art and startup modules only when their contents change."""
+    def versioned(match: re.Match) -> str:
+        url = match[0]
+        path = root / url
+        if url.endswith("/"):
+            path /= "index.html"
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()[:12]
+        return f"{url}?v={digest}"
+
+    return re.sub(r"""(?<=["'])\./(?:covers/[\w-]+\.webp|[\w-]+\.mjs|flight/)(?=["'])""", versioned, text)
+
+
 def stage_flight(output: Path) -> None:
     """Publish the standalone flight runtime without bundling it into any Godot pack."""
     source = FLIGHT / "web"
@@ -127,7 +141,22 @@ def stage_flight(output: Path) -> None:
     covers.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(FLIGHT / "cover.webp", covers / "flight.webp")
     shutil.copyfile(FLIGHT / "portrait.webp", covers / "flight-portrait.webp")
-    shutil.copytree(source, output / "flight", dirs_exist_ok=True)
+    flight = output / "flight"
+    shutil.copytree(source, flight, dirs_exist_ok=True)
+    # Update imports first so their versions also reach the library launch link.
+    for name in ("main.mjs", "index.html"):
+        path = flight / name
+        path.write_text(version_assets(path.read_text(encoding="utf-8"), flight), encoding="utf-8")
+
+
+def stage_library(output: Path) -> None:
+    project_config = (ROOT / "project.godot").read_text(encoding="utf-8")
+    version = re.search(r'^config/version="([a-zA-Z0-9.-]+)"$', project_config, re.MULTILINE)
+    if version is None:
+        raise RuntimeError("Missing project version for the Pages library")
+    library = (ROOT / "web/library.html").read_text(encoding="utf-8")
+    library = version_assets(library.replace("$GAME_VERSION", version[1]), output)
+    (output / "index.html").write_text(library, encoding="utf-8")
 
 
 def main() -> None:
@@ -146,12 +175,7 @@ def main() -> None:
         build_mode(engine, output / mode, mode, revision)
     stage_fighter(output)
     stage_flight(output)
-    project_config = (ROOT / "project.godot").read_text(encoding="utf-8")
-    version = re.search(r'^config/version="([a-zA-Z0-9.-]+)"$', project_config, re.MULTILINE)
-    if version is None:
-        raise RuntimeError("Missing project version for the Pages library")
-    library = (ROOT / "web/library.html").read_text(encoding="utf-8")
-    (output / "index.html").write_text(library.replace("$GAME_VERSION", version[1]), encoding="utf-8")
+    stage_library(output)
     # Bookmarks and existing invitations can still point at the old Pages game.
     entry = output / "blast"
     entry.mkdir(exist_ok=True)

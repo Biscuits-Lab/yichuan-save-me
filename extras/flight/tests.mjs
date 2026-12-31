@@ -1,7 +1,7 @@
 /** Node smoke test for the same WASM and adapter that the browser downloads. */
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {createSim} from './web/sim.mjs';
+import {createSim,advanceFrame} from './web/sim.mjs';
 
 const sim=await createSim(await readFile(new URL('./web/flight.wasm',import.meta.url)));
 const s=sim.state;
@@ -157,12 +157,33 @@ assert.deepEqual(crash(),fragments);
 assert.equal(s.simTime,absoluteTime);
 console.log('PASS continuous world clock, restart-relative HUD, warnings and sound events');
 
-// Fly using only inputs through both supported sampling schedules. In the
-// 60 Hz loop the native integrator runs two physics substeps per game tick.
-for(const hz of [60,120]){
+// Catch-up distributes relative motion and consumes each press only once.
+{
+    const steps=[], held=new Set(['KeyW']), pressed=new Set(['Tab']);
+    const probe={step(t,h,p,x,y){steps.push([t,h.has('KeyW'),p.has('Tab'),x,y])}};
+    advanceFrame(probe,1,held,pressed,15,-10);
+    assert.equal(steps.length,5);
+    steps.forEach((v,i)=>assert.deepEqual(v,[1/60,true,i===0,3,-2]));
+    assert.equal(pressed.size,0);
+    for(const hz of [30,59.94,60,90,120,144,165,240,360]){
+        sim.reset();
+        let elapsed=0;
+        for(let i=0;i<Math.round(hz*2);i++){
+            const now=Math.round(10000*(i+1)/hz)/10000;
+            const previous=s.simTime;
+            advanceFrame(sim,now-elapsed,held,pressed,0,0);
+            assert.ok(s.simTime>previous && Math.abs(s.simTime-now)<1e-9);
+            elapsed=now;
+        }
+    }
+    console.log('PASS per-refresh simulation, elapsed time and input splitting');
+}
+
+// Fly through combat and landing using the same scheduler as the browser.
+for(const hz of [60,120,144,240]){
     dt=1/hz;
     sim.reset();
-    const keys=new Set(), phases=new Set();
+    const keys=new Set(), phases=new Set(), pressed=new Set();
     let peakHeat=0, locked=false, launched=false;
     const maxima={fire:0,wake:0,plume:0,sprites:0,debris:0,tracers:0,jets:0};
     const sounds=new Set();
@@ -180,7 +201,7 @@ for(const hz of [60,120]){
             if(pitch>desired+.015)keys.add('ArrowDown');
             if(pitch<desired-.015)keys.add('ArrowUp');
         }
-        sim.step(dt,keys);
+        advanceFrame(sim,dt,keys,pressed,0,0);
         phases.add(s.phase);
         const fx=s.fx;
         assert.strictEqual(fx.drops,drops);
