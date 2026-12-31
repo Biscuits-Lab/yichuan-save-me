@@ -1,4 +1,4 @@
-# 毅川飞机
+# 毅川起飞
 
 [在线试玩](https://biscuits-lab.github.io/yichuan-save-me/flight/) · [游戏库](https://biscuits-lab.github.io/yichuan-save-me/#flight)
 

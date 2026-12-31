@@ -26,7 +26,7 @@ function pause(){
   held.clear();pressed.clear();
   mx=my=0;
   if(document.pointerLockElement===canvas)document.exitPointerLock();
-  document.title='毅川飞机 · 已暂停';
+  document.title='毅川起飞 · 已暂停';
 }
 function fail(error){
   failed=true;
@@ -39,7 +39,7 @@ function fail(error){
 function resume(){
   if(running||failed||!started)return;
   running=true;
-  document.title='毅川飞机 · 北海岸拦截';
+  document.title='毅川起飞 · 北海岸拦截';
   last=performance.now();
   debt=0;
   previousFrame=0;
