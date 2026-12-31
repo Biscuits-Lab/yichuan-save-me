@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>毅川飞机 · 北海岸拦截</title>
+<link rel="icon" href="data:,">
+<style>
+html,body,canvas,#hud{margin:0;width:100%;height:100%;display:block;overflow:hidden}
+body{color:#f6f1e1;background:black;font:14px 'Microsoft YaHei UI',system-ui,sans-serif}
+canvas{outline:none;touch-action:none}
+#hud{position:absolute;inset:0;pointer-events:none;user-select:none}
+#hud div{font-family:'Microsoft YaHei UI',system-ui,sans-serif!important}
+#progress,#notice{position:fixed;bottom:8vh;left:50%;transform:translateX(-50%);z-index:2;text-align:center}
+#progress{color:#bbb}#notice{background:#121d1dee;padding:10px 16px}
+#perf{position:fixed;top:2vh;left:2vw;padding:6px 10px;color:white;background:#101217db;font:14px/1.5 monospace;white-space:pre}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<!--intro--><style>
+#engine-intro { position:fixed; inset:0; z-index:1; display:grid; place-items:center; background:black }
+#engine-intro > svg { width:50vmin; height:50vmin }
+#engine-intro .mark { animation:lift .58s 1.22s ease-in-out both }
+#engine-intro circle { stroke-dasharray:358.142; stroke-linecap:round; transform-origin:80px 80px;
+    transform:rotate(-52deg); animation:orbit .86s ease-in-out both }
+#engine-intro .mark path:first-child { animation:horizon .64s .34s ease-in-out both }
+#engine-intro .mark path:last-child { transform-origin:99px 56px; animation:star .55s .65s ease-in-out both }
+#engine-intro .name { animation:wordmark 1.13s 1.22s ease-in-out both }
+@keyframes orbit { from { stroke-dashoffset:358.142; opacity:0 } 28% { opacity:1 } to { stroke-dashoffset:0 } }
+@keyframes horizon { from { opacity:0; transform:translateY(8px); clip-path:inset(0 100% 0 0) }
+    to { opacity:1; transform:translateY(0); clip-path:inset(0) } }
+@keyframes star { from { opacity:0; transform:scale(0) rotate(-35deg) }
+    53% { opacity:1; transform:scale(1.25); filter:drop-shadow(0 0 4px #ffd79b) }
+    to { transform:scale(1); filter:none } }
+@keyframes lift { from { transform:translate(40px,40px) } to { transform:translate(40px,17px) } }
+@keyframes wordmark { from { opacity:0; transform:translate(120px,190px) }
+    51%,100% { opacity:1; transform:translate(120px,183px) } }
+</style>
+<div id="engine-intro" aria-label="Aurelis">
+    <svg viewBox="0 0 240 240" aria-hidden="true">
+        <g class="mark">
+  <title>Aurelis Celestial</title>
+  <desc>A complete circular emblem with a rising planet horizon and a single star. White on a black disc with transparent margins.</desc>
+  <circle cx="80" cy="80" r="57" fill="#000000" stroke="#ffffff" stroke-width="6"/>
+  <g fill="#ffffff">
+    <path d="M 101.32227 87.529297 C 78.091351 87.190047 55.584029 94.493908 39.65625 107.66406 A 49 49 0 0 0 52.783203 120.67969 C 66.951249 101.08212 95.033752 87.405335 127.34766 92.275391 A 49 49 0 0 0 127.56641 91.273438 C 118.92434 88.88178 110.07306 87.657088 101.32227 87.529297 z"/>
+    <path d="M99 42Q101 54 113 56Q101 58 99 70Q97 58 85 56Q97 54 99 42Z"/>
+  </g>
+</g>
+        <path class="name" fill="none" stroke="white" stroke-width="1.85"
+            d="M-85 22L-75 0 -65 22M-82 15H-68 M-56 0V13C-56 25 -38 25 -38 13V0
+               M-26 22V0H-17C-7 0 -7 13 -17 13H-26M-17 13L-9 22
+               M17 0H2V22H17M2 10.5H15 M28 0V22H43 M54 0V22
+               M82 3C77 -2 66 -1 66 5C66 13 83 9 83 16C83 23 72 24 65 19"/>
+    </svg>
+</div>
+<!--/intro-->
+<canvas id="view" tabindex="0" aria-label="毅川飞机，点击捕获鼠标，按 W 加速，空格抬头，V 查看任务"></canvas>
+<div id="hud"></div><output id="progress">正在加载关卡…</output>
+<output id="notice" hidden></output><output id="perf" hidden></output>
+<script type="module" src="./main.mjs"></script>
+</body>
+</html>

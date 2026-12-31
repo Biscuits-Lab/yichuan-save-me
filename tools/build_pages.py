@@ -15,6 +15,7 @@ from serve_lan_web import LOBBY_URL
 
 DUNGEON_ART = "assets/generated/dungeon"
 FIGHTER = ROOT / "extras/port09"
+FLIGHT = ROOT / "extras/flight"
 SINGLE_PLAYER_SCRIPTS = ("scripts/audio.gd", "scripts/gamepad.gd", "scripts/sprite_atlas.gd")
 MODES = {
     "dungeon": (
@@ -111,6 +112,24 @@ def stage_fighter(output: Path) -> None:
     shutil.copytree(source, output / "fighter", dirs_exist_ok=True)
 
 
+def stage_flight(output: Path) -> None:
+    """Publish the standalone flight runtime without bundling it into any Godot pack."""
+    source = FLIGHT / "web"
+    for name in (
+        "index.html", "flight.wasm", "sim.mjs", "main.mjs", "instruments.json",
+        "assets/coast.bin", "assets/paint.bin", "audio/index.json", "vfx/materials.mjs",
+        "vendor/hud.mjs", "vendor/three.module.min.js", "vendor/three.core.min.js",
+    ):
+        asset = source / name
+        if not asset.is_file() or not asset.stat().st_size:
+            raise RuntimeError(f"Missing flight Web export: {asset}")
+    covers = output / "covers"
+    covers.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(FLIGHT / "cover.webp", covers / "flight.webp")
+    shutil.copyfile(FLIGHT / "portrait.webp", covers / "flight-portrait.webp")
+    shutil.copytree(source, output / "flight", dirs_exist_ok=True)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--godot", type=Path, default=ENGINE)
@@ -126,6 +145,7 @@ def main() -> None:
     for mode in (*MODES, "tideward"):
         build_mode(engine, output / mode, mode, revision)
     stage_fighter(output)
+    stage_flight(output)
     project_config = (ROOT / "project.godot").read_text(encoding="utf-8")
     version = re.search(r'^config/version="([a-zA-Z0-9.-]+)"$', project_config, re.MULTILINE)
     if version is None:

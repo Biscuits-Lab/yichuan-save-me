@@ -1,0 +1,7 @@
+*.wasm binary
+*.webp binary
+*.gz binary
+*.ogg binary
+*.flac binary
+*.bin binary
+web/vendor/*.js -text

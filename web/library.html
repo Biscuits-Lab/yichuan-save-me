@@ -129,7 +129,7 @@
 	<div class="layout">
 		<nav class="sidebar" aria-label="游戏模式">
 			<a class="all-modes" href="#all" aria-current="page">
-				<span class="tiles" aria-hidden="true"><i></i><i></i><i></i><i></i></span>全部游戏 <span class="count">5</span>
+				<span class="tiles" aria-hidden="true"><i></i><i></i><i></i><i></i></span>全部游戏 <span class="count">6</span>
 			</a>
 			<h2>游戏模式</h2>
 			<div class="mode-list">
@@ -138,6 +138,7 @@
 				<a class="mode" href="#sandbox"><img src="./covers/sandbox-portrait.webp" alt="">像素旷野</a>
 				<a class="mode" href="#blast"><img src="./covers/blast-portrait.webp" alt="">P2P多人demo-蹦蹦炸弹</a>
 				<a class="mode" href="#fighter"><img src="./covers/fighter-portrait.webp" alt="">毅川揍我</a>
+				<a class="mode" href="#flight"><img src="./covers/flight-portrait.webp" alt="">毅川飞机</a>
 			</div>
 		</nav>
 		<main>
@@ -163,6 +164,10 @@
 					<a class="card" href="#fighter" data-route="./fighter/" data-standalone style="--accent:#ff7355">
 						<img src="./covers/fighter.webp" width="744" height="288" alt="">
 						<span class="caption"><span>毅川揍我</span><i class="arrow" aria-hidden="true"></i></span>
+					</a>
+					<a class="card" href="#flight" data-route="./flight/" data-standalone style="--accent:#85baff">
+						<img src="./covers/flight.webp" width="744" height="288" alt="">
+						<span class="caption"><span>毅川飞机</span><i class="arrow" aria-hidden="true"></i></span>
 					</a>
 				</div>
 			</section>
@@ -212,6 +217,7 @@
 			"#sandbox": ["沙盒生存", "单人游戏", "在随机生成的横版世界采集、建造并探索矿道，挑战藏在旷野中的首领。"],
 			"#blast": ["P2P 多人对战 Demo", "4 人自由对战", "四名玩家从工坊四角出发，炸开木箱、争夺零件，升级弹量、射程和移速。"],
 			"#fighter": ["3D 节奏格斗", "单人游戏 · 键鼠或手柄", "柴犬拳手迎战奶蛙王。V 冲膝接近，G / J 出拳，K / M 踢腿。连中三击进入 140 BPM 音乐连段，跟着大图标每拍按一次。Z 闪避或 F 防御反摔，B 挑飞、U 击倒。满能量后连按四次拳腿键使出四连摔。"],
+			"#flight": ["3D 飞行空战", "单人游戏 · 桌面键鼠", "驾驶 88 号机执行北海岸拦截任务。按住 W 加速，达到 90 km/h 后按空格抬头起飞。爬升至 35 米迎战敌机，击退两波后可返航降落。"],
 		};
 		const cards = Array.from(document.querySelectorAll(".card"));
 		const overview = document.querySelector("#overview");
